@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCSE Maths practice · SKP Maths Tuition</title>
+<link rel="icon" href="shared/logo.png">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+  .topic { display: block; text-decoration: none; color: var(--text); }
+  .topic:hover, .topic:focus-visible { border-color: var(--orange); outline: none; }
+  .topic h2 { margin-bottom: .2em; }
+  .topic .go { color: var(--orange); font-weight: 700; }
+  #linkOut { word-break: break-all; background: #f4efe2; border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+  h1, .intro { text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="shared/logo.png" alt="SKP Maths Tuition" width="480" height="342"></div>
+  <h1>GCSE Maths practice</h1>
+  <p class="lead intro">New questions every time. Work at your own pace, see how to do each one, then send your results to your tutor.</p>
+
+  <a class="card topic" href="ratio-and-proportion/">
+    <h2>⚖️ Ratio and proportion</h2>
+    <p class="muted">Simplifying ratios, best buys, recipes, sharing, exchange rates, and direct and inverse proportion.</p>
+    <span class="go">Start practising →</span>
+  </a>
+
+  <details class="card no-print">
+    <summary><strong>For tutors: make a link for a student</strong></summary>
+    <p class="note">The link fills in the student's name and locks the tier, so they can start straight away.</p>
+    <label class="field">Topic
+      <select id="lTopic"><option value="ratio-and-proportion">Ratio and proportion</option></select></label>
+    <label class="field">Student's name
+      <input type="text" id="lName" placeholder="First name"></label>
+    <label class="field">Tier
+      <select id="lTier"><option value="foundation">Foundation (grades 1–5)</option><option value="higher">Higher (grades 3–9)</option></select></label>
+    <label class="field">Length
+      <select id="lLen"><option value="">Let the student choose</option><option value="full">Full practice (2 per skill)</option><option value="quick">Quick check (1 per skill)</option></select></label>
+    <p id="linkOut"></p>
+    <div class="row"><button class="primary" id="copyLink">📋 Copy link</button><span id="copied" class="copied"></span></div>
+  </details>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  function makeLink() {
+    const u = new URL($("lTopic").value + "/", location.href);
+    if ($("lName").value.trim()) u.searchParams.set("name", $("lName").value.trim());
+    u.searchParams.set("tier", $("lTier").value);
+    if ($("lLen").value) u.searchParams.set("length", $("lLen").value);
+    $("linkOut").textContent = u.href;
+    $("copied").textContent = "";
+    return u.href;
+  }
+  ["lTopic", "lName", "lTier", "lLen"].forEach((id) => $(id).addEventListener("input", makeLink));
+  makeLink();
+  $("copyLink").onclick = async () => {
+    try { await navigator.clipboard.writeText(makeLink()); $("copied").textContent = "✓ Copied"; }
+    catch (e) { $("copied").textContent = "Select the link above and copy it."; }
+  };
+</script>
+</body>
+</html>
