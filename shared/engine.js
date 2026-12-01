@@ -7,7 +7,9 @@
   "use strict";
 
   // Where students' reports are emailed. Change this one line to change it everywhere.
-  const TUTOR_EMAIL = "simon@skpmaths.com";
+  const CONFIG = window.SKP_CONFIG || {};
+  const TUTOR_EMAIL = CONFIG.TUTOR_EMAIL || "simon@skpmaths.com";
+  const RESULTS_URL = CONFIG.RESULTS_URL || "";
   const TUTOR_NAME = "your tutor";
 
   const TIERS = {
@@ -335,6 +337,7 @@
       const text = reportText(topic, data, rows, link);
       const subject = `${topic.title} practice – ${state.n}`;
       const mailto = `mailto:${TUTOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      const autoSend = !!RESULTS_URL;
       app.innerHTML = `
         <a class="home-link" href="../">← All topics</a>
         <h1>Well done, ${esc(state.n)}!</h1>
@@ -343,7 +346,8 @@
           <p class="score">${right} / ${quiz.length}</p>
           <p class="muted">Time taken: ${minutes(state.et - state.st)}</p>
         </div>
-        <div class="card">
+        ${autoSend ? `<div class="card"><p id="sendMsg" class="note">Sending your results to ${TUTOR_NAME}…</p></div>` : ""}
+        <div class="card" id="manualSend" ${autoSend ? "hidden" : ""}>
           <h2>Send your results to ${TUTOR_NAME}</h2>
           <p>This lets your tutor plan your next lessons around what you need.</p>
           <div class="actions">
@@ -369,6 +373,27 @@
       const sb = app.querySelector("#shareBtn");
       if (sb) sb.onclick = () => navigator.share({ title: subject, text }).catch(() => {});
       app.querySelector("#againBtn").onclick = () => { clear(); state = null; startScreen(); };
+
+      if (autoSend) {
+        const msg = app.querySelector("#sendMsg");
+        const sent = () => { msg.innerHTML = `<span class="copied">✓ Your results have been sent to ${TUTOR_NAME}.</span>`; };
+        const failed = () => {
+          msg.innerHTML = `<span class="warn">Your results couldn't be sent automatically. Please use the email button below.</span>`;
+          app.querySelector("#manualSend").hidden = false;
+        };
+        if (state.sent) sent();
+        else {
+          const payload = {
+            student: state.n, topic: topic.id, topicTitle: topic.title, tier: TIERS[state.tr].name,
+            length: state.p === 2 ? "Full" : "Quick", right, total: quiz.length,
+            skills: rows.map((r) => ({ id: r.skill.id, name: r.skill.name, grade: r.skill.grade, right: r.right, total: r.total })),
+            report: link, started: state.st, finished: state.et,
+          };
+          fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+            .then(() => { state.sent = 1; save(); sent(); })
+            .catch(failed);
+        }
+      }
     }
 
     startScreen();
@@ -419,5 +444,5 @@
       </div>`;
   }
 
-  window.Practice = { TUTOR_EMAIL, TIERS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
+  window.Practice = { TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
 })();

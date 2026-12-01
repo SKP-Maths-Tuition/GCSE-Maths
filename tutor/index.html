@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tutor portal · SKP Maths Tuition</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  main { max-width: 900px; }
+  .pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+  .pick select { margin-top: 6px; font-size: 1.1rem; }
+  .meta { color: var(--muted); font-size: .95rem; }
+  .trend { font-weight: 700; }
+  .trend.up { color: var(--good); } .trend.down { color: var(--bad); } .trend.same { color: var(--muted); }
+  .plan h3 { font-size: 1.05rem; margin: 14px 0 6px; }
+  .plan ul { margin: 0; padding-left: 1.2em; }
+  .plan li { margin-bottom: 4px; }
+  .plan .none { color: var(--muted); font-style: italic; }
+  .focus-h { color: var(--bad); } .practise-h { color: #8a4b00; } .secure-h { color: var(--good); }
+  table.skills td.date { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  .topic-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .demo-banner { background: #fff3e2; border: 1px solid #f3c27a; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-weight: 700; color: #8a4b00; }
+  @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../shared/config.js"></script>
+<script>
+"use strict";
+const CONFIG = window.SKP_CONFIG || {};
+const URL_ = CONFIG.RESULTS_URL || "";
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY_STORE = "skp-tutor-password";
+const app = document.getElementById("app");
+const STATUS = { secure: "Secure", practise: "Needs practice", focus: "Focus on this" };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
+const header = `<a class="home-link" href="../">← All topics</a><h1>Tutor portal</h1>`;
+let results = [];
+
+function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
+function setKey(k) { try { k ? localStorage.setItem(KEY_STORE, k) : localStorage.removeItem(KEY_STORE); } catch (e) {} }
+
+/* ---------- loading ---------- */
+async function load(key) {
+  if (DEMO) { results = demoData(); return true; }
+  const res = await fetch(URL_ + (URL_.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key));
+  const data = await res.json();
+  if (data.error === "wrong-password") return false;
+  if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
+  results = data.results;
+  return true;
+}
+
+function signIn(message) {
+  if (!URL_ && !DEMO) {
+    app.innerHTML = `${header}<div class="card"><h2>Not connected yet</h2>
+      <p>The portal needs the address of your Google results sheet. Add it as <code>RESULTS_URL</code> in <code>shared/config.js</code>.</p>
+      <p><a class="button" href="?demo">See the portal with example data</a></p></div>`;
+    return;
+  }
+  app.innerHTML = `${header}
+    <form class="card" id="f">
+      <label class="field">Portal password<input type="text" id="k" autocomplete="current-password" style="-webkit-text-security:disc"></label>
+      ${message ? `<p class="warn">${message}</p>` : ""}
+      <button class="primary">Open results</button>
+      <p class="note" style="margin-top:12px">The password is remembered on this device only.</p>
+    </form>`;
+  app.querySelector("#f").onsubmit = async (e) => {
+    e.preventDefault();
+    const k = app.querySelector("#k").value.trim();
+    if (!k) return;
+    await start(k);
+  };
+}
+
+async function start(key) {
+  app.innerHTML = `${header}<div class="card"><p>Loading results…</p></div>`;
+  try {
+    if (!(await load(key))) { setKey(""); return signIn("That password didn't work."); }
+  } catch (e) {
+    return signIn("Couldn't reach the results sheet. Check your internet connection and try again.");
+  }
+  if (!DEMO) setKey(key);
+  render();
+}
+
+/* ---------- grouping ---------- */
+function students() {
+  const map = new Map();
+  for (const r of results) {
+    const key = String(r.student).trim().toLowerCase();
+    if (!key) continue;
+    if (!map.has(key)) map.set(key, { key, name: String(r.student).trim(), attempts: [] });
+    map.get(key).attempts.push(r);
+  }
+  for (const s of map.values()) {
+    s.attempts.sort((a, b) => new Date(a.finished) - new Date(b.finished));
+    s.last = s.attempts[s.attempts.length - 1].finished;
+  }
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// Latest result for every skill in a topic, with the previous result for comparison.
+function skillPicture(attempts) {
+  const map = new Map();
+  for (const a of attempts) for (const s of a.skills || []) {
+    const prev = map.get(s.id);
+    map.set(s.id, { ...s, date: a.finished, prev: prev ? { right: prev.right, total: prev.total } : null });
+  }
+  return [...map.values()].sort((a, b) => a.grade - b.grade || a.name.localeCompare(b.name));
+}
+
+function trend(s) {
+  if (!s.prev) return `<span class="trend same">new</span>`;
+  const now = s.right / s.total, before = s.prev.right / s.prev.total;
+  if (now > before) return `<span class="trend up" title="Up from ${s.prev.right}/${s.prev.total}">▲ up</span>`;
+  if (now < before) return `<span class="trend down" title="Down from ${s.prev.right}/${s.prev.total}">▼ down</span>`;
+  return `<span class="trend same">same</span>`;
+}
+
+/* ---------- page ---------- */
+function render() {
+  const list = students();
+  const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  app.innerHTML = `${header}
+    ${DEMO ? `<div class="demo-banner">Example data only. These aren't real students.</div>` : ""}
+    <div class="card pick">
+      <label class="field" style="margin:0">Student
+        <select id="who">
+          <option value="">Choose a student…</option>
+          ${list.map((s) => `<option value="${esc(s.key)}" ${s.key === wanted ? "selected" : ""}>${esc(s.name)} · ${s.attempts.length} attempt${s.attempts.length > 1 ? "s" : ""}, last ${day(s.last)}</option>`).join("")}
+        </select></label>
+      <div class="row"><button id="refresh">↻ Refresh</button>${DEMO ? "" : `<button id="out">Sign out</button>`}</div>
+    </div>
+    ${list.length ? "" : `<div class="card"><p>No results yet. They'll appear here as soon as a student finishes a practice.</p></div>`}
+    <div id="view"></div>`;
+  const sel = app.querySelector("#who");
+  const show = () => {
+    const s = list.find((x) => x.key === sel.value);
+    history.replaceState(null, "", location.search + (s ? "#" + encodeURIComponent(s.key) : ""));
+    app.querySelector("#view").innerHTML = s ? studentView(s) : "";
+    app.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = async () => {
+      const text = app.querySelector("#" + b.dataset.copy).innerText;
+      try { await navigator.clipboard.writeText(text); b.textContent = "✓ Copied"; } catch (e) { b.textContent = "Couldn't copy"; }
+    }));
+  };
+  sel.onchange = show;
+  show();
+  app.querySelector("#refresh").onclick = () => start(getKey());
+  const out = app.querySelector("#out");
+  if (out) out.onclick = () => { setKey(""); signIn(); };
+}
+
+function studentView(s) {
+  const topics = new Map();
+  for (const a of s.attempts) {
+    if (!topics.has(a.topic)) topics.set(a.topic, { title: a.topicTitle, attempts: [] });
+    topics.get(a.topic).attempts.push(a);
+  }
+  const ordered = [...topics.entries()].sort((a, b) => new Date(b[1].attempts.at(-1).finished) - new Date(a[1].attempts.at(-1).finished));
+  return `
+    <div class="card">
+      <h2 style="margin-bottom:.2em">${esc(s.name)}</h2>
+      <p class="meta" style="margin:0">${s.attempts.length} practice${s.attempts.length > 1 ? "s" : ""} completed · last active ${day(s.last)}</p>
+    </div>
+    ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
+}
+
+function topicView(s, id, t, i) {
+  const skills = skillPicture(t.attempts).map((x) => ({ ...x, status: status(x.right, x.total) }));
+  const latest = t.attempts.at(-1);
+  const group = (st) => skills.filter((x) => x.status === st);
+  const li = (arr) => arr.length ? `<ul>${arr.map((x) => `<li>${esc(x.name)} (grade ${x.grade}) – ${x.right}/${x.total}</li>`).join("")}</ul>` : `<p class="none">None</p>`;
+  const planId = "plan" + i;
+  return `
+    <div class="card">
+      <div class="topic-title"><h2>${esc(t.title)}</h2>
+        <span class="meta">Latest: ${latest.right}/${latest.total} · ${esc(latest.tier)} · ${day(latest.finished)}</span></div>
+
+      <div class="plan" id="${planId}">
+        <h3 class="focus-h">Plan next: focus on these (lowest grade first)</h3>${li(group("focus"))}
+        <h3 class="practise-h">Then practise these</h3>${li(group("practise"))}
+        <h3 class="secure-h">Secure: quick recap or stretch</h3>${li(group("secure"))}
+      </div>
+      <p style="margin-top:12px"><button data-copy="${planId}">📋 Copy this plan</button></p>
+
+      <h3 style="margin-top:18px">Every skill: latest result</h3>
+      <table class="skills"><thead><tr><th>Skill</th><th>Grade</th><th>Latest</th><th></th><th>Change</th><th>When</th></tr></thead><tbody>
+        ${skills.map((x) => `<tr><td>${esc(x.name)}</td><td>${x.grade}</td><td class="num">${x.right} / ${x.total}</td>
+          <td><span class="badge ${x.status}">${STATUS[x.status]}</span></td><td>${trend(x)}</td><td class="date">${day(x.date)}</td></tr>`).join("")}
+      </tbody></table>
+
+      <h3 style="margin-top:18px">Attempts</h3>
+      <table class="skills"><thead><tr><th>Date</th><th>Tier</th><th>Length</th><th>Score</th><th></th></tr></thead><tbody>
+        ${t.attempts.slice().reverse().map((a) => `<tr><td>${day(a.finished)}</td><td>${esc(a.tier)}</td><td>${esc(a.length)}</td>
+          <td class="num">${a.right} / ${a.total}</td><td>${a.report ? `<a href="${esc(a.report)}" target="_blank" rel="noopener">Full report</a>` : ""}</td></tr>`).join("")}
+      </tbody></table>
+    </div>`;
+}
+
+/* ---------- example data for ?demo ---------- */
+function demoData() {
+  const sk = [
+    ["share", "Sharing in a ratio", 3], ["ratiofraction", "Ratios and fractions", 3], ["exchange", "Exchange rates", 3],
+    ["ratioparts", "Ratio problems from one part", 4], ["propgraph", "Recognising direct and inverse proportion", 4],
+    ["inverseword", "Inverse proportion problems", 4], ["propalg", "Direct and inverse proportion with algebra", 5],
+    ["proppowers", "Proportion with squares, cubes and roots", 6], ["expgrowth", "Exponential growth and decay", 6],
+    ["combine", "Combining ratios", 7], ["growthreverse", "Reverse and iterative growth problems", 8], ["ratiochange", "Ratio problems where the amounts change", 9],
+  ];
+  const att = (student, daysAgo, scores, tier = "Higher") => {
+    const skills = sk.map(([id, name, grade], i) => ({ id, name, grade, right: scores[i], total: 2 }));
+    const right = scores.reduce((a, b) => a + b, 0), t = Date.now() - daysAgo * 864e5;
+    return { student, topic: "ratio-and-proportion", topicTitle: "Ratio and proportion", tier, length: "Full", right, total: 24, skills, report: "", started: t - 25 * 6e4, finished: t };
+  };
+  return [
+    att("Alex (demo)", 9, [2, 1, 0, 1, 2, 1, 0, 0, 1, 0, 0, 0]),
+    att("Alex (demo)", 1, [2, 2, 1, 2, 2, 1, 1, 0, 1, 0, 0, 0]),
+    att("Jordan (demo)", 3, [2, 2, 2, 2, 1, 2, 2, 1, 2, 1, 0, 1]),
+  ];
+}
+
+/* ---------- go ---------- */
+if (DEMO) start("");
+else if (URL_ && getKey()) start(getKey());
+else signIn();
+</script>
+</body>
+</html>

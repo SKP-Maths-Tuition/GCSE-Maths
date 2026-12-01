@@ -49,9 +49,20 @@ The student's email contains a score, the skills sorted into **Focus on this** (
 
 Progress is saved on the student's device, so they can stop and carry on later.
 
+## Tutor portal
+
+[tutor/](tutor/) shows every student's results. Pick a student to see:
+
+- **Plan next**: skills to focus on (lowest grade first), skills to practise and secure skills, with a button to copy the plan
+- their latest score on every skill, with whether it went up or down since last time
+- every attempt, with a link to the full report
+
+Results are saved automatically when a student finishes. They go to a private Google Sheet through a small Google Apps Script ([tutor/google-apps-script.js](tutor/google-apps-script.js)). Students can only add results; reading them needs the portal password, which is set in the script (never in this repository). To connect it, put the script's web app address in `shared/config.js` as `RESULTS_URL`. Until then, students use the email button, and `tutor/?demo` shows the portal with example data.
+
 ## How it works
 
-- `shared/engine.js`: the quiz, answer checking, reports and email. The tutor email address is set at the top (`TUTOR_EMAIL`).
+- `shared/config.js`: the tutor email address and the results store address.
+- `shared/engine.js`: the quiz, answer checking, reports, automatic sending and email.
 - `shared/style.css`: SKP brand colours on a calm cream background with a clear font, designed to be dyslexia friendly.
 - `<topic>/questions.js`: the question makers for one topic. Each skill has a grade, the tiers it appears in and a `gen` function that makes one question with its answer and method.
 - `<topic>/index.html` and `<topic>/report.html`: the student page and the tutor report page.
