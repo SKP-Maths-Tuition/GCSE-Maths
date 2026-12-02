@@ -457,6 +457,12 @@ To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, 
 - **Tools:** pen, highlighter, straight line, rubber (rubs out whole lines), 8 colours, 3 sizes, undo/redo (⌘Z / ⇧⌘Z on a Mac).
 - **Backgrounds:** plain, squared, dotted, lined, graph paper, or coordinate axes (−10 to 10 or −15 to 15).
 - **📷** adds a picture or screenshot (for example a question) to write over.
+- **📐 Maths** menu:
+  - **Ruler** (in cm, matching the squared paper): drag with a finger, turn with ⟳ or two fingers (snaps to every 15°, angle shown while turning). Draw along the top edge with the Pencil for a perfectly straight line.
+  - **Protractor** (two scales, 0–180°): drag with a finger or ✥, turn with ⟳ or two fingers.
+  - **Calculator**: scientific, in degrees (sin/cos/tan and inverses, √, ∛, x², xʸ, x⁻¹, π, ×10ˣ, brackets, Ans, S⇔D for fractions). Drag it by its top bar; works with the keyboard on a Mac.
+  - **2D shapes** (16) and **3D shapes** (9, hidden edges dashed). They're added in the chosen colour and thickness.
+- **👆 Move**: tap anything (a shape, line, writing or picture) to move it, resize it (corner square), turn it (⟳, snaps to 15°), copy it (⧉) or delete it (✕ or the Delete key).
 - **Pages:** add as many as you need. The board is kept on the device until you start a new one.
 - **💾 Save:** this page as a picture, or all pages as a PDF.
 - **📤 Send to a student's page** (in the 💾 menu): saves the pages with writing on them to the student's page under **📝 Notes from your lessons**, where they can open them or save them as a PDF. You need to have signed in to the tutor portal on the same device. The pictures are kept privately in a **SKP whiteboard notes** folder in your Google Drive; students can only open their own notes (signed in with their PIN). In the portal, each student's notes are listed with Open and Delete. **Remove and delete all results** also deletes their notes.

@@ -39,6 +39,14 @@
   .menu button { font: inherit; font-size: 16px; text-align: left; background: none; border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; color: inherit; }
   .menu button:hover { background: #f1ede3; }
   .menu button.warn { color: #b8460c; }
+  .mmenu { width: min(560px, calc(100vw - 16px)); max-height: calc(100dvh - 120px); overflow-y: auto; padding: 12px 14px; }
+  .mmenu h3 { margin: 12px 4px 6px; font-size: 15px; color: var(--navy); }
+  .mm-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mm-row button { flex: 1; text-align: center !important; border: 2px solid #d9d2c1 !important; font-weight: 700; }
+  .mm-row button.on { border-color: var(--navy) !important; background: #e5eefb !important; color: var(--navy); }
+  .mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  .menu .shape-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; font-size: 12px; text-align: center; border: 1px solid #eee6d6; line-height: 1.25; }
+  .mm-tip { font-size: 13px; color: #545b78; margin: 10px 4px 2px; line-height: 1.45; }
   .toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #1d2445; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
   .toast.show { opacity: .95; }
   .dlg { position: fixed; inset: 0; z-index: 10; background: rgba(10,20,45,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -57,7 +65,7 @@
   @media print {
     @page { margin: 8mm; }
     body { display: block; height: auto; background: #fff; overflow: visible; }
-    .bar, .stage, .menu, .dlg { display: none !important; }
+    .bar, .stage, .menu, .dlg, .calc { display: none !important; }
     #print { display: block; }
     #print img { display: block; width: 100%; max-height: 100vh; object-fit: contain; page-break-after: always; break-after: page; }
     #print img:last-child { page-break-after: auto; break-after: auto; }
@@ -72,6 +80,7 @@
     <button data-tool="hl" title="Highlighter">🖍 Highlight</button>
     <button data-tool="line" title="Straight line">📏 Line</button>
     <button data-tool="erase" title="Eraser: rubs out whole lines">🧽 Rubber</button>
+    <button data-tool="select" title="Move, resize, turn, copy or delete something">👆 Move</button>
   </div>
   <div class="grp" id="colours"></div>
   <div class="grp" id="sizes"></div>
@@ -89,6 +98,7 @@
       <option value="axes">Axes (−15 to 15)</option>
       <option value="axes10">Axes (−10 to 10)</option>
     </select>
+    <button id="maths" title="Ruler, protractor, calculator and shapes">📐 Maths</button>
     <button id="pic" title="Add a picture or screenshot">📷</button>
     <input type="file" id="picFile" accept="image/*" hidden>
   </div>
@@ -114,12 +124,20 @@
     <button id="savePdf">📄 Save all pages as a PDF</button>
     <button id="newBoard" class="warn">🧹 Start a new board…</button>
   </div>
+<div class="menu mmenu" id="mmenu" hidden>
+  <div class="mm-row"><button type="button" id="tRuler">📏 Ruler</button><button type="button" id="tProt">📐 Protractor</button><button type="button" id="tCalc">🧮 Calculator</button></div>
+  <h3>2D shapes</h3><div class="mm-grid" id="sh2"></div>
+  <h3>3D shapes</h3><div class="mm-grid" id="sh3"></div>
+  <p class="mm-tip">Tap a shape to add it in the colour and thickness you've chosen. Then drag it into place: the corner square resizes it and ⟳ turns it.</p>
+</div>
 <div class="dlg" id="dlg" hidden><form class="dlg-box" id="sendForm">
   <h2>📤 Send to a student's page</h2>
   <div id="sendBody"></div>
 </form></div>
 <div id="print"></div>
 <script src="../shared/config.js?v=20261202-8"></script>
+<script src="shapes.js?v=20261202-8"></script>
+<script src="calculator.js?v=20261202-8"></script>
 
 <script>
 (function () {
@@ -161,7 +179,7 @@
   const restore = (from, to) => {
     const s = stack(from).pop(); if (!s) return;
     stack(to).push({ strokes: page().strokes, images: page().images });
-    page().strokes = s.strokes; page().images = s.images; draw(); save(); ui();
+    page().strokes = s.strokes; page().images = s.images; sel = null; draw(); drawLive(); save(); ui();
   };
 
   /* ---------- drawing ---------- */
@@ -202,8 +220,16 @@
   }
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   function stroke(c, s) {
-    const p = s.p; if (!p.length) return;
     c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = s.c; c.fillStyle = s.c;
+    if (s.t === "shape") {
+      c.lineWidth = s.w;
+      for (const q of s.paths) {
+        c.setLineDash(q.d ? [s.w * 3, s.w * 3] : []);
+        c.beginPath(); q.p.forEach((pt, i) => (i ? c.lineTo(pt[0], pt[1]) : c.moveTo(pt[0], pt[1]))); if (q.c) c.closePath(); c.stroke();
+      }
+      c.setLineDash([]); return;
+    }
+    const p = s.p; if (!p || !p.length) return;
     if (s.t === "hl") {
       c.save(); c.globalAlpha = .32; c.globalCompositeOperation = "multiply"; c.lineWidth = s.w;
       c.beginPath(); c.moveTo(p[0][0], p[0][1]);
@@ -231,41 +257,221 @@
     const w = Math.round(LW * scale), h = Math.round(p.h * scale), dpr = window.devicePixelRatio || 1;
     board.style.width = w + "px"; board.style.height = h + "px";
     for (const c of [cv, live]) { c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.getContext("2d").setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); }
-    draw();
+    draw(); drawLive();
   }
   function draw() { render(ctx, page()); }
-  function drawLive(s) { lctx.clearRect(0, 0, LW, page().h); if (s) stroke(lctx, s); }
+
+  /* ---------- geometry of things on the page ---------- */
+  const R1 = (v) => Math.round(v * 10) / 10;
+  const segsOf = (s) => (s.t === "shape" ? s.paths.map((q) => (q.c ? q.p.concat([q.p[0]]) : q.p)) : [s.p]);
+  function nearSegs(segs, x, y, r) {
+    return segs.some((P) => P.some((q, i) => {
+      if (Math.hypot(q[0] - x, q[1] - y) < r) return true;
+      const n = P[i + 1]; if (!n) return false;
+      const dx = n[0] - q[0], dy = n[1] - q[1], L = dx * dx + dy * dy; if (!L) return false;
+      const t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / L));
+      return Math.hypot(q[0] + t * dx - x, q[1] + t * dy - y) < r;
+    }));
+  }
+  function bboxOf(item, k) {
+    if (k === "i") return { x0: item.x, y0: item.y, x1: item.x + item.w, y1: item.y + item.h };
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    segsOf(item).forEach((P) => P.forEach((q) => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }));
+    const pad = item.w / 2; return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+  }
+  function mapItem(item, k, f, sc) {
+    if (k === "i") { const a = f([item.x, item.y]); return { ...item, x: R1(a[0]), y: R1(a[1]), w: R1(item.w * sc), h: R1(item.h * sc) }; }
+    const m = (pt) => { const v = f(pt); return pt.length > 2 ? [R1(v[0]), R1(v[1]), pt[2]] : [R1(v[0]), R1(v[1])]; };
+    if (item.t === "shape") return { ...item, paths: item.paths.map((q) => ({ ...q, p: q.p.map(m) })) };
+    return { ...item, p: item.p.map(m) };
+  }
+  const listOf = (k) => (k === "i" ? page().images : page().strokes);
+  const itemOf = (s) => listOf(s.k)[s.i];
+  function setItem(s, v) { const k = s.k === "i" ? "images" : "strokes"; const arr = page()[k].slice(); arr[s.i] = v; page()[k] = arr; }
+  // What's under a point (strokes are on top of pictures).
+  function pick(x, y) {
+    const p = page(), r = 12 / Math.max(scale, .3);
+    for (let i = p.strokes.length - 1; i >= 0; i--) {
+      const s = p.strokes[i];
+      if (s.t === "shape") { const b = bboxOf(s, "s"); if (x >= b.x0 - r && x <= b.x1 + r && y >= b.y0 - r && y <= b.y1 + r) return { k: "s", i }; }
+      else if (nearSegs(segsOf(s), x, y, r + s.w / 2)) return { k: "s", i };
+    }
+    for (let i = p.images.length - 1; i >= 0; i--) { const im = p.images[i]; if (x >= im.x && x <= im.x + im.w && y >= im.y && y <= im.y + im.h) return { k: "i", i }; }
+    return null;
+  }
+
+  /* ---------- ruler and protractor ---------- */
+  const RL = 680, RH = 84, PR = 300, PB = 30;      // 40 units = 1 cm, like the squared paper
+  const inst = { ruler: null, prot: null };
+  const toLocal = (o, q) => { const dx = q[0] - o.x, dy = q[1] - o.y, c = Math.cos(o.a), s = Math.sin(o.a); return [dx * c + dy * s, -dx * s + dy * c]; };
+  const toWorld = (o, l) => { const c = Math.cos(o.a), s = Math.sin(o.a); return [o.x + l[0] * c - l[1] * s, o.y + l[0] * s + l[1] * c]; };
+  const place = (o, l, w, a) => { o.a = a; const c = Math.cos(a), s = Math.sin(a); o.x = w[0] - (l[0] * c - l[1] * s); o.y = w[1] - (l[0] * s + l[1] * c); };
+  const hr = () => Math.max(20, 22 / Math.max(scale, .3));
+  const RULER_KNOB = [RL - 36, RH - 32], PROT_GRIP = [0, -PR * .42], PROT_KNOBS = [[PR - 30, PB / 2], [-(PR - 30), PB / 2]];
+  const RULER_CENTRE = [RL / 2, RH / 2];
+  function instHit(q) {
+    const r = hr(), d = (l, h) => Math.hypot(l[0] - h[0], l[1] - h[1]);
+    if (inst.ruler) {
+      const o = inst.ruler, l = toLocal(o, q);
+      if (d(l, RULER_KNOB) <= r) return { name: "ruler", o, part: "rotate", centre: RULER_CENTRE };
+      if (l[0] >= -10 && l[0] <= RL + 10 && l[1] >= -30 && l[1] <= 18) return { name: "ruler", o, part: "edge", l };
+      if (l[0] >= 0 && l[0] <= RL && l[1] >= 0 && l[1] <= RH) return { name: "ruler", o, part: "body", l };
+    }
+    if (inst.prot) {
+      const o = inst.prot, l = toLocal(o, q);
+      if (PROT_KNOBS.some((k) => d(l, k) <= Math.max(r, 16))) return { name: "prot", o, part: "rotate", centre: [0, 0] };
+      if (d(l, PROT_GRIP) <= r + 4) return { name: "prot", o, part: "grip", l };
+      if ((Math.hypot(l[0], l[1]) <= PR && l[1] <= 0) || (Math.abs(l[0]) <= PR && l[1] >= 0 && l[1] <= PB)) return { name: "prot", o, part: "face", l };
+    }
+    return null;
+  }
+  const knob = (c, x, y, r, label, fill) => {
+    c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill || "#014d9d"; c.fill();
+    c.fillStyle = "#fff"; c.font = `bold ${Math.round(r * 1.1)}px Verdana, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, x, y + 1);
+  };
+  const degOf = (a) => { let d = ((-a * 180) / Math.PI) % 360; if (d < 0) d += 360; return Math.round(d * 10) / 10; };
+  function drawRuler(c, o, turning) {
+    c.save(); c.translate(o.x, o.y); c.rotate(o.a);
+    c.beginPath(); c.roundRect ? c.roundRect(0, 0, RL, RH, 6) : c.rect(0, 0, RL, RH);
+    c.fillStyle = "rgba(214,232,247,.78)"; c.fill(); c.strokeStyle = "#014d9d"; c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = "#1d2445"; c.lineWidth = 1;
+    for (let i = 0; 20 + i * 4 <= RL - 20; i++) {
+      const x = 20 + i * 4, len = i % 10 === 0 ? 24 : i % 5 === 0 ? 16 : 9;
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(x, len); c.stroke();
+    }
+    c.fillStyle = "#1d2445"; c.font = "15px Verdana, sans-serif"; c.textAlign = "center"; c.textBaseline = "top";
+    for (let cm = 0; 20 + cm * 40 <= RL - 20; cm++) c.fillText(String(cm), 20 + cm * 40, 30);
+    c.font = "12px Verdana, sans-serif"; c.textAlign = "left"; c.fillText("cm", 26, 56);
+    knob(c, RULER_KNOB[0], RULER_KNOB[1], 18, "⟳");
+    if (turning) { c.font = "bold 22px Verdana, sans-serif"; c.fillStyle = "#ef6014"; c.textAlign = "center"; c.fillText(`${degOf(o.a)}°`, RL / 2, 52); }
+    c.restore();
+  }
+  function drawProt(c, o, turning) {
+    c.save(); c.translate(o.x, o.y); c.rotate(o.a);
+    c.beginPath(); c.arc(0, 0, PR, Math.PI, 2 * Math.PI); c.lineTo(PR, PB); c.lineTo(-PR, PB); c.closePath();
+    c.fillStyle = "rgba(224,238,250,.72)"; c.fill(); c.strokeStyle = "#014d9d"; c.lineWidth = 1.5; c.stroke();
+    c.lineWidth = 1; c.strokeStyle = "#1d2445";
+    for (let d = 0; d <= 180; d++) {
+      const t = (d * Math.PI) / 180, cs = Math.cos(t), sn = -Math.sin(t), r0 = PR - (d % 10 === 0 ? 22 : d % 5 === 0 ? 14 : 8);
+      c.beginPath(); c.moveTo(cs * r0, sn * r0); c.lineTo(cs * PR, sn * PR); c.stroke();
+    }
+    c.beginPath(); c.arc(0, 0, PR - 82, Math.PI, 2 * Math.PI); c.strokeStyle = "rgba(1,77,157,.45)"; c.stroke();
+    c.textAlign = "center"; c.textBaseline = "middle";
+    for (let d = 0; d <= 180; d += 10) {
+      const t = (d * Math.PI) / 180;
+      for (const [r, txt, col, f] of [[PR - 36, d, "#1d2445", 14], [PR - 62, 180 - d, "#c2410c", 12]]) {
+        c.save(); c.translate(Math.cos(t) * r, -Math.sin(t) * r); c.rotate(Math.PI / 2 - t);
+        c.fillStyle = col; c.font = `${f}px Verdana, sans-serif`; c.fillText(String(txt), 0, 0); c.restore();
+      }
+    }
+    c.strokeStyle = "#1d2445"; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(-PR + 6, 0); c.lineTo(PR - 6, 0); c.stroke();
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -(PR - 82)); c.strokeStyle = "rgba(1,77,157,.35)"; c.stroke();
+    c.beginPath(); c.arc(0, 0, 4, 0, 7); c.fillStyle = "#ef6014"; c.fill();
+    c.beginPath(); c.moveTo(0, -12); c.lineTo(0, 12); c.moveTo(-12, 0); c.lineTo(12, 0); c.strokeStyle = "#ef6014"; c.stroke();
+    knob(c, PROT_GRIP[0], PROT_GRIP[1], 20, "✥");
+    PROT_KNOBS.forEach((k) => knob(c, k[0], k[1], 13, "⟳"));
+    if (turning) { c.font = "bold 22px Verdana, sans-serif"; c.fillStyle = "#ef6014"; c.textAlign = "center"; c.fillText(`${degOf(o.a)}°`, 0, -PR * .62); }
+    c.restore();
+  }
+
+  /* ---------- the layer above the page: instruments, selection and the line being drawn ---------- */
+  let sel = null, instG = null, selG = null;
+  function selHandles() {
+    if (!sel || !itemOf(sel)) return null;
+    const b = bboxOf(itemOf(sel), sel.k), u = 1 / Math.max(scale, .3), pad = 8 * u;
+    const bb = { x0: b.x0 - pad, y0: b.y0 - pad, x1: b.x1 + pad, y1: b.y1 + pad };
+    return { bb, r: 15 * u, del: [bb.x1, bb.y0], copy: [bb.x0, bb.y0], size: [bb.x1, bb.y1], rot: sel.k === "s" ? [(bb.x0 + bb.x1) / 2, bb.y0 - 36 * u] : null };
+  }
+  function drawLive(s) {
+    lctx.clearRect(0, 0, LW, page().h);
+    if (inst.prot) drawProt(lctx, inst.prot, instG && instG.o === inst.prot && instG.mode !== "move");
+    if (inst.ruler) drawRuler(lctx, inst.ruler, instG && instG.o === inst.ruler && instG.mode !== "move");
+    const h = tool === "select" && selHandles();
+    if (h) {
+      const c = lctx, u = 1 / Math.max(scale, .3), { bb, r } = h;
+      c.save(); c.setLineDash([6 * u, 5 * u]); c.strokeStyle = "#1183c4"; c.lineWidth = 1.5 * u; c.strokeRect(bb.x0, bb.y0, bb.x1 - bb.x0, bb.y1 - bb.y0); c.setLineDash([]);
+      if (h.rot) { c.beginPath(); c.moveTo((bb.x0 + bb.x1) / 2, bb.y0); c.lineTo(h.rot[0], h.rot[1]); c.stroke(); knob(c, h.rot[0], h.rot[1], r, "⟳", "#1183c4"); }
+      knob(c, h.del[0], h.del[1], r, "✕", "#d62828");
+      knob(c, h.copy[0], h.copy[1], r, "⧉", "#449731");
+      c.fillStyle = "#fff"; c.strokeStyle = "#1183c4"; c.lineWidth = 2.5 * u; c.fillRect(h.size[0] - r * .8, h.size[1] - r * .8, r * 1.6, r * 1.6); c.strokeRect(h.size[0] - r * .8, h.size[1] - r * .8, r * 1.6, r * 1.6);
+      c.restore();
+    }
+    if (s) stroke(lctx, s);
+  }
 
   /* ---------- Apple Pencil / mouse / finger input ---------- */
   let cur$ = null, erasing = false, rect = null;
-  const pt = (e) => [Math.round(((e.clientX - rect.left) / scale) * 10) / 10, Math.round(((e.clientY - rect.top) / scale) * 10) / 10, e.pointerType === "pen" ? Math.round((e.pressure || .5) * 100) / 100 : .5];
-  const allowed = (e) => e.pointerType !== "touch" || fingers || !penSeen;
+  const pt = (e) => [R1((e.clientX - rect.left) / scale), R1((e.clientY - rect.top) / scale), e.pointerType === "pen" ? Math.round((e.pressure || .5) * 100) / 100 : .5];
+  const allowed = (e) => e.pointerType !== "touch" || fingers || !penSeen || tool === "select";
+  const drawingTool = () => tool === "pen" || tool === "hl" || tool === "line";
+  const width = () => (tool === "hl" ? SIZES[size] * 6 + 8 : SIZES[size] * (tool === "line" ? 1.3 : 1));
   function eraseAt(x, y) {
     const r = 14 / Math.max(scale, .4), p = page();
-    const near = (s) => s.p.some((q, i) => {
-      if (Math.hypot(q[0] - x, q[1] - y) < r + s.w / 2) return true;
-      const n = s.p[i + 1]; if (!n) return false;
-      const dx = n[0] - q[0], dy = n[1] - q[1], L = dx * dx + dy * dy; if (!L) return false;
-      const t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / L));
-      return Math.hypot(q[0] + t * dx - x, q[1] + t * dy - y) < r + s.w / 2;
-    });
-    const keep = p.strokes.filter((s) => !near(s));
+    const keep = p.strokes.filter((s) => !nearSegs(segsOf(s), x, y, r + s.w / 2));
     if (keep.length !== p.strokes.length) { p.strokes = keep; draw(); }
+  }
+  function startInst(h, e, q) {
+    instG = { o: h.o, mode: h.part === "rotate" ? "rotate" : "move", touch: e.pointerType === "touch", pts: new Map([[e.pointerId, q]]), a0: h.o.a };
+    if (instG.mode === "rotate") { instG.cl = h.centre; instG.cw = toWorld(h.o, h.centre); instG.ang0 = Math.atan2(q[1] - instG.cw[1], q[0] - instG.cw[0]); }
+    else instG.l = toLocal(h.o, q);
+    drawLive();
   }
   live.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "pen" && !penSeen) { penSeen = true; ui(); }
-    if (!allowed(e) || cur$ || erasing) return;
-    e.preventDefault(); $("menu").hidden = true;
-    try { live.setPointerCapture(e.pointerId); } catch (x) {} rect = live.getBoundingClientRect();
+    rect = live.getBoundingClientRect();
     const q = pt(e);
+    $("menu").hidden = true; $("mmenu").hidden = true;
+    // A second finger on an instrument you're already moving: twist it.
+    if (instG && instG.touch && e.pointerType === "touch" && instG.pts.size === 1 && instG.mode === "move") {
+      e.preventDefault(); try { live.setPointerCapture(e.pointerId); } catch (x) {}
+      instG.pts.set(e.pointerId, q); const [p1, p2] = [...instG.pts.values()];
+      instG.mode = "twist"; instG.a0 = instG.o.a; instG.ang0 = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]); instG.l = toLocal(instG.o, mid(p1, p2));
+      return;
+    }
+    if (cur$ || erasing || instG || selG) return;
+    const h = instHit(q);
+    if (h) {
+      const take = () => { e.preventDefault(); try { live.setPointerCapture(e.pointerId); } catch (x) {} };
+      if (h.part === "rotate" || (e.pointerType === "touch" && !(fingers && h.part === "face")) || h.part === "body" || h.part === "grip") { take(); startInst(h, e, q); return; }
+      if (h.part === "edge" && drawingTool() && allowed(e)) {
+        take();
+        const l0 = Math.max(0, Math.min(RL, h.l[0])), w0 = toWorld(h.o, [l0, 0]);
+        cur$ = { id: e.pointerId, rule: h.o, l0, s: { t: tool === "hl" ? "hl" : "line", c: colour, w: width(), p: [w0, w0] } };
+        drawLive(cur$.s); return;
+      }
+    }
+    if (!allowed(e)) return;
+    e.preventDefault();
+    try { live.setPointerCapture(e.pointerId); } catch (x) {}
+    if (tool === "select") return selectDown(e, q);
     if (tool === "erase") { snapshot(); erasing = e.pointerId; eraseAt(q[0], q[1]); return; }
-    cur$ = { id: e.pointerId, s: { t: tool, c: colour, w: tool === "hl" ? SIZES[size] * 6 + 8 : SIZES[size] * (tool === "line" ? 1.3 : 1), p: [q] } };
+    cur$ = { id: e.pointerId, s: { t: tool, c: colour, w: width(), p: [q] } };
     drawLive(cur$.s);
   });
   live.addEventListener("pointermove", (e) => {
+    if (instG && instG.pts.has(e.pointerId)) {
+      e.preventDefault(); const q = pt(e); instG.pts.set(e.pointerId, q); const o = instG.o;
+      if (instG.mode === "move") place(o, instG.l, q, o.a);
+      else if (instG.mode === "rotate") {
+        let a = instG.a0 + Math.atan2(q[1] - instG.cw[1], q[0] - instG.cw[0]) - instG.ang0;
+        const d = (-a * 180) / Math.PI, near = Math.round(d / 15) * 15; if (Math.abs(d - near) < 2) a = (-near * Math.PI) / 180;
+        place(o, instG.cl, instG.cw, a);
+      } else if (instG.mode === "twist" && instG.pts.size === 2) {
+        const [p1, p2] = [...instG.pts.values()];
+        place(o, instG.l, mid(p1, p2), instG.a0 + Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) - instG.ang0);
+      }
+      drawLive(); return;
+    }
+    if (selG && selG.id === e.pointerId) { e.preventDefault(); return selectMove(pt(e)); }
     if (erasing === e.pointerId) { const q = pt(e); eraseAt(q[0], q[1]); return; }
     if (!cur$ || cur$.id !== e.pointerId) return;
     e.preventDefault();
+    if (cur$.rule) {
+      const o = cur$.rule, lx = Math.max(0, Math.min(RL, toLocal(o, pt(e))[0]));
+      cur$.s.p = [toWorld(o, [cur$.l0, 0]).map(R1), toWorld(o, [lx, 0]).map(R1)];
+      return drawLive(cur$.s);
+    }
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (const ev of (evs.length ? evs : [e])) {
       const q = pt(ev);
@@ -275,15 +481,88 @@
     drawLive(cur$.s);
   });
   const end = (e) => {
+    if (instG && instG.pts.has(e.pointerId)) {
+      instG.pts.delete(e.pointerId);
+      if (instG.pts.size === 1 && instG.mode === "twist") { const q = [...instG.pts.values()][0]; instG.mode = "move"; instG.l = toLocal(instG.o, q); }
+      else if (!instG.pts.size) instG = null;
+      drawLive(); return;
+    }
+    if (selG && selG.id === e.pointerId) return selectEnd();
     if (erasing === e.pointerId) { erasing = false; const u = stack(undo); const last = u[u.length - 1]; if (last && last.strokes.length === page().strokes.length) u.pop(); save(); ui(); return; }
     if (!cur$ || cur$.id !== e.pointerId) return;
-    const s = cur$.s; cur$ = null; drawLive(null);
+    const s = cur$.s; cur$ = null; drawLive();
     if (e.type === "pointercancel" && s.p.length < 2) return;
+    if (s.p.length === 2 && Math.hypot(s.p[1][0] - s.p[0][0], s.p[1][1] - s.p[0][1]) < 1 && (s.t === "line" || s.t === "hl")) return;
     snapshot(); page().strokes.push(s); stroke(ctx, s); save(); ui();
   };
   live.addEventListener("pointerup", end); live.addEventListener("pointercancel", end);
   // Stop Safari scrolling, zooming or showing the magnifier while drawing.
   for (const ev of ["touchstart", "touchmove", "gesturestart"]) board.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+
+  /* ---------- move, resize, turn, copy and delete (the 👆 Move tool) ---------- */
+  function selectDown(e, q) {
+    const h = selHandles(), near = (p) => p && Math.hypot(q[0] - p[0], q[1] - p[1]) <= h.r * 1.4;
+    if (h) {
+      if (near(h.del)) { snapshot(); const arr = listOf(sel.k).slice(); arr.splice(sel.i, 1); page()[sel.k === "i" ? "images" : "strokes"] = arr; sel = null; draw(); drawLive(); save(); ui(); return; }
+      if (near(h.copy)) {
+        snapshot(); const k = sel.k, d = 30 / Math.max(scale, .5);
+        const copy = mapItem(itemOf(sel), k, (p) => [p[0] + d, p[1] + d], 1);
+        page()[k === "i" ? "images" : "strokes"] = listOf(k).concat([copy]); sel = { k, i: listOf(k).length - 1 }; draw(); drawLive(); save(); ui(); return;
+      }
+      const b = h.bb, base = { id: e.pointerId, start: q, orig: itemOf(sel), changed: false };
+      if (near(h.size)) { selG = { ...base, mode: "size", anchor: [b.x0, b.y0], d0: Math.max(10, Math.hypot(q[0] - b.x0, q[1] - b.y0)) }; return; }
+      if (near(h.rot)) { const c = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]; selG = { ...base, mode: "rot", c, ang0: Math.atan2(q[1] - c[1], q[0] - c[0]) }; return; }
+      if (q[0] >= b.x0 && q[0] <= b.x1 && q[1] >= b.y0 && q[1] <= b.y1) { selG = { ...base, mode: "move" }; return; }
+    }
+    sel = pick(q[0], q[1]); drawLive();
+    if (sel) selG = { id: e.pointerId, start: q, orig: itemOf(sel), changed: false, mode: "move" };
+  }
+  function selectMove(q) {
+    const g = selG, k = sel.k;
+    if (!g.changed) { if (Math.hypot(q[0] - g.start[0], q[1] - g.start[1]) < 2) return; snapshot(); g.changed = true; }
+    let v;
+    if (g.mode === "move") { const dx = q[0] - g.start[0], dy = q[1] - g.start[1]; v = mapItem(g.orig, k, (p) => [p[0] + dx, p[1] + dy], 1); }
+    else if (g.mode === "size") {
+      const sc = Math.max(.1, Math.hypot(q[0] - g.anchor[0], q[1] - g.anchor[1]) / g.d0), a = g.anchor;
+      v = mapItem(g.orig, k, (p) => [a[0] + (p[0] - a[0]) * sc, a[1] + (p[1] - a[1]) * sc], sc);
+    } else {
+      let t = Math.atan2(q[1] - g.c[1], q[0] - g.c[0]) - g.ang0;
+      const d = (t * 180) / Math.PI, near = Math.round(d / 15) * 15; if (Math.abs(d - near) < 3) t = (near * Math.PI) / 180;
+      const cs = Math.cos(t), sn = Math.sin(t), c = g.c;
+      v = mapItem(g.orig, k, (p) => [c[0] + (p[0] - c[0]) * cs - (p[1] - c[1]) * sn, c[1] + (p[0] - c[0]) * sn + (p[1] - c[1]) * cs], 1);
+    }
+    setItem(sel, v); draw(); drawLive();
+  }
+  function selectEnd() { const g = selG; selG = null; if (g.changed) { save(); ui(); } drawLive(); }
+
+  /* ---------- maths tools menu: instruments, calculator and shapes ---------- */
+  const shapeBtn = (s) => `<button type="button" class="shape-btn" data-shape="${s.id}" title="${s.name}">${WBShapes.svg(s.id, "#1d2445")}<span>${s.name}</span></button>`;
+  $("sh2").innerHTML = WBShapes.list2D.map(shapeBtn).join("");
+  $("sh3").innerHTML = WBShapes.list3D.map(shapeBtn).join("");
+  let added = 0;
+  $("mmenu").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-shape]"); if (!b) return;
+    const p = page(), k = 120, off = (added++ % 5) * 24, cx = LW / 2 + off, cy = p.h / 2 + off;
+    const paths = WBShapes.make(b.dataset.shape).map((q) => ({ ...q, p: q.p.map(([x, y]) => [R1(cx + x * k), R1(cy + y * k)]) }));
+    snapshot(); p.strokes = p.strokes.concat([{ t: "shape", c: colour, w: Math.max(2.5, SIZES[size] * 1.2), paths }]);
+    tool = "select"; sel = { k: "s", i: p.strokes.length - 1 };
+    $("mmenu").hidden = true; draw(); drawLive(); save(); ui();
+    toast("Drag to move it. Corner square resizes, ⟳ turns it.");
+  });
+  const instToggle = (name) => {
+    if (inst[name]) inst[name] = null;
+    else {
+      const p = page();
+      inst[name] = name === "ruler" ? { x: LW / 2 - RL / 2, y: p.h / 2 - RH / 2, a: 0 } : { x: LW / 2, y: Math.min(p.h - PB - 10, p.h / 2 + PR / 2), a: 0 };
+      toast(name === "ruler" ? "Drag the ruler with a finger. Draw along the top edge for a straight line. ⟳ turns it." : "Drag the protractor with a finger (or ✥). Use two fingers or ⟳ to turn it.");
+    }
+    drawLive(); ui();
+  };
+  $("tRuler").onclick = () => instToggle("ruler");
+  $("tProt").onclick = () => instToggle("prot");
+  $("tCalc").onclick = () => { WBCalc.isOpen() ? WBCalc.close() : WBCalc.open(); ui(); };
+  WBCalc.onclose = () => ui();
+  $("maths").onclick = (e) => { e.stopPropagation(); const m = $("mmenu"); m.style.top = $("bar").getBoundingClientRect().bottom + 6 + "px"; m.hidden = !m.hidden; $("menu").hidden = true; };
 
   /* ---------- toolbar ---------- */
   $("colours").innerHTML = COLOURS.map((c) => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="Colour"></button>`).join("");
@@ -299,14 +578,17 @@
     $("fingers").hidden = !penSeen;
     $("fingers").textContent = fingers ? "✋ Finger: on" : "✋ Finger: off";
     $("fingers").classList.toggle("on", fingers);
+    if (tool !== "select") sel = null;
+    $("tRuler").classList.toggle("on", !!inst.ruler); $("tProt").classList.toggle("on", !!inst.prot); $("tCalc").classList.toggle("on", WBCalc.isOpen());
+    $("maths").classList.toggle("on", !!(inst.ruler || inst.prot || WBCalc.isOpen()));
   }
-  $("tools").onclick = (e) => { const b = e.target.closest("[data-tool]"); if (b) { tool = b.dataset.tool; ui(); } };
+  $("tools").onclick = (e) => { const b = e.target.closest("[data-tool]"); if (b) { tool = b.dataset.tool; ui(); drawLive(); } };
   $("colours").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) { colour = b.dataset.c; if (tool === "erase") tool = "pen"; ui(); } };
   $("sizes").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { size = +b.dataset.s; ui(); } };
   $("undo").onclick = () => restore(undo, redo);
   $("redo").onclick = () => restore(redo, undo);
   $("bg").onchange = () => { page().bg = $("bg").value; draw(); save(); };
-  const go = (i) => { cur = Math.max(0, Math.min(pages.length - 1, i)); fit(); ui(); save(); };
+  const go = (i) => { sel = null; cur = Math.max(0, Math.min(pages.length - 1, i)); fit(); ui(); save(); };
   $("prev").onclick = () => go(cur - 1);
   $("next").onclick = () => go(cur + 1);
   $("add").onclick = () => { pages.splice(cur + 1, 0, newPage(page().bg)); go(cur + 1); toast(`Page ${cur + 1} added`); };
@@ -316,9 +598,12 @@
     if (Date.now() - clearArmed > 3000) { clearArmed = Date.now(); $("clear").textContent = "Tap again to clear"; setTimeout(() => ($("clear").textContent = "🗑 Clear"), 3000); return; }
     clearArmed = 0; $("clear").textContent = "🗑 Clear";
     if (!page().strokes.length && !page().images.length) { if (pages.length > 1) { undo.delete(page()); redo.delete(page()); pages.splice(cur, 1); go(cur); toast("Empty page removed"); } return; }
-    snapshot(); page().strokes = []; page().images = []; draw(); save(); ui(); toast("Page cleared. Tap ↶ to bring it back.");
+    snapshot(); page().strokes = []; page().images = []; sel = null; draw(); drawLive(); save(); ui(); toast("Page cleared. Tap ↶ to bring it back.");
   };
   document.addEventListener("keydown", (e) => {
+    if (sel && tool === "select" && (e.key === "Delete" || (e.key === "Backspace" && !WBCalc.isOpen())) && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
+      e.preventDefault(); snapshot(); const arr = listOf(sel.k).slice(); arr.splice(sel.i, 1); page()[sel.k === "i" ? "images" : "strokes"] = arr; sel = null; draw(); drawLive(); save(); ui(); return;
+    }
     if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
     e.preventDefault(); e.shiftKey ? restore(redo, undo) : restore(undo, redo);
   });
@@ -335,14 +620,15 @@
       const src = c.toDataURL("image/jpeg", .85), p = page();
       const fitK = Math.min((LW - 80) / c.width, (p.h * .6) / c.height, 1.5);
       snapshot(); p.images.push({ src, x: 40, y: 40, w: Math.round(c.width * fitK), h: Math.round(c.height * fitK) });
-      draw(); save(); ui(); toast("Picture added. Write on top of it.");
+      tool = "select"; sel = { k: "i", i: p.images.length - 1 };
+      draw(); drawLive(); save(); ui(); toast("Picture added. Drag it into place, then choose ✏️ Pen to write on it.");
     };
     img.src = url;
   };
 
   /* ---------- saving ---------- */
   $("more").onclick = (e) => { e.stopPropagation(); const m = $("menu"); m.style.top = $("bar").getBoundingClientRect().bottom + 6 + "px"; m.hidden = !m.hidden; };
-  document.addEventListener("click", (e) => { if (!e.target.closest("#menu") && e.target.id !== "more") $("menu").hidden = true; });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#menu") && e.target.id !== "more") $("menu").hidden = true; if (!e.target.closest("#mmenu") && !e.target.closest("#maths")) $("mmenu").hidden = true; });
   const pageImage = (p, k) => {
     const c = document.createElement("canvas"); c.width = LW * k; c.height = p.h * k;
     const x = c.getContext("2d"); x.scale(k, k); render(x, p); return c;
@@ -414,7 +700,7 @@
   $("newBoard").onclick = () => {
     if (!newArmed) { newArmed = true; $("newBoard").textContent = "Tap again: this wipes every page"; return; }
     newArmed = false; $("newBoard").textContent = "🧹 Start a new board…"; $("menu").hidden = true;
-    undo.clear(); redo.clear(); pages = [newPage(page().bg)]; cur = 0; fit(); ui(); save(); toast("New board ready");
+    undo.clear(); redo.clear(); sel = null; pages = [newPage(page().bg)]; cur = 0; fit(); ui(); save(); toast("New board ready");
   };
 
   let tt = null;
@@ -422,7 +708,7 @@
 
   window.addEventListener("resize", fit);
   fit(); ui();
-  window.__wb = { pages: () => pages, get cur() { return cur; } };   // for testing
+  window.__wb = { pages: () => pages, get cur() { return cur; }, get inst() { return inst.ruler || inst.prot; } };   // for testing
 })();
 </script>
 </body>
