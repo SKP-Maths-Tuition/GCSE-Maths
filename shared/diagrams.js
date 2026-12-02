@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   const INK = "#1d2445", MUTED = "#8b90a6", ORANGE = "#ef6014", BLUE = "#1183c4", GREEN = "#449731", AMBER = "#f39a12";
+  let clipN = 0;
   const COLS = [BLUE, ORANGE, GREEN, AMBER, "#7a4fc9", "#c2185b"];
   const f1 = (n) => +n.toFixed(1);
   const txt = (x, y, s, o = {}) => `<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size || 14}" fill="${o.fill || INK}" text-anchor="${o.anchor || "middle"}" dominant-baseline="middle"${o.bold ? ' font-weight="700"' : ""}${o.italic ? ' font-style="italic"' : ""}>${s}</text>`;
@@ -16,7 +17,7 @@
     const u = o.unit || 26, pad = 22;
     const W = (o.xmax - o.xmin) * u + 2 * pad, H = (o.ymax - o.ymin) * u + 2 * pad;
     const X = (x) => pad + (x - o.xmin) * u, Y = (y) => pad + (o.ymax - y) * u;
-    const cid = "c" + Math.random().toString(36).slice(2, 8);
+    const cid = "clip" + o.xmin + o.xmax + o.ymin + o.ymax + (++clipN);
     let b = `<defs><clipPath id="${cid}"><rect x="${X(o.xmin)}" y="${Y(o.ymax)}" width="${X(o.xmax) - X(o.xmin)}" height="${Y(o.ymin) - Y(o.ymax)}"/></clipPath></defs><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
     for (let x = o.xmin; x <= o.xmax; x++) b += `<line x1="${X(x)}" y1="${Y(o.ymin)}" x2="${X(x)}" y2="${Y(o.ymax)}" stroke="#e3e6ef" stroke-width="1"/>`;
     for (let y = o.ymin; y <= o.ymax; y++) b += `<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" stroke="#e3e6ef" stroke-width="1"/>`;
@@ -47,17 +48,19 @@
 
   /* Triangle sketch. pts in any units (scaled to fit), sides: labels for side opposite... no: sides[i] labels the side from pts[i] to pts[i+1]. angles[i] labels the angle at pts[i]. right: index of right angle. */
   function triangle(pts, sides = [], angles = [], right = -1, o = {}) {
-    const W = o.w || 280, H = o.h || 200, pad = 34;
+    const W = o.w || 300, H = o.h || 210, pad = 46;
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const sc = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs) || 1), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys) || 1));
     const P = pts.map(([x, y]) => [pad + (x - Math.min(...xs)) * sc, H - pad - (y - Math.min(...ys)) * sc]);
     const cx = (P[0][0] + P[1][0] + P[2][0]) / 3, cy = (P[0][1] + P[1][1] + P[2][1]) / 3;
     let b = `<polygon points="${P.map((p) => p.map(f1).join(",")).join(" ")}" fill="#eef7fd" stroke="${INK}" stroke-width="2"/>`;
+    let a2 = 0; P.forEach((p, i) => { const q = P[(i + 1) % 3]; a2 += p[0] * q[1] - q[0] * p[1]; });
+    const orient = a2 > 0 ? 1 : -1;
     sides.forEach((s, i) => {
       if (!s) return;
       const a = P[i], c = P[(i + 1) % 3], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
-      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
-      b += txt(mx + (dx / d) * 18, my + (dy / d) * 14, s, { bold: true, fill: s === "x" || s === "y" || s === "?" ? ORANGE : INK });
+      let nx = (c[1] - a[1]) * orient, ny = -(c[0] - a[0]) * orient; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
+      b += txt(mx + nx * 10, my + ny * 12, s, { bold: true, anchor: Math.abs(nx) < 0.35 ? "middle" : nx > 0 ? "start" : "end", fill: s === "x" || s === "y" || s === "?" ? ORANGE : INK });
     });
     angles.forEach((s, i) => {
       if (!s) return;
@@ -77,19 +80,21 @@
 
   /* Any polygon sketch with side labels. pts in units; labels[i] for side i→i+1 */
   function polygon(pts, labels = [], o = {}) {
-    const W = o.w || 300, H = o.h || 200, pad = 36;
+    const W = o.w || 340, H = o.h || 250, pad = 52;
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const sc = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs) || 1), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys) || 1));
     const P = pts.map(([x, y]) => [pad + (x - Math.min(...xs)) * sc, H - pad - (y - Math.min(...ys)) * sc]);
-    const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+    let area2 = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length]; area2 += p[0] * q[1] - q[0] * p[1]; });
+    const orient = area2 > 0 ? 1 : -1;
     let b = `<polygon points="${P.map((p) => p.map(f1).join(",")).join(" ")}" fill="#eef7fd" stroke="${INK}" stroke-width="2"/>`;
     (o.dashed || []).forEach(([a, c]) => { b += `<line x1="${f1(P[a][0])}" y1="${f1(P[a][1])}" x2="${f1(c[0] !== undefined && Array.isArray(c) ? pad + (c[0] - Math.min(...xs)) * sc : P[c][0])}" y2="${f1(Array.isArray(c) ? H - pad - (c[1] - Math.min(...ys)) * sc : P[c][1])}" stroke="${INK}" stroke-dasharray="5 4"/>`; });
     labels.forEach((s, i) => {
       if (!s) return;
       const a = P[i], c = P[(i + 1) % P.length], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
-      let nx = -(c[1] - a[1]), ny = c[0] - a[0]; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
-      if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
-      b += txt(mx + nx * 16, my + ny * 13, s, { bold: true, size: 13, fill: s.includes("?") || s === "x" ? ORANGE : INK });
+      // Outward normal from the polygon's winding direction (works for L-shapes too).
+      let nx = (c[1] - a[1]) * orient, ny = -(c[0] - a[0]) * orient; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
+      const horiz = Math.abs(ny) > Math.abs(nx);
+      b += txt(mx + nx * (horiz ? 0 : 8), my + ny * (horiz ? 12 : 0), s, { bold: true, size: 13, anchor: horiz ? "middle" : nx > 0 ? "start" : "end", fill: s.includes("?") || s === "x" ? ORANGE : INK });
     });
     for (const l of o.inner || []) b += txt(...l);
     return svg(W, H, b + (o.accurate ? "" : note(W, H)), "Shape");

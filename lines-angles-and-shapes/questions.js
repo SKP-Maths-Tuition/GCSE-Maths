@@ -1,0 +1,128 @@
+/* Lines, angles and shapes – question makers. Tiers follow grade: Foundation 1–5, Higher 3–9. */
+(function () {
+  "use strict";
+  const { ri, pick, mc, shuffle } = window.Practice.util;
+  const D = window.Diagrams;
+
+  const skills = [
+    {
+      id: "angletypes", name: "Types of angles and triangles", grade: 1,
+      gen(r) {
+        if (r() < 0.5) { const a = pick(r, [ri(r, 5, 85), ri(r, 95, 175), ri(r, 185, 355), 90]); const t = a < 90 ? "Acute" : a === 90 ? "Right angle" : a < 180 ? "Obtuse" : "Reflex";
+          return { q: `What type of angle is <strong>${a}°</strong>?`, ...mc(r, t, ["Acute", "Obtuse", "Reflex", "Right angle"].filter((x) => x !== t)),
+            method: `Acute: less than 90°. Right angle: exactly 90°. Obtuse: between 90° and 180°. Reflex: between 180° and 360°.<br>${a}° is <strong>${t.toLowerCase()}</strong>.` }; }
+        const v = ri(r, 0, 2);
+        const [desc, t] = v === 0 ? ["all three sides are equal", "Equilateral"] : v === 1 ? [`two angles are ${ri(r, 30, 75)}° and one is different`, "Isosceles"] : ["one angle is exactly 90°", "Right-angled"];
+        return { q: `In a triangle, <strong>${desc}</strong>. What type of triangle is it?`, ...mc(r, t, ["Equilateral", "Isosceles", "Right-angled", "Scalene"].filter((x) => x !== t)),
+          method: `Equilateral: 3 equal sides and angles (60°). Isosceles: 2 equal sides and 2 equal angles. Right-angled: one 90° angle. Scalene: all different.<br>Answer: <strong>${t}</strong>.` };
+      },
+    },
+    {
+      id: "anglefacts", name: "Angles on a line, around a point and in a triangle", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        if (v === 0) { const a = ri(r, 20, 160); return { q: `Two angles lie on a <strong>straight line</strong>. One is <strong>${a}°</strong>. What is the other angle, x?`, type: "num", answer: 180 - a, suffix: "°", method: `Angles on a straight line add up to 180°: x = 180 − ${a} = <strong>${180 - a}°</strong>.` }; }
+        if (v === 1) { const a = ri(r, 40, 150), b = ri(r, 40, 300 - a); return { q: `Three angles meet at a <strong>point</strong>. Two of them are <strong>${a}°</strong> and <strong>${b}°</strong>. Find the third angle, x.`, type: "num", answer: 360 - a - b, suffix: "°", method: `Angles around a point add up to 360°: x = 360 − ${a} − ${b} = <strong>${360 - a - b}°</strong>.` }; }
+        const a = ri(r, 25, 100), b = ri(r, 20, 150 - a);
+        return { q: `Find angle x in this triangle.${D.triangle([[0, 0], [8, 0], [3, 5]], [], [`${a}°`, `${b}°`, "x"])}`, type: "num", answer: 180 - a - b, suffix: "°", method: `Angles in a triangle add up to 180°: x = 180 − ${a} − ${b} = <strong>${180 - a - b}°</strong>.` };
+      },
+    },
+    {
+      id: "parallel", name: "Angles in parallel lines", grade: 3,
+      gen(r) {
+        const rel = pick(r, ["corresponding", "alternate", "co-interior", "vertically opposite"]);
+        // Positions at each crossing: 0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left.
+        // The transversal slopes down to the right, so 0 and 2 are acute and 1 and 3 are obtuse.
+        const p = ri(r, 0, 3), acute = ri(r, 35, 80), a = p % 2 === 0 ? acute : 180 - acute;
+        let at, pos, ans, reason;
+        if (rel === "corresponding") { at = 1; pos = p; ans = a; reason = "Corresponding angles are equal (F shape)."; }
+        else if (rel === "alternate") { if (p === 0 || p === 1) return this.gen(r); at = 1; pos = (p + 2) % 4; ans = a; reason = "Alternate angles are equal (Z shape)."; }
+        else if (rel === "co-interior") { if (p === 0 || p === 1) return this.gen(r); at = 1; pos = p === 2 ? 1 : 0; ans = 180 - a; reason = "Co-interior angles add up to 180° (C shape)."; }
+        else { at = 0; pos = (p + 2) % 4; ans = a; reason = "Vertically opposite angles are equal."; }
+        return { q: `Find the angle x. The arrows show the lines are parallel.${D.parallel([{ at: 0, pos: p, label: a + "°" }, { at, pos, label: "x" }])}`, type: "num", answer: ans, suffix: "°",
+          method: `${reason}<br>x = <strong>${ans}°</strong>.` };
+      },
+    },
+    {
+      id: "isosceles", name: "Angle problems with triangles", grade: 3,
+      gen(r) {
+        if (r() < 0.5) { const top = ri(r, 10, 70) * 2; return { q: `An isosceles triangle has one angle of <strong>${top}°</strong> between its two equal sides. Find each of the other two angles.`, type: "num", answer: (180 - top) / 2, suffix: "°",
+          method: `The other two angles are equal: (180 − ${top}) ÷ 2 = <strong>${(180 - top) / 2}°</strong>.` }; }
+        const a = ri(r, 30, 80), b = ri(r, 30, 80);
+        return { q: `In triangle ABC, angle A = <strong>${a}°</strong> and angle B = <strong>${b}°</strong>. Side BC is extended past C. Find the <strong>exterior angle</strong> at C.`, type: "num", answer: a + b, suffix: "°",
+          method: `The exterior angle of a triangle equals the sum of the two opposite interior angles: ${a} + ${b} = <strong>${a + b}°</strong>.<br>(Or: angle C = 180 − ${a} − ${b} = ${180 - a - b}°, then 180 − ${180 - a - b} = ${a + b}°.)` };
+      },
+    },
+    {
+      id: "polygons", name: "Interior and exterior angles of polygons", grade: 4,
+      gen(r) {
+        const [n, name] = pick(r, [[5, "pentagon"], [6, "hexagon"], [8, "octagon"], [9, "nonagon"], [10, "decagon"], [12, "dodecagon"], [15, "15-sided polygon"], [20, "20-sided polygon"]]);
+        const v = ri(r, 0, 3);
+        if (v === 0) return { q: `Work out the size of each <strong>exterior angle</strong> of a regular ${name}.`, type: "num", answer: 360 / n, suffix: "°", method: `Exterior angles add up to 360°: 360 ÷ ${n} = <strong>${+(360 / n).toFixed(2)}°</strong>.` };
+        if (v === 1) return { q: `Work out the size of each <strong>interior angle</strong> of a regular ${name}.`, type: "num", answer: 180 - 360 / n, suffix: "°", method: `Exterior angle = 360 ÷ ${n} = ${+(360 / n).toFixed(2)}°. Interior = 180 − ${+(360 / n).toFixed(2)} = <strong>${+(180 - 360 / n).toFixed(2)}°</strong>.` };
+        if (v === 2) return { q: `Work out the <strong>sum of the interior angles</strong> of a ${name}.`, type: "num", answer: (n - 2) * 180, suffix: "°", method: `Sum = (n − 2) × 180 = (${n} − 2) × 180 = <strong>${(n - 2) * 180}°</strong>.` };
+        const ext = pick(r, [10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72]);
+        return { q: `Each exterior angle of a regular polygon is <strong>${ext}°</strong>. How many sides does it have?`, type: "num", answer: 360 / ext, suffix: "sides", method: `Number of sides = 360 ÷ exterior angle = 360 ÷ ${ext} = <strong>${360 / ext}</strong>.` };
+      },
+    },
+    {
+      id: "circleparts", name: "Parts of a circle", grade: 4,
+      gen(r) {
+        const parts = [["Tangent", "a straight line that touches the circle at exactly one point"], ["Chord", "a straight line joining two points on the circle"], ["Arc", "part of the circumference"], ["Sector", "a 'pizza slice' region between two radii and an arc"], ["Segment", "the region between a chord and an arc"], ["Radius", "a line from the centre to the circumference"]];
+        const [name, desc] = pick(r, parts);
+        return { q: `What is the name for <strong>${desc}</strong>?`, ...mc(r, name, shuffle(r, parts.filter((p) => p[0] !== name).map((p) => p[0])).slice(0, 3)), method: `A <strong>${name.toLowerCase()}</strong> is ${desc}.` };
+      },
+    },
+    {
+      id: "congruence", name: "Congruence and similarity", grade: 5,
+      gen(r) {
+        const cases = [["SSS", "all three sides of one triangle are equal to all three sides of the other"], ["SAS", "two sides and the angle between them are equal"], ["ASA", "two angles and the side between them are equal"], ["RHS", "both have a right angle, equal hypotenuses and one other equal side"]];
+        if (r() < 0.75) { const [c, d] = pick(r, cases); return { q: `Two triangles are congruent because <strong>${d}</strong>. Which condition is this?`, ...mc(r, c, ["SSS", "SAS", "ASA", "RHS", "AAA"].filter((x) => x !== c).slice(0, 3)),
+          method: `SSS: three sides. SAS: two sides and the included angle. ASA (or AAS): two angles and a side. RHS: right angle, hypotenuse, side.<br>Answer: <strong>${c}</strong>. (AAA shows triangles are similar, not congruent.)` }; }
+        return { q: `Two triangles have all three angles equal, but different side lengths. What are they?`, ...mc(r, "Similar but not congruent", ["Congruent", "Neither similar nor congruent", "Congruent and similar"]), method: `Equal angles mean the same shape (<strong>similar</strong>); different sizes mean they are not congruent.` };
+      },
+    },
+    {
+      id: "tangentradius", name: "Tangents and radii", grade: 6,
+      gen(r) {
+        const a = ri(r, 20, 70);
+        if (r() < 0.5) return { q: `PT is a tangent to a circle with centre O, touching it at T. Angle TOP = <strong>${a}°</strong>. Find angle OPT.`, type: "num", answer: 90 - a, suffix: "°",
+          method: `A tangent meets a radius at 90°, so angle OTP = 90°.<br>Angles in triangle OTP: 180 − 90 − ${a} = <strong>${90 - a}°</strong>.` };
+        const b = ri(r, 20, 80) * 2;
+        return { q: `Two tangents from a point P touch a circle with centre O at A and B. Angle APB = <strong>${b}°</strong>. Find angle AOB.`, type: "num", answer: 180 - b, suffix: "°",
+          method: `Angles OAP and OBP are 90° (tangent meets radius). The angles in quadrilateral OAPB add up to 360°: 360 − 90 − 90 − ${b} = <strong>${180 - b}°</strong>.` };
+      },
+    },
+    {
+      id: "circletheorems", name: "Circle theorems", grade: 7,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) { const c = ri(r, 25, 85); return { q: `A, B and C are on a circle with centre O. Angle ACB (at the circumference) = <strong>${c}°</strong>. Find the angle AOB at the centre.`, type: "num", answer: 2 * c, suffix: "°", method: `The angle at the centre is twice the angle at the circumference: 2 × ${c} = <strong>${2 * c}°</strong>.` }; }
+        if (v === 1) { const c = ri(r, 20, 80); return { q: `A, B, C and D lie on a circle. Angle ACB = <strong>${c}°</strong>. C and D are on the same side of AB. Find angle ADB.`, type: "num", answer: c, suffix: "°", method: `Angles in the same segment are equal: angle ADB = <strong>${c}°</strong>.` }; }
+        if (v === 2) { const a = ri(r, 50, 130); return { q: `ABCD is a cyclic quadrilateral. Angle A = <strong>${a}°</strong>. Find angle C.`, type: "num", answer: 180 - a, suffix: "°", method: `Opposite angles in a cyclic quadrilateral add up to 180°: 180 − ${a} = <strong>${180 - a}°</strong>.` }; }
+        if (v === 3) { const a = ri(r, 20, 70); return { q: `AB is a diameter of a circle and C is a point on the circle. Angle CAB = <strong>${a}°</strong>. Find angle CBA.`, type: "num", answer: 90 - a, suffix: "°", method: `The angle in a semicircle is 90°, so angle ACB = 90°. Then 180 − 90 − ${a} = <strong>${90 - a}°</strong>.` }; }
+        const a = ri(r, 30, 75);
+        return { q: `A tangent touches a circle at A. AB is a chord, and the angle between the tangent and AB is <strong>${a}°</strong>. C is on the circle in the other segment. Find angle ACB.`, type: "num", answer: a, suffix: "°", method: `Alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment. Angle ACB = <strong>${a}°</strong>.` };
+      },
+    },
+    {
+      id: "proofs", name: "Geometric proof", grade: 8,
+      gen(r) {
+        const items = [
+          ["Why is the angle in a semicircle 90°?", "The angle at the centre (180°, a straight line) is twice the angle at the circumference", ["Opposite angles in a cyclic quadrilateral add to 180°", "A tangent meets a radius at 90°", "Base angles of an isosceles triangle are equal"]],
+          ["In a proof that the angle at the centre is twice the angle at the circumference, why are the triangles formed with the centre isosceles?", "Two of their sides are radii, so they are equal", ["They contain a right angle", "They are similar triangles", "Their angles add up to 180°"]],
+          ["ABCD is a parallelogram. Which condition proves triangle ABC is congruent to triangle CDA?", "SSS: AB = CD, BC = DA and AC is shared", ["AAA: all angles are equal", "RHS: they have right angles", "They have the same area"]],
+          ["Which fact proves opposite angles of a cyclic quadrilateral add to 180°?", "The angles at the centre for the two arcs add up to 360°, and each angle at the circumference is half of one", ["Angles in a triangle add to 180°", "Alternate angles are equal", "Angles in the same segment are equal"]],
+        ];
+        const [q, c, w] = pick(r, items);
+        return { q, ...mc(r, c, w), method: `<strong>${c}</strong>.<br>In a written proof, give a reason for every step, using the correct names for the facts and theorems.` };
+      },
+    },
+  ];
+
+  window.TOPIC = {
+    id: "lines-angles-and-shapes", title: "Lines, angles and shapes", strand: "Geometry and measures",
+    intro: "Angle facts, parallel lines, polygons, congruence and circle theorems.",
+    skills,
+  };
+})();

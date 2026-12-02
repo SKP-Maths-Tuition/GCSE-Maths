@@ -341,7 +341,7 @@
     if (q.type === "ineq") return q.ineq;
     if (q.type === "expr") return q.expr;
     if (q.cur) return cur(q.cur, q.answer);
-    return nfmt(q.answer) + (q.suffix ? " " + q.suffix : "");
+    return nfmt(q.answer) + (q.suffix ? (q.suffix === "°" || q.suffix === "%" ? "" : " ") + q.suffix : "");
   }
   function studentText(q, raw) {
     if (raw === undefined || raw === null || raw === "") return "(no answer)";
