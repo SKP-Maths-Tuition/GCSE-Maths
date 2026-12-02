@@ -471,3 +471,16 @@ To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, 
 ## Working out (students)
 
 Every practice question, and the "Do it together" and "On your own" parts of guided lessons, has a **✏️ Working out** button. It opens a small squared whiteboard under the question for students on a tablet or touchscreen (finger, stylus or Apple Pencil; once a pen is used, a resting hand doesn't draw). It has three pen colours, a rubber, undo, clear and a Bigger/Smaller size. If a student opens it, it stays open for the next questions; students who use paper can just ignore it. Working out is saved with the practice, so it's still there after **Carry on**. For **signed-in** students, unfinished practice (answers and working out) is also saved online after each answer, so they can start on a laptop and carry on on a tablet: opening the same practice on the other device (signed in) offers **Carry on**, and their page lists it under **⏸ Not finished yet**. It's removed once the results are sent or they start again. When a **signed-in** student finishes, the pictures of their working out are sent with their results (kept privately in the **SKP whiteboard notes** folder in your Google Drive). In the tutor portal, an attempt with working out shows **✏️ Working out (n)**; each picture is labelled with its question. Deleting a student's results also deletes their working out. Students who aren't signed in keep their working out on their device only. (Guided lessons' working out isn't sent.)
+
+## Lesson planner (tutor portal)
+
+Choose a student (with a personal link) in the portal to see **🗓 Lesson planner**:
+
+- **＋ Add sessions**: one date (and time), or a run of weekly sessions.
+- **✨ Suggest a plan**: fills the empty spaces in upcoming sessions (1–4 skills each) from the student's results – skills to focus on first, lowest grade first, keeping skills from the same topic together – then skills to practise. It never changes skills you've chosen.
+- **＋ Add skills** on a session: tick from the suggestions, or pick any skill from any topic (each shows the student's latest result).
+- Notes per session (saved as you type), **Taught** tick (taught sessions in the past move to "Past sessions"), delete.
+- **📌 Set follow-up practice**: sets a quick-check task for each topic in that session, due the next session.
+- **📋 Copy plan** copies the whole plan as text.
+
+Plans are saved in the **Plans** tab of the Google Sheet. `shared/catalogue.js` (every topic and skill) is made by `tools/make-catalogue.py`; run it again after adding skills.

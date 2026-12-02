@@ -8,11 +8,30 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-11">
-<script src="../shared/theme.js?v=20261202-11"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-13">
+<script src="../shared/theme.js?v=20261202-13"></script>
 <style>
   main { max-width: 900px; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+  #planner .pl-adds { margin: 8px 0; }
+  .pl-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0; }
+  .pl-form label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 700; gap: 4px; }
+  .pl-form input { margin: 0; }
+  .pl-sess { border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+  .pl-sess.done { opacity: .75; }
+  .pl-sess.past { border-color: var(--amber); }
+  .pl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pl-done { font-size: .9rem; display: inline-flex; gap: 6px; align-items: center; }
+  .pl-skills { list-style: none; padding: 0; margin: 8px 0; }
+  .pl-skill { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .pl-skill button { min-width: 36px; padding: 2px 8px; }
+  .pl-notes { width: 100%; font: inherit; font-size: .95rem; border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); color: var(--text); }
+  .pl-notes.saving { border-color: var(--blue); }
+  .pl-picker { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .pl-picker h4 { margin: 6px 0; color: var(--navy); }
+  .pl-opt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .95rem; }
+  .pl-opt input { margin-top: 5px; }
+  .pl-topic { margin: 4px 0 8px; }
   .pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
   .pick select { margin-top: 6px; font-size: 1.1rem; }
   .meta { color: var(--muted); font-size: .95rem; }
@@ -33,10 +52,12 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-11"></script>
-<script src="../shared/notes.js?v=20261202-11"></script>
-<script src="../shared/student.js?v=20261202-11"></script>
-<script src="../shared/sets.js?v=20261202-11"></script>
+<script src="../shared/config.js?v=20261202-13"></script>
+<script src="../shared/notes.js?v=20261202-13"></script>
+<script src="../shared/student.js?v=20261202-13"></script>
+<script src="../shared/sets.js?v=20261202-13"></script>
+<script src="../shared/catalogue.js?v=20261202-13"></script>
+<script src="planner.js?v=20261202-13"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -48,8 +69,8 @@ const STATUS = { secure: "Secure", practise: "Needs practice", focus: "Focus on 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
-const header = `<div class="row" style="justify-content:space-between;align-items:center"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [];
+const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
+let results = [], people = [], tasks = [], notes = [], plans = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -63,12 +84,12 @@ function setKey(k) { try { k ? localStorage.setItem(KEY_STORE, k) : localStorage
 
 /* ---------- loading ---------- */
 async function load(key) {
-  if (DEMO) { results = demoData(); people = [{ id: "demoAlex", name: "Alex (demo)", hasPin: true }, { id: "demoJordan", name: "Jordan (demo)", hasPin: false }]; tasks = [{ id: "t1", studentId: "demoAlex", title: "Ratio quick check", set: "ratio-and-proportion", tier: "higher", length: "quick", due: "", note: "Focus on sharing" }]; return true; }
+  if (DEMO) { results = demoData(); people = [{ id: "demoAlex", name: "Alex (demo)", hasPin: true }, { id: "demoJordan", name: "Jordan (demo)", hasPin: false }]; tasks = [{ id: "t1", studentId: "demoAlex", title: "Ratio quick check", set: "ratio-and-proportion", tier: "higher", length: "quick", due: "", note: "Focus on sharing" }]; plans = plans.length ? plans : [{ id: "p1", studentId: "demoAlex", date: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10), time: "16:00", skills: [], notes: "", done: false }, { id: "p2", studentId: "demoAlex", date: new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10), time: "16:00", skills: [], notes: "", done: false }]; return true; }
   const res = await fetch(URL_ + (URL_.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key));
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || [];
   return true;
 }
 
@@ -153,7 +174,7 @@ function render() {
       <label class="field" style="margin:0">Student
         <select id="who">
           <option value="">Choose a student…</option>
-          ${list.map((s) => `<option value="${esc(s.key)}" ${s.key === wanted ? "selected" : ""}>${esc(s.name)} · ${s.attempts.length ? `${s.attempts.length} attempt${s.attempts.length > 1 ? "s" : ""}, last ${day(s.last)}` : "nothing yet"}</option>`).join("")}
+          ${list.map((s) => `<option value="${esc(s.key)}" ${s.key.toLowerCase() === wanted ? "selected" : ""}>${esc(s.name)} · ${s.attempts.length ? `${s.attempts.length} attempt${s.attempts.length > 1 ? "s" : ""}, last ${day(s.last)}` : "nothing yet"}</option>`).join("")}
         </select></label>
       <div class="row"><button id="refresh">↻ Refresh</button>${DEMO ? "" : `<button id="out">Sign out</button>`}</div>
     </div>
@@ -168,6 +189,7 @@ function render() {
     app.querySelector("#view").innerHTML = s ? studentView(s) : "";
     wireTaskDeletes(app.querySelector("#view"));
     wireNotes(app.querySelector("#view"));
+    if (s) Planner.wire(app.querySelector("#view"), s, show);
     const dr = app.querySelector(".del-results");
     if (dr) dr.onclick = async () => {
       if (!dr.dataset.sure) { dr.dataset.sure = "1"; dr.textContent = `Tap again to permanently delete ${s.attempts.length} result${s.attempts.length === 1 ? "" : "s"}`; dr.classList.add("orange"); return; }
@@ -199,7 +221,7 @@ function taskStatus(t) {
 const setTitle = (id) => (SETS.find((x) => x.id === id) || {}).title || id;
 function taskLine(t, withName) {
   const who = withName ? `<strong>${esc((people.find((p) => p.id === t.studentId) || {}).name || "?")}</strong> · ` : "";
-  return `<tr><td>${who}${esc(t.title || setTitle(t.set))}<br><span class="meta">${t.title && t.title !== setTitle(t.set) ? esc(setTitle(t.set)) : ""}${[t.tier ? esc(t.tier[0].toUpperCase() + t.tier.slice(1)) : "", t.length ? esc(LENGTH_NAMES[t.length] || t.length) : "", t.due ? "due " + day(t.due) : "", t.note ? `“${esc(t.note)}”` : ""].filter(Boolean).join(" · ")}</span></td><td>${taskStatus(t)}</td><td><button class="del-task" data-id="${esc(t.id)}">Delete</button></td></tr>`;
+  return `<tr><td>${who}${esc(t.title || setTitle(t.set))}<br><span class="meta">${[t.title && t.title !== setTitle(t.set) ? esc(setTitle(t.set)) : "", t.tier ? esc(t.tier[0].toUpperCase() + t.tier.slice(1)) : "", t.length ? esc(LENGTH_NAMES[t.length] || t.length) : "", t.due ? "due " + day(t.due) : "", t.note ? `“${esc(t.note)}”` : ""].filter(Boolean).join(" · ")}</span></td><td>${taskStatus(t)}</td><td><button class="del-task" data-id="${esc(t.id)}">Delete</button></td></tr>`;
 }
 
 /* ---------- managing students and tasks ---------- */
@@ -312,6 +334,7 @@ function studentView(s) {
       ${s.attempts.length && !DEMO ? `<p style="margin:10px 0 0"><button class="del-results" data-id="${esc(s.sid || "")}" data-name="${esc(s.name)}">🗑 Delete all ${esc(s.name)}'s results</button></p>` : ""}
     </div>
     ${s.sid && tasks.some((t) => t.studentId === s.sid) ? `<div class="card"><h2>📌 Tasks</h2><table class="skills"><tbody>${tasks.filter((t) => t.studentId === s.sid).slice().reverse().map((t) => taskLine(t, false)).join("")}</tbody></table></div>` : ""}
+    ${Planner.card(s)}
     ${noteCard(s)}
     ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
 }

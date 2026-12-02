@@ -13,6 +13,7 @@
 //   Notes    – whiteboard pages you have sent to a student (the pictures are kept
 //              privately in a "SKP whiteboard notes" folder in your Google Drive)
 //   Students' working out from the ✏️ pad is kept in the same folder.
+//   Plans    – your lesson planner: each tutoring session, and the skills you plan to teach
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -25,6 +26,7 @@ const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Len
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
+const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
 
@@ -50,6 +52,7 @@ const students_ = () => sheet_("Students", STUDENT_HEADERS);
 const tasks_ = () => sheet_("Tasks", TASK_HEADERS);
 const notes_ = () => sheet_("Notes", NOTE_HEADERS);
 const progress_ = () => sheet_("Progress", PROGRESS_HEADERS);
+const plans_ = () => sheet_("Plans", PLAN_HEADERS);
 
 function rows_(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
 function safe_(v, max) { const s = String(v == null ? "" : v).slice(0, max || 200); return /^[=+\-@]/.test(s) ? "'" + s : s; }
@@ -111,7 +114,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_() });
 }
 
 function doPost(e) {
@@ -139,6 +142,8 @@ function doPost(e) {
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
     if (a === "saveNote") return json_(saveNote_(d));
+    if (a === "savePlan") return json_(savePlan_(d));
+    if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
     return json_({ ok: false, error: "unknown-action" });
@@ -241,7 +246,8 @@ function removeStudent_(d) {
     removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
     allNotes_().forEach(function (n) { if (n.studentId === String(d.studentId)) deleteNote_({ noteId: n.id }); });
   }
-  // Their tasks and unfinished practice go too.
+  // Their tasks, lesson plans and unfinished practice go too.
+  allPlans_().forEach(function (p) { if (p.studentId === String(d.studentId)) deletePlan_({ id: p.id }); });
   rows_(progress_()).forEach(function (r) { if (clean_(r[0]) === String(d.studentId)) clearProgressRow_(String(d.studentId), clean_(r[1])); });
   const tsh = tasks_(), trows = rows_(tsh);
   for (let i = trows.length - 1; i >= 0; i--) if (String(trows[i][1]) === String(d.studentId)) tsh.deleteRow(i + 2);
@@ -378,4 +384,27 @@ function clearProgress_(d) {
   if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
   clearProgressRow_(String(d.studentId), String(d.key || ""));
   return { ok: true };
+}
+
+/* ---------- lesson planner ---------- */
+function allPlans_() {
+  return rows_(plans_()).map(function (r) {
+    let skills = []; try { skills = JSON.parse(r[4] || "[]"); } catch (e) {}
+    return { id: clean_(r[0]), studentId: clean_(r[1]), date: clean_(r[2]), time: clean_(r[3]), skills: skills, notes: clean_(r[5]), done: r[6] === true || r[6] === "TRUE" || r[6] === "yes" };
+  });
+}
+function savePlan_(d) {
+  if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
+  const id = String(d.id || "") || randomId_(10);
+  const skills = (d.skills || []).slice(0, 20).map(function (k) { return String(k).slice(0, 100); });
+  const row = [id, String(d.studentId), "'" + String(d.date || "").slice(0, 10), "'" + String(d.time || "").slice(0, 5), JSON.stringify(skills), safe_(d.notes, 2000), d.done ? "yes" : "", new Date()];
+  const sh = plans_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === id) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return { ok: true, id: id }; }
+  sh.appendRow(row);
+  return { ok: true, id: id };
+}
+function deletePlan_(d) {
+  const sh = plans_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === String(d.id)) { sh.deleteRow(i + 2); return { ok: true }; }
+  return { ok: false, error: "no-plan" };
 }
