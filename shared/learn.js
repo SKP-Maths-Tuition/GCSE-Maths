@@ -58,11 +58,13 @@
     const synth = window.speechSynthesis;
     const go = () => {
       const u = new SpeechSynthesisUtterance(speakable(html)), v = currentVoice();
-      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+      // Safari can ignore the chosen voice if a language is also set, so only set the voice when we have one.
+      if (v) u.voice = v; else u.lang = "en-GB";
       u.rate = currentRate();
       document.querySelectorAll(".say.speaking").forEach((b) => b.classList.remove("speaking"));
       if (btn) { btn.classList.add("speaking"); u.onend = u.onerror = () => btn.classList.remove("speaking"); }
       lastUtterance = u;
+      document.querySelectorAll(".v-now").forEach((el) => (el.textContent = v ? `Using: ${v.name}` : "Using: device default voice"));
       synth.speak(u);
     };
     // Stopping and immediately starting again can make some browsers forget the voice, so pause briefly.
@@ -76,7 +78,7 @@
     return `<details class="voice no-print"><summary>🔊 Reading voice</summary><div class="voice-body">
       <label class="field">Voice <select class="v-voice"></select></label>
       <label class="field">Speed <select class="v-rate"><option value="0.75">Slower</option><option value="0.92">Normal</option><option value="1.1">Faster</option></select></label>
-      <button type="button" class="v-try">▶ Try it</button>
+      <button type="button" class="v-try">▶ Try it</button> <span class="v-now note"></span>
       <p class="note">For a more natural voice on an iPad or iPhone, download a free <strong>Enhanced</strong> or <strong>Premium</strong> UK voice (for example Serena or Daniel) in Settings → Accessibility → Spoken Content → Voices → English. Then choose it here.</p></div></details>`;
   }
   function wireVoicePanel(root) {
