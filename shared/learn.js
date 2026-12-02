@@ -46,10 +46,16 @@
     if (!("speechSynthesis" in window)) return [];
     return window.speechSynthesis.getVoices().filter((v) => score(v) > -100).sort((x, y) => score(y) - score(x) || x.name.localeCompare(y.name));
   }
+  // null means "the device's own voice": on Macs and iPads that is the Siri / Spoken Content voice,
+  // which usually sounds more natural than any voice a web page can pick by name.
   function currentVoice() {
     const list = englishVoices(); let want = null;
     try { want = localStorage.getItem(VOICE_KEY); } catch (e) {}
-    return (want && list.find((v) => v.name === want)) || list[0] || null;
+    if (want === "default") return null;
+    const chosen = want && list.find((v) => v.name === want);
+    if (chosen) return chosen;
+    const best = list[0];
+    return best && /premium|enhanced|natural|neural/i.test(best.name) ? best : null;
   }
   function currentRate() { let r = null; try { r = localStorage.getItem(RATE_KEY); } catch (e) {} return Number(r) || 0.92; }
   let lastUtterance = null; // keep a reference: some browsers drop the chosen voice if the utterance is tidied away early
@@ -59,12 +65,12 @@
     const go = () => {
       const u = new SpeechSynthesisUtterance(speakable(html)), v = currentVoice();
       // Safari can ignore the chosen voice if a language is also set, so only set the voice when we have one.
-      if (v) u.voice = v; else u.lang = "en-GB";
+      if (v) u.voice = v;
       u.rate = currentRate();
       document.querySelectorAll(".say.speaking").forEach((b) => b.classList.remove("speaking"));
       if (btn) { btn.classList.add("speaking"); u.onend = u.onerror = () => btn.classList.remove("speaking"); }
       lastUtterance = u;
-      document.querySelectorAll(".v-now").forEach((el) => (el.textContent = v ? `Using: ${v.name}` : "Using: device default voice"));
+      document.querySelectorAll(".v-now").forEach((el) => (el.textContent = v ? `Using: ${v.name}` : "Using: device's own voice"));
       synth.speak(u);
     };
     // Stopping and immediately starting again can make some browsers forget the voice, so pause briefly.
@@ -79,14 +85,14 @@
       <label class="field">Voice <select class="v-voice"></select></label>
       <label class="field">Speed <select class="v-rate"><option value="0.75">Slower</option><option value="0.92">Normal</option><option value="1.1">Faster</option></select></label>
       <button type="button" class="v-try">▶ Try it</button> <span class="v-now note"></span>
-      <p class="note">For a more natural voice on an iPad or iPhone, download a free <strong>Enhanced</strong> or <strong>Premium</strong> UK voice (for example Serena or Daniel) in Settings → Accessibility → Spoken Content → Voices → English. Then choose it here.</p></div></details>`;
+      <p class="note"><strong>Device's own voice</strong> uses the voice set on your device, which is usually the most natural. On a Mac you can change it in System Settings → Accessibility → Spoken Content → System voice; on an iPad or iPhone in Settings → Accessibility → Spoken Content → Voices. Voices marked ★ are also high quality.</p></div></details>`;
   }
   function wireVoicePanel(root) {
     const d = root.querySelector("details.voice"); if (!d) return;
     const sel = d.querySelector(".v-voice"), rate = d.querySelector(".v-rate");
     const fill = () => {
       const list = englishVoices(), cur = currentVoice();
-      sel.innerHTML = list.length ? list.map((v) => `<option value="${esc(v.name)}" ${cur && v.name === cur.name ? "selected" : ""}>${esc(v.name)}${/premium|enhanced|natural|neural/i.test(v.name) ? " ★" : ""} (${esc(v.lang)})</option>`).join("") : `<option>Default voice</option>`;
+      sel.innerHTML = `<option value="default" ${cur ? "" : "selected"}>Device's own voice (recommended)</option>` + list.map((v) => `<option value="${esc(v.name)}" ${cur && v.name === cur.name ? "selected" : ""}>${esc(v.name)}${/premium|enhanced|natural|neural/i.test(v.name) ? " ★" : ""} (${esc(v.lang)})</option>`).join("");
     };
     fill();
     window.speechSynthesis.addEventListener?.("voiceschanged", fill);
