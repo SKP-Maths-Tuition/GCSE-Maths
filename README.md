@@ -467,3 +467,7 @@ To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, 
 - **💾 Save:** this page as a picture, or all pages as a PDF.
 - **📤 Send to a student's page** (in the 💾 menu): saves the pages with writing on them to the student's page under **📝 Notes from your lessons**, where they can open them or save them as a PDF. You need to have signed in to the tutor portal on the same device. The pictures are kept privately in a **SKP whiteboard notes** folder in your Google Drive; students can only open their own notes (signed in with their PIN). In the portal, each student's notes are listed with Open and Delete. **Remove and delete all results** also deletes their notes.
 - Tip: in Safari, Share → **Add to Home Screen** opens it full screen like an app.
+
+## Working out (students)
+
+Every practice question, and the "Do it together" and "On your own" parts of guided lessons, has a **✏️ Working out** button. It opens a small squared whiteboard under the question for students on a tablet or touchscreen (finger, stylus or Apple Pencil; once a pen is used, a resting hand doesn't draw). It has three pen colours, a rubber, undo, clear and a Bigger/Smaller size. If a student opens it, it stays open for the next questions; students who use paper can just ignore it. Working out stays on the device and isn't sent to the tutor.

@@ -199,10 +199,11 @@
       const L = lesson.make(r), texts = { q: L.q };
       let i = 0, wrongTotal = 0;
       app.innerHTML = header(1) + `
-        <div class="card"><div class="row-between"><span class="label">Your turn – I'll help</span>${sayBtn("q")}</div><div class="question">${L.q}</div>
+        <div class="card"><div class="row-between"><span class="label">Your turn – I'll help</span>${sayBtn("q")}</div><div class="question">${L.q}</div><div class="woSlot"></div>
         <ol class="steps" id="steps"></ol><div id="controls"></div>
         <p class="note no-print"><button type="button" class="linkish" id="modeBtn">${mode === "choose" ? "⌨️ I'd rather type my answers" : "👆 Show me answer choices"}</button></p></div>`;
       wireSay(app, texts); wireVoicePanel(app);
+      if (window.Scratchpad) Scratchpad.mount(app.querySelector(".woSlot"), "together-" + Date.now());
       app.querySelector("#modeBtn").onclick = () => { mode = mode === "choose" ? "type" : "choose"; app.querySelector("#modeBtn").textContent = mode === "choose" ? "⌨️ I'd rather type my answers" : "👆 Show me answer choices"; if (i < L.steps.length) renderStep(true); };
       const ol = app.querySelector("#steps"), controls = app.querySelector("#controls");
       let li = null;
@@ -240,8 +241,9 @@
     /* Stage 3: two independent questions from the practice generator */
     function own(k) {
       const q = skill.gen(r);
-      app.innerHTML = header(2) + `<div class="card"><div class="row-between"><span class="label">On your own: question ${k + 1} of 2</span>${sayBtn("q")}</div><div class="question">${q.q}</div><div id="ans"></div><div id="fb"></div><div id="controls"></div></div>`;
+      app.innerHTML = header(2) + `<div class="card"><div class="row-between"><span class="label">On your own: question ${k + 1} of 2</span>${sayBtn("q")}</div><div class="question">${q.q}</div><div class="woSlot"></div><div id="ans"></div><div id="fb"></div><div id="controls"></div></div>`;
       wireSay(app, { q: q.q }); wireVoicePanel(app);
+      if (window.Scratchpad) Scratchpad.mount(app.querySelector(".woSlot"), "own-" + k + "-" + Date.now());
       const ask = { ...q, keys: q.keys || (q.type === "expr" ? ["²", "(", ")", "−"] : q.type === "ineq" ? ["<", ">", "≤", "≥", "−"] : ["−"]) };
       const box = answerBox(app.querySelector("#ans"), ask, mode === "choose" && q.type === "num" ? "choose" : "type", r, (raw) => {
         const res = P.check(q, raw), fb = app.querySelector("#fb");

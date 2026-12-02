@@ -586,6 +586,7 @@
         <div class="card">
           <span class="chip">${q.skill.name} · Grade ${q.skill.grade}</span>
           <div class="question">${q.q}</div>
+          <div id="woSlot"></div>
           ${inputHtml}
           <p id="warn" class="warn" hidden></p>
           <button class="primary" id="checkBtn">Check answer</button>
@@ -593,6 +594,7 @@
         </div>`;
       const input = app.querySelector("#ans");
       const warn = app.querySelector("#warn");
+      if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), `${state.st}-${i}`);
       if (input) { input.focus(); input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } }); }
       app.querySelectorAll(".key").forEach((b) => (b.onclick = () => {
         if (input.disabled) return;
