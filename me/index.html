@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>My page · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-7">
-<script src="../shared/theme.js?v=20261202-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-8">
+<script src="../shared/theme.js?v=20261202-8"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -49,9 +49,10 @@
 </head>
 <body data-page="me">
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-7"></script>
-<script src="../shared/student.js?v=20261202-7"></script>
-<script src="../shared/sets.js?v=20261202-7"></script>
+<script src="../shared/config.js?v=20261202-8"></script>
+<script src="../shared/student.js?v=20261202-8"></script>
+<script src="../shared/sets.js?v=20261202-8"></script>
+<script src="../shared/notes.js?v=20261202-8"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -173,6 +174,7 @@ function skillPicture(results) {
 
 function render(s, d) {
   const results = d.results || [], tasks = d.tasks || [];
+  const notes = (d.notes || []).slice().sort((a, b) => new Date(b.created) - new Date(a.created));
   const doneBy = (t) => results.filter((r) => r.taskId === t.id).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
   const open = tasks.filter((t) => !doneBy(t)), done = tasks.filter((t) => doneBy(t));
   const weak = skillPicture(results).filter((k) => k.right < k.total).sort((a, b) => a.grade - b.grade || a.right / a.total - b.right / b.total).slice(0, 6);
@@ -200,6 +202,12 @@ function render(s, d) {
       ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
     </div>
 
+    ${notes.length ? `<div class="card no-print"><h2>📝 Notes from your lessons</h2>
+      <p class="muted">Whiteboard pages your tutor has saved for you. Open them to look back at how to do it.</p>
+      ${notes.map((x) => `<div class="task"><div><strong>${esc(x.title)}</strong><div class="meta">${day(x.created)} · ${x.pages} page${x.pages === 1 ? "" : "s"}</div></div>
+        <button type="button" class="primary open-note" data-id="${esc(x.id)}">Open →</button></div>`).join("")}
+    </div>` : ""}
+
     <div class="card"><h2>🎯 What to do next</h2>
       ${weak.length ? `<p class="muted">These are skills you haven't got fully right yet, starting with the lowest grade.</p><ol class="next">${weak.map((k) => {
         const learn = lessonLink(k.topic, k.id), tier = k.grade <= 5 ? "foundation" : "higher";
@@ -223,6 +231,10 @@ function render(s, d) {
       <a class="button primary" href="../">See all practice →</a>
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
+  app.querySelectorAll(".open-note").forEach((b) => (b.onclick = () => {
+    const x = notes.find((n) => n.id === b.dataset.id);
+    NoteViewer.open(x.title, x.created, () => Student.api("getNote", { studentId: s.sid, token: s.token, noteId: x.id }));
+  }));
   app.querySelector("#pdf").onclick = () => {
     // Open every section so the whole history is in the PDF, then put things back afterwards.
     const closed = [...app.querySelectorAll("details:not([open])")];

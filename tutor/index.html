@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Tutor portal · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-7">
-<script src="../shared/theme.js?v=20261202-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-8">
+<script src="../shared/theme.js?v=20261202-8"></script>
 <style>
   main { max-width: 900px; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
@@ -31,9 +31,10 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-7"></script>
-<script src="../shared/student.js?v=20261202-7"></script>
-<script src="../shared/sets.js?v=20261202-7"></script>
+<script src="../shared/config.js?v=20261202-8"></script>
+<script src="../shared/notes.js?v=20261202-8"></script>
+<script src="../shared/student.js?v=20261202-8"></script>
+<script src="../shared/sets.js?v=20261202-8"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -46,7 +47,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 const header = `<div class="row" style="justify-content:space-between;align-items:center"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [];
+let results = [], people = [], tasks = [], notes = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -65,7 +66,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || [];
   return true;
 }
 
@@ -164,6 +165,7 @@ function render() {
     history.replaceState(null, "", location.search + (s ? "#" + encodeURIComponent(s.key) : ""));
     app.querySelector("#view").innerHTML = s ? studentView(s) : "";
     wireTaskDeletes(app.querySelector("#view"));
+    wireNotes(app.querySelector("#view"));
     const dr = app.querySelector(".del-results");
     if (dr) dr.onclick = async () => {
       if (!dr.dataset.sure) { dr.dataset.sure = "1"; dr.textContent = `Tap again to permanently delete ${s.attempts.length} result${s.attempts.length === 1 ? "" : "s"}`; dr.classList.add("orange"); return; }
@@ -308,7 +310,25 @@ function studentView(s) {
       ${s.attempts.length && !DEMO ? `<p style="margin:10px 0 0"><button class="del-results" data-id="${esc(s.sid || "")}" data-name="${esc(s.name)}">🗑 Delete all ${esc(s.name)}'s results</button></p>` : ""}
     </div>
     ${s.sid && tasks.some((t) => t.studentId === s.sid) ? `<div class="card"><h2>📌 Tasks</h2><table class="skills"><tbody>${tasks.filter((t) => t.studentId === s.sid).slice().reverse().map((t) => taskLine(t, false)).join("")}</tbody></table></div>` : ""}
+    ${noteCard(s)}
     ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
+}
+function noteCard(s) {
+  const ids = new Set([s.sid, ...s.attempts.map((a) => a.studentId)].filter(Boolean));
+  const mine = notes.filter((n) => ids.has(n.studentId)).sort((a, b) => new Date(b.created) - new Date(a.created));
+  if (!mine.length) return "";
+  return `<div class="card"><h2>📝 Whiteboard notes</h2><table class="skills"><tbody>${mine.map((n) => `<tr><td><strong>${esc(n.title)}</strong><div class="meta">${day(n.created)} · ${n.pages} page${n.pages === 1 ? "" : "s"}</div></td>
+    <td class="row" style="justify-content:flex-end"><button class="open-note" data-id="${esc(n.id)}">Open</button><button class="del-note" data-id="${esc(n.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div>`;
+}
+function wireNotes(root) {
+  root.querySelectorAll(".open-note").forEach((b) => (b.onclick = () => {
+    const n = notes.find((x) => x.id === b.dataset.id);
+    NoteViewer.open(n.title, n.created, () => tutorPost("getNote", { noteId: n.id }));
+  }));
+  root.querySelectorAll(".del-note").forEach((b) => (b.onclick = async () => {
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; b.classList.add("orange"); return; }
+    b.disabled = true; await tutorPost("deleteNote", { noteId: b.dataset.id }); await load(getKey()); render();
+  }));
 }
 
 function topicView(s, id, t, i) {

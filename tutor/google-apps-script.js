@@ -10,6 +10,8 @@
 //   Results  – one row per finished practice or guided lesson
 //   Students – one row per student: name, private link ID, scrambled PIN
 //   Tasks    – practice you have set for a student
+//   Notes    – whiteboard pages you have sent to a student (the pictures are kept
+//              privately in a "SKP whiteboard notes" folder in your Google Drive)
 //
 // Students can only add results and read their OWN data (private link + PIN).
 // Everything else needs the tutor password. Keep the password out of GitHub.
@@ -19,6 +21,7 @@ const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID"];
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
+const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
 
 /* ---------- sheets ---------- */
@@ -41,6 +44,7 @@ function sheet_(name, headers) {
 const results_ = () => sheet_("Results", RESULT_HEADERS);
 const students_ = () => sheet_("Students", STUDENT_HEADERS);
 const tasks_ = () => sheet_("Tasks", TASK_HEADERS);
+const notes_ = () => sheet_("Notes", NOTE_HEADERS);
 
 function rows_(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
 function safe_(v, max) { const s = String(v == null ? "" : v).slice(0, max || 200); return /^[=+\-@]/.test(s) ? "'" + s : s; }
@@ -102,7 +106,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_() });
 }
 
 function doPost(e) {
@@ -117,6 +121,7 @@ function doPost(e) {
     if (a === "login") return json_(login_(d));
     if (a === "me") return json_(me_(d));
     if (a === "logout") return json_(logout_(d));
+    if (a === "getNote") return json_(getNote_(d));
     // Tutor-only actions
     if (d.key !== TUTOR_PASSWORD) return json_({ ok: false, error: "wrong-password" });
     if (a === "addStudent") return json_(addStudent_(d));
@@ -125,6 +130,8 @@ function doPost(e) {
     if (a === "deleteResults") return json_(deleteResults_(d));
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
+    if (a === "saveNote") return json_(saveNote_(d));
+    if (a === "deleteNote") return json_(deleteNote_(d));
     return json_({ ok: false, error: "unknown-action" });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -190,7 +197,8 @@ function me_(d) {
   const sid = String(d.studentId);
   return { ok: true, name: clean_(st.r[1]),
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
-    tasks: allTasks_().filter(function (t) { return t.studentId === sid; }) };
+    tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
+    notes: allNotes_().filter(function (n) { return n.studentId === sid; }) };
 }
 
 /* ---------- tutor actions ---------- */
@@ -209,7 +217,10 @@ function removeStudent_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
   const name = clean_(st.r[1]);
   let removed = 0;
-  if (d.deleteResults) removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
+  if (d.deleteResults) {
+    removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
+    allNotes_().forEach(function (n) { if (n.studentId === String(d.studentId)) deleteNote_({ noteId: n.id }); });
+  }
   // Their tasks go too.
   const tsh = tasks_(), trows = rows_(tsh);
   for (let i = trows.length - 1; i >= 0; i--) if (String(trows[i][1]) === String(d.studentId)) tsh.deleteRow(i + 2);
@@ -239,4 +250,57 @@ function deleteTask_(d) {
   const sh = tasks_(), rows = rows_(sh);
   for (let i = 0; i < rows.length; i++) if (String(rows[i][0]) === String(d.taskId)) { sh.deleteRow(i + 2); return { ok: true }; }
   return { ok: false, error: "no-task" };
+}
+
+/* ---------- whiteboard notes ---------- */
+function allNotes_() {
+  return rows_(notes_()).map(function (r) {
+    return { id: clean_(r[0]), studentId: clean_(r[1]), title: clean_(r[2]), pages: Number(r[3]) || 0, created: r[5] };
+  });
+}
+function notesFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("NOTES_FOLDER");
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder("SKP whiteboard notes");
+  props.setProperty("NOTES_FOLDER", f.getId());
+  return f;
+}
+function findNote_(noteId) {
+  const sh = notes_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === String(noteId)) return { sh: sh, row: i + 2, r: rows[i] };
+  return null;
+}
+function saveNote_(d) {
+  if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
+  const pages = (d.pages || []).slice(0, 30);
+  if (!pages.length) return { ok: false, error: "no-pages" };
+  const id = randomId_(12), folder = notesFolder_(), files = [];
+  pages.forEach(function (url, i) {
+    const m = /^data:image\/(jpeg|png);base64,(.+)$/.exec(String(url)); if (!m) return;
+    const blob = Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], id + "-page" + (i + 1) + (m[1] === "png" ? ".png" : ".jpg"));
+    files.push(folder.createFile(blob).getId());
+  });
+  if (!files.length) return { ok: false, error: "no-pages" };
+  notes_().appendRow([id, String(d.studentId), safe_(d.title || "Lesson notes", 100), files.length, JSON.stringify(files), new Date()]);
+  return { ok: true, id: id, pages: files.length };
+}
+// Students can open their own notes (valid sign-in); the tutor can open any note.
+function getNote_(d) {
+  const n = findNote_(d.noteId); if (!n) return { ok: false, error: "no-note" };
+  const owner = clean_(n.r[1]);
+  const tutor = d.key === TUTOR_PASSWORD;
+  if (!tutor && !(String(d.studentId) === owner && checkToken_(d.studentId, d.token))) return { ok: false, error: "signed-out" };
+  let ids = []; try { ids = JSON.parse(n.r[4] || "[]"); } catch (e) {}
+  const pages = ids.map(function (fid) {
+    try { const b = DriveApp.getFileById(fid).getBlob(); return "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()); } catch (e) { return null; }
+  }).filter(Boolean);
+  return { ok: true, title: clean_(n.r[2]), created: n.r[5], pages: pages };
+}
+function deleteNote_(d) {
+  const n = findNote_(d.noteId); if (!n) return { ok: false, error: "no-note" };
+  let ids = []; try { ids = JSON.parse(n.r[4] || "[]"); } catch (e) {}
+  ids.forEach(function (fid) { try { DriveApp.getFileById(fid).setTrashed(true); } catch (e) {} });
+  n.sh.deleteRow(n.row);
+  return { ok: true };
 }

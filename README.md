@@ -458,5 +458,6 @@ To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, 
 - **Backgrounds:** plain, squared, dotted, lined, graph paper, or coordinate axes (−10 to 10 or −15 to 15).
 - **📷** adds a picture or screenshot (for example a question) to write over.
 - **Pages:** add as many as you need. The board is kept on the device until you start a new one.
-- **💾 Save:** this page as a picture, or all pages as a PDF to send to the student.
+- **💾 Save:** this page as a picture, or all pages as a PDF.
+- **📤 Send to a student's page** (in the 💾 menu): saves the pages with writing on them to the student's page under **📝 Notes from your lessons**, where they can open them or save them as a PDF. You need to have signed in to the tutor portal on the same device. The pictures are kept privately in a **SKP whiteboard notes** folder in your Google Drive; students can only open their own notes (signed in with their PIN). In the portal, each student's notes are listed with Open and Delete. **Remove and delete all results** also deletes their notes.
 - Tip: in Safari, Share → **Add to Home Screen** opens it full screen like an app.

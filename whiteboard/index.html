@@ -41,11 +41,23 @@
   .menu button.warn { color: #b8460c; }
   .toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #1d2445; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
   .toast.show { opacity: .95; }
+  .dlg { position: fixed; inset: 0; z-index: 10; background: rgba(10,20,45,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .dlg-box { background: #fff; color: #1d2445; border-radius: 18px; padding: 22px; width: min(440px, 100%); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .dlg-box * { -webkit-user-select: text; user-select: text; }
+  .dlg-box h2 { margin: 0 0 12px; color: var(--navy); font-size: 1.25rem; }
+  .dlg-box label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  .dlg-box select, .dlg-box input { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; border: 2px solid #d9d2c1; border-radius: 12px; background: #fff; color: inherit; }
+  .dlg-box p { margin: 8px 0; line-height: 1.5; }
+  .dlg-box .muted { color: #545b78; font-size: .95rem; }
+  .dlg-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+  .dlg-row button, .dlg-row a { font: inherit; font-size: 16px; font-weight: 700; border-radius: 999px; padding: 10px 20px; border: 2px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; }
+  .dlg-row .go { background: var(--navy); color: #fff; }
+  .dlg-row button:disabled { opacity: .5; }
   #print { display: none; }
   @media print {
     @page { margin: 8mm; }
     body { display: block; height: auto; background: #fff; overflow: visible; }
-    .bar, .stage, .menu { display: none !important; }
+    .bar, .stage, .menu, .dlg { display: none !important; }
     #print { display: block; }
     #print img { display: block; width: 100%; max-height: 100vh; object-fit: contain; page-break-after: always; break-after: page; }
     #print img:last-child { page-break-after: auto; break-after: auto; }
@@ -97,11 +109,17 @@
   <div class="toast" id="toast"></div>
 </div>
 <div class="menu" id="menu" hidden>
+    <button id="send">📤 Send to a student's page</button>
     <button id="savePic">🖼 Save this page as a picture</button>
     <button id="savePdf">📄 Save all pages as a PDF</button>
     <button id="newBoard" class="warn">🧹 Start a new board…</button>
   </div>
+<div class="dlg" id="dlg" hidden><form class="dlg-box" id="sendForm">
+  <h2>📤 Send to a student's page</h2>
+  <div id="sendBody"></div>
+</form></div>
 <div id="print"></div>
+<script src="../shared/config.js?v=20261202-8"></script>
 
 <script>
 (function () {
@@ -345,6 +363,53 @@
     const old = document.title; document.title = `Whiteboard ${stamp()}`;
     setTimeout(() => { window.print(); document.title = old; }, 300);
   };
+  /* ---------- send to a student's page ---------- */
+  const URL_ = (window.SKP_CONFIG || {}).RESULTS_URL || "";
+  const tutorKey = () => { try { return localStorage.getItem("skp-tutor-password") || ""; } catch (e) { return ""; } };
+  const escH = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const dlg = $("dlg"), body = $("sendBody");
+  const closeDlg = () => (dlg.hidden = true);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDlg(); });
+  const usedPages = () => pages.filter((p) => p.strokes.length || p.images.length);
+  $("send").onclick = async () => {
+    $("menu").hidden = true; dlg.hidden = false;
+    const key = tutorKey();
+    if (!URL_ || !key) {
+      body.innerHTML = `<p>To send notes, sign in to the tutor portal on this device first. Your board will still be here when you come back.</p>
+        <div class="dlg-row"><button type="button" class="x">Cancel</button><a class="go" href="../tutor/">Open the tutor portal</a></div>`;
+      body.querySelector(".x").onclick = closeDlg; return;
+    }
+    if (!usedPages().length) { body.innerHTML = `<p>There's nothing on the board yet.</p><div class="dlg-row"><button type="button" class="go x">OK</button></div>`; body.querySelector(".x").onclick = closeDlg; return; }
+    body.innerHTML = `<p class="muted">Loading your students…</p>`;
+    let people = [];
+    try { const d = await (await fetch(URL_ + (URL_.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key))).json(); people = d.students || []; if (d.error) throw 0; }
+    catch (e) { body.innerHTML = `<p>Couldn't reach your results sheet. Check the internet connection and try again.</p><div class="dlg-row"><button type="button" class="go x">OK</button></div>`; body.querySelector(".x").onclick = closeDlg; return; }
+    if (!people.length) { body.innerHTML = `<p>You haven't added any students yet. Add them in the tutor portal under <strong>Students, links and tasks</strong>.</p><div class="dlg-row"><button type="button" class="x">Cancel</button><a class="go" href="../tutor/">Open the tutor portal</a></div>`; body.querySelector(".x").onclick = closeDlg; return; }
+    let last = ""; try { last = localStorage.getItem(STORE + "-last-student") || ""; } catch (e) {}
+    const n = usedPages().length;
+    const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+    body.innerHTML = `<label for="sStu">Student</label><select id="sStu">${people.map((p) => `<option value="${escH(p.id)}" ${p.id === last ? "selected" : ""}>${escH(p.name)}</option>`).join("")}</select>
+      <label for="sTitle">Title</label><input id="sTitle" maxlength="80" value="Lesson notes, ${escH(today)}">
+      <p class="muted">${n} page${n === 1 ? "" : "s"} with writing on ${n === 1 ? "it" : "them"} will be saved to their page. Blank pages are left out.</p>
+      <div class="dlg-row"><button type="button" class="x">Cancel</button><button class="go" id="sGo">Send</button></div>`;
+    body.querySelector(".x").onclick = closeDlg;
+  };
+  $("sendForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const go = $("sGo"); if (!go) return;
+    const sid = $("sStu").value, name = $("sStu").selectedOptions[0].textContent, title = $("sTitle").value.trim() || "Lesson notes";
+    go.disabled = true; go.textContent = "Sending…";
+    try { localStorage.setItem(STORE + "-last-student", sid); } catch (x) {}
+    const imgs = usedPages().map((p) => pageImage(p, 1.2).toDataURL("image/jpeg", .82));
+    let ok = false;
+    try { const d = await (await fetch(URL_, { method: "POST", body: JSON.stringify({ action: "saveNote", key: tutorKey(), studentId: sid, title, pages: imgs }) })).json(); ok = !!d.ok; } catch (x) {}
+    if (!ok) { go.disabled = false; go.textContent = "Try again"; toast("Couldn't send. Check the internet connection."); return; }
+    body.innerHTML = `<p>✓ Sent to <strong>${escH(name)}</strong>. It's now under <strong>📝 Notes from your lessons</strong> on their page.</p>
+      <p class="muted">Start a new board for the next lesson from 💾 Save → Start a new board.</p>
+      <div class="dlg-row"><button type="button" class="go x">Done</button></div>`;
+    body.querySelector(".x").onclick = closeDlg;
+  };
+
   let newArmed = false;
   $("newBoard").onclick = () => {
     if (!newArmed) { newArmed = true; $("newBoard").textContent = "Tap again: this wipes every page"; return; }
