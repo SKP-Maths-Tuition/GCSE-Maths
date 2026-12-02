@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My page · SKP Maths Tuition</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="stylesheet" href="../shared/style.css?v=20261202-2">
+<script src="../shared/theme.js?v=20261202-2"></script>
+<style>
+  .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
+  .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
+  .tick input { width: 20px; height: 20px; accent-color: var(--blue); }
+  .task { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .task:first-of-type { border-top: 0; }
+  .task .meta { color: var(--muted); font-size: .9rem; }
+  .task .note { font-style: italic; }
+  .done-badge { color: var(--good); font-weight: 700; }
+  .due-soon { color: var(--bad); font-weight: 700; }
+  .next li { margin-bottom: 8px; }
+  .attempts { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .attempts td, .attempts th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  .topic-hist summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+  .spark { display: inline-flex; gap: 2px; align-items: flex-end; height: 22px; vertical-align: middle; margin-left: 8px; }
+  .spark span { width: 6px; background: var(--blue); border-radius: 2px; }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body data-page="me">
+<main id="app"></main>
+<script src="../shared/config.js?v=20261202-2"></script>
+<script src="../shared/student.js?v=20261202-2"></script>
+<script src="../shared/sets.js?v=20261202-2"></script>
+<script>
+"use strict";
+const app = document.getElementById("app");
+const CONFIG = window.SKP_CONFIG || {};
+const SETS = window.SKP_SETS || [];
+const sid = new URLSearchParams(location.search).get("s") || "";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const header = `<a class="home-link" href="../">← All practice</a>`;
+const setById = (id) => SETS.find((s) => s.id === id);
+const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
+
+function message(title, text) { app.innerHTML = `${header}<div class="card"><h1>${title}</h1><p>${text}</p></div>`; }
+
+/* ---------- start ---------- */
+async function start() {
+  if (!CONFIG.RESULTS_URL) return message("Not available yet", "Your tutor hasn't switched on student pages yet.");
+  if (!sid) {
+    const s = Student.get();
+    if (s) { location.replace(Student.pageUrl(s)); return; }
+    return message("Use your personal link", "Open the link your tutor sent you to get to your page.");
+  }
+  const saved = Student.get();
+  if (saved && saved.sid === sid) return load(saved);
+  app.innerHTML = `${header}<div class="card"><p>Loading…</p></div>`;
+  let st;
+  try { st = await Student.api("status", { studentId: sid }); } catch (e) { return message("Can't connect", "Check your internet connection and try again."); }
+  if (!st.ok) return message("Link not recognised", "This link doesn't work any more. Ask your tutor for a new one.");
+  if (!st.hasPin) choosePin(st.name); else signIn(st.name, st.locked ? "Too many wrong tries. Please wait 15 minutes and try again." : "");
+}
+
+/* ---------- first visit: choose a PIN ---------- */
+function choosePin(name) {
+  app.innerHTML = `${header}
+    <h1>Hi ${esc(name)} 👋</h1>
+    <form class="card" id="f">
+      <h2>Choose your PIN</h2>
+      <p>Pick a PIN of <strong>4 to 6 numbers</strong> that you'll remember. You'll use it with this link to get to your page.</p>
+      <label class="field">Your PIN <input type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" class="pin" id="p1"></label>
+      <label class="field">Type it again <input type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" class="pin" id="p2"></label>
+      <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+      <p class="note">Untick this on a shared or school computer.</p>
+      <p class="warn" id="w" hidden></p>
+      <button class="primary">Save my PIN</button>
+    </form>`;
+  styleInputs();
+  app.querySelector("#f").onsubmit = async (e) => {
+    e.preventDefault();
+    const p1 = app.querySelector("#p1").value.trim(), p2 = app.querySelector("#p2").value.trim(), w = app.querySelector("#w");
+    if (!/^\d{4,6}$/.test(p1)) { w.textContent = "Your PIN must be 4 to 6 numbers."; w.hidden = false; return; }
+    if (p1 !== p2) { w.textContent = "The two PINs don't match. Try again."; w.hidden = false; return; }
+    const remember = app.querySelector("#rem").checked;
+    const res = await Student.api("setPin", { studentId: sid, pin: p1, remember });
+    if (!res.ok) { w.textContent = res.error === "pin-already-set" ? "A PIN has already been set. Sign in instead." : "Something went wrong. Try again."; w.hidden = false; return; }
+    const s = { sid, token: res.token, name: res.name };
+    Student.set(s, remember); load(s);
+  };
+}
+
+/* ---------- sign in ---------- */
+function signIn(name, msg) {
+  app.innerHTML = `${header}
+    <h1>Hi ${esc(name)} 👋</h1>
+    <form class="card" id="f">
+      <label class="field">Type your PIN <input type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" class="pin" id="p"></label>
+      <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+      <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg)}</p>
+      <button class="primary">Go to my page</button>
+      <p class="note" style="margin-top:12px">Forgotten your PIN? Ask your tutor to reset it.</p>
+    </form>`;
+  styleInputs();
+  app.querySelector("#p").focus();
+  app.querySelector("#f").onsubmit = async (e) => {
+    e.preventDefault();
+    const pin = app.querySelector("#p").value.trim(), w = app.querySelector("#w"), remember = app.querySelector("#rem").checked;
+    if (!pin) return;
+    let res; try { res = await Student.api("login", { studentId: sid, pin, remember }); } catch (err) { w.textContent = "Can't connect. Try again."; w.hidden = false; return; }
+    if (res.ok) { const s = { sid, token: res.token, name: res.name }; Student.set(s, remember); return load(s); }
+    w.hidden = false;
+    w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.` : res.error === "wrong-pin" ? `That PIN isn't right. ${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock.` : res.error === "no-pin" ? "You need to choose a PIN first." : "Something went wrong. Try again.";
+    app.querySelector("#p").value = "";
+  };
+}
+function styleInputs() { app.querySelectorAll("input[type=password]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
+
+/* ---------- the student's page ---------- */
+async function load(s) {
+  app.innerHTML = `${header}<div class="card"><p>Loading your page…</p></div>`;
+  let d;
+  try { d = await Student.api("me", { studentId: s.sid, token: s.token }); } catch (e) { return message("Can't connect", "Check your internet connection and try again."); }
+  if (!d.ok) { Student.clear(); return start(); }
+  render(s, d);
+}
+
+function practiceLink(setId, tier, length, taskId) {
+  const set = setById(setId), u = new URL(`../${setId}/`, location.href);
+  if (set && set.kind === "topic" && tier) u.searchParams.set("tier", tier);
+  if (length) u.searchParams.set("length", length);
+  if (taskId) u.searchParams.set("task", taskId);
+  return u.href;
+}
+function lessonLink(topicId, skillId) {
+  if (!(CONFIG.LESSON_TOPICS || []).includes(topicId)) return "";
+  return `../${topicId}/learn.html?skill=${encodeURIComponent(skillId)}&back=${encodeURIComponent(location.href)}`;
+}
+
+// Latest result for each skill, across every practice the student has done.
+function skillPicture(results) {
+  const map = new Map();
+  results.slice().sort((a, b) => new Date(a.finished) - new Date(b.finished)).forEach((r) => {
+    for (const sk of r.skills || []) {
+      const [t, id] = String(sk.id).includes(":") ? String(sk.id).split(":") : [r.topic, sk.id];
+      if (!t || !id) continue;
+      map.set(`${t}:${id}`, { topic: t, id, name: String(sk.name).replace(/ \([^)]*\)$/, ""), grade: sk.grade, right: sk.right, total: sk.total, date: r.finished, topicTitle: (setById(t) || {}).title || r.topicTitle });
+    }
+  });
+  return [...map.values()];
+}
+
+function render(s, d) {
+  const results = d.results || [], tasks = d.tasks || [];
+  const doneBy = (t) => results.filter((r) => r.taskId === t.id).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
+  const open = tasks.filter((t) => !doneBy(t)), done = tasks.filter((t) => doneBy(t));
+  const weak = skillPicture(results).filter((k) => k.right < k.total).sort((a, b) => a.grade - b.grade || a.right / a.total - b.right / b.total).slice(0, 6);
+  const byTopic = new Map();
+  results.forEach((r) => { const k = r.topicTitle || r.topic; if (!byTopic.has(k)) byTopic.set(k, []); byTopic.get(k).push(r); });
+
+  const taskRow = (t) => {
+    const r = doneBy(t), set = setById(t.set), dueTxt = t.due ? `Due ${day(t.due)}` : "";
+    const soon = t.due && !r && new Date(t.due) - Date.now() < 2 * 864e5;
+    return `<div class="task"><div><strong>${esc(t.title || (set && set.title) || t.set)}</strong>
+      <div class="meta">${esc(set ? set.title : t.setTitle || "")}${t.tier && set && set.kind === "topic" ? ` · ${t.tier === "higher" ? "Higher" : "Foundation"}` : ""}${t.length ? ` · ${LENGTH_NAMES[t.length] || t.length}` : ""}${dueTxt ? ` · <span class="${soon ? "due-soon" : ""}">${dueTxt}</span>` : ""}</div>
+      ${t.note ? `<div class="meta note">“${esc(t.note)}”</div>` : ""}</div>
+      ${r ? `<span class="done-badge">✓ Done: ${r.right}/${r.total}</span>` : `<a class="button primary" href="${practiceLink(t.set, t.tier, t.length, t.id)}">Start →</a>`}</div>`;
+  };
+
+  app.innerHTML = `${header}
+    <div class="head-row"><h1>Hi ${esc(d.name)} 👋</h1><button type="button" class="linkish" id="out">Sign out</button></div>
+
+    <div class="card"><h2>📌 Tasks from your tutor</h2>
+      ${open.length ? open.map(taskRow).join("") : `<p class="muted">No tasks right now. Choose your own practice below!</p>`}
+      ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
+    </div>
+
+    <div class="card"><h2>🎯 What to do next</h2>
+      ${weak.length ? `<p class="muted">These are skills you haven't got fully right yet, starting with the lowest grade.</p><ol class="next">${weak.map((k) => {
+        const learn = lessonLink(k.topic, k.id), tier = k.grade <= 5 ? "foundation" : "higher";
+        return `<li><strong>${esc(k.name)}</strong> <span class="muted">(${esc(k.topicTitle)}, grade ${k.grade}, last score ${k.right}/${k.total})</span><br>
+          ${learn ? `<a class="learn" href="${learn}">📘 Learn it step by step →</a> · ` : ""}<a class="learn" href="${practiceLink(k.topic, tier, "quick")}">Practise ${esc(k.topicTitle)} →</a></li>`; }).join("")}</ol>`
+        : results.length ? `<p>🌟 Everything you've practised so far is secure. Try a new topic or a harder grade set!</p>` : `<p class="muted">Do your first practice and I'll suggest what to work on next.</p>`}
+    </div>
+
+    <div class="card"><h2>📈 My practice</h2>
+      ${results.length ? [...byTopic.entries()].sort((a, b) => new Date(b[1].at(-1).finished) - new Date(a[1].at(-1).finished)).map(([title, rs]) => {
+        rs.sort((a, b) => new Date(b.finished) - new Date(a.finished));
+        const spark = rs.slice(0, 8).reverse().map((r) => `<span style="height:${Math.max(3, Math.round((22 * r.right) / Math.max(1, r.total)))}px" title="${r.right}/${r.total}"></span>`).join("");
+        return `<details class="topic-hist"><summary>${esc(title)} <span class="muted">· ${rs.length} attempt${rs.length > 1 ? "s" : ""} · latest ${rs[0].right}/${rs[0].total}</span><span class="spark" aria-hidden="true">${spark}</span></summary>
+          <table class="attempts"><tr><th>Date</th><th>Type</th><th>Score</th><th></th></tr>${rs.map((r) => `<tr><td>${day(r.finished)}</td><td>${esc(r.length || "")}${r.taskId ? " · task" : ""}</td><td><strong>${r.right}/${r.total}</strong></td><td>${r.report ? `<a href="${esc(r.report)}">See questions</a>` : ""}</td></tr>`).join("")}</table></details>`; }).join("")
+        : `<p class="muted">Nothing yet. Your scores will appear here after each practice.</p>`}
+    </div>
+
+    <div class="card"><h2>🧭 Choose your own practice</h2>
+      <p>Pick any topic, grade set or tier set. While you're signed in, it's all saved here.</p>
+      <a class="button primary" href="../">See all practice →</a>
+    </div>`;
+  app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
+}
+
+start();
+</script>
+</body>
+</html>

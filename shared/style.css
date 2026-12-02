@@ -143,7 +143,7 @@ table.skills td.num { white-space: nowrap; font-weight: 700; }
 }
 
 /* ---------- Light / dark mode switch ---------- */
-.theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 50; padding: 6px 12px; font-size: .85rem; border-radius: 99px; border-color: var(--line); background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.theme-toggle { position: absolute; top: 12px; right: 12px; z-index: 50; padding: 6px 12px; font-size: .85rem; border-radius: 99px; border-color: var(--line); background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 
 /* ---------- Dark mode ---------- */
 [data-theme="dark"] {
@@ -195,3 +195,7 @@ details.voice { margin: -4px 0 14px; font-size: .92rem; }
 details.voice summary { cursor: pointer; font-weight: 700; color: var(--navy); display: inline-block; }
 details.voice .voice-body { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 details.voice .field { margin-bottom: 10px; }
+
+/* Signed-in student bar */
+.student-bar { max-width: 820px; margin: 0 auto; padding: 10px 16px 0; font-size: .92rem; color: var(--muted); padding-right: 120px; }
+.student-bar strong { color: var(--text); }

@@ -6,6 +6,23 @@ Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
 
 **Tiers:** Foundation covers the skills at grades 1–5 and Higher covers grades 3–9. Each skill has a grade from the plan, so the tier is worked out automatically. **Full practice** gives 2 questions per skill and **Quick check** gives 1.
 
+## Student pages, PINs and tasks
+
+**In the tutor portal** (open **👥 Students, links and tasks**):
+- **Add a student:** type a first name and tap **Create link**. Send the student their private link (`…/me/?s=…`).
+- **Your students:** copy any student's link again, see whether they've set a PIN, **Reset PIN** (if they forget it) or **Remove** them. Reset and Remove need two taps.
+- **Set a task:** choose the student, any topic, grade set or tier set, the tier (topics only), the length, an optional due date and a note. The portal shows when each task is done, with the score.
+
+**For the student:** the first time they open their link they choose a 4–6 digit PIN. After that, the link asks for their PIN ("Remember me on this device" is ticked by default; untick it on shared computers). Their page shows:
+- **📌 Tasks from your tutor**, with Start buttons, due dates and ✓ when done
+- **🎯 What to do next:** their weakest skills (lowest grade first) with links to lessons and practice
+- **📈 My practice:** every attempt and score, by topic
+- **🧭 Choose your own practice:** the whole site. While they're signed in, everything they do is saved to their page, and a "Signed in as …" bar shows at the top.
+
+**Security:** a student needs both their private link and their PIN. PINs are scrambled (salted SHA-256) before they're stored, so they never appear in the sheet. Five wrong PINs lock the account for 15 minutes. Results only count towards a student's account if their sign-in is valid. Only first names are stored.
+
+The Google script stores students in a **Students** tab and tasks in a **Tasks** tab (created automatically). After changing the script: **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**.
+
 ## Guided lessons ("Learn this skill step by step")
 
 When a student finishes a practice, every skill marked **Focus on this** or **Needs practice** gets a **📘 Learn this skill step by step** link (on the results screen and in the tutor report), for topics that have lessons. Each lesson has three stages:

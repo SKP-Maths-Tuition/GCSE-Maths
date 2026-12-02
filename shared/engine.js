@@ -488,7 +488,8 @@
       const saved = load();
       const presetTier = (params.get("tier") || "").toUpperCase().startsWith("H") ? "H" : (params.get("tier") || "").toUpperCase().startsWith("F") ? "F" : "";
       const presetLen = { quick: 1, full: 2, standard: 3, long: 4 }[params.get("length")] || 0;
-      const name = params.get("name") || (saved && saved.n) || "";
+      const me = window.Student && window.Student.get();
+      const name = (me && me.name) || params.get("name") || (saved && saved.n) || "";
       const tier = presetTier || (saved && saved.tr) || "F";
       const per = presetLen || (topic.band ? 1 : 2);
       app.innerHTML = `
@@ -504,7 +505,8 @@
           </div>` : ""}
         <form class="card" id="startForm">
           <label class="field">Your name
-            <input type="text" id="name" autocomplete="given-name" required value="${esc(name)}" placeholder="First name">
+            <input type="text" id="name" autocomplete="given-name" required value="${esc(name)}" placeholder="First name" ${me ? "readonly" : ""}>
+            ${me ? `<small class="muted" style="font-weight:400">Signed in – this practice will be saved to your page.</small>` : ""}
           </label>
           <fieldset ${topic.band ? "hidden" : ""}>
             <legend>Which tier?</legend>
@@ -554,7 +556,7 @@
           tr: app.querySelector("input[name=tier]:checked").value,
           p: Number(app.querySelector("input[name=per]:checked").value),
           s: Math.floor(Math.random() * 2 ** 31),
-          a: [], k: "", st: Date.now(),
+          a: [], k: "", st: Date.now(), task: params.get("task") || "",
         };
         quiz = buildQuiz(topic, state.tr, state.p, state.s);
         save();
@@ -678,7 +680,7 @@
 
       if (autoSend) {
         const msg = app.querySelector("#sendMsg");
-        const sent = () => { msg.innerHTML = `<span class="copied">✓ Your results have been sent to ${TUTOR_NAME}.</span>`; };
+        const sent = () => { const me = window.Student && window.Student.get(); msg.innerHTML = `<span class="copied">✓ Your results have been sent to ${TUTOR_NAME}.</span>${me ? ` <a href="${esc(window.Student.pageUrl(me))}">See them on my page →</a>` : ""}`; };
         const failed = () => {
           msg.innerHTML = `<span class="warn">Your results couldn't be sent automatically. Please use the email button below.</span>`;
           app.querySelector("#manualSend").hidden = false;
@@ -690,6 +692,7 @@
             length: LENGTHS[state.p] || "", right, total: quiz.length,
             skills: rows.map((r) => ({ id: r.skill.id, name: r.skill.name, grade: r.skill.grade, right: r.right, total: r.total })),
             report: link, started: state.st, finished: state.et,
+            ...(window.Student && window.Student.get() ? { studentId: window.Student.get().sid, token: window.Student.get().token, taskId: state.task || "" } : {}),
           };
           fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
             .then(() => { state.sent = 1; save(); sent(); })

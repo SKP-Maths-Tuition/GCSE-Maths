@@ -261,7 +261,8 @@
         <div class="row"><a class="button primary" href="${esc(back)}">← Back</a><button id="again">Practise this skill again</button></div></div>`;
       app.querySelector("#again").onclick = () => { results.length = 0; watch(); };
       if (RESULTS_URL) {
-        let who = name;
+        const me = window.Student && window.Student.get();
+        let who = (me && me.name) || name;
         try { who = who || JSON.parse(localStorage.getItem("skp-practice-" + topic.id) || "{}").n || ""; } catch (e) {}
         if (!who) { app.querySelector("#sent").innerHTML = `<label class="field">Your name, so your tutor sees this <input type="text" id="who"></label><button id="send">Send to my tutor</button>`; app.querySelector("#send").onclick = () => { const v = app.querySelector("#who").value.trim(); if (v) send(v, right); }; }
         else send(who, right);
@@ -271,6 +272,8 @@
       const now = Date.now();
       const payload = { student: who, topic: topic.id, topicTitle: topic.title, tier: "Guided practice", length: "Guided", right, total: 2,
         skills: [{ id: skill.id, name: skill.name, grade: skill.grade, right, total: 2 }], report: "", started: now, finished: now };
+      const me = window.Student && window.Student.get();
+      if (me) Object.assign(payload, { studentId: me.sid, token: me.token, taskId: "" });
       fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(() => (document.getElementById("sent").innerHTML = `<span class="copied">✓ Sent to your tutor.</span>`))
         .catch(() => (document.getElementById("sent").textContent = "Couldn't send this automatically – tell your tutor how you got on."));

@@ -1,56 +1,130 @@
 //
-// SKP Maths Tuition – results store (Google Apps Script)
+// SKP Maths Tuition – results, students and tasks (Google Apps Script)
 //
 // Paste this whole file into Extensions → Apps Script in your private
-// "SKP practice results" Google Sheet, change TUTOR_PASSWORD below,
-// then Deploy → New deployment → Web app
-// Execute as: Me      Who has access: Anyone
-// Copy the web app URL into shared/config.js (RESULTS_URL).
+// "SKP practice results" Google Sheet, set TUTOR_PASSWORD below, save,
+// then Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy
+// (first time: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone).
 //
-// Students' pages can only ADD results. Reading results needs the password,
-// which you type into the tutor portal. Keep the password out of GitHub.
+// Tabs it uses (created automatically):
+//   Results  – one row per finished practice or guided lesson
+//   Students – one row per student: name, private link ID, scrambled PIN
+//   Tasks    – practice you have set for a student
+//
+// Students can only add results and read their OWN data (private link + PIN).
+// Everything else needs the tutor password. Keep the password out of GitHub.
 //
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
-const SHEET_NAME = "Results";
-const HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished"];
 
-function sheet_() {
+const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID"];
+const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
+const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
+const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
+
+/* ---------- sheets ---------- */
+function sheet_(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(SHEET_NAME);
+  let sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(HEADERS);
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   }
+  // Add any new header columns (keeps older sheets working).
+  const have = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0];
+  if (have.length < headers.length || have.some(function (h, i) { return headers[i] && h !== headers[i]; })) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+  }
+  sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
   return sh;
 }
+const results_ = () => sheet_("Results", RESULT_HEADERS);
+const students_ = () => sheet_("Students", STUDENT_HEADERS);
+const tasks_ = () => sheet_("Tasks", TASK_HEADERS);
 
-// Stops a name like "=SUM(...)" being treated as a formula.
-function safe_(v, max) {
-  const s = String(v == null ? "" : v).slice(0, max || 200);
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+function rows_(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
+function safe_(v, max) { const s = String(v == null ? "" : v).slice(0, max || 200); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+function clean_(v) { return String(v == null ? "" : v).replace(/^'/, ""); }
+function json_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+function hash_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8)
+    .map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, "0"); }).join("");
+}
+function randomId_(len) {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  let s = "";
+  while (s.length < len) {
+    const u = Utilities.getUuid().replace(/-/g, "");
+    for (let i = 0; i + 2 <= u.length && s.length < len; i += 2) s += chars[parseInt(u.substr(i, 2), 16) % chars.length];
+  }
+  return s;
 }
 
-function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+/* ---------- students ---------- */
+function findStudent_(sid) {
+  const sh = students_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (String(rows[i][0]) === String(sid)) return { sh: sh, row: i + 2, r: rows[i] };
+  return null;
+}
+function sessions_(st) { try { return JSON.parse(st.r[8] || "[]"); } catch (e) { return []; } }
+function checkToken_(sid, token) {
+  if (!sid || !token) return null;
+  const st = findStudent_(sid); if (!st) return null;
+  const now = Date.now(), h = hash_(String(token));
+  return sessions_(st).some(function (s) { return s.h === h && s.exp > now; }) ? st : null;
+}
+function newSession_(st, remember) {
+  const token = randomId_(40), now = Date.now();
+  const list = sessions_(st).filter(function (s) { return s.exp > now; }).slice(-4);
+  list.push({ h: hash_(token), exp: now + (remember ? SESSION_DAYS_REMEMBER * 864e5 : SESSION_HOURS_SHORT * 36e5) });
+  st.sh.getRange(st.row, 9).setValue(JSON.stringify(list));
+  return token;
 }
 
-// Students' practice pages send a finished attempt here.
+/* ---------- reading results and tasks ---------- */
+function allResults_() {
+  return rows_(results_()).map(function (r) {
+    let skills = []; try { skills = JSON.parse(r[9] || "[]"); } catch (e) {}
+    return { received: r[0], student: clean_(r[1]), topicTitle: r[2], topic: r[3], tier: r[4], length: r[5], right: r[6], total: r[7],
+      skills: skills, report: r[10], started: r[11], finished: r[12], studentId: clean_(r[13]), taskId: clean_(r[14]) };
+  });
+}
+function allTasks_() {
+  return rows_(tasks_()).map(function (r) {
+    return { id: clean_(r[0]), studentId: clean_(r[1]), title: clean_(r[2]), set: clean_(r[3]), setTitle: clean_(r[4]), tier: clean_(r[5]), length: clean_(r[6]), due: r[7] ? String(r[7]) : "", note: clean_(r[8]), created: r[9] };
+  });
+}
+function allStudents_() {
+  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], created: r[4], pinSet: r[5] }; });
+}
+
+/* ---------- web app ---------- */
+// Tutor portal reads everything here (password needed).
+function doGet(e) {
+  if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_() });
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(15000);
   try {
     const d = JSON.parse(e.postData.contents);
-    const skills = (d.skills || []).slice(0, 40).map(function (s) {
-      return { id: safe_(s.id, 40), name: safe_(s.name, 80), grade: Number(s.grade) || 0, right: Number(s.right) || 0, total: Number(s.total) || 0 };
-    });
-    sheet_().appendRow([
-      new Date(), safe_(d.student, 60), safe_(d.topicTitle, 80), safe_(d.topic, 60), safe_(d.tier, 20), safe_(d.length, 20),
-      Number(d.right) || 0, Number(d.total) || 0, d.total ? Math.round((100 * d.right) / d.total) + "%" : "",
-      JSON.stringify(skills), safe_(d.report, 4000), new Date(Number(d.started) || Date.now()), new Date(Number(d.finished) || Date.now()),
-    ]);
-    return json_({ ok: true });
+    const a = d.action || "result";
+    if (a === "result") return json_(saveResult_(d));
+    if (a === "status") return json_(status_(d));
+    if (a === "setPin") return json_(setPin_(d));
+    if (a === "login") return json_(login_(d));
+    if (a === "me") return json_(me_(d));
+    if (a === "logout") return json_(logout_(d));
+    // Tutor-only actions
+    if (d.key !== TUTOR_PASSWORD) return json_({ ok: false, error: "wrong-password" });
+    if (a === "addStudent") return json_(addStudent_(d));
+    if (a === "resetPin") return json_(resetPin_(d));
+    if (a === "removeStudent") return json_(removeStudent_(d));
+    if (a === "setTask") return json_(setTask_(d));
+    if (a === "deleteTask") return json_(deleteTask_(d));
+    return json_({ ok: false, error: "unknown-action" });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
@@ -58,18 +132,91 @@ function doPost(e) {
   }
 }
 
-// The tutor portal reads results here (password needed).
-function doGet(e) {
-  if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  const rows = sheet_().getDataRange().getValues();
-  rows.shift();
-  const results = rows.map(function (r) {
-    let skills = [];
-    try { skills = JSON.parse(r[9] || "[]"); } catch (err) {}
-    return {
-      received: r[0], student: String(r[1]).replace(/^'/, ""), topicTitle: r[2], topic: r[3], tier: r[4], length: r[5],
-      right: r[6], total: r[7], skills: skills, report: r[10], started: r[11], finished: r[12],
-    };
+/* ---------- student actions ---------- */
+function saveResult_(d) {
+  const skills = (d.skills || []).slice(0, 80).map(function (s) {
+    return { id: safe_(s.id, 80), name: safe_(s.name, 120), grade: Number(s.grade) || 0, right: Number(s.right) || 0, total: Number(s.total) || 0 };
   });
-  return json_({ results: results });
+  // Results only count towards a student's account if their sign-in is valid.
+  const st = checkToken_(d.studentId, d.token);
+  const name = st ? clean_(st.r[1]) : d.student;
+  results_().appendRow([
+    new Date(), safe_(name, 60), safe_(d.topicTitle, 80), safe_(d.topic, 60), safe_(d.tier, 30), safe_(d.length, 20),
+    Number(d.right) || 0, Number(d.total) || 0, d.total ? Math.round((100 * d.right) / d.total) + "%" : "",
+    JSON.stringify(skills), safe_(d.report, 4000), new Date(Number(d.started) || Date.now()), new Date(Number(d.finished) || Date.now()),
+    st ? String(d.studentId) : "", st ? safe_(d.taskId, 40) : "",
+  ]);
+  return { ok: true, linked: !!st };
+}
+function status_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  const locked = st.r[7] && new Date(st.r[7]).getTime() > Date.now();
+  return { ok: true, name: clean_(st.r[1]), hasPin: !!st.r[2], locked: !!locked };
+}
+function setPin_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  if (st.r[2]) return { ok: false, error: "pin-already-set" };
+  const pin = String(d.pin || "");
+  if (!/^\d{4,6}$/.test(pin)) return { ok: false, error: "bad-pin" };
+  const salt = randomId_(16);
+  st.sh.getRange(st.row, 3, 1, 4).setValues([[hash_(salt + pin), salt, st.r[4] || new Date(), new Date()]]);
+  st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
+  st.r[8] = "[]";
+  return { ok: true, name: clean_(st.r[1]), token: newSession_(st, !!d.remember) };
+}
+function login_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  if (!st.r[2]) return { ok: false, error: "no-pin" };
+  const lockedUntil = st.r[7] ? new Date(st.r[7]).getTime() : 0;
+  if (lockedUntil > Date.now()) return { ok: false, error: "locked", minutes: Math.ceil((lockedUntil - Date.now()) / 60000) };
+  if (hash_(String(st.r[3]) + String(d.pin || "")) !== String(st.r[2])) {
+    const tries = (Number(st.r[6]) || 0) + 1;
+    if (tries >= MAX_TRIES) { st.sh.getRange(st.row, 7, 1, 2).setValues([[0, new Date(Date.now() + LOCK_MINUTES * 60000)]]); return { ok: false, error: "locked", minutes: LOCK_MINUTES }; }
+    st.sh.getRange(st.row, 7).setValue(tries);
+    return { ok: false, error: "wrong-pin", triesLeft: MAX_TRIES - tries };
+  }
+  st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
+  return { ok: true, name: clean_(st.r[1]), token: newSession_(st, !!d.remember) };
+}
+function logout_(d) {
+  const st = checkToken_(d.studentId, d.token); if (!st) return { ok: true };
+  const h = hash_(String(d.token));
+  st.sh.getRange(st.row, 9).setValue(JSON.stringify(sessions_(st).filter(function (s) { return s.h !== h; })));
+  return { ok: true };
+}
+function me_(d) {
+  const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
+  const sid = String(d.studentId);
+  return { ok: true, name: clean_(st.r[1]),
+    results: allResults_().filter(function (r) { return r.studentId === sid; }),
+    tasks: allTasks_().filter(function (t) { return t.studentId === sid; }) };
+}
+
+/* ---------- tutor actions ---------- */
+function addStudent_(d) {
+  const name = String(d.name || "").trim(); if (!name) return { ok: false, error: "no-name" };
+  const id = randomId_(12);
+  students_().appendRow([id, safe_(name, 40), "", "", new Date(), "", 0, "", "[]"]);
+  return { ok: true, id: id, name: name };
+}
+function resetPin_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  st.sh.getRange(st.row, 3, 1, 7).setValues([["", "", st.r[4], "", 0, "", "[]"]]);
+  return { ok: true };
+}
+function removeStudent_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  st.sh.deleteRow(st.row);
+  return { ok: true };
+}
+function setTask_(d) {
+  if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
+  const id = randomId_(10);
+  tasks_().appendRow([id, String(d.studentId), safe_(d.title, 120), safe_(d.set, 60), safe_(d.setTitle, 80), safe_(d.tier, 20), safe_(d.length, 20), d.due ? "'" + String(d.due).slice(0, 10) : "", safe_(d.note, 300), new Date()]);
+  return { ok: true, id: id };
+}
+function deleteTask_(d) {
+  const sh = tasks_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (String(rows[i][0]) === String(d.taskId)) { sh.deleteRow(i + 2); return { ok: true }; }
+  return { ok: false, error: "no-task" };
 }
