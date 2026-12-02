@@ -122,6 +122,7 @@ function doPost(e) {
     if (a === "addStudent") return json_(addStudent_(d));
     if (a === "resetPin") return json_(resetPin_(d));
     if (a === "removeStudent") return json_(removeStudent_(d));
+    if (a === "deleteResults") return json_(deleteResults_(d));
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
     return json_({ ok: false, error: "unknown-action" });
@@ -206,8 +207,24 @@ function resetPin_(d) {
 }
 function removeStudent_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
-  st.sh.deleteRow(st.row);
-  return { ok: true };
+  const name = clean_(st.r[1]);
+  let removed = 0;
+  if (d.deleteResults) removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
+  // Their tasks go too.
+  const tsh = tasks_(), trows = rows_(tsh);
+  for (let i = trows.length - 1; i >= 0; i--) if (String(trows[i][1]) === String(d.studentId)) tsh.deleteRow(i + 2);
+  st.sh.deleteRow(findStudent_(d.studentId).row);
+  return { ok: true, removed: removed };
+}
+// Delete results for a student account (by ID) and/or results saved under a name with no account.
+function deleteResults_(d) {
+  const sh = results_(), rows = rows_(sh), sid = String(d.studentId || ""), name = String(d.name || "").trim().toLowerCase();
+  let removed = 0;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const rSid = clean_(rows[i][13]), rName = clean_(rows[i][1]).trim().toLowerCase();
+    if ((sid && rSid === sid) || (name && !rSid && rName === name)) { sh.deleteRow(i + 2); removed++; }
+  }
+  return { ok: true, removed: removed };
 }
 function setTask_(d) {
   if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };

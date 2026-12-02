@@ -10,7 +10,8 @@ Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
 
 **In the tutor portal** (open **👥 Students, links and tasks**):
 - **Add a student:** type a first name and tap **Create link**. Send the student their private link (`…/me/?s=…`).
-- **Your students:** copy any student's link again, see whether they've set a PIN, **Reset PIN** (if they forget it) or **Remove** them. Reset and Remove need two taps.
+- **Your students:** copy any student's link again, see whether they've set a PIN, **Reset PIN** (if they forget it) or **Remove…** them, choosing **Remove, keep results** or **Remove and delete all results** (their tasks are always deleted). Reset and deleting need two taps.
+- **Delete results:** when you pick any student in the portal (including students without an account), **🗑 Delete all [name]'s results** removes them from the sheet.
 - **Set a task:** choose the student, any topic, grade set or tier set, the tier (topics only), the length, an optional due date and a note. The portal shows when each task is done, with the score.
 
 **For the student:** the first time they open their link they choose a 4–6 digit PIN. After that, the link asks for their PIN ("Remember me on this device" is ticked by default; untick it on shared computers). Their page shows:
