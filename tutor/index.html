@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Tutor portal · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-5">
-<script src="../shared/theme.js?v=20261202-5"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-6">
+<script src="../shared/theme.js?v=20261202-6"></script>
 <style>
   main { max-width: 900px; }
   .pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
@@ -30,9 +30,9 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-5"></script>
-<script src="../shared/student.js?v=20261202-5"></script>
-<script src="../shared/sets.js?v=20261202-5"></script>
+<script src="../shared/config.js?v=20261202-6"></script>
+<script src="../shared/student.js?v=20261202-6"></script>
+<script src="../shared/sets.js?v=20261202-6"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -208,7 +208,7 @@ function manageCard() {
     ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>PIN</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
       <td><strong>${esc(p.name)}</strong></td><td>${p.hasPin ? "✓ Set" : `<span class="muted">Not yet</span>`}</td>
       <td><button class="copy-link" data-id="${esc(p.id)}">📋 Copy link</button></td>
-      <td class="row"><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
+      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     <p id="manageMsg" class="note"></p>
@@ -241,6 +241,11 @@ function wireManage() {
     app.querySelector("#newLink").innerHTML = `<div class="notice" style="margin-top:12px">✓ Added <strong>${esc(res.name)}</strong>. Send them this link:<br><code style="word-break:break-all">${esc(link)}</code><br><button class="primary" id="copyNew" style="margin-top:8px">📋 Copy link</button></div>`;
     app.querySelector("#copyNew").onclick = async (ev) => { try { await navigator.clipboard.writeText(link); ev.target.textContent = "✓ Copied"; } catch (x) { ev.target.textContent = "Select and copy the link above"; } };
   };
+  // Open a student's results and tasks at the top of the page.
+  app.querySelectorAll(".view-student").forEach((b) => (b.onclick = () => {
+    const sel = app.querySelector("#who"); sel.value = b.dataset.key; sel.dispatchEvent(new Event("change"));
+    app.querySelector(".pick").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
   app.querySelectorAll(".copy-link").forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(studentLink(b.dataset.id)); b.textContent = "✓ Copied"; } catch (e) { say(`Link: <code>${esc(studentLink(b.dataset.id))}</code>`); } }));
   // Two-tap confirm for reset and remove.
   const confirmBtn = (b, label, act) => (b.onclick = async () => {
