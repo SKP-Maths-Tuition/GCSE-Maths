@@ -20,6 +20,7 @@
   .tiers span { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px 14px; font-size: .9rem; }
   #linkOut { word-break: break-all; background: #f4efe2; border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
   .tutor { margin-top: 30px; }
+  .topics.tiersets { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .topics.bands { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .topic.band { align-items: center; text-align: center; padding: 16px 10px; }
   .topic.band h3 { font-size: 1.15rem; }
@@ -31,6 +32,16 @@
   <h1>GCSE Maths practice</h1>
   <p class="lead intro">New questions every time. Work at your own pace, see how to do each one, then send your results to your tutor.</p>
   <div class="tiers"><span><strong>Foundation</strong> grades 1–5</span><span><strong>Higher</strong> grades 3–9</span></div>
+
+  <h2 class="strand">Practise by tier</h2>
+  <p class="muted">Mixed questions from every topic across a whole tier, split into non-calculator and calculator practice.</p>
+  <div class="topics tiersets">
+    <a class="card topic" href="foundation-non-calculator/"><h3>✏️ Foundation: non-calculator</h3><p class="muted">Grades 1–5, no calculator</p><span class="go">Start →</span></a>
+    <a class="card topic" href="foundation-calculator/"><h3>🧮 Foundation: calculator</h3><p class="muted">Grades 1–5, calculator allowed</p><span class="go">Start →</span></a>
+    <a class="card topic" href="higher-non-calculator/"><h3>✏️ Higher: non-calculator</h3><p class="muted">Grades 3–9, no calculator</p><span class="go">Start →</span></a>
+    <a class="card topic" href="higher-calculator/"><h3>🧮 Higher: calculator</h3><p class="muted">Grades 3–9, calculator allowed</p><span class="go">Start →</span></a>
+  </div>
+  <div class="notice" style="margin-top:14px"><strong>Please note:</strong> all the practice on this site is <strong>skills-focused</strong>: each question checks one skill. It does <strong>not</strong> reflect a typical GCSE exam paper, which mixes skills together and includes multi-step problems, worded questions and marks for method and reasoning.</div>
 
   <h2 class="strand">Practise by grade</h2>
   <p class="muted">Mixed questions from every topic, on the skills at two neighbouring grades.</p>
@@ -158,15 +169,15 @@
     <p class="note" style="text-align:center"><a href="tutor/">Tutor portal</a></p>
     <details class="card no-print">
       <summary><strong>For tutors: make a link for a student</strong></summary>
-      <p class="note">The link fills in the student&#39;s name and locks the tier, so they can start straight away. (The tier is ignored for the grade sets.)</p>
+      <p class="note">The link fills in the student&#39;s name and locks the tier, so they can start straight away. (The tier setting is ignored for the tier and grade sets.)</p>
       <label class="field">Topic
-        <select id="lTopic"><optgroup label="Practise by grade"><option value="grade-1-2">Grade 1–2 (mixed topics)</option><option value="grade-2-3">Grade 2–3 (mixed topics)</option><option value="grade-3-4">Grade 3–4 (mixed topics)</option><option value="grade-4-5">Grade 4–5 (mixed topics)</option><option value="grade-5-6">Grade 5–6 (mixed topics)</option><option value="grade-6-7">Grade 6–7 (mixed topics)</option><option value="grade-7-8">Grade 7–8 (mixed topics)</option><option value="grade-8-9">Grade 8–9 (mixed topics)</option></optgroup><optgroup label="Topics"><option value="integers-powers-and-roots">Integers, powers and roots</option><option value="calculations-and-accuracy">Calculations and accuracy</option><option value="fractions-decimals-and-percentages">Fractions, decimals and percentages</option><option value="simplifying-and-substituting">Simplifying and substituting</option><option value="forming-and-solving-equations">Forming and solving equations</option><option value="inequalities">Inequalities</option><option value="sequences-functions-and-graphs">Sequences, functions and graphs</option><option value="ratio-and-proportion">Ratio and proportion</option><option value="measures">Measures</option><option value="area-and-perimeter">Area and perimeter</option><option value="volume-and-surface-area">Volume and surface area</option><option value="lines-angles-and-shapes">Lines, angles and shapes</option><option value="transformations">Transformations</option><option value="pythagoras-and-trigonometry">Pythagoras' theorem and trigonometry</option><option value="probability">Probability</option><option value="statistical-inquiry">Statistical inquiry</option><option value="data-and-interpreting-results">Data and interpreting results</option></optgroup></select></label>
+        <select id="lTopic"><optgroup label="Practise by tier"><option value="foundation-non-calculator">Foundation: non-calculator</option><option value="foundation-calculator">Foundation: calculator</option><option value="higher-non-calculator">Higher: non-calculator</option><option value="higher-calculator">Higher: calculator</option></optgroup><optgroup label="Practise by grade"><option value="grade-1-2">Grade 1–2 (mixed topics)</option><option value="grade-2-3">Grade 2–3 (mixed topics)</option><option value="grade-3-4">Grade 3–4 (mixed topics)</option><option value="grade-4-5">Grade 4–5 (mixed topics)</option><option value="grade-5-6">Grade 5–6 (mixed topics)</option><option value="grade-6-7">Grade 6–7 (mixed topics)</option><option value="grade-7-8">Grade 7–8 (mixed topics)</option><option value="grade-8-9">Grade 8–9 (mixed topics)</option></optgroup><optgroup label="Topics"><option value="integers-powers-and-roots">Integers, powers and roots</option><option value="calculations-and-accuracy">Calculations and accuracy</option><option value="fractions-decimals-and-percentages">Fractions, decimals and percentages</option><option value="simplifying-and-substituting">Simplifying and substituting</option><option value="forming-and-solving-equations">Forming and solving equations</option><option value="inequalities">Inequalities</option><option value="sequences-functions-and-graphs">Sequences, functions and graphs</option><option value="ratio-and-proportion">Ratio and proportion</option><option value="measures">Measures</option><option value="area-and-perimeter">Area and perimeter</option><option value="volume-and-surface-area">Volume and surface area</option><option value="lines-angles-and-shapes">Lines, angles and shapes</option><option value="transformations">Transformations</option><option value="pythagoras-and-trigonometry">Pythagoras' theorem and trigonometry</option><option value="probability">Probability</option><option value="statistical-inquiry">Statistical inquiry</option><option value="data-and-interpreting-results">Data and interpreting results</option></optgroup></select></label>
       <label class="field">Student&#39;s name
         <input type="text" id="lName" placeholder="First name"></label>
       <label class="field">Tier
         <select id="lTier"><option value="foundation">Foundation (grades 1–5)</option><option value="higher">Higher (grades 3–9)</option></select></label>
       <label class="field">Length
-        <select id="lLen"><option value="">Let the student choose</option><option value="quick">Quick check</option><option value="standard">Standard (grade sets only)</option><option value="full">Full practice</option></select></label>
+        <select id="lLen"><option value="">Let the student choose</option><option value="quick">Quick check</option><option value="standard">Standard (tier and grade sets)</option><option value="long">Long, 50 questions (tier sets only)</option><option value="full">Full practice</option></select></label>
       <p id="linkOut"></p>
       <div class="row"><button class="primary" id="copyLink">📋 Copy link</button><span id="copied" class="copied"></span></div>
     </details>

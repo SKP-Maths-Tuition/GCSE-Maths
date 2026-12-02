@@ -17,7 +17,9 @@
     H: { name: "Higher", grades: "grades 3–9" },
     G: { name: "Mixed topics", grades: "grade band" },
   };
-  const LENGTHS = { 1: "Quick check", 3: "Standard", 2: "Full practice" };
+  const LENGTHS = { 1: "Quick check", 3: "Standard", 4: "Long", 2: "Full practice" };
+  const SET_SIZE = { 1: 15, 3: 30, 4: 50 };
+  const DISCLAIMER = `<strong>Please note:</strong> these are <strong>skills-focused</strong> practice questions that check one skill at a time. They do <strong>not</strong> reflect a typical GCSE exam paper, which mixes skills together and includes multi-step problems, worded questions and marks for showing your method and reasoning.`;
 
   /* ---------- small maths helpers used by question makers ---------- */
   function mulberry32(a) {
@@ -363,7 +365,7 @@
       // Grade-band sets: Full = one question on every skill; Quick (15) and Standard (30) pick skills spread across topics.
       skills = topic.skills.slice();
       if (per !== 2) {
-        const want = per === 1 ? 15 : 30, groups = new Map();
+        const want = SET_SIZE[per] || 15, groups = new Map();
         for (const s of skills) { if (!groups.has(s.topicId)) groups.set(s.topicId, []); groups.get(s.topicId).push(s); }
         const lists = [...groups.values()].map((g) => shuffleR(r, g)), order = shuffleR(r, lists), picked = [];
         while (picked.length < Math.min(want, skills.length)) for (const l of order) if (l.length && picked.length < want) picked.push(l.shift());
@@ -391,13 +393,29 @@
 
   function shuffleR(r, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  // Build a mixed-topic set from every skill with a grade from lo to hi.
-  function makeBand(topics, lo, hi) {
+  // Mixed-topic sets. makeSet picks every skill that passes filter(skill, topic).
+  function makeSet(topics, o) {
     const skills = [];
-    for (const T of topics) for (const s of T.skills) if (s.grade >= lo && s.grade <= hi)
+    for (const T of topics) for (const s of T.skills) if (o.filter(s, T))
       skills.push({ id: `${T.id}:${s.id}`, topicId: T.id, name: `${s.name} (${T.title})`, grade: s.grade, gen: s.gen.bind(s) });
-    return { id: `grade-${lo}-${hi}`, title: `Grade ${lo}–${hi} skills`, band: [lo, hi], skills,
-      intro: `Mixed practice on every grade ${lo} and grade ${hi} skill from all the topics: ${skills.length} skills in total.` };
+    const lengths = (o.lengths || [1, 3, 2]).filter((p) => p === 2 ? skills.length <= (o.fullMax || 80) : p === 1 || skills.length > SET_SIZE[p]);
+    return { id: o.id, title: o.title, band: true, skills, lengths, label: o.label || "", notice: o.notice || DISCLAIMER, intro: o.intro(skills) };
+  }
+  // Every skill with a grade from lo to hi, from all topics.
+  function makeBand(topics, lo, hi) {
+    return makeSet(topics, { id: `grade-${lo}-${hi}`, title: `Grade ${lo}–${hi} skills`, filter: (s) => s.grade >= lo && s.grade <= hi,
+      intro: (sk) => `Mixed practice on every grade ${lo} and grade ${hi} skill from all the topics: ${sk.length} skills in total.` });
+  }
+  // A whole tier (Foundation 1–5 or Higher 3–9), split into calculator and non-calculator skills.
+  function makeTierSet(topics, tier, calc) {
+    const tags = window.CALC_TAGS || {};
+    const tierName = tier === "F" ? "Foundation" : "Higher", mode = calc ? "Calculator" : "Non-calculator";
+    return makeSet(topics, {
+      id: `${tierName.toLowerCase()}-${calc ? "calculator" : "non-calculator"}`, title: `${tierName} ${mode.toLowerCase()} practice`, lengths: [1, 3, 4],
+      label: calc ? "🧮 Calculator allowed" : "✏️ No calculator",
+      filter: (s, T) => inTier(s, tier) && tags[`${T.id}:${s.id}`] !== (calc ? "non" : "calc"),
+      intro: (sk) => `Mixed ${tierName} questions (${TIERS[tier].grades}) from every topic. <strong>${calc ? "You may use a calculator." : "Do not use a calculator."}</strong> ${sk.length} skills to choose from.`,
+    });
   }
 
   function summarise(quiz, ok) {
@@ -469,7 +487,7 @@
     function startScreen() {
       const saved = load();
       const presetTier = (params.get("tier") || "").toUpperCase().startsWith("H") ? "H" : (params.get("tier") || "").toUpperCase().startsWith("F") ? "F" : "";
-      const presetLen = { quick: 1, full: 2, standard: 3 }[params.get("length")] || 0;
+      const presetLen = { quick: 1, full: 2, standard: 3, long: 4 }[params.get("length")] || 0;
       const name = params.get("name") || (saved && saved.n) || "";
       const tier = presetTier || (saved && saved.tr) || "F";
       const per = presetLen || (topic.band ? 1 : 2);
@@ -477,6 +495,7 @@
         <a class="home-link" href="../">← All topics</a>
         <h1>${esc(topic.title)}</h1>
         <p class="lead">${topic.intro}</p>
+        ${topic.notice ? `<div class="notice">${topic.notice}</div>` : ""}
         ${saved && saved.a && saved.a.length && !saved.et ? `
           <div class="card" id="resume">
             <h2>Carry on where you left off?</h2>
@@ -498,12 +517,8 @@
           <fieldset>
             <legend>How long?</legend>
             <div class="options">
-              ${topic.band ? `<label class="option"><input type="radio" name="per" value="1" ${per === 1 ? "checked" : ""}>
-                <span><strong>Quick check</strong><small>${Math.min(15, topic.skills.length)} questions across the topics</small></span></label>
-              ${topic.skills.length > 30 ? `<label class="option"><input type="radio" name="per" value="3" ${per === 3 ? "checked" : ""}>
-                <span><strong>Standard</strong><small>30 questions across the topics</small></span></label>` : ""}
-              <label class="option"><input type="radio" name="per" value="2" ${per === 2 ? "checked" : ""}>
-                <span><strong>Full practice</strong><small>${topic.skills.length} questions, 1 on every skill</small></span></label>` : `
+              ${topic.band ? topic.lengths.map((p) => `<label class="option"><input type="radio" name="per" value="${p}" ${p === (topic.lengths.includes(per) ? per : topic.lengths[0]) ? "checked" : ""}>
+                <span><strong>${LENGTHS[p]}</strong><small>${p === 2 ? `${topic.skills.length} questions, 1 on every skill` : `${Math.min(SET_SIZE[p], topic.skills.length)} questions across the topics`}</small></span></label>`).join("") : `
               <label class="option"><input type="radio" name="per" value="2" ${per === 2 ? "checked" : ""}>
                 <span><strong>Full practice</strong><small id="fullInfo"></small></span></label>
               <label class="option"><input type="radio" name="per" value="1" ${per === 1 ? "checked" : ""}>
@@ -564,7 +579,7 @@
            ${q.hint ? `<p class="hint">${q.hint}</p>` : ""}`;
       app.innerHTML = `
         <a class="home-link" href="../">← All topics</a>
-        <div class="progress"><span>Question ${i + 1} of ${quiz.length}</span><span>${esc(state.n)} · ${TIERS[state.tr].name}</span></div>
+        <div class="progress"><span>Question ${i + 1} of ${quiz.length}</span><span>${esc(state.n)} · ${topic.label || TIERS[state.tr].name}</span></div>
         <div class="bar"><div style="width:${(100 * i) / quiz.length}%"></div></div>
         <div class="card">
           <span class="chip">${q.skill.name} · Grade ${q.skill.grade}</span>
@@ -732,5 +747,5 @@
   }
 
   Object.assign(internals, { parseExpr, evalAst, parseIneq, parseNum, parseFrac, isStdForm });
-  window.Practice = { makeBand, inTier, internals, TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
+  window.Practice = { DISCLAIMER, makeSet, makeTierSet, makeBand, inTier, internals, TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
 })();

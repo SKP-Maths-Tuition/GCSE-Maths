@@ -6,6 +6,21 @@ Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
 
 **Tiers:** Foundation covers the skills at grades 1–5 and Higher covers grades 3–9. Each skill has a grade from the plan, so the tier is worked out automatically. **Full practice** gives 2 questions per skill and **Quick check** gives 1.
 
+## Practise by tier
+
+Four mixed-topic sets covering a whole tier, split by calculator use:
+
+| Set | Grades | Calculator |
+|---|---|---|
+| [Foundation: non-calculator](foundation-non-calculator/) | 1–5 | No |
+| [Foundation: calculator](foundation-calculator/) | 1–5 | Yes |
+| [Higher: non-calculator](higher-non-calculator/) | 3–9 | No |
+| [Higher: calculator](higher-calculator/) | 3–9 | Yes |
+
+Lengths: **Quick check** (15), **Standard** (30) or **Long** (50) questions, spread across the topics. Skills that need a calculator (for example trigonometry, π to 1 d.p. and compound interest) only appear in the calculator sets; skills that are about written or mental methods (for example fractions, surds and estimating) only appear in the non-calculator sets; everything else can appear in both. The tags are in `shared/calculator.js`.
+
+> **Disclaimer:** all the practice on this site is skills-focused: each question checks one skill. It does not reflect a typical GCSE exam paper, which mixes skills together and includes multi-step problems, worded questions and marks for method and reasoning. The disclaimer is shown on the home page and at the start of every tier and grade set.
+
 ## Practise by grade
 
 Mixed-topic sets that pull every skill at two neighbouring grades from all the topics. Grade 2 skills appear in both the Grade 1–2 and Grade 2–3 sets, and so on.
@@ -369,7 +384,7 @@ Use **For tutors: make a link for a student** on the home page, or add these to 
 
 - `?tier=foundation` or `?tier=higher` locks the tier
 - `&name=Sapphire` fills in the name
-- `&length=quick`, `&length=standard` (grade sets only) or `&length=full` sets the length
+- `&length=quick`, `&length=standard`, `&length=long` (tier sets) or `&length=full` sets the length
 
 Example: `https://skp-maths-tuition.github.io/GCSE-Maths/ratio-and-proportion/?tier=higher&name=Sapphire`
 

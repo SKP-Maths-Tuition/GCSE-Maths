@@ -83,6 +83,7 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 .keys .key { padding: 6px 0; min-width: 44px; font-size: 1.05rem; border-color: var(--line); background: #f7f3ea; }
 .hint { font-size: .9rem; color: var(--muted); margin: -6px 0 14px; }
+.notice { background: #fff6e6; border: 1px solid #f3c27a; border-left: 6px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; font-size: .95rem; }
 .warn { color: var(--bad); font-weight: 700; margin: 0 0 12px; }
 .feedback { border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
 .feedback.good { background: var(--good-bg); border-left: 6px solid var(--good); }
