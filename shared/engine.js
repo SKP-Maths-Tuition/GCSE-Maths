@@ -476,11 +476,22 @@
     let state = null; // {n, tr, p, s, a:[], k:"", st}
     let quiz = [];
 
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+    const me$ = () => (RESULTS_URL && window.Student && window.Student.get()) || null;
+    // Signed-in students: unfinished practice is also kept online, so they can carry on from another device.
+    let syncTimer = null;
+    const syncNow = () => {
+      const me = me$(); if (!me || !state || state.sent) return;
+      let working = null; try { working = localStorage.getItem(WKEY); } catch (e) {}
+      Student.api("saveProgress", { studentId: me.sid, token: me.token, key: KEY, title: topic.title, answered: state.a.length, total: quiz.length, data: JSON.stringify({ state, working }) }).catch(() => {});
+    };
+    const sync = () => { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); };
+    const dropOnline = () => { const me = me$(); clearTimeout(syncTimer); if (me) Student.api("clearProgress", { studentId: me.sid, token: me.token, key: KEY }).catch(() => {}); };
+    const save = () => { if (state) state.u = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} sync(); };
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
     const WKEY = KEY + "-working";
-    const clear = () => { try { localStorage.removeItem(KEY); localStorage.removeItem(WKEY); } catch (e) {} if (window.Scratchpad) Scratchpad.useStorage(WKEY); };
-    if (window.Scratchpad) Scratchpad.useStorage(WKEY);
+    const clear = () => { try { localStorage.removeItem(KEY); localStorage.removeItem(WKEY); } catch (e) {} if (window.Scratchpad) Scratchpad.useStorage(WKEY); dropOnline(); };
+    if (window.Scratchpad) { Scratchpad.useStorage(WKEY); Scratchpad.onchange = sync; }
+    let checkedOnline = false;
     const plain = (html) => { const d = document.createElement("div"); d.innerHTML = String(html).replace(/<br\s*\/?>/gi, " "); d.querySelectorAll("svg, .diagram").forEach((x) => x.remove()); return d.textContent.replace(/\s+/g, " ").trim(); };
 
     function counts(tier) {
@@ -533,7 +544,7 @@
           <p id="startWarn" class="warn" hidden></p>
           <button class="primary" type="submit">Start</button>
         </form>
-        <p class="note">You'll find out after each question whether you were right, with the method. ${RESULTS_URL ? `Once you have finished, your results will be sent to ${TUTOR_NAME}.` : `At the end you can send your results to ${TUTOR_NAME}.`} You can stop and come back later on this device.</p>`;
+        <p class="note">You'll find out after each question whether you were right, with the method. ${RESULTS_URL ? `Once you have finished, your results will be sent to ${TUTOR_NAME}.` : `At the end you can send your results to ${TUTOR_NAME}.`} ${me ? "You can stop and carry on later, on this device or any other where you're signed in." : "You can stop and come back later on this device."}</p>`;
 
       const updateInfo = () => {
         if (topic.band) return;
@@ -544,6 +555,20 @@
       };
       app.querySelectorAll("input[name=tier]").forEach((el) => el.addEventListener("change", updateInfo));
       updateInfo();
+      // Signed in: is there newer unfinished work saved from another device?
+      const meNow = me$();
+      if (meNow && !checkedOnline) {
+        checkedOnline = true;
+        Student.api("getProgress", { studentId: meNow.sid, token: meNow.token, key: KEY }).then((d) => {
+          if (!d || !d.ok || !d.data || state) return;
+          let r; try { r = JSON.parse(d.data); } catch (e) { return; }
+          const rs = r && r.state, local = load();
+          if (!rs || !rs.a || !rs.a.length || rs.et || (local && (local.u || 0) >= (rs.u || 0))) return;
+          try { localStorage.setItem(KEY, JSON.stringify(rs)); if (r.working) localStorage.setItem(WKEY, r.working); else localStorage.removeItem(WKEY); } catch (e) { return; }
+          if (window.Scratchpad) Scratchpad.useStorage(WKEY);
+          if (!state && document.body.contains(app.querySelector("#startForm"))) startScreen();
+        }).catch(() => {});
+      }
 
       const rb = app.querySelector("#resumeBtn");
       if (rb) {
@@ -705,7 +730,7 @@
             if (w.length) payload.working = w.map((x) => ({ q: Number(x.key) + 1, label: x.label, image: x.image }));
           }
           fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-            .then(() => { state.sent = 1; save(); sent(); })
+            .then(() => { state.sent = 1; save(); dropOnline(); sent(); })
             .catch(failed);
         }
       }

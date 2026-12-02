@@ -25,7 +25,7 @@
   const persist = () => {
     if (!persistKey) return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => { try { localStorage.setItem(persistKey, JSON.stringify([...store.entries()].filter(([, v]) => v.s.length))); } catch (e) {} }, 300);
+    saveTimer = setTimeout(() => { try { localStorage.setItem(persistKey, JSON.stringify([...store.entries()].filter(([, v]) => v.s.length))); } catch (e) {} if (window.Scratchpad.onchange) window.Scratchpad.onchange(); }, 300);
   };
 
   function grid(c, h) {

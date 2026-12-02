@@ -13,6 +13,8 @@
 //   Notes    – whiteboard pages you have sent to a student (the pictures are kept
 //              privately in a "SKP whiteboard notes" folder in your Google Drive)
 //   Students' working out from the ✏️ pad is kept in the same folder.
+//   Progress – practice a signed-in student has started but not finished, so they can
+//              carry on from another device (the saved work is a file in the same folder)
 //
 // Students can only add results and read their OWN data (private link + PIN).
 // Everything else needs the tutor password. Keep the password out of GitHub.
@@ -22,6 +24,7 @@ const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
+const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
 
@@ -46,6 +49,7 @@ const results_ = () => sheet_("Results", RESULT_HEADERS);
 const students_ = () => sheet_("Students", STUDENT_HEADERS);
 const tasks_ = () => sheet_("Tasks", TASK_HEADERS);
 const notes_ = () => sheet_("Notes", NOTE_HEADERS);
+const progress_ = () => sheet_("Progress", PROGRESS_HEADERS);
 
 function rows_(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
 function safe_(v, max) { const s = String(v == null ? "" : v).slice(0, max || 200); return /^[=+\-@]/.test(s) ? "'" + s : s; }
@@ -123,6 +127,9 @@ function doPost(e) {
     if (a === "me") return json_(me_(d));
     if (a === "logout") return json_(logout_(d));
     if (a === "getNote") return json_(getNote_(d));
+    if (a === "saveProgress") return json_(saveProgress_(d));
+    if (a === "getProgress") return json_(getProgress_(d));
+    if (a === "clearProgress") return json_(clearProgress_(d));
     // Tutor-only actions
     if (d.key !== TUTOR_PASSWORD) return json_({ ok: false, error: "wrong-password" });
     if (a === "addStudent") return json_(addStudent_(d));
@@ -210,7 +217,8 @@ function me_(d) {
   return { ok: true, name: clean_(st.r[1]),
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
-    notes: allNotes_().filter(function (n) { return n.studentId === sid; }) };
+    notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
+    progress: rows_(progress_()).filter(function (r) { return clean_(r[0]) === sid; }).map(function (r) { return { key: clean_(r[1]), title: clean_(r[2]), answered: Number(r[3]) || 0, total: Number(r[4]) || 0, updated: r[5] }; }) };
 }
 
 /* ---------- tutor actions ---------- */
@@ -233,7 +241,8 @@ function removeStudent_(d) {
     removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
     allNotes_().forEach(function (n) { if (n.studentId === String(d.studentId)) deleteNote_({ noteId: n.id }); });
   }
-  // Their tasks go too.
+  // Their tasks and unfinished practice go too.
+  rows_(progress_()).forEach(function (r) { if (clean_(r[0]) === String(d.studentId)) clearProgressRow_(String(d.studentId), clean_(r[1])); });
   const tsh = tasks_(), trows = rows_(tsh);
   for (let i = trows.length - 1; i >= 0; i--) if (String(trows[i][1]) === String(d.studentId)) tsh.deleteRow(i + 2);
   st.sh.deleteRow(findStudent_(d.studentId).row);
@@ -332,4 +341,41 @@ function getWorking_(d) {
     return { ok: true, title: clean_(rows[i][1]) + " · " + clean_(rows[i][2]), created: rows[i][12], pages: pages };
   }
   return { ok: false, error: "no-result" };
+}
+
+/* ---------- unfinished practice, so students can carry on from another device ---------- */
+function findProgress_(sid, key) {
+  const sh = progress_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === sid && clean_(rows[i][1]) === key) return { sh: sh, row: i + 2, r: rows[i] };
+  return null;
+}
+function saveProgress_(d) {
+  if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
+  const sid = String(d.studentId), key = String(d.key || "").slice(0, 80), data = String(d.data || "");
+  if (!key || !data) return { ok: false, error: "nothing" };
+  if (data.length > 3000000) return { ok: false, error: "too-big" };
+  const p = findProgress_(sid, key);
+  let fileId = p ? clean_(p.r[6]) : "";
+  try { if (fileId) DriveApp.getFileById(fileId).setContent(data); else throw 0; }
+  catch (e) { fileId = notesFolder_().createFile("progress-" + sid + "-" + key + ".json", data, "application/json").getId(); }
+  const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId];
+  if (p) p.sh.getRange(p.row, 1, 1, row.length).setValues([row]); else progress_().appendRow(row);
+  return { ok: true };
+}
+function getProgress_(d) {
+  if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
+  const p = findProgress_(String(d.studentId), String(d.key || ""));
+  if (!p) return { ok: true, data: null };
+  try { return { ok: true, data: DriveApp.getFileById(clean_(p.r[6])).getBlob().getDataAsString(), updated: p.r[5] }; }
+  catch (e) { return { ok: true, data: null }; }
+}
+function clearProgressRow_(sid, key) {
+  const p = findProgress_(sid, key); if (!p) return;
+  try { DriveApp.getFileById(clean_(p.r[6])).setTrashed(true); } catch (e) {}
+  p.sh.deleteRow(p.row);
+}
+function clearProgress_(d) {
+  if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
+  clearProgressRow_(String(d.studentId), String(d.key || ""));
+  return { ok: true };
 }
