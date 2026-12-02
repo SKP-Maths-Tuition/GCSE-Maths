@@ -190,3 +190,8 @@ table.skills td.num { white-space: nowrap; font-weight: 700; }
 [data-theme="dark"] .tiers span { background: var(--card); }
 [data-theme="dark"] .demo-banner { background: #2f2610; border-color: #6b5320; color: #ffcf85; }
 [data-theme="dark"] .practise-h { color: #ffcf85 !important; }
+
+details.voice { margin: -4px 0 14px; font-size: .92rem; }
+details.voice summary { cursor: pointer; font-weight: 700; color: var(--navy); display: inline-block; }
+details.voice .voice-body { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+details.voice .field { margin-bottom: 10px; }

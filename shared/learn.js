@@ -24,16 +24,64 @@
       .replace(/≥/g, " is greater than or equal to ").replace(/</g, " is less than ").replace(/>/g, " is greater than ").replace(/π/g, " pi ")
       .replace(/(\d+)\s*:\s*(\d+)/g, "$1 to $2").replace(/\s+/g, " ").trim();
   }
-  let voice = null;
+  /* Pick the most natural voice the device has, unless the student has chosen one. */
+  const VOICE_KEY = "skp-voice", RATE_KEY = "skp-voice-rate";
+  const NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
+  function score(v) {
+    let sc = 0; const n = v.name;
+    if (!/^en/i.test(v.lang)) return -1000;
+    if (NOVELTY.test(n)) return -500;
+    if (/en[-_]GB/i.test(v.lang)) sc += 40; else if (/en[-_](IE|AU|NZ)/i.test(v.lang)) sc += 10;
+    if (/premium/i.test(n)) sc += 60;
+    if (/enhanced/i.test(n)) sc += 45;
+    if (/natural|neural|online/i.test(n)) sc += 55;
+    if (/google/i.test(n)) sc += 20;
+    if (/serena|daniel|kate|stephanie|jamie|sonia|libby|ryan|thomas|maisie|arthur|martha|oliver/i.test(n)) sc += 10;
+    if (v.localService === false) sc += 5;
+    return sc;
+  }
+  function englishVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices().filter((v) => score(v) > -100).sort((x, y) => score(y) - score(x) || x.name.localeCompare(y.name));
+  }
+  function currentVoice() {
+    const list = englishVoices(); let want = null;
+    try { want = localStorage.getItem(VOICE_KEY); } catch (e) {}
+    return (want && list.find((v) => v.name === want)) || list[0] || null;
+  }
+  function currentRate() { let r = null; try { r = localStorage.getItem(RATE_KEY); } catch (e) {} return Number(r) || 0.92; }
   function speak(html, btn) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(speakable(html));
-    if (!voice) voice = window.speechSynthesis.getVoices().find((v) => /en-GB/i.test(v.lang)) || null;
-    if (voice) u.voice = voice;
-    u.lang = "en-GB"; u.rate = 0.92;
+    const u = new SpeechSynthesisUtterance(speakable(html)), v = currentVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = currentRate();
     if (btn) { btn.classList.add("speaking"); u.onend = u.onerror = () => btn.classList.remove("speaking"); }
     window.speechSynthesis.speak(u);
+  }
+  // A small "Reading voice" panel so students can pick a voice and speed they like.
+  function voicePanel() {
+    if (!("speechSynthesis" in window)) return "";
+    return `<details class="voice no-print"><summary>🔊 Reading voice</summary><div class="voice-body">
+      <label class="field">Voice <select class="v-voice"></select></label>
+      <label class="field">Speed <select class="v-rate"><option value="0.75">Slower</option><option value="0.92">Normal</option><option value="1.1">Faster</option></select></label>
+      <button type="button" class="v-try">▶ Try it</button>
+      <p class="note">For a more natural voice on an iPad or iPhone, download a free <strong>Enhanced</strong> or <strong>Premium</strong> UK voice (for example Serena or Daniel) in Settings → Accessibility → Spoken Content → Voices → English. Then choose it here.</p></div></details>`;
+  }
+  function wireVoicePanel(root) {
+    const d = root.querySelector("details.voice"); if (!d) return;
+    const sel = d.querySelector(".v-voice"), rate = d.querySelector(".v-rate");
+    const fill = () => {
+      const list = englishVoices(), cur = currentVoice();
+      sel.innerHTML = list.length ? list.map((v) => `<option value="${esc(v.name)}" ${cur && v.name === cur.name ? "selected" : ""}>${esc(v.name)}${/premium|enhanced|natural|neural/i.test(v.name) ? " ★" : ""} (${esc(v.lang)})</option>`).join("") : `<option>Default voice</option>`;
+    };
+    fill();
+    window.speechSynthesis.addEventListener?.("voiceschanged", fill);
+    rate.value = String(currentRate());
+    if (!rate.value) rate.value = "0.92";
+    sel.onchange = () => { try { localStorage.setItem(VOICE_KEY, sel.value); } catch (e) {} speak("Hello! This is how I will read your maths questions."); };
+    rate.onchange = () => { try { localStorage.setItem(RATE_KEY, rate.value); } catch (e) {} speak("This is the new speed."); };
+    d.querySelector(".v-try").onclick = () => speak("To share 60 pounds in the ratio 2 : 3, first add the parts: 2 + 3 = 5.");
   }
   const sayBtn = (id) => ("speechSynthesis" in window ? `<button type="button" class="say no-print" data-say="${id}" aria-label="Read aloud" title="Read aloud">🔊</button>` : "");
   function wireSay(root, texts) {
@@ -100,7 +148,8 @@
     const header = (stage) => `
       <a class="home-link" href="../">← All topics</a>
       <div class="stages">${["Watch it", "Do it together", "On your own"].map((s, i) => `<span class="${i === stage ? "on" : i < stage ? "done" : ""}">${i + 1}. ${s}</span>`).join("")}</div>
-      <h1 class="lesson-title">${skill.name} <span class="chip">Grade ${skill.grade}</span></h1>`;
+      <h1 class="lesson-title">${skill.name} <span class="chip">Grade ${skill.grade}</span></h1>
+      ${voicePanel()}`;
 
     /* Stage 1: worked example, one step at a time */
     function watch() {
@@ -110,6 +159,7 @@
         <div class="card idea"><div class="row-between"><strong>Key idea</strong>${sayBtn("idea")}</div><p>${lesson.idea}</p></div>
         <div class="card"><div class="row-between"><span class="label">Example</span>${sayBtn("q")}</div><div class="question">${L.q}</div><ol class="steps" id="steps"></ol>
         <div class="row"><button class="primary" id="next">Show the first step</button></div></div>`;
+      wireVoicePanel(app);
       L.steps.forEach((s, i) => (texts["s" + i] = `${s.say} ${s.show}`));
       const ol = app.querySelector("#steps"), next = app.querySelector("#next");
       wireSay(app, texts);
@@ -133,7 +183,7 @@
         <div class="card"><div class="row-between"><span class="label">Your turn – I'll help</span>${sayBtn("q")}</div><div class="question">${L.q}</div>
         <ol class="steps" id="steps"></ol><div id="controls"></div>
         <p class="note no-print"><button type="button" class="linkish" id="modeBtn">${mode === "choose" ? "⌨️ I'd rather type my answers" : "👆 Show me answer choices"}</button></p></div>`;
-      wireSay(app, texts);
+      wireSay(app, texts); wireVoicePanel(app);
       app.querySelector("#modeBtn").onclick = () => { mode = mode === "choose" ? "type" : "choose"; app.querySelector("#modeBtn").textContent = mode === "choose" ? "⌨️ I'd rather type my answers" : "👆 Show me answer choices"; if (i < L.steps.length) renderStep(true); };
       const ol = app.querySelector("#steps"), controls = app.querySelector("#controls");
       let li = null;
@@ -172,7 +222,7 @@
     function own(k) {
       const q = skill.gen(r);
       app.innerHTML = header(2) + `<div class="card"><div class="row-between"><span class="label">On your own: question ${k + 1} of 2</span>${sayBtn("q")}</div><div class="question">${q.q}</div><div id="ans"></div><div id="fb"></div><div id="controls"></div></div>`;
-      wireSay(app, { q: q.q });
+      wireSay(app, { q: q.q }); wireVoicePanel(app);
       const ask = { ...q, keys: q.keys || (q.type === "expr" ? ["²", "(", ")", "−"] : q.type === "ineq" ? ["<", ">", "≤", "≥", "−"] : ["−"]) };
       const box = answerBox(app.querySelector("#ans"), ask, mode === "choose" && q.type === "num" ? "choose" : "type", r, (raw) => {
         const res = P.check(q, raw), fb = app.querySelector("#fb");
@@ -217,5 +267,5 @@
     return `../${t}/learn.html?skill=${encodeURIComponent(s)}${name ? `&name=${encodeURIComponent(name)}` : ""}&back=${encodeURIComponent(location.pathname + location.search + location.hash)}`;
   }
 
-  window.Learn = { runLesson, lessonLink, speakable, choicesFor };
+  window.Learn = { runLesson, lessonLink, speakable, choicesFor, score };
 })();

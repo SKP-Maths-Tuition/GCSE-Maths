@@ -14,7 +14,7 @@ When a student finishes a practice, every skill marked **Focus on this** or **Ne
 2. **Do it together:** a fresh question where the student completes each step. They get a hint after a wrong try and see the step after two. The first step is done for them, so the help fades. Grade 1–3 skills start with tap-to-choose answers and higher grades with typing; the student can switch either way.
 3. **On your own:** two fresh practice questions. The result is sent to the tutor portal as "Guided practice".
 
-Every step has a 🔊 **read aloud** button (uses the device's built-in voice).
+Every step has a 🔊 **read aloud** button. The site automatically picks the most natural English voice on the device (Premium, Enhanced or Natural voices first, UK English preferred), and a **Reading voice** panel lets students choose a voice and speed, which is remembered.
 
 Lessons so far: Ratio and proportion, Simplifying and substituting, Forming and solving equations, Inequalities, and Sequences, functions and graphs (67 skills). They live in each topic's `lessons.js`, run on `learn.html`, and the engine is `shared/learn.js`. To switch links on for a new topic, add it to `LESSON_TOPICS` in `shared/config.js`.
 
