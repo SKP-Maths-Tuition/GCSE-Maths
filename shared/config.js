@@ -5,4 +5,6 @@ window.SKP_CONFIG = {
   // Web app address of the Google Apps Script results store (see tutor/google-apps-script.js).
   // Leave empty "" to switch automatic sending off.
   RESULTS_URL: "",
+  // Topics that have guided, step-by-step lessons (learn.html). Weaker skills link to them from results.
+  LESSON_TOPICS: ["ratio-and-proportion", "simplifying-and-substituting", "forming-and-solving-equations", "inequalities", "sequences-functions-and-graphs"],
 };

@@ -82,6 +82,26 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .mc button.selected { border-color: var(--blue); background: #eef7fd; }
 .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 .keys .key { padding: 6px 0; min-width: 44px; font-size: 1.05rem; border-color: var(--line); background: #f7f3ea; }
+/* Guided lessons */
+.stages { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.stages span { font-size: .82rem; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: #ece5d4; color: var(--muted); }
+.stages span.on { background: var(--blue); color: #fff; }
+.stages span.done { background: var(--good-bg); color: var(--good); }
+.lesson-title { font-size: clamp(1.3rem, 4vw, 1.8rem); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lesson-title .chip { margin: 0; font-size: .8rem; }
+.idea { background: #eef7fd; border-color: #b9dcf2; }
+.row-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.label { font-weight: 700; color: var(--navy); }
+.say { padding: 2px 10px; font-size: 1.05rem; border-color: var(--line); background: #fff; flex: none; }
+.say.speaking { background: var(--amber); border-color: var(--amber); }
+ol.steps { padding-left: 1.3em; margin: 0 0 14px; }
+ol.steps li.step { margin-bottom: 12px; padding: 10px 12px; background: #fbf8f1; border-radius: 12px; border: 1px solid var(--line); }
+ol.steps li .work { margin-top: 6px; padding: 8px 12px; background: #fff; border-left: 4px solid var(--green); border-radius: 8px; font-weight: 600; }
+ol.steps li .ans { margin-top: 8px; }
+.appear { animation: appear .35s ease-out; }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.linkish { border: 0; background: none; padding: 0; color: var(--navy); text-decoration: underline; font-weight: 600; font-size: .95rem; }
+a.learn { display: inline-block; margin-top: 4px; font-size: .88rem; font-weight: 700; color: var(--orange); }
 .hint { font-size: .9rem; color: var(--muted); margin: -6px 0 14px; }
 .notice { background: #fff6e6; border: 1px solid #f3c27a; border-left: 6px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; font-size: .95rem; }
 .warn { color: var(--bad); font-weight: 700; margin: 0 0 12px; }
@@ -121,3 +141,52 @@ table.skills td.num { white-space: nowrap; font-weight: 700; }
   .card { box-shadow: none; break-inside: avoid; }
   details.method { display: block; }
 }
+
+/* ---------- Light / dark mode switch ---------- */
+.theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 50; padding: 6px 12px; font-size: .85rem; border-radius: 99px; border-color: var(--line); background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] {
+  --bg: #0f1630;
+  --card: #18213f;
+  --text: #e9edf8;
+  --muted: #a9b2cf;
+  --line: #2d3a63;
+  --navy: #8cc8f2;
+  --blue: #1f8fd0;
+  --good: #7bd36a;
+  --good-bg: #17351c;
+  --bad: #ff9a66;
+  --bad-bg: #3b2015;
+  color-scheme: dark;
+}
+[data-theme="dark"] body { background: var(--bg); }
+[data-theme="dark"] .card, [data-theme="dark"] .option, [data-theme="dark"] .say { background: var(--card); box-shadow: none; }
+[data-theme="dark"] button, [data-theme="dark"] .button { background: var(--card); color: var(--navy); }
+[data-theme="dark"] button.primary, [data-theme="dark"] .button.primary { background: var(--blue); color: #fff; }
+[data-theme="dark"] button.orange, [data-theme="dark"] .button.orange { background: var(--orange); color: #fff; }
+[data-theme="dark"] input[type=text], [data-theme="dark"] select { background: #0c1228; color: var(--text); border-color: #3b4a7a; }
+[data-theme="dark"] .option:has(input:checked), [data-theme="dark"] .mc button.selected { background: #15324f; }
+[data-theme="dark"] .chip { background: #3a2c12; color: #ffcf85; }
+[data-theme="dark"] .badge.practise { background: #3a2c12; color: #ffcf85; }
+[data-theme="dark"] .bar { background: #26305a; }
+[data-theme="dark"] .notice { background: #2f2610; border-color: #6b5320; }
+[data-theme="dark"] .idea { background: #13304d; border-color: #24507a; }
+[data-theme="dark"] .stages span { background: #26305a; }
+[data-theme="dark"] .stages span.on { background: var(--blue); color: #fff; }
+[data-theme="dark"] .stages span.done { background: var(--good-bg); color: var(--good); }
+[data-theme="dark"] ol.steps li.step { background: #141c38; }
+[data-theme="dark"] ol.steps li .work { background: #0f1630; }
+[data-theme="dark"] .keys .key { background: #222c52; }
+[data-theme="dark"] .question th, [data-theme="dark"] #linkOut { background: #222c52; }
+[data-theme="dark"] .question td, [data-theme="dark"] .question th { border-color: #3b4a7a; }
+[data-theme="dark"] a { color: var(--navy); }
+[data-theme="dark"] a.learn { color: #ffa16b; }
+/* Diagrams keep a white background so the lines and labels stay clear. */
+[data-theme="dark"] .question svg { background: #fff; border-radius: 10px; padding: 4px; }
+/* The logo always sits on white. */
+[data-theme="dark"] .brand { background: #fff; }
+[data-theme="dark"] .home-link { background: #fff; color: #014d9d; border-color: #fff; }
+[data-theme="dark"] .tiers span { background: var(--card); }
+[data-theme="dark"] .demo-banner { background: #2f2610; border-color: #6b5320; color: #ffcf85; }
+[data-theme="dark"] .practise-h { color: #ffcf85 !important; }

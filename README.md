@@ -6,6 +6,22 @@ Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
 
 **Tiers:** Foundation covers the skills at grades 1–5 and Higher covers grades 3–9. Each skill has a grade from the plan, so the tier is worked out automatically. **Full practice** gives 2 questions per skill and **Quick check** gives 1.
 
+## Guided lessons ("Learn this skill step by step")
+
+When a student finishes a practice, every skill marked **Focus on this** or **Needs practice** gets a **📘 Learn this skill step by step** link (on the results screen and in the tutor report), for topics that have lessons. Each lesson has three stages:
+
+1. **Watch it:** the key idea, then a worked example revealed one step at a time.
+2. **Do it together:** a fresh question where the student completes each step. They get a hint after a wrong try and see the step after two. The first step is done for them, so the help fades. Grade 1–3 skills start with tap-to-choose answers and higher grades with typing; the student can switch either way.
+3. **On your own:** two fresh practice questions. The result is sent to the tutor portal as "Guided practice".
+
+Every step has a 🔊 **read aloud** button (uses the device's built-in voice).
+
+Lessons so far: Ratio and proportion, Simplifying and substituting, Forming and solving equations, Inequalities, and Sequences, functions and graphs (67 skills). They live in each topic's `lessons.js`, run on `learn.html`, and the engine is `shared/learn.js`. To switch links on for a new topic, add it to `LESSON_TOPICS` in `shared/config.js`.
+
+## Light and dark mode
+
+Every page has a 🌙 / ☀️ switch in the top-right corner. It follows the device's own setting until the student chooses, then remembers their choice (`shared/theme.js`). Diagrams and the logo stay on white so they're always clear.
+
 ## Practise by tier
 
 Four mixed-topic sets covering a whole tier, split by calculator use:

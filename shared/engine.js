@@ -661,7 +661,7 @@
         </div>
         <div class="card">
           <h2>How you did on each skill</h2>
-          ${skillTable(rows)}
+          ${skillTable(rows, topic, state.n, link)}
         </div>
         <div class="row no-print">
           <a class="button" href="${link}" target="_blank" rel="noopener">See every question again</a>
@@ -701,10 +701,17 @@
     startScreen();
   }
 
-  function skillTable(rows) {
+  // Link to a guided lesson for a skill, if that topic has lessons yet.
+  function learnLink(topic, skill, name, back) {
+    const t = skill.topicId || topic.id, sid = skill.id.includes(":") ? skill.id.split(":")[1] : skill.id;
+    if (!(CONFIG.LESSON_TOPICS || []).includes(t)) return "";
+    return `../${t}/learn.html?skill=${encodeURIComponent(sid)}${name ? `&name=${encodeURIComponent(name)}` : ""}&back=${encodeURIComponent(back || location.href)}`;
+  }
+  function skillTable(rows, topic, name, back) {
     return `<table class="skills"><thead><tr><th>Skill</th><th>Grade</th><th>Score</th><th></th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td>${r.skill.name}</td><td>${r.skill.grade}</td><td class="num">${r.right} / ${r.total}</td>
-        <td><span class="badge ${r.status}">${STATUS[r.status]}</span></td></tr>`).join("")}
+      ${rows.map((r) => { const link = topic && r.status !== "secure" ? learnLink(topic, r.skill, name, back) : "";
+        return `<tr><td>${r.skill.name}${link ? `<br><a class="learn" href="${esc(link)}">📘 Learn this skill step by step →</a>` : ""}</td><td>${r.skill.grade}</td><td class="num">${r.right} / ${r.total}</td>
+        <td><span class="badge ${r.status}">${STATUS[r.status]}</span></td></tr>`; }).join("")}
       </tbody></table>`;
   }
 
@@ -733,7 +740,7 @@
         ${focus.length ? `<p><strong>Focus next:</strong> ${focus.map((r) => `${r.skill.name} (grade ${r.skill.grade})`).join(", ")}</p>` : `<p><strong>No skills scored zero.</strong></p>`}
         <button class="no-print" onclick="window.print()">🖨️ Print or save as PDF</button>
       </div>
-      <div class="card"><h2>Skills</h2>${skillTable(rows)}</div>
+      <div class="card"><h2>Skills</h2>${skillTable(rows, topic, data.n, location.href)}</div>
       <div class="card"><h2>Every question</h2>
         ${quiz.map((q, i) => `
           <div class="qreport">
