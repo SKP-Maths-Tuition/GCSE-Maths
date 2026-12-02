@@ -1,15 +1,15 @@
-/*
- * SKP Maths Tuition – results store (Google Apps Script)
- *
- * Paste this whole file into Extensions → Apps Script in your private
- * "SKP practice results" Google Sheet, change TUTOR_PASSWORD below,
- * then Deploy → New deployment → Web app
- *   Execute as: Me      Who has access: Anyone
- * Copy the web app URL into shared/config.js (RESULTS_URL).
- *
- * Students' pages can only ADD results. Reading results needs the password,
- * which you type into the tutor portal. Keep the password out of GitHub.
- */
+//
+// SKP Maths Tuition – results store (Google Apps Script)
+//
+// Paste this whole file into Extensions → Apps Script in your private
+// "SKP practice results" Google Sheet, change TUTOR_PASSWORD below,
+// then Deploy → New deployment → Web app
+// Execute as: Me      Who has access: Anyone
+// Copy the web app URL into shared/config.js (RESULTS_URL).
+//
+// Students' pages can only ADD results. Reading results needs the password,
+// which you type into the tutor portal. Keep the password out of GitHub.
+//
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 const SHEET_NAME = "Results";
 const HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished"];
