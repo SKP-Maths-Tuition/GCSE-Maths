@@ -35,9 +35,11 @@
     if (/premium/i.test(n)) sc += 60;
     if (/enhanced/i.test(n)) sc += 45;
     if (/natural|neural|online/i.test(n)) sc += 55;
-    if (/google/i.test(n)) sc += 20;
+    // Chrome's online "Google" voices often drop out after the first sentence and fall back to the robotic voice,
+    // so voices that run on the device itself are preferred.
+    if (/google/i.test(n)) sc -= 10;
     if (/serena|daniel|kate|stephanie|jamie|sonia|libby|ryan|thomas|maisie|arthur|martha|oliver/i.test(n)) sc += 10;
-    if (v.localService === false) sc += 5;
+    if (v.localService !== false) sc += 15;
     return sc;
   }
   function englishVoices() {
@@ -50,15 +52,24 @@
     return (want && list.find((v) => v.name === want)) || list[0] || null;
   }
   function currentRate() { let r = null; try { r = localStorage.getItem(RATE_KEY); } catch (e) {} return Number(r) || 0.92; }
+  let lastUtterance = null; // keep a reference: some browsers drop the chosen voice if the utterance is tidied away early
   function speak(html, btn) {
     if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(speakable(html)), v = currentVoice();
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
-    u.rate = currentRate();
-    if (btn) { btn.classList.add("speaking"); u.onend = u.onerror = () => btn.classList.remove("speaking"); }
-    window.speechSynthesis.speak(u);
+    const synth = window.speechSynthesis;
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(speakable(html)), v = currentVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+      u.rate = currentRate();
+      document.querySelectorAll(".say.speaking").forEach((b) => b.classList.remove("speaking"));
+      if (btn) { btn.classList.add("speaking"); u.onend = u.onerror = () => btn.classList.remove("speaking"); }
+      lastUtterance = u;
+      synth.speak(u);
+    };
+    // Stopping and immediately starting again can make some browsers forget the voice, so pause briefly.
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 120); } else go();
   }
+  // Voices load in the background; make sure the list is ready before the first button press.
+  if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.addEventListener?.("voiceschanged", () => window.speechSynthesis.getVoices()); }
   // A small "Reading voice" panel so students can pick a voice and speed they like.
   function voicePanel() {
     if (!("speechSynthesis" in window)) return "";
