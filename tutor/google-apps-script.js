@@ -216,13 +216,16 @@ function removeStudent_(d) {
   st.sh.deleteRow(findStudent_(d.studentId).row);
   return { ok: true, removed: removed };
 }
-// Delete results for a student account (by ID) and/or results saved under a name with no account.
+// Delete results: every row whose Student ID is in studentIds, plus rows with no Student ID whose name is in names.
+// (Accepts the older single studentId/name too.)
 function deleteResults_(d) {
-  const sh = results_(), rows = rows_(sh), sid = String(d.studentId || ""), name = String(d.name || "").trim().toLowerCase();
+  const sh = results_(), rows = rows_(sh);
+  const sids = [].concat(d.studentIds || [], d.studentId || []).map(function (x) { return String(x); }).filter(String);
+  const names = [].concat(d.names || [], d.name || []).map(function (x) { return String(x).trim().toLowerCase(); }).filter(String);
   let removed = 0;
   for (let i = rows.length - 1; i >= 0; i--) {
-    const rSid = clean_(rows[i][13]), rName = clean_(rows[i][1]).trim().toLowerCase();
-    if ((sid && rSid === sid) || (name && !rSid && rName === name)) { sh.deleteRow(i + 2); removed++; }
+    const rSid = clean_(rows[i][13]).trim(), rName = clean_(rows[i][1]).trim().toLowerCase();
+    if ((rSid && sids.indexOf(rSid) >= 0) || (!rSid && names.indexOf(rName) >= 0)) { sh.deleteRow(i + 2); removed++; }
   }
   return { ok: true, removed: removed };
 }

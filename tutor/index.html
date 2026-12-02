@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Tutor portal · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-4">
-<script src="../shared/theme.js?v=20261202-4"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-5">
+<script src="../shared/theme.js?v=20261202-5"></script>
 <style>
   main { max-width: 900px; }
   .pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
@@ -30,9 +30,9 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-4"></script>
-<script src="../shared/student.js?v=20261202-4"></script>
-<script src="../shared/sets.js?v=20261202-4"></script>
+<script src="../shared/config.js?v=20261202-5"></script>
+<script src="../shared/student.js?v=20261202-5"></script>
+<script src="../shared/sets.js?v=20261202-5"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -167,7 +167,10 @@ function render() {
     if (dr) dr.onclick = async () => {
       if (!dr.dataset.sure) { dr.dataset.sure = "1"; dr.textContent = `Tap again to permanently delete ${s.attempts.length} result${s.attempts.length === 1 ? "" : "s"}`; dr.classList.add("orange"); return; }
       dr.disabled = true;
-      const res = await tutorPost("deleteResults", { studentId: dr.dataset.id, name: dr.dataset.name });
+      // Send every ID and name in this student's list, so all of the results shown are deleted.
+      const studentIds = [...new Set([s.sid, ...s.attempts.map((a) => a.studentId)].filter(Boolean))];
+      const names = [...new Set([s.name, ...s.attempts.filter((a) => !a.studentId).map((a) => String(a.student))].map((x) => String(x || "").trim()).filter(Boolean))];
+      const res = await tutorPost("deleteResults", { studentIds, names });
       await load(getKey()); render();
       const m = app.querySelector("#manageMsg"); if (m) m.innerHTML = res.ok ? `✓ Deleted ${res.removed} result${res.removed === 1 ? "" : "s"} for ${esc(dr.dataset.name)}.` : "Couldn't delete the results.";
       if (m) app.querySelector("#manage").open = true;
