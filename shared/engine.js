@@ -36,6 +36,8 @@
     const x = round2(n);
     return x.toLocaleString("en-GB", { maximumFractionDigits: 2 });
   };
+  // Exact display (up to 10 significant figures), e.g. 0.0046 or 35,000.
+  const nfmt = (n) => (+(+n).toPrecision(10)).toLocaleString("en-GB", { maximumFractionDigits: 10 });
   // Money / currency: whole amounts show no pence, others always show 2 d.p.
   const cur = (sym, n) => {
     const x = round2(n);
@@ -46,24 +48,198 @@
   const simplify = (arr) => { const g = gcdAll(arr); return arr.map((x) => x / g); };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const util = { ri, pick, gcd, lcm, gcdAll, round2, fmt, cur, money, simplify, esc };
+  // Algebra display helpers. poly([3, -2, 5]) → "3x² − 2x + 5"; poly([1, 4], "y") → "y + 4"
+  const MINUS = "−";
+  const neg = (n) => (n < 0 ? MINUS + fmt(-n) : fmt(n));
+  const POW = ["", "", "²", "³", "⁴"];
+  function poly(coefs, v = "x") {
+    const deg = coefs.length - 1; let out = "";
+    coefs.forEach((c, i) => {
+      if (!c) return;
+      const p = deg - i, a = Math.abs(c);
+      const body = p === 0 ? fmt(a) : (a === 1 ? "" : fmt(a)) + v + POW[p];
+      out += out ? (c < 0 ? ` ${MINUS} ` : " + ") + body : (c < 0 ? MINUS : "") + body;
+    });
+    return out || "0";
+  }
+  // Sum of terms like [[3,"x"],[-2,"y"],[5,""]] → "3x − 2y + 5"
+  function terms(list) {
+    let out = "";
+    for (const [c, v] of list) {
+      if (!c) continue;
+      const a = Math.abs(c), body = v ? (a === 1 ? "" : fmt(a)) + v : fmt(a);
+      out += out ? (c < 0 ? ` ${MINUS} ` : " + ") + body : (c < 0 ? MINUS : "") + body;
+    }
+    return out || "0";
+  }
+  const br = (a, b, v = "x") => `(${poly([a, b], v)})`; // (ax + b)
+  const shuffle = (r, arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nz = (r, a, b) => { let x; do { x = ri(r, a, b); } while (x === 0); return x; };
+  // Multiple choice from a correct answer and distractors (deduplicated, shuffled).
+  function mc(r, correct, wrong, extra = {}) {
+    const opts = [correct]; for (const w of wrong) if (!opts.includes(w)) opts.push(w);
+    const sh = shuffle(r, opts);
+    return { type: "mc", options: sh, answer: sh.indexOf(correct), ...extra };
+  }
+
+  const util = { ri, pick, gcd, lcm, gcdAll, round2, fmt, nfmt, cur, money, simplify, esc, MINUS, neg, poly, terms, br, shuffle, nz, mc };
+  const internals = {};
 
   /* ---------- answers ---------- */
+  const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  const norm = (raw) => String(raw).replace(/[−–—]/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => "^" + [...m].map((c) => SUP[c]).join("")).trim();
+
+  // Plain numbers, with units ignored, plus fractions (3/4) and standard form (3.2 × 10^5, 3.2e5).
   function parseNum(raw) {
-    let s = String(raw).trim().replace(/[£€$,\s]/g, "").replace(/[a-z]+$/i, ""); // ignore units typed after the number, e.g. "250g" or "6 days"
+    let s = norm(String(raw).replace(/([a-z°])\s*[²³]\s*$/i, "$1")).replace(/[£€$,\s]/g, "").replace(/\^\(?(-?\d+)\)?/, "^$1");
+    let m = s.match(/^(-?\d*\.?\d+)(?:[x×*]10\^(-?\d+)|e(-?\d+))$/i);
+    if (m) return parseFloat(m[1]) * Math.pow(10, Number(m[2] ?? m[3]));
+    s = s.replace(/[^0-9.]+$/, ""); // units typed after the number, e.g. "250g", "6 days", "45°"
+    m = s.match(/^(-?\d+)\/(\d+)$/);
+    if (m && +m[2]) return +m[1] / +m[2];
     if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
     return parseFloat(s);
+  }
+  function isStdForm(raw) {
+    const s = norm(raw).replace(/[,\s]/g, "").replace(/\^\(?(-?\d+)\)?/, "^$1");
+    const m = s.match(/^(-?\d*\.?\d+)(?:[x×*]10\^(-?\d+)|e(-?\d+))$/i);
+    return !!m && Math.abs(parseFloat(m[1])) >= 1 && Math.abs(parseFloat(m[1])) < 10;
   }
   function parseRatio(raw, n) {
     const parts = String(raw).split(":").map((p) => p.trim());
     if (parts.length !== n || parts.some((p) => !/^\d+(\.\d+)?$/.test(p))) return null;
     return parts.map(Number);
   }
+  // "3/8", "-3/8", mixed numbers "2 3/4", and whole numbers.
   function parseFrac(raw) {
-    const m = String(raw).trim().match(/^(\d+)\s*\/\s*(\d+)$/);
-    if (!m || +m[2] === 0) return null;
-    return [+m[1], +m[2]];
+    const s = norm(raw);
+    let m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (m && +m[4]) { const n = +m[2] * +m[4] + +m[3]; return [m[1] ? -n : n, +m[4], true]; }
+    m = s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+    if (m && +m[2]) return +m[2] < 0 ? [-m[1], -m[2]] : [+m[1], +m[2]];
+    m = s.match(/^-?\d+$/);
+    if (m) return [+s, 1];
+    return null;
   }
+
+  /* Algebra: a small expression parser so answers like 3(x + 2), x² − 5x + 6, 2√3 are marked by value. */
+  function tokenize(src) {
+    const s = norm(src).replace(/\*\*/g, "^").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/π/g, "p").replace(/\bpi\b/gi, "p").replace(/\bsqrt/gi, "√");
+    const out = [];
+    for (let i = 0; i < s.length; ) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[\d.]/.test(c)) { let j = i; while (j < s.length && /[\d.]/.test(s[j])) j++; out.push({ t: "n", v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+      if (/[a-z]/i.test(c)) { out.push(c === "p" ? { t: "n", v: Math.PI, pi: true } : { t: "v", v: c }); i++; continue; }
+      if ("+-*/^()√".includes(c)) { out.push({ t: c }); i++; continue; }
+      throw new Error("bad character " + c);
+    }
+    return out;
+  }
+  function parseExpr(src) {
+    const tk = tokenize(src); let i = 0;
+    const peek = () => tk[i], take = () => tk[i++];
+    const startsAtom = (t) => t && (t.t === "n" || t.t === "v" || t.t === "(" || t.t === "√");
+    function expr() { let a = term(); while (peek() && (peek().t === "+" || peek().t === "-")) { const op = take().t; a = { t: "b", op, a, b: term() }; } return a; }
+    function term() {
+      let a = unary();
+      for (;;) {
+        const p = peek();
+        if (p && (p.t === "*" || p.t === "/")) { take(); a = { t: "b", op: p.t, a, b: unary() }; }
+        else if (startsAtom(p)) a = { t: "b", op: "*", a, b: power(), implicit: true };
+        else return a;
+      }
+    }
+    function unary() { const p = peek(); if (p && (p.t === "-" || p.t === "+")) { take(); const a = unary(); return p.t === "-" ? { t: "neg", a } : a; } return power(); }
+    function power() { const a = atom(); if (peek() && peek().t === "^") { take(); return { t: "b", op: "^", a, b: unary() }; } return a; }
+    function atom() {
+      const p = take();
+      if (!p) throw new Error("end");
+      if (p.t === "n") return { t: "n", v: p.v };
+      if (p.t === "v") return { t: "v", v: p.v };
+      if (p.t === "(") { const e = expr(); if (!peek() || take().t !== ")") throw new Error("bracket"); return e; }
+      if (p.t === "√") return { t: "sqrt", a: power() };
+      throw new Error("unexpected");
+    }
+    const e = expr();
+    if (i !== tk.length) throw new Error("extra");
+    return e;
+  }
+  function evalAst(n, env) {
+    switch (n.t) {
+      case "n": return n.v;
+      case "v": return n.v in env ? env[n.v] : NaN;
+      case "neg": return -evalAst(n.a, env);
+      case "sqrt": return Math.sqrt(evalAst(n.a, env));
+      case "b": {
+        const a = evalAst(n.a, env), b = evalAst(n.b, env);
+        return n.op === "+" ? a + b : n.op === "-" ? a - b : n.op === "*" ? a * b : n.op === "/" ? a / b : Math.pow(a, b);
+      }
+    }
+    return NaN;
+  }
+  const varsOf = (n, set = new Set()) => { if (n.t === "v") set.add(n.v); for (const k of ["a", "b"]) if (n[k]) varsOf(n[k], set); return set; };
+  const countTerms = (n) => (n.t === "b" && (n.op === "+" || n.op === "-") ? countTerms(n.a) + countTerms(n.b) : 1);
+  const hasNode = (n, f) => !!n && (f(n) || hasNode(n.a, f) || hasNode(n.b, f));
+  const isProduct = (n) => (n.t === "neg" ? isProduct(n.a) : n.t === "b" && (n.op === "*" || (n.op === "^" && hasNode(n.a, (x) => x.t === "b"))));
+  const sameValue = (a, b) => {
+    const vars = new Set([...varsOf(a), ...varsOf(b)]);
+    let tested = 0;
+    const pts = [1.37, -0.83, 2.29, 0.61, -1.71, 3.13, 1.9];
+    for (let k = 0; k < pts.length; k++) {
+      const env = {}; let j = 0;
+      for (const v of vars) env[v] = pts[(k + 2 * j++) % pts.length] + j * 0.17;
+      const x = evalAst(a, env), y = evalAst(b, env);
+      if (!isFinite(x) || !isFinite(y)) continue;
+      tested++;
+      if (Math.abs(x - y) > 1e-6 * Math.max(1, Math.abs(x), Math.abs(y))) return false;
+    }
+    return tested > 0;
+  };
+  const squareFree = (n) => { if (!Number.isInteger(n)) return false; for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return false; return true; };
+
+  // Inequalities: "x > 3", "3 < x", "-2 < x ≤ 5", "x < -1 or x > 4".
+  function parseIneq(raw) {
+    const s = norm(raw).replace(/>=|=>/g, "≥").replace(/<=|=</g, "≤").replace(/\s+/g, "");
+    const parts = s.split(/or|,/i).filter(Boolean);
+    const out = [];
+    for (const part of parts) {
+      let m = part.match(/^(-?[\d.\/]+)([<≤])([a-z])([<≤])(-?[\d.\/]+)$/i);
+      if (m) { out.push({ v: m[3], lo: num(m[1]), loIn: m[2] === "≤", hi: num(m[5]), hiIn: m[4] === "≤" }); continue; }
+      m = part.match(/^([a-z])([<>≤≥])(-?[\d.\/]+)$/i);
+      if (m) { out.push(one(m[1], m[2], num(m[3]))); continue; }
+      m = part.match(/^(-?[\d.\/]+)([<>≤≥])([a-z])$/i);
+      if (m) { out.push(one(m[3], { "<": ">", ">": "<", "≤": "≥", "≥": "≤" }[m[2]], num(m[1]))); continue; }
+      return null;
+    }
+    if (!out.length || out.some((o) => [o.lo, o.hi].some((x) => Number.isNaN(x)))) return null;
+    return out.sort((a, b) => (a.lo ?? -Infinity) - (b.lo ?? -Infinity));
+    function num(t) { const f = t.match(/^(-?\d+)\/(\d+)$/); return f ? +f[1] / +f[2] : parseFloat(t); }
+    function one(v, op, n) { return op === "<" || op === "≤" ? { v, lo: -Infinity, loIn: false, hi: n, hiIn: op === "≤" } : { v, lo: n, loIn: op === "≥", hi: Infinity, hiIn: false }; }
+  }
+  const eqN = (a, b) => a === b || Math.abs(a - b) < 1e-9;
+  const sameIneq = (a, b) => !!a && !!b && a.length === b.length && a.every((x, i) => {
+    const y = b[i];
+    return x.v.toLowerCase() === y.v.toLowerCase() && eqN(x.lo, y.lo) && eqN(x.hi, y.hi) && (x.lo === -Infinity || x.loIn === y.loIn) && (x.hi === Infinity || x.hiIn === y.hiIn);
+  });
+  function parseList(raw) {
+    const s = norm(raw).replace(/[a-z]\s*=/gi, " ").replace(/\b(or|and)\b/gi, ",");
+    const items = s.split(/[,;]+|\s+(?=-?\d)/).map((x) => x.trim()).filter(Boolean);
+    const vals = items.map(parseNum);
+    return vals.length && vals.every((v) => v !== null) ? vals : null;
+  }
+  function parseVals(raw, names) {
+    const s = norm(raw), out = {};
+    const re = /([a-z])\s*=\s*(-?[\d.]+(?:\s*\/\s*\d+)?)/gi; let m, found = false;
+    while ((m = re.exec(s))) { out[m[1].toLowerCase()] = parseNum(m[2]); found = true; }
+    if (!found) { const l = parseList(raw); if (!l || l.length !== names.length) return null; names.forEach((n, i) => (out[n] = l[i])); }
+    return names.every((n) => out[n] !== undefined && out[n] !== null) ? out : null;
+  }
+  function parseCoord(raw) {
+    const m = norm(raw).replace(/\s/g, "").match(/^\(?(-?\d*\.?\d+(?:\/\d+)?),(-?\d*\.?\d+(?:\/\d+)?)\)?$/);
+    return m ? [parseNum(m[1]), parseNum(m[2])] : null;
+  }
+  const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
 
   // Returns {valid, ok, message}
   function check(q, raw) {
@@ -74,8 +250,10 @@
     if (String(raw).trim() === "") return { valid: false, message: "Type your answer first." };
     if (q.type === "num") {
       const v = parseNum(raw);
-      if (v === null) return { valid: false, message: "Type a number, for example 12.5" };
-      return { valid: true, ok: Math.abs(v - q.answer) <= (q.tol ?? 1e-6) };
+      if (v === null) return { valid: false, message: q.form === "std" ? "Type your answer like 3.2 × 10^5" : "Type a number, for example 12.5" };
+      const ok = Math.abs(v - q.answer) <= (q.tol ?? 1e-6 * Math.max(1, Math.abs(q.answer)));
+      if (ok && q.form === "std" && !isStdForm(raw)) return { valid: true, ok: false, message: "Right value, but it must be written in standard form, like 3.2 × 10^5" };
+      return { valid: true, ok };
     }
     if (q.type === "ratio") {
       const v = parseRatio(raw, q.answer.length);
@@ -90,29 +268,95 @@
     }
     if (q.type === "frac") {
       const v = parseFrac(raw);
-      if (!v) return { valid: false, message: "Type a fraction, for example 3/8" };
-      return { valid: true, ok: v[0] * q.answer[1] === v[1] * q.answer[0] };
+      if (!v) return { valid: false, message: "Type a fraction, for example 3/8 (or a mixed number like 2 3/4)" };
+      const ok = v[0] * q.answer[1] === v[1] * q.answer[0];
+      if (ok && q.simplest && gcd(v[0], v[1]) !== 1) return { valid: true, ok: false, message: "That's equal to the answer, but it isn't in its simplest form." };
+      return { valid: true, ok };
+    }
+    if (q.type === "expr") {
+      let a, b;
+      if (String(raw).includes("=")) raw = String(raw).split("=").pop(); // allow "y = 3x + 2" or "x = …"
+      try { a = parseExpr(raw); } catch (e) { return { valid: false, message: "Check your answer: something in it can't be read. Use ^ or ² for powers, e.g. x² + 3x." }; }
+      b = parseExpr(q.expr);
+      if (!sameValue(a, b)) return { valid: true, ok: false };
+      const f = q.form;
+      if (f === "factorised" && !isProduct(a)) return { valid: true, ok: false, message: "That's equal, but it isn't factorised. Write it with brackets." };
+      if (f === "factorised" && q.outer) {
+        // Fully factorised: the part outside the brackets must be the highest common factor.
+        const parts = []; const flat = (n) => (n.t === "neg" ? (parts.push({ t: "n", v: -1 }), flat(n.a)) : n.t === "b" && n.op === "*" ? (flat(n.a), flat(n.b)) : parts.push(n)); flat(a);
+        const outside = parts.filter((n) => !(n.t === "b" && (n.op === "+" || n.op === "-"))).reduce((acc, n) => ({ t: "b", op: "*", a: acc, b: n }), { t: "n", v: 1 });
+        const want = parseExpr(q.outer);
+        if (!sameValue(outside, want) && !sameValue({ t: "neg", a: outside }, want)) return { valid: true, ok: false, message: "That's equal, but it isn't fully factorised. Take out the highest common factor." };
+      }
+      if (f === "completed" && !(countTerms(a) <= 2 && hasNode(a, (n) => n.t === "b" && n.op === "^" && n.a.t === "b"))) return { valid: true, ok: false, message: "That's equal, but write it in completed-square form, like (x + 3)² − 2." };
+      if (f === "nosq" && !/\^ ?2|²/.test(q.expr) && /\^ ?2|²/.test(norm(raw))) return { valid: true, ok: false, message: "That's equal, but it can be simplified more. Factorise and cancel." };
+      if (f === "expanded" && hasNode(a, (n) => n.t === "b" && n.op === "*" && (n.a.t === "b" && "+-".includes(n.a.op) || n.b.t === "b" && "+-".includes(n.b.op)))) return { valid: true, ok: false, message: "That's equal, but the brackets still need expanding." };
+      if ((f === "expanded" || f === "simplified") && countTerms(a) > countTerms(b)) return { valid: true, ok: false, message: "That's equal, but it can be simplified more. Collect the like terms." };
+      if (f === "primes") {
+        const isP = (n) => { if (n < 2 || !Number.isInteger(n)) return false; for (let k = 2; k * k <= n; k++) if (n % k === 0) return false; return true; };
+        const okNode = (n) => n.t === "n" ? isP(n.v) : n.t === "b" && n.op === "*" ? okNode(n.a) && okNode(n.b) : n.t === "b" && n.op === "^" ? n.a.t === "n" && isP(n.a.v) && n.b.t === "n" : false;
+        if (!okNode(a)) return { valid: true, ok: false, message: "That's equal, but it must be written using prime numbers only, e.g. 2³ × 3 × 5." };
+      }
+      if (f === "power" && !(a.t === "b" && a.op === "^" && (a.b.t === "n" || a.b.t === "neg" || a.b.t === "b") && (a.a.t === "v" || a.a.t === "n")) && !(a.t === "v")) return { valid: true, ok: false, message: "That's equal, but write it as a single power, like a⁷." };
+      if (f === "surd" && countTerms(a) > countTerms(b)) return { valid: true, ok: false, message: "That's equal, but collect the terms together." };
+      if (f === "surd") {
+        if (hasNode(a, (n) => n.t === "sqrt" && !(n.a.t === "n" && squareFree(n.a.v)))) return { valid: true, ok: false, message: "That's equal, but the surd isn't fully simplified." };
+        if (hasNode(a, (n) => n.t === "b" && n.op === "/" && hasNode(n.b, (x) => x.t === "sqrt"))) return { valid: true, ok: false, message: "That's equal, but the denominator still has a surd in it." };
+      }
+      return { valid: true, ok: true };
+    }
+    if (q.type === "ineq") {
+      const v = parseIneq(raw);
+      if (!v) return { valid: false, message: "Type an inequality, for example x > 3 or -2 < x ≤ 5" };
+      return { valid: true, ok: sameIneq(v, parseIneq(q.ineq)) };
+    }
+    if (q.type === "list") {
+      const v = parseList(raw);
+      if (!v) return { valid: false, message: "Type the numbers separated by commas, for example 2, -5" };
+      const want = q.answer.slice().sort((x, y) => x - y), got = v.slice().sort((x, y) => x - y);
+      return { valid: true, ok: want.length === got.length && want.every((x, i) => close(x, got[i], q.tol ?? 1e-6)) };
+    }
+    if (q.type === "vals") {
+      const names = Object.keys(q.answer);
+      const v = parseVals(raw, names);
+      if (!v) return { valid: false, message: `Type each value, for example ${names.map((n, i) => `${n} = ${i + 2}`).join(", ")}` };
+      return { valid: true, ok: names.every((n) => close(v[n], q.answer[n], q.tol ?? 1e-6)) };
+    }
+    if (q.type === "coord") {
+      const v = parseCoord(raw);
+      if (!v) return { valid: false, message: "Type coordinates like (3, -2)" };
+      return { valid: true, ok: close(v[0], q.answer[0], q.tol ?? 1e-6) && close(v[1], q.answer[1], q.tol ?? 1e-6) };
     }
     return { valid: false, message: "Unknown question type." };
   }
 
   function answerText(q) {
+    if (q.show) return q.show;
     if (q.type === "mc") return q.options[q.answer];
     if (q.type === "ratio") return q.answer.join(" : ");
     if (q.type === "frac") return q.answer.join("/");
+    if (q.type === "coord") return `(${nfmt(q.answer[0])}, ${nfmt(q.answer[1])})`;
+    if (q.type === "list") return q.answer.map(nfmt).join(", ");
+    if (q.type === "vals") return Object.entries(q.answer).map(([k, v]) => `${k} = ${nfmt(v)}`).join(", ");
+    if (q.type === "ineq") return q.ineq;
+    if (q.type === "expr") return q.expr;
     if (q.cur) return cur(q.cur, q.answer);
-    return fmt(q.answer) + (q.suffix ? " " + q.suffix : "");
+    return nfmt(q.answer) + (q.suffix ? " " + q.suffix : "");
   }
   function studentText(q, raw) {
     if (raw === undefined || raw === null || raw === "") return "(no answer)";
     if (q.type === "mc") return q.options[Number(raw)] ?? "(no answer)";
     return String(raw);
   }
+  const PLACEHOLDER = { expr: "e.g. 3x + 2", ineq: "e.g. x > 3", list: "e.g. 2, -5", coord: "e.g. (3, -2)", frac: "e.g. 3/8" };
+  const KEYS = { expr: ["²", "³", "(", ")", "√", "−"], ineq: ["<", ">", "≤", "≥", "−"], list: ["−"], coord: ["(", ")", "−"], vals: ["−"], num: ["−"] };
 
   /* ---------- quizzes ---------- */
+  // Foundation covers grades 1–5 and Higher grades 3–9.
+  const inTier = (s, tier) => (tier === "F" ? s.grade <= 5 : s.grade >= 3);
   function buildQuiz(topic, tier, per, seed) {
     const r = mulberry32(seed);
-    const skills = topic.skills.filter((s) => s.tiers.includes(tier)).slice().sort((a, b) => a.grade - b.grade);
+    const skills = topic.skills.filter((s) => inTier(s, tier)).slice().sort((a, b) => a.grade - b.grade);
     const qs = [];
     for (const s of skills) {
       const seen = new Set();
@@ -120,6 +364,9 @@
         let q;
         for (let t = 0; t < 30; t++) { q = s.gen(r); if (!seen.has(q.q)) break; }
         seen.add(q.q);
+        // A bare "<" (as in "x < 4") is safe in HTML as "&lt;".
+        q.q = q.q.replace(/<(?=[\s\d=−-])/g, "&lt;");
+        q.method = q.method.replace(/<(?=[\s\d=−-])/g, "&lt;");
         q.skill = s;
         qs.push(q);
       }
@@ -190,7 +437,7 @@
     const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
 
     function counts(tier) {
-      return topic.skills.filter((s) => s.tiers.includes(tier)).length;
+      return topic.skills.filter((s) => inTier(s, tier)).length;
     }
 
     function startScreen() {
@@ -276,10 +523,11 @@
         ? `<div class="mc">${q.options.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join("")}</div>`
         : `<div class="answer-row">${q.prefix ? `<span class="unit">${q.prefix}</span>` : ""}
              <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"
-               inputmode="${q.type === "num" ? "decimal" : "text"}"
-               placeholder="${q.type === "ratio" ? (q.answer.length === 3 ? "e.g. 2 : 3 : 5" : "e.g. 2 : 3") : q.type === "frac" ? "e.g. 3/8" : ""}"
+               inputmode="${q.type === "num" && q.form !== "std" ? "decimal" : "text"}"
+               placeholder="${q.placeholder || (q.type === "ratio" ? (q.answer.length === 3 ? "e.g. 2 : 3 : 5" : "e.g. 2 : 3") : q.type === "vals" ? Object.keys(q.answer).map((n, i) => `${n} = ${i + 2}`).join(", ") : q.form === "std" ? "e.g. 3.2 × 10^5" : PLACEHOLDER[q.type] || "")}"
                aria-label="Your answer">
              ${q.suffix ? `<span class="unit">${q.suffix}</span>` : ""}</div>
+           ${(q.keys || (q.form === "std" ? ["×", "10^", "−"] : KEYS[q.type]) || []).length ? `<div class="keys no-print">${(q.keys || (q.form === "std" ? ["×", "10^", "−"] : KEYS[q.type])).map((k) => `<button type="button" class="key" data-k="${k === "−" ? "-" : k}">${k}</button>`).join("")}</div>` : ""}
            ${q.hint ? `<p class="hint">${q.hint}</p>` : ""}`;
       app.innerHTML = `
         <a class="home-link" href="../">← All topics</a>
@@ -296,6 +544,12 @@
       const input = app.querySelector("#ans");
       const warn = app.querySelector("#warn");
       if (input) { input.focus(); input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } }); }
+      app.querySelectorAll(".key").forEach((b) => (b.onclick = () => {
+        if (input.disabled) return;
+        const k = b.dataset.k, st = input.selectionStart ?? input.value.length, en = input.selectionEnd ?? st;
+        input.value = input.value.slice(0, st) + k + input.value.slice(en);
+        input.focus(); input.setSelectionRange(st + k.length, st + k.length);
+      }));
       app.querySelectorAll(".mc button").forEach((b) => (b.onclick = () => {
         app.querySelectorAll(".mc button").forEach((x) => x.classList.remove("selected"));
         b.classList.add("selected"); choice = b.dataset.j;
@@ -317,7 +571,7 @@
         app.querySelector("#fb").innerHTML = `
           <div class="feedback ${res.ok ? "good" : "bad"}">
             <strong class="verdict">${res.ok ? "✓ Correct, well done!" : "✗ Not quite."}</strong>
-            ${res.ok ? "" : `${res.message ? `<p>${res.message}</p>` : ""}<p>The answer is <strong>${answerText(q)}</strong>.</p>`}
+            ${res.ok ? "" : `${res.message ? `<p>${res.message}</p>` : ""}<p>The answer is <strong>${esc(answerText(q))}</strong>.</p>`}
             <details class="method" ${res.ok ? "" : "open"}><summary>How to work it out</summary><div>${q.method}</div></details>
           </div>
           <button class="primary" id="nextBtn">${last ? "See my results" : "Next question →"}</button>`;
@@ -438,11 +692,12 @@
             <div class="head"><span>Q${i + 1} · ${q.skill.name} (grade ${q.skill.grade})</span>
               <span class="mark ${ok[i] ? "good" : "bad"}">${ok[i] ? "✓ Correct" : "✗ Wrong"}</span></div>
             <div class="question">${q.q}</div>
-            <p class="ans">Answered: <strong>${esc(studentText(q, data.a[i]))}</strong>${ok[i] ? "" : ` · Correct answer: <strong>${answerText(q)}</strong>`}</p>
+            <p class="ans">Answered: <strong>${esc(studentText(q, data.a[i]))}</strong>${ok[i] ? "" : ` · Correct answer: <strong>${esc(answerText(q))}</strong>`}</p>
             <details class="method"><summary>Method</summary><div>${q.method}</div></details>
           </div>`).join("")}
       </div>`;
   }
 
-  window.Practice = { TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
+  Object.assign(internals, { parseExpr, evalAst, parseIneq, parseNum, parseFrac, isStdForm });
+  window.Practice = { inTier, internals, TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
 })();

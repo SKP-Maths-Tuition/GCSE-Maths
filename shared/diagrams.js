@@ -1,0 +1,199 @@
+/* SKP Maths Tuition – simple SVG diagrams used by the question makers.
+ * Every function returns an SVG string. Diagrams are "not drawn accurately" style sketches,
+ * except grids and charts, which are to scale.
+ */
+(function () {
+  "use strict";
+  const INK = "#1d2445", MUTED = "#8b90a6", ORANGE = "#ef6014", BLUE = "#1183c4", GREEN = "#449731", AMBER = "#f39a12";
+  const COLS = [BLUE, ORANGE, GREEN, AMBER, "#7a4fc9", "#c2185b"];
+  const f1 = (n) => +n.toFixed(1);
+  const txt = (x, y, s, o = {}) => `<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size || 14}" fill="${o.fill || INK}" text-anchor="${o.anchor || "middle"}" dominant-baseline="middle"${o.bold ? ' font-weight="700"' : ""}${o.italic ? ' font-style="italic"' : ""}>${s}</text>`;
+  const svg = (w, h, body, label = "Diagram") => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" style="max-width:100%;height:auto;font-family:Verdana,sans-serif">${body}</svg>`;
+  const note = (w, h) => txt(w - 4, h - 8, "Not drawn accurately", { size: 10, fill: MUTED, anchor: "end" });
+
+  /* Coordinate grid. opts: {xmin,xmax,ymin,ymax, unit, shapes:[{pts:[[x,y]..], label, color, dashed}], points:[{x,y,label}], lines:[{x1,y1,x2,y2,label,color}], curves:[{f, color}] } */
+  function grid(o) {
+    const u = o.unit || 26, pad = 22;
+    const W = (o.xmax - o.xmin) * u + 2 * pad, H = (o.ymax - o.ymin) * u + 2 * pad;
+    const X = (x) => pad + (x - o.xmin) * u, Y = (y) => pad + (o.ymax - y) * u;
+    const cid = "c" + Math.random().toString(36).slice(2, 8);
+    let b = `<defs><clipPath id="${cid}"><rect x="${X(o.xmin)}" y="${Y(o.ymax)}" width="${X(o.xmax) - X(o.xmin)}" height="${Y(o.ymin) - Y(o.ymax)}"/></clipPath></defs><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+    for (let x = o.xmin; x <= o.xmax; x++) b += `<line x1="${X(x)}" y1="${Y(o.ymin)}" x2="${X(x)}" y2="${Y(o.ymax)}" stroke="#e3e6ef" stroke-width="1"/>`;
+    for (let y = o.ymin; y <= o.ymax; y++) b += `<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" stroke="#e3e6ef" stroke-width="1"/>`;
+    if (o.ymin <= 0 && o.ymax >= 0) b += `<line x1="${X(o.xmin)}" y1="${Y(0)}" x2="${X(o.xmax)}" y2="${Y(0)}" stroke="${INK}" stroke-width="1.6"/>` + txt(X(o.xmax) + 10, Y(0), "x", { italic: true });
+    if (o.xmin <= 0 && o.xmax >= 0) b += `<line x1="${X(0)}" y1="${Y(o.ymin)}" x2="${X(0)}" y2="${Y(o.ymax)}" stroke="${INK}" stroke-width="1.6"/>` + txt(X(0), Y(o.ymax) - 11, "y", { italic: true });
+    const step = o.labelStep || (o.xmax - o.xmin > 14 ? 2 : 1);
+    if (o.ymin <= 0 && o.ymax >= 0) for (let x = o.xmin; x <= o.xmax; x++) if (x && x % step === 0) b += txt(X(x), Y(0) + 11, x, { size: 10, fill: MUTED });
+    if (o.xmin <= 0 && o.xmax >= 0) for (let y = o.ymin; y <= o.ymax; y++) if (y && y % step === 0) b += txt(X(0) - 9, Y(y), y, { size: 10, fill: MUTED, anchor: "end" });
+    b += `<g clip-path="url(#${cid})">`;
+    (o.shapes || []).forEach((s, i) => {
+      const col = s.color || COLS[i % COLS.length];
+      b += `<polygon points="${s.pts.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ")}" fill="${col}" fill-opacity=".25" stroke="${s.noStroke ? "none" : col}" stroke-width="2.2"${s.dashed ? ' stroke-dasharray="6 4"' : ""}/>`;
+      if (s.label) { const cx = s.pts.reduce((a, p) => a + p[0], 0) / s.pts.length, cy = s.pts.reduce((a, p) => a + p[1], 0) / s.pts.length; b += txt(X(cx), Y(cy), s.label, { bold: true, fill: col }); }
+    });
+    for (const c of o.curves || []) {
+      let d = "", pen = false;
+      for (let x = o.xmin; x <= o.xmax + 1e-9; x += 0.02) {
+        const y = c.f(x);
+        if (isFinite(y) && y >= o.ymin - 0.3 && y <= o.ymax + 0.3) { d += `${pen ? "L" : "M"}${f1(X(x))},${f1(Y(y))} `; pen = true; } else pen = false;
+      }
+      b += `<path d="${d}" fill="none" stroke="${c.color || ORANGE}" stroke-width="2.5"/>`;
+    }
+    for (const l of o.lines || []) b += `<line x1="${X(l.x1)}" y1="${Y(l.y1)}" x2="${X(l.x2)}" y2="${Y(l.y2)}" stroke="${l.color || GREEN}" stroke-width="2.2"${l.dashed ? ' stroke-dasharray="6 4"' : ""}/>` + (l.label ? txt(X(l.x2) + 4, Y(l.y2) - 8, l.label, { size: 12, fill: l.color || GREEN, anchor: "start" }) : "");
+    b += `</g>`;
+    for (const p of o.points || []) b += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" fill="${p.color || ORANGE}"/>` + (p.label ? txt(X(p.x) + 8, Y(p.y) - 10, p.label, { size: 13, bold: true, anchor: "start" }) : "");
+    return svg(W + 12, H + 4, b, "Coordinate grid");
+  }
+
+  /* Triangle sketch. pts in any units (scaled to fit), sides: labels for side opposite... no: sides[i] labels the side from pts[i] to pts[i+1]. angles[i] labels the angle at pts[i]. right: index of right angle. */
+  function triangle(pts, sides = [], angles = [], right = -1, o = {}) {
+    const W = o.w || 280, H = o.h || 200, pad = 34;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const sc = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs) || 1), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys) || 1));
+    const P = pts.map(([x, y]) => [pad + (x - Math.min(...xs)) * sc, H - pad - (y - Math.min(...ys)) * sc]);
+    const cx = (P[0][0] + P[1][0] + P[2][0]) / 3, cy = (P[0][1] + P[1][1] + P[2][1]) / 3;
+    let b = `<polygon points="${P.map((p) => p.map(f1).join(",")).join(" ")}" fill="#eef7fd" stroke="${INK}" stroke-width="2"/>`;
+    sides.forEach((s, i) => {
+      if (!s) return;
+      const a = P[i], c = P[(i + 1) % 3], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
+      b += txt(mx + (dx / d) * 18, my + (dy / d) * 14, s, { bold: true, fill: s === "x" || s === "y" || s === "?" ? ORANGE : INK });
+    });
+    angles.forEach((s, i) => {
+      if (!s) return;
+      const p = P[i], dx = cx - p[0], dy = cy - p[1], d = Math.hypot(dx, dy) || 1;
+      b += txt(p[0] + (dx / d) * 30, p[1] + (dy / d) * 26, s, { size: 13, fill: s === "x" || s === "θ" || s === "?" ? ORANGE : INK });
+    });
+    if (right >= 0) {
+      const p = P[right], a = P[(right + 1) % 3], c = P[(right + 2) % 3];
+      const ua = [(a[0] - p[0]) / Math.hypot(a[0] - p[0], a[1] - p[1]), (a[1] - p[1]) / Math.hypot(a[0] - p[0], a[1] - p[1])];
+      const uc = [(c[0] - p[0]) / Math.hypot(c[0] - p[0], c[1] - p[1]), (c[1] - p[1]) / Math.hypot(c[0] - p[0], c[1] - p[1])];
+      const k = 12;
+      b += `<polyline points="${f1(p[0] + ua[0] * k)},${f1(p[1] + ua[1] * k)} ${f1(p[0] + (ua[0] + uc[0]) * k)},${f1(p[1] + (ua[1] + uc[1]) * k)} ${f1(p[0] + uc[0] * k)},${f1(p[1] + uc[1] * k)}" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+    }
+    (o.vertex || []).forEach((s, i) => { if (!s) return; const p = P[i], dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; b += txt(p[0] + (dx / d) * 14, p[1] + (dy / d) * 14, s, { bold: true, size: 13 }); });
+    return svg(W, H, b + note(W, H), "Triangle");
+  }
+
+  /* Any polygon sketch with side labels. pts in units; labels[i] for side i→i+1 */
+  function polygon(pts, labels = [], o = {}) {
+    const W = o.w || 300, H = o.h || 200, pad = 36;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const sc = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs) || 1), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys) || 1));
+    const P = pts.map(([x, y]) => [pad + (x - Math.min(...xs)) * sc, H - pad - (y - Math.min(...ys)) * sc]);
+    const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+    let b = `<polygon points="${P.map((p) => p.map(f1).join(",")).join(" ")}" fill="#eef7fd" stroke="${INK}" stroke-width="2"/>`;
+    (o.dashed || []).forEach(([a, c]) => { b += `<line x1="${f1(P[a][0])}" y1="${f1(P[a][1])}" x2="${f1(c[0] !== undefined && Array.isArray(c) ? pad + (c[0] - Math.min(...xs)) * sc : P[c][0])}" y2="${f1(Array.isArray(c) ? H - pad - (c[1] - Math.min(...ys)) * sc : P[c][1])}" stroke="${INK}" stroke-dasharray="5 4"/>`; });
+    labels.forEach((s, i) => {
+      if (!s) return;
+      const a = P[i], c = P[(i + 1) % P.length], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+      let nx = -(c[1] - a[1]), ny = c[0] - a[0]; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
+      if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
+      b += txt(mx + nx * 16, my + ny * 13, s, { bold: true, size: 13, fill: s.includes("?") || s === "x" ? ORANGE : INK });
+    });
+    for (const l of o.inner || []) b += txt(...l);
+    return svg(W, H, b + (o.accurate ? "" : note(W, H)), "Shape");
+  }
+
+  /* Circle / sector sketch. o: {r label, angle (deg) for sector, sector:true} */
+  function circle(o = {}) {
+    const W = 220, H = 200, cx = 110, cy = 100, R = 72;
+    let b = "";
+    if (o.angle) {
+      const a = (o.angle * Math.PI) / 180, x1 = cx + R, y1 = cy, x2 = cx + R * Math.cos(-a), y2 = cy + R * Math.sin(-a);
+      b += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9cfe0" stroke-dasharray="4 4"/>`;
+      b += `<path d="M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${o.angle > 180 ? 1 : 0},0 ${f1(x2)},${f1(y2)} Z" fill="#eef7fd" stroke="${INK}" stroke-width="2"/>`;
+      b += txt(cx + 26 * Math.cos(-a / 2), cy + 22 * Math.sin(-a / 2), o.angle + "°", { size: 12 });
+      b += txt(cx + R / 2, cy + 12, o.r, { bold: true, size: 13 });
+    } else {
+      b += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#eef7fd" stroke="${INK}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="3" fill="${INK}"/>`;
+      if (o.diameter) b += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${ORANGE}" stroke-width="2"/>` + txt(cx, cy - 12, o.diameter, { bold: true, size: 13 });
+      else b += `<line x1="${cx}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${ORANGE}" stroke-width="2"/>` + txt(cx + R / 2, cy - 12, o.r, { bold: true, size: 13 });
+    }
+    return svg(W, H, b + note(W, H), "Circle");
+  }
+
+  /* Two parallel lines cut by a transversal. Angle positions at each crossing: 0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left.
+     marks: [{at: 0|1 (upper/lower crossing), pos: 0..3, label}] */
+  function parallel(marks) {
+    const W = 300, H = 200;
+    const y1 = 60, y2 = 140, xa = 120, xb = 180; // crossings at (xa,y1) and (xb,y2) -> transversal slopes right-down
+    let b = `<line x1="20" y1="${y1}" x2="280" y2="${y1}" stroke="${INK}" stroke-width="2"/><line x1="20" y1="${y2}" x2="280" y2="${y2}" stroke="${INK}" stroke-width="2"/>`;
+    b += `<path d="M150,${y1 - 5} l8,5 l-8,5 M150,${y2 - 5} l8,5 l-8,5" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+    const dx = (xb - xa) / (y2 - y1);
+    b += `<line x1="${xa - dx * 45}" y1="${y1 - 45}" x2="${xb + dx * 45}" y2="${y2 + 45}" stroke="${INK}" stroke-width="2"/>`;
+    const th = Math.atan2(y2 - y1, xb - xa); // direction of transversal going down
+    for (const m of marks) {
+      const cx = m.at ? xb : xa, cy = m.at ? y2 : y1;
+      // bisector directions for the 4 angles
+      const ang = { 0: (Math.PI + (th + Math.PI)) / 2, 1: (th + Math.PI + 2 * Math.PI) / 2, 2: th / 2, 3: (th + Math.PI) / 2 };
+      const a = ang[m.pos];
+      b += txt(cx + Math.cos(a) * 26, cy + Math.sin(a) * 22, m.label, { size: 13, bold: true, fill: m.label === "x" || m.label === "y" ? ORANGE : INK });
+    }
+    return svg(W, H, b + note(W, H), "Parallel lines");
+  }
+
+  /* Bar chart. o: {labels, values, ylabel, step} */
+  function bars(o) {
+    const W = 320, H = 220, L = 44, B = 36, T = 14, R = 10;
+    const max = Math.max(...o.values), step = o.step || Math.max(1, Math.ceil(max / 5)), top = Math.ceil(max / step) * step;
+    const Y = (v) => H - B - (v / top) * (H - B - T);
+    let b = "";
+    for (let v = 0; v <= top; v += step) b += `<line x1="${L}" y1="${f1(Y(v))}" x2="${W - R}" y2="${f1(Y(v))}" stroke="#e3e6ef"/>` + txt(L - 6, Y(v), v, { size: 11, anchor: "end", fill: MUTED });
+    const bw = (W - L - R) / o.values.length;
+    o.values.forEach((v, i) => {
+      b += `<rect x="${f1(L + i * bw + bw * 0.18)}" y="${f1(Y(v))}" width="${f1(bw * 0.64)}" height="${f1(Y(0) - Y(v))}" fill="${BLUE}"/>`;
+      b += txt(L + i * bw + bw / 2, H - B + 14, o.labels[i], { size: 11 });
+    });
+    b += `<line x1="${L}" y1="${Y(0)}" x2="${W - R}" y2="${Y(0)}" stroke="${INK}"/><line x1="${L}" y1="${T}" x2="${L}" y2="${Y(0)}" stroke="${INK}"/>`;
+    if (o.ylabel) b += `<text x="12" y="${(H - B) / 2}" font-size="11" fill="${MUTED}" transform="rotate(-90 12 ${(H - B) / 2})" text-anchor="middle">${o.ylabel}</text>`;
+    return svg(W, H, b, "Bar chart");
+  }
+
+  /* Line graph / scatter on numeric axes. o: {xmax, ymax, xstep, ystep, xlabel, ylabel, lines:[[[x,y],...]], dots:[[x,y]], xmin, ymin, w, h} */
+  function axes(o) {
+    const W = o.w || 340, H = o.h || 240, L = 46, B = 40, T = 12, R = 14;
+    const xmin = o.xmin || 0, ymin = o.ymin || 0;
+    const X = (x) => L + ((x - xmin) / (o.xmax - xmin)) * (W - L - R), Y = (y) => H - B - ((y - ymin) / (o.ymax - ymin)) * (H - B - T);
+    let b = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+    for (let x = xmin; x <= o.xmax + 1e-9; x += o.xstep) b += `<line x1="${f1(X(x))}" y1="${T}" x2="${f1(X(x))}" y2="${Y(ymin)}" stroke="#e3e6ef"/>` + txt(X(x), H - B + 13, +x.toFixed(2), { size: 10, fill: MUTED });
+    for (let y = ymin; y <= o.ymax + 1e-9; y += o.ystep) b += `<line x1="${L}" y1="${f1(Y(y))}" x2="${W - R}" y2="${f1(Y(y))}" stroke="#e3e6ef"/>` + txt(L - 6, Y(y), +y.toFixed(2), { size: 10, fill: MUTED, anchor: "end" });
+    b += `<line x1="${L}" y1="${Y(ymin)}" x2="${W - R}" y2="${Y(ymin)}" stroke="${INK}"/><line x1="${L}" y1="${T}" x2="${L}" y2="${Y(ymin)}" stroke="${INK}"/>`;
+    for (const [i, ln] of (o.lines || []).entries()) b += `<polyline points="${ln.map(([x, y]) => `${f1(X(x))},${f1(Y(y))}`).join(" ")}" fill="none" stroke="${COLS[(i + 1) % COLS.length]}" stroke-width="2.5"/>`;
+    for (const [x, y] of o.dots || []) b += `<path d="M${f1(X(x) - 4)},${f1(Y(y) - 4)} l8,8 m0,-8 l-8,8" stroke="${BLUE}" stroke-width="2"/>`;
+    if (o.xlabel) b += txt((L + W - R) / 2, H - 10, o.xlabel, { size: 11, fill: MUTED });
+    if (o.ylabel) b += `<text x="12" y="${(H - B) / 2}" font-size="11" fill="${MUTED}" transform="rotate(-90 12 ${(H - B) / 2})" text-anchor="middle">${o.ylabel}</text>`;
+    return svg(W, H, b, "Graph");
+  }
+
+  /* Pie chart. o: {labels, angles} */
+  function pie(o) {
+    const W = 300, H = 200, cx = 100, cy = 100, R = 80;
+    let b = "", a0 = -90;
+    o.angles.forEach((ang, i) => {
+      const a1 = a0 + ang, r0 = (a0 * Math.PI) / 180, r1 = (a1 * Math.PI) / 180;
+      b += `<path d="M${cx},${cy} L${f1(cx + R * Math.cos(r0))},${f1(cy + R * Math.sin(r0))} A${R},${R} 0 ${ang > 180 ? 1 : 0},1 ${f1(cx + R * Math.cos(r1))},${f1(cy + R * Math.sin(r1))} Z" fill="${COLS[i % COLS.length]}" fill-opacity=".8" stroke="#fff" stroke-width="2"/>`;
+      if (o.showAngles !== false) { const m = ((a0 + ang / 2) * Math.PI) / 180; b += txt(cx + R * 0.62 * Math.cos(m), cy + R * 0.62 * Math.sin(m), ang + "°", { size: 11, fill: "#fff", bold: true }); }
+      b += `<rect x="200" y="${30 + i * 24}" width="14" height="14" fill="${COLS[i % COLS.length]}"/>` + txt(220, 37 + i * 24, o.labels[i], { size: 12, anchor: "start" });
+      a0 = a1;
+    });
+    return svg(W, H, b, "Pie chart");
+  }
+
+  /* Number line with an inequality: o: {lo, hi, loIn, hiIn, min, max} (lo/hi may be ±Infinity) */
+  function numberLine(o) {
+    const W = 330, H = 70, L = 20, R = 20, n = o.max - o.min;
+    const X = (v) => L + ((v - o.min) / n) * (W - L - R);
+    let b = `<line x1="${L - 10}" y1="40" x2="${W - R + 10}" y2="40" stroke="${INK}" stroke-width="1.6"/>`;
+    for (let v = o.min; v <= o.max; v++) b += `<line x1="${X(v)}" y1="35" x2="${X(v)}" y2="45" stroke="${INK}"/>` + txt(X(v), 58, v, { size: 11 });
+    const a = o.lo === -Infinity ? L - 10 : X(o.lo), c = o.hi === Infinity ? W - R + 10 : X(o.hi);
+    b += `<line x1="${a}" y1="22" x2="${c}" y2="22" stroke="${ORANGE}" stroke-width="3"/>`;
+    if (o.lo === -Infinity) b += `<path d="M${a + 8},16 l-8,6 l8,6" fill="none" stroke="${ORANGE}" stroke-width="3"/>`;
+    if (o.hi === Infinity) b += `<path d="M${c - 8},16 l8,6 l-8,6" fill="none" stroke="${ORANGE}" stroke-width="3"/>`;
+    if (o.lo !== -Infinity) b += `<circle cx="${a}" cy="22" r="6" fill="${o.loIn ? ORANGE : "#fff"}" stroke="${ORANGE}" stroke-width="2.5"/>`;
+    if (o.hi !== Infinity) b += `<circle cx="${c}" cy="22" r="6" fill="${o.hiIn ? ORANGE : "#fff"}" stroke="${ORANGE}" stroke-width="2.5"/>`;
+    return svg(W, H, b, "Number line");
+  }
+
+  window.Diagrams = { grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
+})();

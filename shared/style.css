@@ -80,6 +80,8 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .mc { display: grid; gap: 10px; margin-bottom: 14px; }
 .mc button { text-align: left; border-color: var(--line); }
 .mc button.selected { border-color: var(--blue); background: #eef7fd; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+.keys .key { padding: 6px 0; min-width: 44px; font-size: 1.05rem; border-color: var(--line); background: #f7f3ea; }
 .hint { font-size: .9rem; color: var(--muted); margin: -6px 0 14px; }
 .warn { color: var(--bad); font-weight: 700; margin: 0 0 12px; }
 .feedback { border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
