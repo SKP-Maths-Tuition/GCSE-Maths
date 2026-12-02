@@ -1,37 +1,346 @@
 # GCSE Maths practice – SKP Maths Tuition
 
-Topic-by-topic practice question generators. Every attempt has new questions. Students see whether they were right after each question, with a worked method. At the end they email their results to their tutor (simon@skpmaths.com), so lessons can focus on the skills they need.
+Topic-by-topic practice question generators, built from the SKP medium-term plans. Every attempt has new questions. Students see whether they were right after each question, with a worked method. When they finish, their results are saved for the tutor portal (or emailed to simon@skpmaths.com as a backup), so lessons can focus on the skills they need.
 
-Live site (once GitHub Pages is on): https://skp-maths-tuition.github.io/GCSE-Maths/
+Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
+
+**Tiers:** Foundation covers the skills at grades 1–5 and Higher covers grades 3–9. Each skill has a grade from the plan, so the tier is worked out automatically. **Full practice** gives 2 questions per skill and **Quick check** gives 1.
 
 ## Topics
 
-| Topic | Foundation (grades 1–5) | Higher (grades 3–9) |
-|---|---|---|
-| [Ratio and proportion](ratio-and-proportion/) | 11 skills | 12 skills |
+| Topic | Strand | Foundation skills | Higher skills |
+|---|---|---|---|
+| [Integers, powers and roots](integers-powers-and-roots/) | Number | 10 | 10 |
+| [Calculations and accuracy](calculations-and-accuracy/) | Number | 12 | 7 |
+| [Fractions, decimals and percentages](fractions-decimals-and-percentages/) | Number | 14 | 9 |
+| [Simplifying and substituting](simplifying-and-substituting/) | Algebra | 8 | 10 |
+| [Forming and solving equations](forming-and-solving-equations/) | Algebra | 10 | 13 |
+| [Inequalities](inequalities/) | Algebra | 4 | 6 |
+| [Sequences, functions and graphs](sequences-functions-and-graphs/) | Algebra | 11 | 12 |
+| [Ratio and proportion](ratio-and-proportion/) | Ratio and proportion | 11 | 12 |
+| [Measures](measures/) | Geometry and measures | 8 | 8 |
+| [Area and perimeter](area-and-perimeter/) | Geometry and measures | 6 | 4 |
+| [Volume and surface area](volume-and-surface-area/) | Geometry and measures | 6 | 6 |
+| [Lines, angles and shapes](lines-angles-and-shapes/) | Geometry and measures | 7 | 8 |
+| [Transformations](transformations/) | Geometry and measures | 8 | 10 |
+| [Pythagoras' theorem and trigonometry](pythagoras-and-trigonometry/) | Geometry and measures | 5 | 10 |
+| [Probability](probability/) | Probability | 10 | 7 |
+| [Statistical inquiry](statistical-inquiry/) | Statistics | 7 | 7 |
+| [Data and interpreting results](data-and-interpreting-results/) | Statistics | 7 | 7 |
 
-### Ratio and proportion skills
+<details><summary><strong>Integers, powers and roots</strong>: skills by grade</summary>
 
-| Grade | Skill | Tier |
-|---|---|---|
-| 1 | Simplifying ratios (including mixed units and three-part ratios) | F |
-| 2 | Unitary method | F |
-| 2 | Recipes | F |
-| 2 | Best buys | F |
-| 3 | Sharing in a ratio | F, H |
-| 3 | Ratios and fractions | F, H |
-| 3 | Exchange rates (both directions) | F, H |
-| 4 | Ratio problems from one part, the total or the difference | F, H |
-| 4 | Recognising direct and inverse proportion (graphs and tables) | F, H |
-| 4 | Inverse proportion problems | F, H |
-| 5 | Direct and inverse proportion with algebra | F, H |
-| 6 | Proportion with squares, cubes and roots | H |
-| 6 | Exponential growth and decay | H |
-| 7 | Combining ratios | H |
-| 8 | Reverse and iterative growth problems | H |
-| 9 | Ratio problems where the amounts change | H |
+| Grade | Skill |
+|---|---|
+| 1 | Factors, multiples and primes |
+| 1 | Products of prime factors |
+| 1 | Squares, cubes and roots |
+| 2 | HCF and LCM |
+| 3 | Index laws (multiply and divide) |
+| 3 | Reciprocals |
+| 4 | Powers of powers and negative indices |
+| 4 | Converting to and from standard form |
+| 5 | Fractional indices |
+| 5 | Calculating with standard form |
+| 6 | Simplifying surds |
+| 7 | Expanding surds and rationalising |
+| 8 | Rationalising harder denominators |
+| 8 | Algebraic proof of number facts |
 
-**Full practice** gives 2 questions per skill; **Quick check** gives 1.
+</details>
+
+<details><summary><strong>Calculations and accuracy</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Written methods: +, −, ×, ÷ |
+| 1 | Negative numbers |
+| 1 | Place value |
+| 2 | Order of operations (BIDMAS) |
+| 2 | Money problems |
+| 2 | Rounding to decimal places |
+| 3 | Rounding to significant figures |
+| 3 | Using one calculation to find another |
+| 3 | Using a calculator |
+| 4 | Estimating |
+| 4 | Upper and lower bounds |
+| 5 | Error intervals |
+| 6 | Bounds in calculations |
+
+</details>
+
+<details><summary><strong>Fractions, decimals and percentages</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Equivalent fractions |
+| 1 | Simplifying fractions |
+| 1 | Ordering decimals |
+| 2 | Fractions of amounts |
+| 2 | Converting fractions, decimals and percentages |
+| 2 | Percentages of amounts |
+| 3 | Adding, subtracting, multiplying and dividing fractions |
+| 3 | Multiplying and dividing decimals |
+| 3 | Percentage increase and decrease |
+| 3 | Comparing fractions, decimals and percentages |
+| 4 | Percentage change |
+| 4 | Calculating with mixed numbers |
+| 5 | Reverse percentages |
+| 5 | Compound interest and depreciation |
+| 6 | Recurring decimals and fractions |
+
+</details>
+
+<details><summary><strong>Simplifying and substituting</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 2 | Collecting like terms |
+| 2 | Substituting into simple expressions |
+| 3 | Expanding single brackets |
+| 3 | Substituting into formulae |
+| 4 | Factorising into a single bracket |
+| 4 | Expanding double brackets |
+| 4 | Equations, expressions, formulae and identities |
+| 5 | Factorising quadratics and the difference of two squares |
+| 6 | Factorising quadratics where a > 1 |
+| 7 | Simplifying algebraic fractions |
+| 8 | Expanding three brackets |
+| 9 | Composite and inverse functions |
+
+</details>
+
+<details><summary><strong>Forming and solving equations</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Function machines |
+| 2 | Solving one- and two-step equations |
+| 2 | Writing expressions and formulae from words |
+| 3 | Unknowns on both sides and brackets |
+| 3 | Forming and solving equations from shapes and words |
+| 4 | Equations with brackets on both sides |
+| 4 | Rearranging formulae |
+| 5 | Solving quadratics by factorising |
+| 5 | Simultaneous equations |
+| 5 | Rearranging harder formulae |
+| 6 | Iteration |
+| 6 | Quadratics with a > 1 and the quadratic formula |
+| 7 | Equations with x in the denominator |
+| 7 | Completing the square |
+| 8 | Fractional quadratics and non-linear simultaneous equations |
+| 9 | Turning points by completing the square |
+
+</details>
+
+<details><summary><strong>Inequalities</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 2 | Inequality symbols |
+| 3 | Inequalities on a number line |
+| 4 | Solving linear inequalities |
+| 5 | Inequalities with unknowns on both sides |
+| 6 | Inequalities on a graph |
+| 7 | Regions satisfying several inequalities |
+| 8 | Quadratic inequalities |
+
+</details>
+
+<details><summary><strong>Sequences, functions and graphs</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Term-to-term rules |
+| 1 | Coordinates in four quadrants |
+| 2 | Lines like x = 3 and y = −2 |
+| 2 | nth term of a linear sequence |
+| 3 | Tables of values for straight lines |
+| 3 | Gradient of a straight line |
+| 4 | Solving simultaneous equations with graphs |
+| 4 | Special sequences (square, cube, triangular, Fibonacci) |
+| 5 | Equations of lines and parallel lines |
+| 5 | Geometric and quadratic sequences |
+| 5 | Recognising graph shapes |
+| 6 | Perpendicular lines |
+| 7 | Transformations of graphs |
+| 7 | Turning points of quadratics |
+| 8 | Equation of a circle and quadratic nth term |
+| 9 | Tangents to circles and area under graphs |
+
+</details>
+
+<details><summary><strong>Ratio and proportion</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Simplifying ratios |
+| 2 | Unitary method (find one first) |
+| 2 | Recipes |
+| 2 | Best buys |
+| 3 | Sharing in a ratio |
+| 3 | Ratios and fractions |
+| 3 | Exchange rates |
+| 4 | Ratio problems from one part |
+| 4 | Recognising direct and inverse proportion |
+| 4 | Inverse proportion problems |
+| 5 | Direct and inverse proportion with algebra |
+| 6 | Proportion with squares, cubes and roots |
+| 6 | Exponential growth and decay |
+| 7 | Combining ratios |
+| 8 | Reverse and iterative growth problems |
+| 9 | Ratio problems where the amounts change |
+
+</details>
+
+<details><summary><strong>Measures</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Reading scales |
+| 1 | Reading timetables |
+| 2 | Converting metric units |
+| 3 | Speed, distance and time |
+| 4 | Compound measures: speed and density |
+| 4 | Distance–time graphs |
+| 5 | Missing lengths in similar shapes |
+| 5 | Average speed over a whole journey |
+| 6 | Area and volume of similar shapes |
+| 7 | Velocity–time graphs: acceleration |
+| 8 | Distance from the area under a velocity–time graph |
+
+</details>
+
+<details><summary><strong>Area and perimeter</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Area and perimeter of rectangles and squares |
+| 2 | Area of triangles, parallelograms, trapezia and kites |
+| 3 | Compound shapes |
+| 4 | Area and circumference of circles |
+| 5 | Arcs and sectors |
+| 5 | Area and perimeter problems |
+
+</details>
+
+<details><summary><strong>Volume and surface area</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 3 | Volume and surface area of cuboids |
+| 4 | Triangular prisms |
+| 4 | Cylinders |
+| 5 | Pyramids, cones and spheres |
+| 5 | Frustums |
+| 5 | Volume problems |
+
+</details>
+
+<details><summary><strong>Lines, angles and shapes</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Types of angles and triangles |
+| 2 | Angles on a line, around a point and in a triangle |
+| 3 | Angles in parallel lines |
+| 3 | Angle problems with triangles |
+| 4 | Interior and exterior angles of polygons |
+| 4 | Parts of a circle |
+| 5 | Congruence and similarity |
+| 6 | Tangents and radii |
+| 7 | Circle theorems |
+| 8 | Geometric proof |
+
+</details>
+
+<details><summary><strong>Transformations</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Lines of symmetry and rotational symmetry |
+| 2 | Scale factors of enlargements |
+| 3 | Reflecting in the axes |
+| 3 | Enlarging by a positive scale factor |
+| 4 | Reflecting in lines like x = 2 and y = −1 |
+| 4 | Rotating about the origin |
+| 4 | Enlarging from a given centre |
+| 5 | Translations, reflections in y = ±x, and rotations about any point |
+| 6 | Fractional and negative scale factors |
+| 7 | Combined transformations |
+| 7 | Adding, subtracting and multiplying vectors |
+| 8 | Parallel vectors |
+
+</details>
+
+<details><summary><strong>Pythagoras' theorem and trigonometry</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 4 | Pythagoras: finding the hypotenuse |
+| 4 | Pythagoras: finding a shorter side |
+| 5 | Pythagoras: distances and real problems |
+| 5 | Trigonometry (SOH CAH TOA) |
+| 5 | Exact trigonometric values |
+| 6 | 3D Pythagoras and angles with planes |
+| 6 | Area = ½ab sin C |
+| 7 | The sine rule |
+| 7 | The cosine rule |
+| 8 | Choosing the rule, and trig graphs |
+
+</details>
+
+<details><summary><strong>Probability</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | The language and scale of probability |
+| 1 | Listing outcomes |
+| 2 | Probability as a fraction |
+| 2 | Probabilities that add up to 1 |
+| 2 | Two-way tables |
+| 3 | Relative frequency and expected outcomes |
+| 3 | Sample space diagrams |
+| 4 | Comparing experiments and fairness |
+| 5 | Tree diagrams: independent events |
+| 5 | Venn diagrams |
+| 6 | Tree diagrams: dependent events (without replacement) |
+| 7 | Conditional probability |
+
+</details>
+
+<details><summary><strong>Statistical inquiry</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Mode and median |
+| 2 | Mean, range and median of an even set |
+| 3 | Comparing distributions |
+| 4 | Types of data, sampling and questionnaires |
+| 5 | Mean from a frequency table |
+| 5 | Stratified sampling |
+| 5 | Time series graphs |
+| 6 | Estimating the mean from grouped data |
+| 7 | Capture–recapture |
+
+</details>
+
+<details><summary><strong>Data and interpreting results</strong>: skills by grade</summary>
+
+| Grade | Skill |
+|---|---|
+| 1 | Pictograms and tally charts |
+| 1 | Stem and leaf diagrams |
+| 2 | Bar charts |
+| 3 | Pie charts |
+| 3 | Scatter graphs and correlation |
+| 4 | Lines of best fit |
+| 5 | Mean from a frequency table |
+| 6 | Estimating the mean from grouped data |
+| 7 | Cumulative frequency and box plots |
+| 8 | Histograms and moving averages |
+
+</details>
 
 ## Sending a student a link
 
@@ -62,9 +371,10 @@ Results are saved automatically when a student finishes. They go to a private Go
 ## How it works
 
 - `shared/config.js`: the tutor email address and the results store address.
-- `shared/engine.js`: the quiz, answer checking, reports, automatic sending and email.
+- `shared/engine.js`: the quiz, answer checking (numbers, fractions, ratios, algebra, inequalities, coordinates, lists, standard form and surds), reports, automatic sending and email.
+- `shared/diagrams.js`: grids, graphs, triangles, shapes, parallel lines, charts and number lines.
 - `shared/style.css`: SKP brand colours on a calm cream background with a clear font, designed to be dyslexia friendly.
-- `<topic>/questions.js`: the question makers for one topic. Each skill has a grade, the tiers it appears in and a `gen` function that makes one question with its answer and method.
+- `<topic>/questions.js`: the question makers for one topic. Each skill has a grade and a `gen` function that makes one question with its answer and worked method.
 - `<topic>/index.html` and `<topic>/report.html`: the student page and the tutor report page.
 
 To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, and add a card to the home page and a row to the table above.

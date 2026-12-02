@@ -251,7 +251,7 @@
     if (q.type === "num") {
       const v = parseNum(raw);
       if (v === null) return { valid: false, message: q.form === "std" ? "Type your answer like 3.2 × 10^5" : "Type a number, for example 12.5" };
-      const ok = Math.abs(v - q.answer) <= (q.tol ?? 1e-6 * Math.max(1, Math.abs(q.answer)));
+      const ok = Math.abs(v - q.answer) <= (q.tol ?? 1e-9 * Math.max(1, Math.abs(q.answer)));
       if (ok && q.form === "std" && !isStdForm(raw)) return { valid: true, ok: false, message: "Right value, but it must be written in standard form, like 3.2 × 10^5" };
       return { valid: true, ok };
     }
