@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>My page · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-2">
-<script src="../shared/theme.js?v=20261202-2"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-3">
+<script src="../shared/theme.js?v=20261202-3"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -24,14 +24,34 @@
   .topic-hist summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
   .spark { display: inline-flex; gap: 2px; align-items: flex-end; height: 22px; vertical-align: middle; margin-left: 8px; }
   .spark span { width: 6px; background: var(--blue); border-radius: 2px; }
+  .print-only { display: none; }
+  .print-head { display: none; gap: 16px; align-items: center; margin-bottom: 14px; border-bottom: 3px solid #ef6014; padding-bottom: 10px; }
+  .print-head h1 { margin: 0; color: #014d9d; }
+  .print-head p { margin: 4px 0 0; color: #444; }
+  @media print {
+    @page { margin: 14mm; }
+    html, body { background: #fff !important; color: #111 !important; }
+    .print-only { display: block; }
+    .print-head { display: flex; }
+    .home-link, .theme-toggle, .student-bar, a.button, a.learn { display: none !important; }
+    .card { border: 1px solid #ccc !important; background: #fff !important; break-inside: avoid; margin-bottom: 8px; padding: 12px 16px; }
+    .no-print { display: none !important; }
+    span.print-only { display: inline; }
+    .card h2 { color: #014d9d !important; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .topic-hist { break-inside: avoid; }
+    .spark span { background: #1183c4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .muted, .meta { color: #555 !important; }
+  }
   .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 </style>
 </head>
 <body data-page="me">
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-2"></script>
-<script src="../shared/student.js?v=20261202-2"></script>
-<script src="../shared/sets.js?v=20261202-2"></script>
+<script src="../shared/config.js?v=20261202-3"></script>
+<script src="../shared/student.js?v=20261202-3"></script>
+<script src="../shared/sets.js?v=20261202-3"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -168,19 +188,23 @@ function render(s, d) {
       ${r ? `<span class="done-badge">✓ Done: ${r.right}/${r.total}</span>` : `<a class="button primary" href="${practiceLink(t.set, t.tier, t.length, t.id)}">Start →</a>`}</div>`;
   };
 
+  const total = results.length, best = results.reduce((m, r) => Math.max(m, r.total ? r.right / r.total : 0), 0);
   app.innerHTML = `${header}
-    <div class="head-row"><h1>Hi ${esc(d.name)} 👋</h1><button type="button" class="linkish" id="out">Sign out</button></div>
+    <div class="print-only print-head"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="120"><div><h1>${esc(d.name)}'s maths progress</h1>
+      <p>Report made ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · ${total} practice${total === 1 ? "" : "s"} completed · ${tasks.length ? `${done.length} of ${tasks.length} tasks done` : "no tasks set"}</p></div></div>
+    <div class="head-row no-print"><h1>Hi ${esc(d.name)} 👋</h1><div class="row"><button type="button" id="pdf">📄 Download my progress (PDF)</button><button type="button" class="linkish" id="out">Sign out</button></div></div>
+    <p class="note no-print" id="pdfTip" hidden>In the print window, choose <strong>Save as PDF</strong> (on an iPad: tap <strong>Share</strong> at the top of the print window, then <strong>Save to Files</strong>).</p>
 
     <div class="card"><h2>📌 Tasks from your tutor</h2>
-      ${open.length ? open.map(taskRow).join("") : `<p class="muted">No tasks right now. Choose your own practice below!</p>`}
+      ${open.length ? open.map(taskRow).join("") : `<p class="muted"><span class="no-print">No tasks right now. Choose your own practice below!</span><span class="print-only">No open tasks.</span></p>`}
       ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
     </div>
 
     <div class="card"><h2>🎯 What to do next</h2>
       ${weak.length ? `<p class="muted">These are skills you haven't got fully right yet, starting with the lowest grade.</p><ol class="next">${weak.map((k) => {
         const learn = lessonLink(k.topic, k.id), tier = k.grade <= 5 ? "foundation" : "higher";
-        return `<li><strong>${esc(k.name)}</strong> <span class="muted">(${esc(k.topicTitle)}, grade ${k.grade}, last score ${k.right}/${k.total})</span><br>
-          ${learn ? `<a class="learn" href="${learn}">📘 Learn it step by step →</a> · ` : ""}<a class="learn" href="${practiceLink(k.topic, tier, "quick")}">Practise ${esc(k.topicTitle)} →</a></li>`; }).join("")}</ol>`
+        return `<li><strong>${esc(k.name)}</strong> <span class="muted">(${esc(k.topicTitle)}, grade ${k.grade}, last score ${k.right}/${k.total})</span>
+          <span class="no-print"><br>${learn ? `<a class="learn" href="${learn}">📘 Learn it step by step →</a> · ` : ""}<a class="learn" href="${practiceLink(k.topic, tier, "quick")}">Practise ${esc(k.topicTitle)} →</a></span></li>`; }).join("")}</ol>`
         : results.length ? `<p>🌟 Everything you've practised so far is secure. Try a new topic or a harder grade set!</p>` : `<p class="muted">Do your first practice and I'll suggest what to work on next.</p>`}
     </div>
 
@@ -193,11 +217,21 @@ function render(s, d) {
         : `<p class="muted">Nothing yet. Your scores will appear here after each practice.</p>`}
     </div>
 
-    <div class="card"><h2>🧭 Choose your own practice</h2>
+    <p class="print-only note">Skills-focused practice from SKP Maths Tuition. These questions check one skill at a time and do not reflect a typical GCSE exam paper.</p>
+    <div class="card no-print"><h2>🧭 Choose your own practice</h2>
       <p>Pick any topic, grade set or tier set. While you're signed in, it's all saved here.</p>
       <a class="button primary" href="../">See all practice →</a>
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
+  app.querySelector("#pdf").onclick = () => {
+    // Open every section so the whole history is in the PDF, then put things back afterwards.
+    const closed = [...app.querySelectorAll("details:not([open])")];
+    closed.forEach((x) => (x.open = true));
+    app.querySelector("#pdfTip").hidden = false;
+    const restore = () => { closed.forEach((x) => (x.open = false)); window.removeEventListener("afterprint", restore); };
+    window.addEventListener("afterprint", restore);
+    setTimeout(() => window.print(), 50);
+  };
 }
 
 start();
