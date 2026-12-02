@@ -478,7 +478,10 @@
 
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
-    const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+    const WKEY = KEY + "-working";
+    const clear = () => { try { localStorage.removeItem(KEY); localStorage.removeItem(WKEY); } catch (e) {} if (window.Scratchpad) Scratchpad.useStorage(WKEY); };
+    if (window.Scratchpad) Scratchpad.useStorage(WKEY);
+    const plain = (html) => { const d = document.createElement("div"); d.innerHTML = String(html).replace(/<br\s*\/?>/gi, " "); d.querySelectorAll("svg, .diagram").forEach((x) => x.remove()); return d.textContent.replace(/\s+/g, " ").trim(); };
 
     function counts(tier) {
       return topic.band ? topic.skills.length : topic.skills.filter((s) => inTier(s, tier)).length;
@@ -594,7 +597,7 @@
         </div>`;
       const input = app.querySelector("#ans");
       const warn = app.querySelector("#warn");
-      if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), `${state.st}-${i}`);
+      if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), String(i), `Question ${i + 1}: ${plain(q.q)}`, RESULTS_URL ? (window.Student && window.Student.get() ? `Your working out is sent to ${TUTOR_NAME} with your results.` : `Your working out stays on this device. Sign in on your own page to send it to ${TUTOR_NAME}.`) : "");
       if (input) { input.focus(); input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } }); }
       app.querySelectorAll(".key").forEach((b) => (b.onclick = () => {
         if (input.disabled) return;
@@ -682,7 +685,7 @@
 
       if (autoSend) {
         const msg = app.querySelector("#sendMsg");
-        const sent = () => { const me = window.Student && window.Student.get(); msg.innerHTML = `<span class="copied">✓ Your results have been sent to ${TUTOR_NAME}.</span>${me ? ` <a href="${esc(window.Student.pageUrl(me))}">See them on my page →</a>` : ""}`; };
+        const sent = () => { const me = window.Student && window.Student.get(), withW = me && window.Scratchpad && Scratchpad.has(); msg.innerHTML = `<span class="copied">✓ Your results${withW ? " and working out" : ""} have been sent to ${TUTOR_NAME}.</span>${me ? ` <a href="${esc(window.Student.pageUrl(me))}">See them on my page →</a>` : ""}`; };
         const failed = () => {
           msg.innerHTML = `<span class="warn">Your results couldn't be sent automatically. Please use the email button below.</span>`;
           app.querySelector("#manualSend").hidden = false;
@@ -696,6 +699,11 @@
             report: link, started: state.st, finished: state.et,
             ...(window.Student && window.Student.get() ? { studentId: window.Student.get().sid, token: window.Student.get().token, taskId: state.task || "" } : {}),
           };
+          // Working out from the ✏️ pad goes to the tutor too (signed-in students only).
+          if (payload.studentId && window.Scratchpad) {
+            const w = Scratchpad.images(40);
+            if (w.length) payload.working = w.map((x) => ({ q: Number(x.key) + 1, label: x.label, image: x.image }));
+          }
           fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
             .then(() => { state.sent = 1; save(); sent(); })
             .catch(failed);

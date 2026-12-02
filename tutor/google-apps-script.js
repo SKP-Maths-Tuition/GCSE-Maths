@@ -12,13 +12,14 @@
 //   Tasks    – practice you have set for a student
 //   Notes    – whiteboard pages you have sent to a student (the pictures are kept
 //              privately in a "SKP whiteboard notes" folder in your Google Drive)
+//   Students' working out from the ✏️ pad is kept in the same folder.
 //
 // Students can only add results and read their OWN data (private link + PIN).
 // Everything else needs the tutor password. Keep the password out of GitHub.
 //
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 
-const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID"];
+const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
@@ -90,7 +91,7 @@ function allResults_() {
   return rows_(results_()).map(function (r) {
     let skills = []; try { skills = JSON.parse(r[9] || "[]"); } catch (e) {}
     return { received: r[0], student: clean_(r[1]), topicTitle: r[2], topic: r[3], tier: r[4], length: r[5], right: r[6], total: r[7],
-      skills: skills, report: r[10], started: r[11], finished: r[12], studentId: clean_(r[13]), taskId: clean_(r[14]) };
+      skills: skills, report: r[10], started: r[11], finished: r[12], studentId: clean_(r[13]), taskId: clean_(r[14]), id: clean_(r[16]), working: workingList_(r).length };
   });
 }
 function allTasks_() {
@@ -131,6 +132,7 @@ function doPost(e) {
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
     if (a === "saveNote") return json_(saveNote_(d));
+    if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
     return json_({ ok: false, error: "unknown-action" });
   } catch (err) {
@@ -148,11 +150,21 @@ function saveResult_(d) {
   // Results only count towards a student's account if their sign-in is valid.
   const st = checkToken_(d.studentId, d.token);
   const name = st ? clean_(st.r[1]) : d.student;
+  const rid = randomId_(12);
+  let working = [];
+  if (st && d.working && d.working.length) {
+    const folder = notesFolder_();
+    d.working.slice(0, 40).forEach(function (w) {
+      const m = /^data:image\/(jpeg|png);base64,(.+)$/.exec(String(w.image || "")); if (!m) return;
+      const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], "working-" + rid + "-q" + (Number(w.q) || 0) + (m[1] === "png" ? ".png" : ".jpg")));
+      working.push({ q: Number(w.q) || 0, label: safe_(w.label, 140), id: f.getId() });
+    });
+  }
   results_().appendRow([
     new Date(), safe_(name, 60), safe_(d.topicTitle, 80), safe_(d.topic, 60), safe_(d.tier, 30), safe_(d.length, 20),
     Number(d.right) || 0, Number(d.total) || 0, d.total ? Math.round((100 * d.right) / d.total) + "%" : "",
     JSON.stringify(skills), safe_(d.report, 4000), new Date(Number(d.started) || Date.now()), new Date(Number(d.finished) || Date.now()),
-    st ? String(d.studentId) : "", st ? safe_(d.taskId, 40) : "",
+    st ? String(d.studentId) : "", st ? safe_(d.taskId, 40) : "", working.length ? JSON.stringify(working) : "", rid,
   ]);
   return { ok: true, linked: !!st };
 }
@@ -236,7 +248,7 @@ function deleteResults_(d) {
   let removed = 0;
   for (let i = rows.length - 1; i >= 0; i--) {
     const rSid = clean_(rows[i][13]).trim(), rName = clean_(rows[i][1]).trim().toLowerCase();
-    if ((rSid && sids.indexOf(rSid) >= 0) || (!rSid && names.indexOf(rName) >= 0)) { sh.deleteRow(i + 2); removed++; }
+    if ((rSid && sids.indexOf(rSid) >= 0) || (!rSid && names.indexOf(rName) >= 0)) { trashWorking_(rows[i]); sh.deleteRow(i + 2); removed++; }
   }
   return { ok: true, removed: removed };
 }
@@ -303,4 +315,21 @@ function deleteNote_(d) {
   ids.forEach(function (fid) { try { DriveApp.getFileById(fid).setTrashed(true); } catch (e) {} });
   n.sh.deleteRow(n.row);
   return { ok: true };
+}
+
+/* ---------- students' working out ---------- */
+function workingList_(r) { try { return JSON.parse(r[15] || "[]") || []; } catch (e) { return []; } }
+function trashWorking_(r) { workingList_(r).forEach(function (w) { try { DriveApp.getFileById(w.id).setTrashed(true); } catch (e) {} }); }
+// Tutor only: the pictures of a student's working out for one result.
+function getWorking_(d) {
+  if (!d.resultId) return { ok: false, error: "no-result" };
+  const rows = rows_(results_());
+  for (let i = 0; i < rows.length; i++) {
+    if (clean_(rows[i][16]) !== String(d.resultId)) continue;
+    const pages = workingList_(rows[i]).map(function (w) {
+      try { const b = DriveApp.getFileById(w.id).getBlob(); return "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()); } catch (e) { return null; }
+    }).filter(Boolean);
+    return { ok: true, title: clean_(rows[i][1]) + " · " + clean_(rows[i][2]), created: rows[i][12], pages: pages };
+  }
+  return { ok: false, error: "no-result" };
 }

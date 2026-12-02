@@ -20,7 +20,7 @@
     #nv-print img:last-child { page-break-after: auto; break-after: auto; }
   }`;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const day = (d) => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
+  const day = (d) => { if (!d) return ""; const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
   let el = null, keyHandler = null;
   function close() { if (el) el.remove(); el = null; document.body.style.overflow = ""; if (keyHandler) document.removeEventListener("keydown", keyHandler); }
   function shell(title, created) {
