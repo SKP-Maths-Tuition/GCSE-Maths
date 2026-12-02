@@ -528,7 +528,7 @@
           <p id="startWarn" class="warn" hidden></p>
           <button class="primary" type="submit">Start</button>
         </form>
-        <p class="note">You'll find out after each question whether you were right, with the method. At the end you can send your results to ${TUTOR_NAME}. You can stop and come back later on this device.</p>`;
+        <p class="note">You'll find out after each question whether you were right, with the method. ${RESULTS_URL ? `Once you have finished, your results will be sent to ${TUTOR_NAME}.` : `At the end you can send your results to ${TUTOR_NAME}.`} You can stop and come back later on this device.</p>`;
 
       const updateInfo = () => {
         if (topic.band) return;
