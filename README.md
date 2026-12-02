@@ -448,3 +448,15 @@ Results are saved automatically when a student finishes. They go to a private Go
 - `<topic>/index.html` and `<topic>/report.html`: the student page and the tutor report page.
 
 To add a topic, copy the `ratio-and-proportion` folder, rewrite `questions.js`, and add a card to the home page and a row to the table above.
+
+## Whiteboard
+
+`whiteboard/` is a whiteboard for lessons (in person, or shared on Zoom/Teams). Open it from the tutor portal or the link at the bottom of the home page.
+
+- **Apple Pencil:** lines get thicker the harder you press. Once the Pencil is used, only the Pencil draws, so your hand can rest on the screen. Turn on **✋ Finger** to draw with a finger too.
+- **Tools:** pen, highlighter, straight line, rubber (rubs out whole lines), 8 colours, 3 sizes, undo/redo (⌘Z / ⇧⌘Z on a Mac).
+- **Backgrounds:** plain, squared, dotted, lined, graph paper, or coordinate axes (−10 to 10 or −15 to 15).
+- **📷** adds a picture or screenshot (for example a question) to write over.
+- **Pages:** add as many as you need. The board is kept on the device until you start a new one.
+- **💾 Save:** this page as a picture, or all pages as a PDF to send to the student.
+- Tip: in Safari, Share → **Add to Home Screen** opens it full screen like an app.

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Whiteboard">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Whiteboard · SKP Maths Tuition</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="apple-touch-icon" href="../shared/logo.png">
+<style>
+  :root { --navy: #014d9d; --blue: #1183c4; --orange: #ef6014; --bar: #0b2452; --stage: #e9e4d8; }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+  body { font-family: Verdana, "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--stage); display: flex; flex-direction: column; height: 100dvh; }
+  .bar { background: var(--bar); color: #fff; display: flex; flex-wrap: wrap; row-gap: 4px; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px; padding-top: max(6px, env(safe-area-inset-top)); scrollbar-width: none; flex: none; }
+  .bar::-webkit-scrollbar { display: none; }
+  .grp { display: flex; align-items: center; gap: 3px; padding: 0 5px; border-right: 1px solid rgba(255,255,255,.15); flex: none; }
+  .grp:last-child { border-right: 0; }
+  .bar button, .bar select, .bar a { font: inherit; font-size: 15px; flex: none; color: #fff; background: transparent; border: 2px solid transparent; border-radius: 10px; min-width: 40px; height: 40px; padding: 0 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; white-space: nowrap; }
+  .bar button:hover, .bar a:hover { background: rgba(255,255,255,.1); }
+  .bar button.on { background: rgba(255,255,255,.18); border-color: #fff; }
+  .bar button:disabled { opacity: .35; }
+  .bar select { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); appearance: none; -webkit-appearance: none; padding: 0 10px; }
+  .bar select option { color: #000; }
+  .logo { width: 44px; height: 32px; background: url("../shared/logo.png") center / contain no-repeat; }
+  .sw { width: 28px; height: 28px !important; min-width: 26px !important; padding: 0 !important; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.25) !important; }
+  .sw.on { border-color: #fff !important; box-shadow: 0 0 0 2px var(--bar), 0 0 0 4px #fff; }
+  .dot { display: inline-block; background: #fff; border-radius: 50%; }
+  .pg { min-width: 54px; text-align: center; font-size: 14px; }
+  .stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+  .board { position: relative; box-shadow: 0 4px 24px rgba(0,0,0,.18); border-radius: 4px; background: #fff; }
+  .board canvas { position: absolute; left: 0; top: 0; touch-action: none; border-radius: 4px; }
+  .menu { position: fixed; right: 8px; top: calc(max(6px, env(safe-area-inset-top)) + 52px); max-width: calc(100vw - 16px); z-index: 5; background: #fff; color: #1d2445; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); padding: 8px; display: flex; flex-direction: column; min-width: 260px; }
+  .menu button { font: inherit; font-size: 16px; text-align: left; background: none; border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; color: inherit; }
+  .menu button:hover { background: #f1ede3; }
+  .menu button.warn { color: #b8460c; }
+  .toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #1d2445; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
+  .toast.show { opacity: .95; }
+  #print { display: none; }
+  @media print {
+    @page { margin: 8mm; }
+    body { display: block; height: auto; background: #fff; overflow: visible; }
+    .bar, .stage, .menu { display: none !important; }
+    #print { display: block; }
+    #print img { display: block; width: 100%; max-height: 100vh; object-fit: contain; page-break-after: always; break-after: page; }
+    #print img:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="grp"><a href="../tutor/" title="Back to the tutor portal" aria-label="Back to the tutor portal"><span class="logo"></span></a></div>
+  <div class="grp" id="tools">
+    <button data-tool="pen" title="Pen" class="on">✏️ Pen</button>
+    <button data-tool="hl" title="Highlighter">🖍 Highlight</button>
+    <button data-tool="line" title="Straight line">📏 Line</button>
+    <button data-tool="erase" title="Eraser: rubs out whole lines">🧽 Rubber</button>
+  </div>
+  <div class="grp" id="colours"></div>
+  <div class="grp" id="sizes"></div>
+  <div class="grp">
+    <button id="undo" title="Undo" aria-label="Undo">↶</button>
+    <button id="redo" title="Redo" aria-label="Redo">↷</button>
+  </div>
+  <div class="grp">
+    <select id="bg" title="Background" aria-label="Background">
+      <option value="plain">Plain</option>
+      <option value="squares">Squared</option>
+      <option value="dots">Dotted</option>
+      <option value="lined">Lined</option>
+      <option value="graph">Graph paper</option>
+      <option value="axes">Axes (−15 to 15)</option>
+      <option value="axes10">Axes (−10 to 10)</option>
+    </select>
+    <button id="pic" title="Add a picture or screenshot">📷</button>
+    <input type="file" id="picFile" accept="image/*" hidden>
+  </div>
+  <div class="grp">
+    <button id="prev" title="Previous page" aria-label="Previous page">◀</button>
+    <span class="pg" id="pgNum">1 / 1</span>
+    <button id="next" title="Next page" aria-label="Next page">▶</button>
+    <button id="add" title="New page">＋ Page</button>
+  </div>
+  <div class="grp">
+    <button id="fingers" title="Draw with your finger as well as Apple Pencil">✋ Finger: off</button>
+    <button id="clear" title="Clear this page">🗑 Clear</button>
+    <button id="more" title="Save or start again">💾 Save</button>
+  </div>
+</div>
+<div class="stage" id="stage">
+  <div class="board" id="board"><canvas id="cv"></canvas><canvas id="live"></canvas></div>
+  <div class="toast" id="toast"></div>
+</div>
+<div class="menu" id="menu" hidden>
+    <button id="savePic">🖼 Save this page as a picture</button>
+    <button id="savePdf">📄 Save all pages as a PDF</button>
+    <button id="newBoard" class="warn">🧹 Start a new board…</button>
+  </div>
+<div id="print"></div>
+
+<script>
+(function () {
+  "use strict";
+  const LW = 1200;                  // every page is 1200 units wide; height follows the screen shape when the page is made
+  const STORE = "skp-whiteboard";
+  const COLOURS = ["#1d2445", "#014d9d", "#1183c4", "#d62828", "#449731", "#ef6014", "#7b2cbf", "#f3c613"];
+  const SIZES = [2, 3.5, 7];
+  const $ = (id) => document.getElementById(id);
+  const cv = $("cv"), live = $("live"), ctx = cv.getContext("2d"), lctx = live.getContext("2d");
+  const stage = $("stage"), board = $("board");
+
+  let pages = [], cur = 0, tool = "pen", colour = COLOURS[0], size = 1, scale = 1;
+  let penSeen = false, fingers = false;
+  const undo = new Map(), redo = new Map();   // per page: stacks of {strokes, images}
+  const imgCache = new Map();
+
+  /* ---------- pages & saving ---------- */
+  const newPage = (bg) => {
+    const r = stage.getBoundingClientRect();
+    const h = Math.round(Math.max(700, Math.min(2000, LW * (r.height - 24) / Math.max(200, r.width - 24))));
+    return { bg: bg || "squares", h, strokes: [], images: [] };
+  };
+  const page = () => pages[cur];
+  const stack = (m) => { if (!m.has(page())) m.set(page(), []); return m.get(page()); };
+  let saveTimer = null, warned = false;
+  const save = () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(STORE, JSON.stringify({ cur, pages })); }
+      catch (e) { if (!warned) { warned = true; toast("This board is too big to keep after closing. Save it as a PDF."); } }
+    }, 400);
+  };
+  try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.pages && s.pages.length) { pages = s.pages; cur = Math.min(s.cur || 0, pages.length - 1); } } catch (e) {}
+  try { fingers = localStorage.getItem(STORE + "-fingers") === "1"; } catch (e) {}
+  if (!pages.length) pages = [newPage("squares")];
+
+  const snapshot = () => { stack(undo).push({ strokes: page().strokes.slice(), images: page().images.slice() }); stack(redo).length = 0; };
+  const restore = (from, to) => {
+    const s = stack(from).pop(); if (!s) return;
+    stack(to).push({ strokes: page().strokes, images: page().images });
+    page().strokes = s.strokes; page().images = s.images; draw(); save(); ui();
+  };
+
+  /* ---------- drawing ---------- */
+  function background(c, p) {
+    c.fillStyle = "#fff"; c.fillRect(0, 0, LW, p.h);
+    const line = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+    const grid = (step, col, w) => { c.strokeStyle = col; c.lineWidth = w; for (let x = step; x < LW; x += step) line(x, 0, x, p.h); for (let y = step; y < p.h; y += step) line(0, y, LW, y); };
+    if (p.bg === "squares") grid(40, "#cfe0ef", 1);
+    if (p.bg === "graph") { grid(10, "#e3eef7", .7); grid(50, "#b7d2e8", 1.2); }
+    if (p.bg === "lined") { c.strokeStyle = "#cfe0ef"; c.lineWidth = 1.2; for (let y = 80; y < p.h; y += 48) line(0, y, LW, y); c.strokeStyle = "#f2b8a2"; line(90, 0, 90, p.h); }
+    if (p.bg === "dots") { c.fillStyle = "#9db8cf"; for (let x = 40; x < LW; x += 40) for (let y = 40; y < p.h; y += 40) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill(); } }
+    if (p.bg === "axes" || p.bg === "axes10") {
+      const n = p.bg === "axes" ? 15 : 10;
+      const u = Math.floor(Math.min(LW, p.h) / (2 * n + 2));          // one unit
+      const cx = LW / 2, cy = p.h / 2;
+      c.strokeStyle = "#d7e6f2"; c.lineWidth = 1;
+      for (let i = -n; i <= n; i++) { line(cx + i * u, cy - n * u, cx + i * u, cy + n * u); line(cx - n * u, cy + i * u, cx + n * u, cy + i * u); }
+      c.strokeStyle = "#1d2445"; c.lineWidth = 2;
+      line(cx - n * u - 10, cy, cx + n * u + 14, cy); line(cx, cy + n * u + 10, cx, cy - n * u - 14);
+      c.fillStyle = "#1d2445";
+      c.beginPath(); c.moveTo(cx + n * u + 22, cy); c.lineTo(cx + n * u + 10, cy - 6); c.lineTo(cx + n * u + 10, cy + 6); c.fill();
+      c.beginPath(); c.moveTo(cx, cy - n * u - 22); c.lineTo(cx - 6, cy - n * u - 10); c.lineTo(cx + 6, cy - n * u - 10); c.fill();
+      c.font = `${Math.max(11, Math.min(16, u * .45))}px Verdana, sans-serif`; c.fillStyle = "#545b78";
+      const every = u < 26 ? 2 : 1;
+      c.textAlign = "center"; c.textBaseline = "top";
+      for (let i = -n; i <= n; i++) if (i && i % every === 0) { line(cx + i * u, cy - 4, cx + i * u, cy + 4); c.fillText(String(i).replace("-", "−"), cx + i * u, cy + 7); }
+      c.textAlign = "right"; c.textBaseline = "middle";
+      for (let i = -n; i <= n; i++) if (i && i % every === 0) { line(cx - 4, cy - i * u, cx + 4, cy - i * u); c.fillText(String(i).replace("-", "−"), cx - 8, cy - i * u); }
+      c.font = `italic ${Math.max(14, Math.min(20, u * .6))}px Georgia, serif`; c.fillStyle = "#1d2445";
+      c.textAlign = "left"; c.fillText("x", cx + n * u + 8, cy + 18); c.fillText("y", cx + 10, cy - n * u - 14);
+      c.textAlign = "right"; c.fillText("O", cx - 6, cy + 14);
+    }
+  }
+  function picture(c, im) {
+    let el = imgCache.get(im.src);
+    if (!el) { el = new Image(); el.onload = () => draw(); el.src = im.src; imgCache.set(im.src, el); }
+    if (el.complete && el.naturalWidth) c.drawImage(el, im.x, im.y, im.w, im.h);
+  }
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  function stroke(c, s) {
+    const p = s.p; if (!p.length) return;
+    c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = s.c; c.fillStyle = s.c;
+    if (s.t === "hl") {
+      c.save(); c.globalAlpha = .32; c.globalCompositeOperation = "multiply"; c.lineWidth = s.w;
+      c.beginPath(); c.moveTo(p[0][0], p[0][1]);
+      for (let i = 1; i < p.length - 1; i++) { const m = mid(p[i], p[i + 1]); c.quadraticCurveTo(p[i][0], p[i][1], m[0], m[1]); }
+      const l = p[p.length - 1]; c.lineTo(l[0] + .01, l[1]); c.stroke(); c.restore(); return;
+    }
+    if (s.t === "line") { c.lineWidth = s.w; c.beginPath(); c.moveTo(p[0][0], p[0][1]); c.lineTo(p[p.length - 1][0] + .01, p[p.length - 1][1]); c.stroke(); return; }
+    // Pen: width follows Apple Pencil pressure.
+    const wid = (pr) => s.w * (0.45 + 1.1 * (pr == null ? .5 : pr));
+    if (p.length === 1) { c.beginPath(); c.arc(p[0][0], p[0][1], wid(p[0][2]) / 2, 0, 7); c.fill(); return; }
+    let a = p[0];
+    for (let i = 1; i < p.length; i++) {
+      const b = i < p.length - 1 ? mid(p[i], p[i + 1]) : p[i];
+      c.lineWidth = wid((p[i - 1][2] + p[i][2]) / 2);
+      c.beginPath(); c.moveTo(a[0], a[1]);
+      if (i < p.length - 1) c.quadraticCurveTo(p[i][0], p[i][1], b[0], b[1]); else c.lineTo(b[0], b[1]);
+      c.stroke(); a = b;
+    }
+  }
+  function render(c, p) { background(c, p); p.images.forEach((im) => picture(c, im)); p.strokes.forEach((s) => stroke(c, s)); }
+  function fit() {
+    const r = stage.getBoundingClientRect(), p = page();
+    if (!p.strokes.length && !p.images.length) p.h = newPage().h;   // empty pages follow the screen shape (e.g. after turning the iPad)
+    scale = Math.min((r.width - 16) / LW, (r.height - 16) / p.h);
+    const w = Math.round(LW * scale), h = Math.round(p.h * scale), dpr = window.devicePixelRatio || 1;
+    board.style.width = w + "px"; board.style.height = h + "px";
+    for (const c of [cv, live]) { c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.getContext("2d").setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); }
+    draw();
+  }
+  function draw() { render(ctx, page()); }
+  function drawLive(s) { lctx.clearRect(0, 0, LW, page().h); if (s) stroke(lctx, s); }
+
+  /* ---------- Apple Pencil / mouse / finger input ---------- */
+  let cur$ = null, erasing = false, rect = null;
+  const pt = (e) => [Math.round(((e.clientX - rect.left) / scale) * 10) / 10, Math.round(((e.clientY - rect.top) / scale) * 10) / 10, e.pointerType === "pen" ? Math.round((e.pressure || .5) * 100) / 100 : .5];
+  const allowed = (e) => e.pointerType !== "touch" || fingers || !penSeen;
+  function eraseAt(x, y) {
+    const r = 14 / Math.max(scale, .4), p = page();
+    const near = (s) => s.p.some((q, i) => {
+      if (Math.hypot(q[0] - x, q[1] - y) < r + s.w / 2) return true;
+      const n = s.p[i + 1]; if (!n) return false;
+      const dx = n[0] - q[0], dy = n[1] - q[1], L = dx * dx + dy * dy; if (!L) return false;
+      const t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / L));
+      return Math.hypot(q[0] + t * dx - x, q[1] + t * dy - y) < r + s.w / 2;
+    });
+    const keep = p.strokes.filter((s) => !near(s));
+    if (keep.length !== p.strokes.length) { p.strokes = keep; draw(); }
+  }
+  live.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "pen" && !penSeen) { penSeen = true; ui(); }
+    if (!allowed(e) || cur$ || erasing) return;
+    e.preventDefault(); $("menu").hidden = true;
+    try { live.setPointerCapture(e.pointerId); } catch (x) {} rect = live.getBoundingClientRect();
+    const q = pt(e);
+    if (tool === "erase") { snapshot(); erasing = e.pointerId; eraseAt(q[0], q[1]); return; }
+    cur$ = { id: e.pointerId, s: { t: tool, c: colour, w: tool === "hl" ? SIZES[size] * 6 + 8 : SIZES[size] * (tool === "line" ? 1.3 : 1), p: [q] } };
+    drawLive(cur$.s);
+  });
+  live.addEventListener("pointermove", (e) => {
+    if (erasing === e.pointerId) { const q = pt(e); eraseAt(q[0], q[1]); return; }
+    if (!cur$ || cur$.id !== e.pointerId) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const q = pt(ev);
+      if (cur$.s.t === "line") cur$.s.p = [cur$.s.p[0], q];
+      else { const l = cur$.s.p[cur$.s.p.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= .8) cur$.s.p.push(q); }
+    }
+    drawLive(cur$.s);
+  });
+  const end = (e) => {
+    if (erasing === e.pointerId) { erasing = false; const u = stack(undo); const last = u[u.length - 1]; if (last && last.strokes.length === page().strokes.length) u.pop(); save(); ui(); return; }
+    if (!cur$ || cur$.id !== e.pointerId) return;
+    const s = cur$.s; cur$ = null; drawLive(null);
+    if (e.type === "pointercancel" && s.p.length < 2) return;
+    snapshot(); page().strokes.push(s); stroke(ctx, s); save(); ui();
+  };
+  live.addEventListener("pointerup", end); live.addEventListener("pointercancel", end);
+  // Stop Safari scrolling, zooming or showing the magnifier while drawing.
+  for (const ev of ["touchstart", "touchmove", "gesturestart"]) board.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+
+  /* ---------- toolbar ---------- */
+  $("colours").innerHTML = COLOURS.map((c) => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="Colour"></button>`).join("");
+  $("sizes").innerHTML = SIZES.map((s, i) => `<button data-s="${i}" aria-label="${["Thin", "Medium", "Thick"][i]}" title="${["Thin", "Medium", "Thick"][i]}"><span class="dot" style="width:${5 + i * 5}px;height:${5 + i * 5}px"></span></button>`).join("");
+  function ui() {
+    document.querySelectorAll("[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === tool));
+    document.querySelectorAll("[data-c]").forEach((b) => b.classList.toggle("on", b.dataset.c === colour));
+    document.querySelectorAll("[data-s]").forEach((b) => b.classList.toggle("on", +b.dataset.s === size));
+    $("undo").disabled = !stack(undo).length; $("redo").disabled = !stack(redo).length;
+    $("pgNum").textContent = `${cur + 1} / ${pages.length}`;
+    $("prev").disabled = cur === 0; $("next").disabled = cur === pages.length - 1;
+    $("bg").value = page().bg;
+    $("fingers").hidden = !penSeen;
+    $("fingers").textContent = fingers ? "✋ Finger: on" : "✋ Finger: off";
+    $("fingers").classList.toggle("on", fingers);
+  }
+  $("tools").onclick = (e) => { const b = e.target.closest("[data-tool]"); if (b) { tool = b.dataset.tool; ui(); } };
+  $("colours").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) { colour = b.dataset.c; if (tool === "erase") tool = "pen"; ui(); } };
+  $("sizes").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { size = +b.dataset.s; ui(); } };
+  $("undo").onclick = () => restore(undo, redo);
+  $("redo").onclick = () => restore(redo, undo);
+  $("bg").onchange = () => { page().bg = $("bg").value; draw(); save(); };
+  const go = (i) => { cur = Math.max(0, Math.min(pages.length - 1, i)); fit(); ui(); save(); };
+  $("prev").onclick = () => go(cur - 1);
+  $("next").onclick = () => go(cur + 1);
+  $("add").onclick = () => { pages.splice(cur + 1, 0, newPage(page().bg)); go(cur + 1); toast(`Page ${cur + 1} added`); };
+  $("fingers").onclick = () => { fingers = !fingers; try { localStorage.setItem(STORE + "-fingers", fingers ? "1" : "0"); } catch (e) {} ui(); toast(fingers ? "You can draw with your finger too" : "Only Apple Pencil draws. Your hand can rest on the screen."); };
+  let clearArmed = 0;
+  $("clear").onclick = () => {
+    if (Date.now() - clearArmed > 3000) { clearArmed = Date.now(); $("clear").textContent = "Tap again to clear"; setTimeout(() => ($("clear").textContent = "🗑 Clear"), 3000); return; }
+    clearArmed = 0; $("clear").textContent = "🗑 Clear";
+    if (!page().strokes.length && !page().images.length) { if (pages.length > 1) { undo.delete(page()); redo.delete(page()); pages.splice(cur, 1); go(cur); toast("Empty page removed"); } return; }
+    snapshot(); page().strokes = []; page().images = []; draw(); save(); ui(); toast("Page cleared. Tap ↶ to bring it back.");
+  };
+  document.addEventListener("keydown", (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
+    e.preventDefault(); e.shiftKey ? restore(redo, undo) : restore(undo, redo);
+  });
+
+  /* ---------- pictures ---------- */
+  $("pic").onclick = () => $("picFile").click();
+  $("picFile").onchange = () => {
+    const f = $("picFile").files[0]; $("picFile").value = ""; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      const src = c.toDataURL("image/jpeg", .85), p = page();
+      const fitK = Math.min((LW - 80) / c.width, (p.h * .6) / c.height, 1.5);
+      snapshot(); p.images.push({ src, x: 40, y: 40, w: Math.round(c.width * fitK), h: Math.round(c.height * fitK) });
+      draw(); save(); ui(); toast("Picture added. Write on top of it.");
+    };
+    img.src = url;
+  };
+
+  /* ---------- saving ---------- */
+  $("more").onclick = (e) => { e.stopPropagation(); const m = $("menu"); m.style.top = $("bar").getBoundingClientRect().bottom + 6 + "px"; m.hidden = !m.hidden; };
+  document.addEventListener("click", (e) => { if (!e.target.closest("#menu") && e.target.id !== "more") $("menu").hidden = true; });
+  const pageImage = (p, k) => {
+    const c = document.createElement("canvas"); c.width = LW * k; c.height = p.h * k;
+    const x = c.getContext("2d"); x.scale(k, k); render(x, p); return c;
+  };
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  $("savePic").onclick = () => {
+    $("menu").hidden = true;
+    pageImage(page(), 2).toBlob(async (blob) => {
+      const name = `Whiteboard ${stamp()} page ${cur + 1}.png`, file = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    }, "image/png");
+  };
+  $("savePdf").onclick = () => {
+    $("menu").hidden = true;
+    const used = pages.filter((p) => p.strokes.length || p.images.length);
+    $("print").innerHTML = (used.length ? used : [page()]).map((p) => `<img src="${pageImage(p, 1.6).toDataURL("image/jpeg", .9)}" alt="">`).join("");
+    const old = document.title; document.title = `Whiteboard ${stamp()}`;
+    setTimeout(() => { window.print(); document.title = old; }, 300);
+  };
+  let newArmed = false;
+  $("newBoard").onclick = () => {
+    if (!newArmed) { newArmed = true; $("newBoard").textContent = "Tap again: this wipes every page"; return; }
+    newArmed = false; $("newBoard").textContent = "🧹 Start a new board…"; $("menu").hidden = true;
+    undo.clear(); redo.clear(); pages = [newPage(page().bg)]; cur = 0; fit(); ui(); save(); toast("New board ready");
+  };
+
+  let tt = null;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+
+  window.addEventListener("resize", fit);
+  fit(); ui();
+  window.__wb = { pages: () => pages, get cur() { return cur; } };   // for testing
+})();
+</script>
+</body>
+</html>
