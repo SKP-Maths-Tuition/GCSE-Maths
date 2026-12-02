@@ -6,6 +6,27 @@ Live site: https://skp-maths-tuition.github.io/GCSE-Maths/
 
 **Tiers:** Foundation covers the skills at grades 1–5 and Higher covers grades 3–9. Each skill has a grade from the plan, so the tier is worked out automatically. **Full practice** gives 2 questions per skill and **Quick check** gives 1.
 
+## Practise by grade
+
+Mixed-topic sets that pull every skill at two neighbouring grades from all the topics. Grade 2 skills appear in both the Grade 1–2 and Grade 2–3 sets, and so on.
+
+- **Quick check:** 15 questions, spread across as many topics as possible
+- **Standard:** 30 questions (only for sets with more than 30 skills)
+- **Full practice:** one question on every skill in the set
+
+| Set | Skills | Topics |
+|---|---|---|
+| [Grade 1–2](grade-1-2/) | 49 | 15 |
+| [Grade 2–3](grade-2-3/) | 57 | 16 |
+| [Grade 3–4](grade-3-4/) | 63 | 17 |
+| [Grade 4–5](grade-4-5/) | 64 | 17 |
+| [Grade 5–6](grade-5-6/) | 50 | 17 |
+| [Grade 6–7](grade-6-7/) | 35 | 15 |
+| [Grade 7–8](grade-7-8/) | 29 | 13 |
+| [Grade 8–9](grade-8-9/) | 16 | 11 |
+
+Results show each skill with the topic it comes from, so you can see which medium-term plan to go back to.
+
 ## Topics
 
 | Topic | Strand | Foundation skills | Higher skills |
@@ -348,7 +369,7 @@ Use **For tutors: make a link for a student** on the home page, or add these to 
 
 - `?tier=foundation` or `?tier=higher` locks the tier
 - `&name=Sapphire` fills in the name
-- `&length=quick` or `&length=full` sets the length
+- `&length=quick`, `&length=standard` (grade sets only) or `&length=full` sets the length
 
 Example: `https://skp-maths-tuition.github.io/GCSE-Maths/ratio-and-proportion/?tier=higher&name=Sapphire`
 

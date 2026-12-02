@@ -15,7 +15,9 @@
   const TIERS = {
     F: { name: "Foundation", grades: "grades 1–5" },
     H: { name: "Higher", grades: "grades 3–9" },
+    G: { name: "Mixed topics", grades: "grade band" },
   };
+  const LENGTHS = { 1: "Quick check", 3: "Standard", 2: "Full practice" };
 
   /* ---------- small maths helpers used by question makers ---------- */
   function mulberry32(a) {
@@ -356,7 +358,20 @@
   const inTier = (s, tier) => (tier === "F" ? s.grade <= 5 : s.grade >= 3);
   function buildQuiz(topic, tier, per, seed) {
     const r = mulberry32(seed);
-    const skills = topic.skills.filter((s) => inTier(s, tier)).slice().sort((a, b) => a.grade - b.grade);
+    let skills;
+    if (topic.band) {
+      // Grade-band sets: Full = one question on every skill; Quick (15) and Standard (30) pick skills spread across topics.
+      skills = topic.skills.slice();
+      if (per !== 2) {
+        const want = per === 1 ? 15 : 30, groups = new Map();
+        for (const s of skills) { if (!groups.has(s.topicId)) groups.set(s.topicId, []); groups.get(s.topicId).push(s); }
+        const lists = [...groups.values()].map((g) => shuffleR(r, g)), order = shuffleR(r, lists), picked = [];
+        while (picked.length < Math.min(want, skills.length)) for (const l of order) if (l.length && picked.length < want) picked.push(l.shift());
+        skills = picked;
+      }
+      skills.sort((a, b) => a.grade - b.grade);
+      per = 1;
+    } else skills = topic.skills.filter((s) => inTier(s, tier)).slice().sort((a, b) => a.grade - b.grade);
     const qs = [];
     for (const s of skills) {
       const seen = new Set();
@@ -372,6 +387,17 @@
       }
     }
     return qs;
+  }
+
+  function shuffleR(r, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  // Build a mixed-topic set from every skill with a grade from lo to hi.
+  function makeBand(topics, lo, hi) {
+    const skills = [];
+    for (const T of topics) for (const s of T.skills) if (s.grade >= lo && s.grade <= hi)
+      skills.push({ id: `${T.id}:${s.id}`, topicId: T.id, name: `${s.name} (${T.title})`, grade: s.grade, gen: s.gen.bind(s) });
+    return { id: `grade-${lo}-${hi}`, title: `Grade ${lo}–${hi} skills`, band: [lo, hi], skills,
+      intro: `Mixed practice on every grade ${lo} and grade ${hi} skill from all the topics: ${skills.length} skills in total.` };
   }
 
   function summarise(quiz, ok) {
@@ -408,7 +434,7 @@
     const lines = [
       `SKP Maths Tuition – ${topic.title} practice`,
       `Name: ${data.n}`,
-      `Tier: ${TIERS[data.tr].name} (${TIERS[data.tr].grades})`,
+      data.tr === "G" ? `Set: ${topic.title} (${LENGTHS[data.p] || ""})` : `Tier: ${TIERS[data.tr].name} (${TIERS[data.tr].grades})`,
       `Finished: ${dateText(data.et)} (took ${minutes(data.et - data.st)})`,
       `Score: ${right} out of ${total} (${Math.round((100 * right) / total)}%)`,
       "",
@@ -437,16 +463,16 @@
     const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
 
     function counts(tier) {
-      return topic.skills.filter((s) => inTier(s, tier)).length;
+      return topic.band ? topic.skills.length : topic.skills.filter((s) => inTier(s, tier)).length;
     }
 
     function startScreen() {
       const saved = load();
       const presetTier = (params.get("tier") || "").toUpperCase().startsWith("H") ? "H" : (params.get("tier") || "").toUpperCase().startsWith("F") ? "F" : "";
-      const presetLen = params.get("length") === "quick" ? 1 : params.get("length") === "full" ? 2 : 0;
+      const presetLen = { quick: 1, full: 2, standard: 3 }[params.get("length")] || 0;
       const name = params.get("name") || (saved && saved.n) || "";
       const tier = presetTier || (saved && saved.tr) || "F";
-      const per = presetLen || 2;
+      const per = presetLen || (topic.band ? 1 : 2);
       app.innerHTML = `
         <a class="home-link" href="../">← All topics</a>
         <h1>${esc(topic.title)}</h1>
@@ -461,21 +487,27 @@
           <label class="field">Your name
             <input type="text" id="name" autocomplete="given-name" required value="${esc(name)}" placeholder="First name">
           </label>
-          <fieldset>
+          <fieldset ${topic.band ? "hidden" : ""}>
             <legend>Which tier?</legend>
             <div class="options">
-              ${["F", "H"].map((t) => `
-                <label class="option"><input type="radio" name="tier" value="${t}" ${t === tier ? "checked" : ""} ${presetTier && presetTier !== t ? "disabled" : ""}>
+              ${(topic.band ? ["G"] : ["F", "H"]).map((t) => `
+                <label class="option"><input type="radio" name="tier" value="${t}" ${t === tier || topic.band ? "checked" : ""} ${presetTier && presetTier !== t ? "disabled" : ""}>
                   <span><strong>${TIERS[t].name}</strong><small>${TIERS[t].grades}</small></span></label>`).join("")}
             </div>
           </fieldset>
           <fieldset>
             <legend>How long?</legend>
             <div class="options">
+              ${topic.band ? `<label class="option"><input type="radio" name="per" value="1" ${per === 1 ? "checked" : ""}>
+                <span><strong>Quick check</strong><small>${Math.min(15, topic.skills.length)} questions across the topics</small></span></label>
+              ${topic.skills.length > 30 ? `<label class="option"><input type="radio" name="per" value="3" ${per === 3 ? "checked" : ""}>
+                <span><strong>Standard</strong><small>30 questions across the topics</small></span></label>` : ""}
+              <label class="option"><input type="radio" name="per" value="2" ${per === 2 ? "checked" : ""}>
+                <span><strong>Full practice</strong><small>${topic.skills.length} questions, 1 on every skill</small></span></label>` : `
               <label class="option"><input type="radio" name="per" value="2" ${per === 2 ? "checked" : ""}>
                 <span><strong>Full practice</strong><small id="fullInfo"></small></span></label>
               <label class="option"><input type="radio" name="per" value="1" ${per === 1 ? "checked" : ""}>
-                <span><strong>Quick check</strong><small id="quickInfo"></small></span></label>
+                <span><strong>Quick check</strong><small id="quickInfo"></small></span></label>`}
             </div>
           </fieldset>
           <p id="startWarn" class="warn" hidden></p>
@@ -484,6 +516,7 @@
         <p class="note">You'll find out after each question whether you were right, with the method. At the end you can send your results to ${TUTOR_NAME}. You can stop and come back later on this device.</p>`;
 
       const updateInfo = () => {
+        if (topic.band) return;
         const t = app.querySelector("input[name=tier]:checked").value;
         const n = counts(t);
         app.querySelector("#fullInfo").textContent = `${2 * n} questions, 2 on each skill`;
@@ -639,7 +672,7 @@
         else {
           const payload = {
             student: state.n, topic: topic.id, topicTitle: topic.title, tier: TIERS[state.tr].name,
-            length: state.p === 2 ? "Full" : "Quick", right, total: quiz.length,
+            length: LENGTHS[state.p] || "", right, total: quiz.length,
             skills: rows.map((r) => ({ id: r.skill.id, name: r.skill.name, grade: r.skill.grade, right: r.right, total: r.total })),
             report: link, started: state.st, finished: state.et,
           };
@@ -680,7 +713,7 @@
       <h1>${esc(data.n)}: ${esc(topic.title)}</h1>
       <div class="card">
         <p class="score">${right} / ${ok.length} <span class="muted" style="font-size:1.1rem">(${Math.round((100 * right) / ok.length)}%)</span></p>
-        <p>${TIERS[data.tr].name} (${TIERS[data.tr].grades}) · ${data.p === 2 ? "Full practice" : "Quick check"}<br>
+        <p>${data.tr === "G" ? "Mixed topics" : `${TIERS[data.tr].name} (${TIERS[data.tr].grades})`} · ${LENGTHS[data.p] || ""}<br>
         Finished ${dateText(data.et)} · took ${minutes(data.et - data.st)}</p>
         ${focus.length ? `<p><strong>Focus next:</strong> ${focus.map((r) => `${r.skill.name} (grade ${r.skill.grade})`).join(", ")}</p>` : `<p><strong>No skills scored zero.</strong></p>`}
         <button class="no-print" onclick="window.print()">🖨️ Print or save as PDF</button>
@@ -699,5 +732,5 @@
   }
 
   Object.assign(internals, { parseExpr, evalAst, parseIneq, parseNum, parseFrac, isStdForm });
-  window.Practice = { inTier, internals, TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
+  window.Practice = { makeBand, inTier, internals, TUTOR_EMAIL, RESULTS_URL, TIERS, STATUS, util, check, answerText, buildQuiz, summarise, encode, decode, runTopic, showReport };
 })();
