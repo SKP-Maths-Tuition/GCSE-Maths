@@ -10,7 +10,7 @@
   const fmtDate = (d, t) => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + (t ? ` · ${t}` : ""); };
   const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
   const byDate = (a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""));
-  let perSession = 2, open = null;          // open: id of the session whose skill picker is showing
+  let perSession = 2, open = null, flash = "";       // flash: a message that survives the next redraw          // open: id of the session whose skill picker is showing
 
   // Latest result for every skill this student has practised, keyed "topic:skill".
   function picture(s) {
@@ -37,7 +37,8 @@
       <div class="pl-head"><strong>${esc(fmtDate(p.date, p.time))}</strong>
         <span class="row" style="gap:6px"><label class="pl-done"><input type="checkbox" class="pl-tick" ${p.done ? "checked" : ""}> Taught</label>
         <button type="button" class="pl-del">🗑</button></span></div>
-      ${p.skills.length ? `<ul class="pl-skills">${p.skills.map((k) => chip(k, pic, true)).join("")}</ul>` : `<p class="meta" style="margin:6px 0">No skills planned yet.</p>`}
+      <input type="text" class="pl-focus" maxlength="200" placeholder="Lesson focus, e.g. Sharing in a ratio and ratio problems" value="${esc(p.focus || "")}" aria-label="Lesson focus">
+      ${p.skills.length ? `<ul class="pl-skills">${p.skills.map((k) => chip(k, pic, true)).join("")}</ul>` : `<p class="meta" style="margin:6px 0">No skills chosen yet. Add skills from their results or any topic, or just write the focus above.</p>`}
       <div class="row" style="gap:8px;margin:6px 0"><button type="button" class="pl-add">＋ Add skills</button>
         ${p.skills.length ? `<button type="button" class="pl-task">📌 Set follow-up practice</button>` : ""}</div>
       <textarea class="pl-notes" rows="2" placeholder="Notes for this session (resources, homework, how it went…)">${esc(p.notes || "")}</textarea>
@@ -80,7 +81,7 @@
       ${list.length ? `<div class="pl-suggest row" style="gap:8px;margin:10px 0"><button type="button" class="orange" id="plSuggest">✨ Suggest a plan</button>
         <label class="meta">Skills per session <select id="plPer">${[1, 2, 3, 4].map((n) => `<option ${n === perSession ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
         <p class="meta" style="margin-top:-4px">Fills the empty spaces in upcoming sessions with skills to focus on first (lowest grade first, keeping a topic together), then skills to practise. It won't change skills you've already chosen.</p>` : ""}
-      <div id="plMsg" class="note"></div>
+      <div id="plMsg" class="note">${flash}</div>
       ${upcoming.map((p, i) => sessionHtml(p, pic, upcoming[i + 1])).join("")}
       ${past.length ? `<details style="margin-top:10px"><summary class="muted">Past sessions (${past.length})</summary>${past.reverse().map((p) => sessionHtml(p, pic)).join("")}</details>` : ""}
     </div>`;
@@ -92,21 +93,25 @@
   }
   function wire(root, s, rerender) {
     const box = root.querySelector("#planner"); if (!box) return;
-    const msg = (t) => { const m = box.querySelector("#plMsg"); if (m) m.innerHTML = t; };
+    const msg = (t) => { flash = t; const m = box.querySelector("#plMsg"); if (m) m.innerHTML = t; };
+    const after = flash; flash = ""; void after;
+    const FAIL = `<span class="warn">Couldn't save to your Google Sheet. If you haven't yet, update the Google script (Deploy → New version), then try again.</span>`;
     const find = (el) => plans.find((p) => p.id === el.closest(".pl-sess").dataset.id);
     const add = async (date, time) => {
-      const p = { id: DEMO ? "d" + Math.random().toString(36).slice(2) : "", studentId: s.sid, date, time: time || "", skills: [], notes: "", done: false };
+      const p = { id: DEMO ? "d" + Math.random().toString(36).slice(2) : "", studentId: s.sid, date, time: time || "", skills: [], notes: "", focus: "", done: false };
       if (!(await saveOne(p))) return false; plans.push(p); return true;
     };
     box.querySelector("#plOne").onsubmit = async (e) => {
       e.preventDefault(); const d = box.querySelector("#plDate").value; if (!d) return;
       e.submitter && (e.submitter.disabled = true);
-      if (await add(d, box.querySelector("#plTime").value)) rerender(); else msg("Couldn't save. Check the connection and try again.");
+      if (await add(d, box.querySelector("#plTime").value)) { flash = "✓ Session added. Write the lesson focus or add skills below."; rerender(); } else { msg(FAIL); if (e.submitter) e.submitter.disabled = false; }
     };
     box.querySelector("#plWeekly").onsubmit = async (e) => {
       e.preventDefault(); const d = box.querySelector("#plWDate").value, t = box.querySelector("#plWTime").value, n = Math.min(40, Math.max(1, +box.querySelector("#plWN").value || 1));
       if (!d) return; msg("Adding sessions…");
-      for (let i = 0; i < n; i++) if (!(await add(addDays(d, 7 * i), t))) { msg("Couldn't save every session. Check the connection."); break; }
+      let made = 0;
+      for (let i = 0; i < n; i++) { if (!(await add(addDays(d, 7 * i), t))) break; made++; }
+      flash = made === n ? `✓ ${n} sessions added. Write each lesson's focus or add skills below, or tap ✨ Suggest a plan.` : made ? `${made} of ${n} sessions added. ` + FAIL : FAIL;
       rerender();
     };
     const per = box.querySelector("#plPer"); if (per) per.onchange = () => (perSession = +per.value);
@@ -139,7 +144,7 @@
     if (cp) cp.onclick = async () => {
       const pic = picture(s);
       const text = `Lesson plan for ${s.name}\n\n` + mine(s).map((p) => `${fmtDate(p.date, p.time)}${p.done ? " (taught)" : ""}\n` +
-        (p.skills.length ? p.skills.map((k) => { const i = info(k), r = pic.get(k); return `  • ${i.name} (${i.topicTitle}, grade ${i.grade})${r ? ` – last ${r.right}/${r.total}` : ""}`; }).join("\n") : "  • (to plan)") +
+        (p.focus ? `  Focus: ${p.focus}\n` : "") + (p.skills.length ? p.skills.map((k) => { const i = info(k), r = pic.get(k); return `  • ${i.name} (${i.topicTitle}, grade ${i.grade})${r ? ` – last ${r.right}/${r.total}` : ""}`; }).join("\n") : (p.focus ? "" : "  • (to plan)")) +
         (p.notes ? `\n  Notes: ${p.notes}` : "")).join("\n\n");
       try { await navigator.clipboard.writeText(text); cp.textContent = "✓ Copied"; } catch (e) { cp.textContent = "Couldn't copy"; }
     };
@@ -149,6 +154,11 @@
       const p = find(b); if (!DEMO) await tutorPost("deletePlan", { id: p.id }); plans.splice(plans.indexOf(p), 1); rerender();
     }));
     box.querySelectorAll(".pl-rm").forEach((b) => (b.onclick = async () => { const p = find(b); p.skills = p.skills.filter((k) => k !== b.dataset.key); await saveOne(p); rerender(); }));
+    box.querySelectorAll(".pl-focus").forEach((t) => {
+      let timer = null;
+      const go = async () => { clearTimeout(timer); const p = find(t); if ((p.focus || "") === t.value) return; p.focus = t.value; t.classList.add("saving"); const ok = await saveOne(p); t.classList.remove("saving"); if (!ok) msg(FAIL); };
+      t.oninput = () => { clearTimeout(timer); timer = setTimeout(go, 1200); }; t.onblur = go;
+    });
     box.querySelectorAll(".pl-notes").forEach((t) => {
       let timer = null;
       const go = async () => { clearTimeout(timer); const p = find(t); if (p.notes === t.value) return; p.notes = t.value; t.classList.add("saving"); await saveOne(p); t.classList.remove("saving"); };

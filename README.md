@@ -479,7 +479,7 @@ Choose a student (with a personal link) in the portal to see **🗓 Lesson plann
 - **＋ Add sessions**: one date (and time), or a run of weekly sessions.
 - **✨ Suggest a plan**: fills the empty spaces in upcoming sessions (1–4 skills each) from the student's results – skills to focus on first, lowest grade first, keeping skills from the same topic together – then skills to practise. It never changes skills you've chosen.
 - **＋ Add skills** on a session: tick from the suggestions, or pick any skill from any topic (each shows the student's latest result).
-- Notes per session (saved as you type), **Taught** tick (taught sessions in the past move to "Past sessions"), delete.
+- **Lesson focus** (a line at the top of each session) and notes per session, both saved as you type, **Taught** tick (taught sessions in the past move to "Past sessions"), delete.
 - **📌 Set follow-up practice**: sets a quick-check task for each topic in that session, due the next session.
 - **📋 Copy plan** copies the whole plan as text.
 

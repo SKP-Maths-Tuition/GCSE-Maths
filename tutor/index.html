@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-13">
-<script src="../shared/theme.js?v=20261202-13"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-14">
+<script src="../shared/theme.js?v=20261202-14"></script>
 <style>
   main { max-width: 900px; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
@@ -27,6 +27,8 @@
   .pl-skill button { min-width: 36px; padding: 2px 8px; }
   .pl-notes { width: 100%; font: inherit; font-size: .95rem; border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); color: var(--text); }
   .pl-notes.saving { border-color: var(--blue); }
+  .pl-focus { width: 100%; margin: 8px 0 2px; font-weight: 700; font-size: 1.05rem; }
+  .pl-focus.saving { border-color: var(--blue); }
   .pl-picker { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
   .pl-picker h4 { margin: 6px 0; color: var(--navy); }
   .pl-opt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .95rem; }
@@ -52,12 +54,12 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-13"></script>
-<script src="../shared/notes.js?v=20261202-13"></script>
-<script src="../shared/student.js?v=20261202-13"></script>
-<script src="../shared/sets.js?v=20261202-13"></script>
-<script src="../shared/catalogue.js?v=20261202-13"></script>
-<script src="planner.js?v=20261202-13"></script>
+<script src="../shared/config.js?v=20261202-14"></script>
+<script src="../shared/notes.js?v=20261202-14"></script>
+<script src="../shared/student.js?v=20261202-14"></script>
+<script src="../shared/sets.js?v=20261202-14"></script>
+<script src="../shared/catalogue.js?v=20261202-14"></script>
+<script src="planner.js?v=20261202-14"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};

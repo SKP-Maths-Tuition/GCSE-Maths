@@ -26,7 +26,7 @@ const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Len
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
-const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated"];
+const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
 
@@ -390,14 +390,14 @@ function clearProgress_(d) {
 function allPlans_() {
   return rows_(plans_()).map(function (r) {
     let skills = []; try { skills = JSON.parse(r[4] || "[]"); } catch (e) {}
-    return { id: clean_(r[0]), studentId: clean_(r[1]), date: clean_(r[2]), time: clean_(r[3]), skills: skills, notes: clean_(r[5]), done: r[6] === true || r[6] === "TRUE" || r[6] === "yes" };
+    return { id: clean_(r[0]), studentId: clean_(r[1]), date: clean_(r[2]), time: clean_(r[3]), skills: skills, notes: clean_(r[5]), done: r[6] === true || r[6] === "TRUE" || r[6] === "yes", focus: clean_(r[8]) };
   });
 }
 function savePlan_(d) {
   if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
   const id = String(d.id || "") || randomId_(10);
   const skills = (d.skills || []).slice(0, 20).map(function (k) { return String(k).slice(0, 100); });
-  const row = [id, String(d.studentId), "'" + String(d.date || "").slice(0, 10), "'" + String(d.time || "").slice(0, 5), JSON.stringify(skills), safe_(d.notes, 2000), d.done ? "yes" : "", new Date()];
+  const row = [id, String(d.studentId), "'" + String(d.date || "").slice(0, 10), "'" + String(d.time || "").slice(0, 5), JSON.stringify(skills), safe_(d.notes, 2000), d.done ? "yes" : "", new Date(), safe_(d.focus, 200)];
   const sh = plans_(), rows = rows_(sh);
   for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === id) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return { ok: true, id: id }; }
   sh.appendRow(row);
