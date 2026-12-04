@@ -17,6 +17,45 @@
       },
     },
     {
+      id: "fracsense", name: "Understanding fractions (wholes, improper fractions, decimals)", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 5);
+        if (v === 5) {
+          const [b, d, l] = pick(r, [[3, 4, 12], [2, 5, 10], [4, 6, 12], [3, 5, 15], [2, 3, 6], [6, 8, 24]]), right = `Write both as ${l}ths, then add the numerators`;
+          return { q: `What's the first step to work out <strong>1/${b} + 1/${d}</strong>?`, ...mc(r, right, ["Add the tops and add the bottoms", `Multiply 1/${b} by 1/${d}`, `Change both to ${b + d}ths`]),
+            method: `You can only add fractions of the same size. ${l} is a common multiple of ${b} and ${d}: 1/${b} = ${l / b}/${l} and 1/${d} = ${l / d}/${l}, so the answer is ${l / b + l / d}/${l}.<br><strong>${right}</strong>.` };
+        }
+        if (v === 0) {
+          const n = ri(r, 2, 15);
+          return { q: `Fill in the missing number: <strong>1 = ?/${n}</strong>`, type: "num", answer: n,
+            method: `A whole one is ${n} out of ${n} equal parts: 1 = ${n}/${n}, so ? = <strong>${n}</strong>. Any fraction with the same top and bottom equals 1.` };
+        }
+        if (v === 1) {
+          const d = ri(r, 2, 9), w = ri(r, 1, 4), p = ri(r, 1, d - 1), n = w * d + p, toMixed = r() < 0.5;
+          return toMixed ? { q: `Write <strong>${n}/${d}</strong> as a mixed number.`, type: "frac", answer: [n, d], show: `${w} ${p}/${d}`, placeholder: "e.g. 2 3/4",
+              method: `${n} ÷ ${d} = ${w} remainder ${p}, so ${n}/${d} = <strong>${w} ${p}/${d}</strong>. It's more than 1 because the top is bigger than the bottom.` }
+            : { q: `Write <strong>${w} ${p}/${d}</strong> as an improper fraction.`, type: "frac", answer: [n, d], show: `${n}/${d}`,
+              method: `${w} whole ones = ${w * d}/${d}. Add ${p}/${d}: <strong>${n}/${d}</strong>.` };
+        }
+        if (v === 2) {
+          const [f, dec, rec] = pick(r, [["1/3", 0.333, true], ["2/3", 0.667, true], ["1/6", 0.167, true], ["1/9", 0.111, true], ["5/6", 0.833, true], ["1/8", 0.125, false], ["3/8", 0.375, false], ["1/5", 0.2, false], ["7/20", 0.35, false], ["1/7", 0.143, true]]);
+          return { q: `Type <strong>${f}</strong> into a calculator as a division. What is it as a decimal, to 3 decimal places?`, type: "num", answer: dec,
+            method: `${f.replace("/", " ÷ ")} = ${rec ? `${(+f.split("/")[0] / +f.split("/")[1]).toFixed(8)}… which goes on for ever (it recurs), so the calculator has to cut it off` : nfmt(dec) + " exactly"}. To 3 dp: <strong>${nfmt(dec)}</strong>.` };
+        }
+        if (v === 3) {
+          const vals = shuffle(r, [[-ri(r, 1, 4) / 4, null], [-ri(r, 1, 9) / 10, null], [ri(r, 1, 4) / 5, null], [-ri(r, 11, 19) / 10, null]].map(([x]) => x)).filter((x, i, a) => a.indexOf(x) === i);
+          if (vals.length < 4) return this.gen(r);
+          const show = (x) => (Number.isInteger(x * 4) && x * 4 % 2 ? `${x < 0 ? "−" : ""}${Math.abs(x * 4)}/4` : nfmt(x).replace("-", "−"));
+          const asc = vals.slice().sort((a, b) => a - b), right = asc.map(show).join(", ");
+          return { q: `Put these in order, <strong>smallest first</strong>: ${vals.map(show).join(", ")}`, ...mc(r, right, [vals.slice().sort((a, b) => Math.abs(a) - Math.abs(b)).map(show).join(", "), asc.slice().reverse().map(show).join(", "), [asc[1], asc[0], ...asc.slice(2)].map(show).join(", ")].filter((x) => x !== right)),
+            method: `Change them to decimals: ${vals.map((x) => nfmt(x)).join(", ")}. With negatives, the one furthest below zero is smallest: <strong>${right}</strong>.` };
+        }
+        const a = ri(r, 1, 4), b = ri(r, 5, 9), c = ri(r, 1, 4), d = ri(r, 5, 9), right = `${a}/${b} of ${c}/${d}`;
+        return { q: `What does <strong>${a}/${b} × ${c}/${d}</strong> mean?`, ...mc(r, right, [`${a}/${b} add ${c}/${d}`, `${a}/${b} shared between ${c}/${d}`, `How many ${c}/${d}s are in ${a}/${b}`]),
+          method: `Multiplying by a fraction means finding that fraction <strong>of</strong> the other: ${right} = ${a * c}/${b * d}. (Division asks "how many … are in …?")` };
+      },
+    },
+    {
       id: "simplifyfrac", name: "Simplifying fractions", grade: 1,
       gen(r) {
         const [a, b] = properPair(r, 12), k = ri(r, 2, 9);
@@ -66,6 +105,42 @@
         const [a, b] = properPair(r, 10), k = ri(r, 3, 15);
         return { q: `Work out <strong>${a}/${b} of ${b * k}</strong>.`, type: "num", answer: a * k,
           method: `Divide by the bottom: ${b * k} ÷ ${b} = ${k}. Multiply by the top: ${k} × ${a} = <strong>${a * k}</strong>.` };
+      },
+    },
+    {
+      id: "fracdivide", name: "Dividing with fractions, and reverse fractions", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const n = ri(r, 1, 5), d = ri(r, n + 1, 9), w = ri(r, 2, 5);
+          return { q: `Work out <strong>${n}/${d} ÷ ${w}</strong>.`, type: "frac", answer: [n, d * w], show: `${n}/${d * w}`,
+            method: `Sharing ${n}/${d} into ${w} equal parts makes each part ${w} times smaller: ${n}/${d} ÷ ${w} = ${n}/${d} × 1/${w} = <strong>${n}/${d * w}</strong>.` };
+        }
+        if (v === 1) {
+          const w = ri(r, 2, 6), d = ri(r, 2, 5), name = { 2: "halves", 3: "thirds", 4: "quarters", 5: "fifths" }[d];
+          return { q: `How many <strong>${name}</strong> are there in <strong>${w}</strong>? (That's ${w} ÷ 1/${d}.)`, type: "num", answer: w * d,
+            method: `Each whole has ${d} ${name}, so ${w} wholes have ${w} × ${d} = <strong>${w * d}</strong>.<br>Dividing by 1/${d} is the same as multiplying by ${d}.` };
+        }
+        if (v === 2) {
+          const d = ri(r, 3, 8), n = ri(r, 1, d - 1), unit = ri(r, 3, 12), part = n * unit, whole = d * unit;
+          return { q: `<strong>${n}/${d}</strong> of a number is <strong>${part}</strong>. What is the number?`, type: "num", answer: whole,
+            method: `${n}/${d} is ${part}, so 1/${d} is ${part} ÷ ${n} = ${unit}. The whole is ${d}/${d}: ${unit} × ${d} = <strong>${whole}</strong>.` };
+        }
+        const b = ri(r, 6, 40), a = ri(r, 1, b - 1), g = gcd(a, b), ctx = pick(r, [["pupils in a class", "wear glasses"], ["sweets in a bag", "are red"], ["days", "were sunny"], ["questions", "were right"]]);
+        return { q: `${a} out of ${b} ${ctx[0]} ${ctx[1]}. What fraction ${ctx[1]}? Give it in its simplest form.`, type: "frac", answer: [a / g, b / g], simplest: true, show: `${a / g}/${b / g}`,
+          method: `As a fraction: ${a}/${b}${g > 1 ? `. Divide top and bottom by ${g}: <strong>${a / g}/${b / g}</strong>` : `, which is already in its simplest form: <strong>${a}/${b}</strong>`}.` };
+      },
+    },
+    {
+      id: "pcof", name: "One number as a percentage of another", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 1), b = pick(r, [20, 25, 40, 50, 80, 200, 250, 400, 500]), p = pick(r, [5, 10, 15, 20, 30, 35, 40, 60, 75, 80, 90]), a = (b * p) / 100;
+        if (!Number.isInteger(a)) return this.gen(r);
+        if (v === 0) return { q: `Write <strong>${a}</strong> as a percentage of <strong>${b}</strong>.`, type: "num", answer: p, suffix: "%",
+          method: `${a} out of ${b} = ${a}/${b}. × 100: ${a} ÷ ${b} × 100 = <strong>${p}%</strong>.` };
+        const [what, of] = pick(r, [["scored", "marks in a test"], ["sold", "tickets"], ["saved", "pounds of their target"]]);
+        return { q: `Sam ${what} <strong>${a}</strong> out of <strong>${b}</strong> ${of}. What percentage is that?`, type: "num", answer: p, suffix: "%",
+          method: `${a} ÷ ${b} = ${nfmt(a / b)}. × 100 = <strong>${p}%</strong>.` };
       },
     },
     {

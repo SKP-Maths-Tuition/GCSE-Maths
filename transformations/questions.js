@@ -18,6 +18,41 @@
       },
     },
     {
+      id: "ks3transform", name: "Translations and what transformations change", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        const tri = (x, y) => [[x, y], [x + 2, y], [x, y + 2]];
+        if (v === 0) {
+          const x = ri(r, -4, 0), y = ri(r, -4, 0); let a, b; do { a = nz(r, -3, 4); b = nz(r, -3, 3); } while (Math.abs(a) < 3 && Math.abs(b) < 3);
+          const say = (n, p, m) => `${Math.abs(n)} ${n > 0 ? p : m}`;
+          return { q: `Shape A is translated to shape B. Describe the translation.${D.grid({ xmin: -5, xmax: 6, ymin: -5, ymax: 5, unit: 22, shapes: [{ pts: tri(x, y), label: "A" }, { pts: tri(x + a, y + b), label: "B", color: "#ef6014" }] })}`,
+            ...mc(r, `${say(a, "right", "left")} and ${say(b, "up", "down")}`, [`${say(-a, "right", "left")} and ${say(b, "up", "down")}`, `${say(a, "right", "left")} and ${say(-b, "up", "down")}`, `${say(b, "right", "left")} and ${say(a, "up", "down")}`]),
+            method: `Pick one corner of A and the matching corner of B. Count across, then up or down: <strong>${say(a, "right", "left")} and ${say(b, "up", "down")}</strong>. That's the vector (${a}, ${b}). A translation only needs these two numbers.` };
+        }
+        if (v === 1) {
+          const x = ri(r, -4, 3), y = ri(r, -4, 3), a = nz(r, -4, 4), b = nz(r, -4, 4);
+          return { q: `The point (${x}, ${y}) is translated <strong>${Math.abs(a)} ${a > 0 ? "right" : "left"}</strong> and <strong>${Math.abs(b)} ${b > 0 ? "up" : "down"}</strong>. Where does it end up?`, type: "coord", answer: [x + a, y + b],
+            method: `Add ${a} to x and ${b} to y: <strong>(${x + a}, ${y + b})</strong>.` };
+        }
+        if (v === 2) {
+          const [t, ans, wrong] = pick(r, [
+            ["translation", "Its position only", ["Its size", "Its shape", "Which way it faces"]],
+            ["reflection", "Its position and which way round it faces", ["Its size", "Its angles", "Its side lengths"]],
+            ["rotation", "Its position and which way it faces", ["Its size", "Its angles", "Its side lengths"]],
+            ["enlargement (scale factor 2)", "Its size and position, but not its angles", ["Only its position", "Its angles", "Nothing at all"]]]);
+          return { q: `A shape is transformed by a <strong>${t}</strong>. What can change?`, ...mc(r, ans, wrong),
+            method: `Translations, reflections and rotations keep the shape and size the same (congruent). An enlargement changes the size but keeps the angles (similar).<br>For a ${t}: <strong>${ans.toLowerCase()}</strong>.` };
+        }
+        const [t, ans, wrong] = pick(r, [
+          ["rotation", "The centre, the angle and the direction", ["Only the angle", "The angle and the direction", "A vector"]],
+          ["translation", "A vector (how far across and how far up or down)", ["A centre and an angle", "A mirror line", "A scale factor"]],
+          ["reflection", "The mirror line", ["A centre and an angle", "A vector", "A scale factor"]],
+          ["enlargement", "The scale factor and the centre", ["Only the scale factor", "A mirror line", "An angle and a direction"]]]);
+        return { q: `What information do you need to fully describe a <strong>${t}</strong>?`, ...mc(r, ans, wrong),
+          method: `A ${t} is described by <strong>${ans.toLowerCase()}</strong>.` };
+      },
+    },
+    {
       id: "scalefactor", name: "Scale factors of enlargements", grade: 2,
       gen(r) {
         const a = ri(r, 2, 8), k = pick(r, [2, 3, 4, 5]), b = ri(r, 2, 9);

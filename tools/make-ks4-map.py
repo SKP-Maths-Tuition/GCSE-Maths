@@ -4,8 +4,37 @@ exec(open('tools/ks4-statements.py').read())
 s=open('shared/catalogue.js').read(); cat=json.loads(s[s.index('['):s.rindex(']')+1])
 T={t['id']:t for t in cat}
 # Skills written for the KS3 programme only (they stay in the topic pages and grade sets, but aren't GCSE "I can" statements).
-KS3_ONLY={'calculations-and-accuracy:laws','fractions-decimals-and-percentages:between','ratio-and-proportion:multiplier','ratio-and-proportion:doubleline','forming-and-solving-equations:samesolution',
-  'calculations-and-accuracy:roundingerror','statistical-inquiry:changedata','statistical-inquiry:choosestats','lines-angles-and-shapes:constructions','pythagoras-and-trigonometry:unitcircle','integers-powers-and-roots:numforms'}
+KS3_ONLY={'area-and-perimeter:polyperim',
+  'calculations-and-accuracy:decplace',
+  'calculations-and-accuracy:laws',
+  'calculations-and-accuracy:powersten',
+  'calculations-and-accuracy:roundingerror',
+  'calculations-and-accuracy:sensible',
+  'data-and-interpreting-results:drawcharts',
+  'forming-and-solving-equations:balance',
+  'forming-and-solving-equations:relations',
+  'forming-and-solving-equations:samesolution',
+  'fractions-decimals-and-percentages:between',
+  'fractions-decimals-and-percentages:fracdivide',
+  'fractions-decimals-and-percentages:fracsense',
+  'fractions-decimals-and-percentages:pcof',
+  'integers-powers-and-roots:multreason',
+  'integers-powers-and-roots:numforms',
+  'lines-angles-and-shapes:constructions',
+  'lines-angles-and-shapes:georeason',
+  'probability:listing3',
+  'pythagoras-and-trigonometry:unitcircle',
+  'ratio-and-proportion:doubleline',
+  'ratio-and-proportion:multiplier',
+  'ratio-and-proportion:ratiotable',
+  'sequences-functions-and-graphs:arithseq',
+  'sequences-functions-and-graphs:coordprob',
+  'sequences-functions-and-graphs:reallife',
+  'simplifying-and-substituting:expandsimp',
+  'simplifying-and-substituting:notation',
+  'statistical-inquiry:changedata',
+  'statistical-inquiry:choosestats',
+  'transformations:ks3transform'}
 LT={'ratio-and-proportion','simplifying-and-substituting','forming-and-solving-equations','inequalities','sequences-functions-and-graphs'}
 def stm_for(key): return [r[0] for r in S if key in r[4]]
 Y10=[('Autumn',[IPR,CA,FDP,SS,FS]),('Spring',[SFG,IN,RP,ME,LAS,AP,VS]),('Summer',[TR,PT,PR,SI,DI])]

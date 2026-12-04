@@ -34,6 +34,21 @@
       },
     },
     {
+      id: "listing3", name: "Listing outcomes for three or more events", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        if (v === 0) { const n = ri(r, 3, 4);
+          return { q: `${n} coins are flipped. How many different outcomes are there (like ${"HHHH".slice(0, n)}, ${"HHTH".slice(0, n)}, …)?`, type: "num", answer: 2 ** n,
+            method: `Each coin has 2 outcomes: ${Array(n).fill(2).join(" × ")} = <strong>${2 ** n}</strong>. List them systematically: HHH, HHT, HTH, HTT, THH, …` }; }
+        if (v === 1) { const a = ri(r, 2, 4), b = ri(r, 2, 4), c = ri(r, 2, 3);
+          return { q: `A café has ${a} sandwiches, ${b} drinks and ${c} snacks. A meal deal is one of each. How many different meal deals are there?`, type: "num", answer: a * b * c,
+            method: `For each sandwich there are ${b} drinks, and for each of those ${c} snacks: ${a} × ${b} × ${c} = <strong>${a * b * c}</strong>.` }; }
+        const n = 3, all = ["HHH", "HHT", "HTH", "HTT", "THH", "THT", "TTH", "TTT"], k = ri(r, 0, 3), count = all.filter((s) => s.split("H").length - 1 === k).length;
+        return { q: `Three coins are flipped. List all the outcomes. How many have exactly <strong>${k} head${k === 1 ? "" : "s"}</strong>?`, type: "num", answer: count,
+          method: `The 8 outcomes: ${all.join(", ")}. Exactly ${k} head${k === 1 ? "" : "s"}: ${all.filter((s) => s.split("H").length - 1 === k).join(", ")} → <strong>${count}</strong>.` };
+      },
+    },
+    {
       id: "fraction", name: "Probability as a fraction", grade: 2,
       gen(r) {
         const n = [ri(r, 1, 8), ri(r, 1, 8), ri(r, 1, 8)], T = n[0] + n[1] + n[2], i = ri(r, 0, 2);

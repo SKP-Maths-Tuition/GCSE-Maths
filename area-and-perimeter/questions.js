@@ -16,6 +16,22 @@
       },
     },
     {
+      id: "polyperim", name: "Perimeter of polygons", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 2), POLY = [["equilateral triangle", 3], ["square", 4], ["regular pentagon", 5], ["regular hexagon", 6], ["regular octagon", 8]];
+        if (v === 0) { const [name, n] = pick(r, POLY), s = ri(r, 3, 15);
+          return { q: `A <strong>${name}</strong> has sides of <strong>${s} cm</strong>. What is its perimeter?`, type: "num", answer: n * s, suffix: "cm",
+            method: `A ${name} has ${n} equal sides: ${n} × ${s} = <strong>${n * s} cm</strong>.` }; }
+        if (v === 1) { const [name, n] = pick(r, POLY), s = ri(r, 3, 15);
+          return { q: `A <strong>${name}</strong> has a perimeter of <strong>${n * s} cm</strong>. How long is each side?`, type: "num", answer: s, suffix: "cm",
+            method: `${n} equal sides: ${n * s} ÷ ${n} = <strong>${s} cm</strong>.` }; }
+        const [name, sides, know] = pick(r, [["isosceles triangle", (a, b) => [a, a, b], "two equal sides of"], ["rhombus", (a) => [a, a, a, a], "a side of"], ["kite", (a, b) => [a, a, b, b], "two short sides of"], ["parallelogram", (a, b) => [a, b, a, b], "sides of"]]);
+        const a = ri(r, 4, 12), b = ri(r, 3, 14), list = sides(a, b), P = list.reduce((x, y) => x + y, 0);
+        return { q: `A <strong>${name}</strong> has ${name === "rhombus" ? `a side of ${a} cm` : name === "isosceles triangle" ? `two equal sides of ${a} cm and a base of ${b} cm` : name === "kite" ? `two short sides of ${a} cm and two long sides of ${b} cm` : `sides of ${a} cm and ${b} cm`}. Work out its perimeter.`, type: "num", answer: P, suffix: "cm",
+          method: `Use the shape's properties to find all the sides: ${list.join(" + ")} = <strong>${P} cm</strong>.` };
+      },
+    },
+    {
       id: "shapes", name: "Area of triangles, parallelograms, trapezia and kites", grade: 2,
       gen(r) {
         const v = ri(r, 0, 3);

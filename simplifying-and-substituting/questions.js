@@ -1,12 +1,43 @@
 /* Simplifying and substituting – question makers. Tiers follow grade: Foundation 1–5, Higher 3–9. */
 (function () {
   "use strict";
-  const { ri, pick, gcd, gcdAll, fmt, nfmt, poly, terms, br, nz, mc, MINUS } = window.Practice.util;
+  const { ri, pick, gcd, gcdAll, fmt, nfmt, poly, terms, br, nz, mc, MINUS, shuffle } = window.Practice.util;
   const V2 = [["a", "b"], ["x", "y"], ["p", "q"], ["m", "n"]];
   const sg = (n) => (n < 0 ? `${MINUS} ${-n}` : `+ ${n}`);
   const par = (n) => (n < 0 ? `(${MINUS}${-n})` : String(n));
 
   const skills = [
+    {
+      id: "notation", name: "Algebraic notation and vocabulary", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 4), L = pick(r, ["a", "b", "n", "x", "y", "t"]);
+        if (v === 0) {
+          const [long, short, wrong] = pick(r, [[`${L} × 3`, `3${L}`, [`${L}3`, `${L} + 3`, `${L}³`]], [`${L} × ${L}`, `${L}²`, [`2${L}`, `${L}${L}2`, `${L} + ${L}`]], [`${L} ÷ 4`, `${L}/4`, [`4${L}`, `4/${L}`, `${L} − 4`]], [`${L} + ${L} + ${L}`, `3${L}`, [`${L}³`, `${L}3`, `3 + ${L}`]], [`2 × ${L} × ${L}`, `2${L}²`, [`(2${L})²`, `4${L}`, `2${L}2`]]]);
+          return { q: `How is <strong>${long}</strong> written in algebra?`, ...mc(r, short, wrong),
+            method: `Algebra has conventions: the number goes first and the × sign is left out (3 × ${L} = 3${L}); ${L} × ${L} = ${L}²; division is written as a fraction.<br>So ${long} = <strong>${short}</strong>.` };
+        }
+        if (v === 1) {
+          const c = ri(r, 2, 9), k = ri(r, 1, 9), sign = pick(r, ["+", "−"]), expr = `${c}${L} ${sign} ${k}`, what = pick(r, ["coefficient", "term", "constant"]);
+          const ans = what === "coefficient" ? `${c}` : what === "term" ? `${c}${L}` : `${k}`;
+          return { q: `In the expression <strong>${expr}</strong>, which is the <strong>${what}</strong>${what === "coefficient" ? ` of ${L}` : what === "term" ? ` containing ${L}` : " term"}?`, ...mc(r, ans, [`${c}`, `${c}${L}`, `${k}`, L, `${c}${L} ${sign} ${k}`].filter((x) => x !== ans).slice(0, 3)),
+            method: `Terms are the parts separated by + or −: ${c}${L} and ${k}. The <strong>coefficient</strong> is the number in front of the letter (${c}); the <strong>constant</strong> is the number on its own (${k}).<br>Answer: <strong>${ans}</strong>.` };
+        }
+        if (v === 2) {
+          const [item, ans] = pick(r, [[`3${L} + 5`, "An expression"], [`3${L} + 5 = 20`, "An equation"], [`A = lw`, "A formula"], [`2(${L} + 1) ≡ 2${L} + 2`, "An identity"]]);
+          return { q: `What is <strong>${item}</strong>?`, ...mc(r, ans, ["An expression", "An equation", "A formula", "An identity"].filter((x) => x !== ans)),
+            method: `An <strong>expression</strong> has no equals sign; an <strong>equation</strong> is true for particular values; a <strong>formula</strong> links different quantities; an <strong>identity</strong> (≡) is true for every value.<br>So it's <strong>${ans.toLowerCase()}</strong>.` };
+        }
+        if (v === 3) {
+          const [right, wrong] = pick(r, [[`2${L}`, [`${L} + 1`, `${L}²`, `3${L}`]], [`2${L} + 1`, [`${L} + 1`, `2${L}`, `${L}²`]], [`${L} + ${L}`, [`${L} + 2`, `3${L}`, `${L}²`]]]);
+          const what = right.includes("+ 1") ? "always odd" : "always even";
+          return { q: `<strong>${L}</strong> stands for any whole number. Which expression is <strong>${what}</strong>?`, ...mc(r, right, wrong),
+            method: `Try a few values of ${L} (1, 2, 3…): ${right} gives ${[1, 2, 3].map((k) => (right.includes("+ 1") ? 2 * k + 1 : 2 * k)).join(", ")}, ${what}. A letter can stand for any number, so this is true whichever number ${L} is.` };
+        }
+        const k = ri(r, 2, 9), c = ri(r, 2, 12);
+        return { q: `In the equation <strong>${L} + ${c} = ${k + c}</strong>, what does ${L} stand for?`, ...mc(r, `One particular number, ${k}`, [`Any number at all`, `The letter ${L}`, `${k + c}`]),
+          method: `Here ${L} is an unknown with one value that makes the equation true: ${L} = <strong>${k}</strong>. (In an expression like 2${L} + 1, ${L} can be any number.)` };
+      },
+    },
     {
       id: "collect", name: "Collecting like terms", grade: 2,
       gen(r) {
@@ -35,6 +66,25 @@
         const b = nz(r, -9, 9), ans = poly([1, b, 0], v);
         return { q: `Expand <strong>${v}(${poly([1, b], v)})</strong>.`, type: "expr", expr: ans, form: "expanded",
           method: `${v} × ${v} = ${v}² and ${v} × ${b} = ${poly([b, 0], v)}.<br>Answer: <strong>${ans}</strong>.` };
+      },
+    },
+    {
+      id: "expandsimp", name: "Expanding and simplifying, including (a + b)(a − b)", grade: 3,
+      gen(r) {
+        const L = pick(r, ["a", "x", "y", "n"]), v = ri(r, 0, 2);
+        if (v === 0) {
+          const k = ri(r, 10, 30), m = ri(r, 2, 5), p = ri(r, 2, 6), q = ri(r, 1, 9), c = k - m * q, ans = `${c}${-m * p < 0 ? " − " : " + "}${Math.abs(m * p)}${L}`;
+          return { q: `Expand and simplify <strong>${k} − ${m}(${p}${L} + ${q})</strong>.`, type: "expr", expr: `${c}-${m * p}*${L}`, form: "expanded", show: `${c} − ${m * p}${L}`, placeholder: `e.g. 4 − 6${L}`,
+            method: `Multiply out the bracket, keeping the minus sign: −${m} × ${p}${L} = −${m * p}${L} and −${m} × ${q} = −${m * q}.<br>${k} − ${m * p}${L} − ${m * q} = <strong>${c} − ${m * p}${L}</strong>.` };
+        }
+        if (v === 1) {
+          const a = ri(r, 2, 6), b = ri(r, 1, 7), c = ri(r, 2, 6), d = ri(r, 1, 7);
+          return { q: `Expand and simplify <strong>${a}(${L} + ${b}) + ${c}(${L} + ${d})</strong>.`, type: "expr", expr: `${a + c}*${L}+${a * b + c * d}`, form: "expanded", show: `${a + c}${L} + ${a * b + c * d}`, placeholder: `e.g. 5${L} + 12`,
+            method: `${a}${L} + ${a * b} + ${c}${L} + ${c * d}. Collect like terms: <strong>${a + c}${L} + ${a * b + c * d}</strong>.` };
+        }
+        const k = ri(r, 1, 9), two = r() < 0.3 ? 2 : 1, A = two === 1 ? L : `2${L}`;
+        return { q: `Expand <strong>(${A} + ${k})(${A} − ${k})</strong>.`, type: "expr", expr: `${two * two}*${L}^2-${k * k}`, form: "expanded", show: `${two === 1 ? "" : 4}${L}² − ${k * k}`, placeholder: `e.g. ${L}² − 9`,
+          method: `${A} × ${A} = ${two === 1 ? "" : 4}${L}², the middle terms −${k}${A} and +${k}${A} cancel, and ${k} × −${k} = −${k * k}.<br>Answer: <strong>${two === 1 ? "" : 4}${L}² − ${k * k}</strong>. This is the difference of two squares.` };
       },
     },
     {

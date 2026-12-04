@@ -26,6 +26,30 @@
       },
     },
     {
+      id: "coordprob", name: "Coordinate problems", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const x = ri(r, -4, 4) + 0.5, y = ri(r, -4, 4) + pick(r, [0, 0.5]);
+          return { q: `What are the coordinates of point P?${D.grid({ xmin: -5, xmax: 5, ymin: -5, ymax: 5, unit: 24, points: [{ x, y, label: "P" }] })}`, type: "coord", answer: [x, y],
+            method: `Go across first (x), then up or down (y). P is halfway between grid lines ${y % 1 ? "in both directions" : "across"}: <strong>(${nfmt(x)}, ${nfmt(y)})</strong>.` };
+        }
+        if (v === 1) {
+          const x1 = ri(r, -6, 6), y1 = ri(r, -6, 6), x2 = x1 + 2 * nz(r, -4, 4), y2 = y1 + 2 * ri(r, -4, 4);
+          return { q: `Find the <strong>midpoint</strong> of A(${x1}, ${y1}) and B(${x2}, ${y2}).`, type: "coord", answer: [(x1 + x2) / 2, (y1 + y2) / 2],
+            method: `Halfway across: (${x1} + ${x2}) ÷ 2 = ${(x1 + x2) / 2}. Halfway up: (${y1} + ${y2}) ÷ 2 = ${(y1 + y2) / 2}.<br>Midpoint = <strong>(${(x1 + x2) / 2}, ${(y1 + y2) / 2})</strong>.` };
+        }
+        if (v === 2) {
+          const x1 = ri(r, -4, 0), y1 = ri(r, -4, 0), w = ri(r, 2, 5), h = ri(r, 2, 5);
+          return { q: `A rectangle has three corners at (${x1}, ${y1}), (${x1 + w}, ${y1}) and (${x1 + w}, ${y1 + h}). Find the fourth corner.`, type: "coord", answer: [x1, y1 + h],
+            method: `The fourth corner is above (${x1}, ${y1}) and level with (${x1 + w}, ${y1 + h}): <strong>(${x1}, ${y1 + h})</strong>.` };
+        }
+        const s = ri(r, 3, 9), x = ri(r, -2, s + 2), right = `(${x}, ${s - x})`;
+        return { q: `Which point lies on the line <strong>x + y = ${s}</strong>?`, ...mc(r, right, [`(${x}, ${s - x + 1})`, `(${s - x}, ${x + 2})`, `(${x + 1}, ${s - x + 1})`].filter((p) => p !== right)),
+          method: `A point is on the line if its coordinates make the equation true: ${x} + ${s - x} = ${s}. So <strong>${right}</strong>. Every point on the line fits the rule, and every point that fits is on the line.` };
+      },
+    },
+    {
       id: "hvlines", name: "Lines like x = 3 and y = −2", grade: 2,
       gen(r) {
         const k = nz(r, -4, 4), vert = r() < 0.5, ans = vert ? `x = ${k}` : `y = ${k}`;
@@ -40,6 +64,47 @@
         const d = nz(r, -6, 9), b = ri(r, -8, 10), seq = [1, 2, 3, 4, 5].map((n) => d * n + b), ans = poly([d, b], "n");
         return { q: `Find the <strong>nth term</strong> of the sequence <strong>${seq.join(", ")}, …</strong>`, type: "expr", expr: ans, form: "simplified", placeholder: "e.g. 3n + 2",
           method: `The difference is ${d}, so start with ${d}n: ${[1, 2, 3, 4, 5].map((n) => d * n).join(", ")}.<br>Compare: you need to ${b >= 0 ? "add " + b : "subtract " + -b}.<br>nth term: <strong>${ans}</strong>.` };
+      },
+    },
+    {
+      id: "arithseq", name: "Arithmetic sequences: recognising and checking terms", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2), a = ri(r, 1, 12), d = pick(r, [2, 3, 4, 5, 6, 7, -3, -4]);
+        if (v === 0) {
+          const ar = [0, 1, 2, 3].map((i) => a + i * d).join(", ");
+          const others = [[1, 2, 4, 8].map((t) => t * pick(r, [1, 3])).join(", "), [1, 4, 9, 16].join(", "), [1, 1, 2, 3, 5].join(", ")];
+          return { q: `Which of these is an <strong>arithmetic</strong> sequence?`, ...mc(r, ar, others),
+            method: `An arithmetic sequence goes up (or down) by the same amount each time. ${ar} changes by ${d > 0 ? "+" : ""}${d} each time. The others are geometric (× each time), square numbers and Fibonacci.` };
+        }
+        if (v === 1) {
+          const [name, seq] = pick(r, [["square numbers", "1, 4, 9, 16, 25"], ["triangular numbers", "1, 3, 6, 10, 15"], ["cube numbers", "1, 8, 27, 64, 125"], ["a geometric sequence", "3, 6, 12, 24, 48"], ["a Fibonacci-type sequence", "2, 3, 5, 8, 13"]]);
+          return { q: `What kind of sequence is <strong>${seq}, …</strong>?`, ...mc(r, name[0].toUpperCase() + name.slice(1), ["Square numbers", "Triangular numbers", "Cube numbers", "A geometric sequence", "A Fibonacci-type sequence"].filter((x) => x !== name[0].toUpperCase() + name.slice(1)).slice(0, 3)),
+            method: `Not every sequence is arithmetic. This is <strong>${name}</strong>.` };
+        }
+        const dd = Math.abs(d) + 1, c = a - dd, N = pick(r, [ri(r, 5, 30) * dd + c, ri(r, 5, 30) * dd + c + ri(r, 1, dd - 1)]), yes = (N - c) % dd === 0;
+        return { q: `The nth term of a sequence is <strong>${dd}n ${c < 0 ? "−" : "+"} ${Math.abs(c)}</strong>. Is <strong>${N}</strong> in the sequence?`, ...mc(r, yes ? "Yes" : "No", [yes ? "No" : "Yes"]),
+          method: `Solve ${dd}n ${c < 0 ? "−" : "+"} ${Math.abs(c)} = ${N}: ${dd}n = ${N - c}, n = ${nfmt(+((N - c) / dd).toFixed(3))}. ${yes ? "n is a whole number, so <strong>yes</strong>, it's term " + (N - c) / dd : "n isn't a whole number, so <strong>no</strong>"}.` };
+      },
+    },
+    {
+      id: "reallife", name: "Real-life graphs", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        if (v === 0) {
+          const rate = pick(r, [2, 3, 4, 5]), fixed = pick(r, [2, 3, 4, 5, 6]), x = ri(r, 1, 5), f = (t) => fixed + rate * t;
+          return { q: `The graph shows the cost (£) of a taxi ride for different distances (miles). How much does a <strong>${x}-mile</strong> ride cost?${D.grid({ xmin: 0, xmax: 6, ymin: 0, ymax: fixed + rate * 6, unit: 26 * 6 / (fixed + rate * 6) > 12 ? 26 : 22, labelStep: fixed + rate * 6 > 14 ? 2 : 1, lines: [{ x1: 0, y1: fixed, x2: 6, y2: f(6) }], points: [{ x, y: f(x) }] })}`, type: "num", answer: f(x), prefix: "£",
+            method: `Go up from ${x} miles to the line, then across: <strong>£${f(x)}</strong>. (The line starts at £${fixed}, the fixed charge, and goes up £${rate} per mile.)` };
+        }
+        if (v === 1) {
+          const rate = pick(r, [2, 3, 4, 5]), fixed = pick(r, [2, 3, 4, 5]), what = pick(r, ["start", "gradient"]);
+          return what === "start" ? { q: `A plumber charges a call-out fee plus an amount per hour. The graph of cost against hours crosses the cost axis at <strong>£${fixed * 10}</strong>. What does that tell you?`, ...mc(r, `The call-out fee is £${fixed * 10}`, [`It costs £${fixed * 10} per hour`, `The job takes ${fixed * 10} hours`, `The most it can cost is £${fixed * 10}`]),
+              method: `Where the line meets the cost axis, hours = 0: that's the charge before any work, the <strong>call-out fee of £${fixed * 10}</strong>.` }
+            : { q: `On a graph of cost (£) against hours, the line goes up <strong>£${rate * 10}</strong> for every hour. What is the gradient, and what does it mean?`, ...mc(r, `${rate * 10}: the cost per hour`, [`${rate * 10}: the call-out fee`, `1/${rate * 10}: the cost per hour`, `${rate * 10}: the number of hours`]),
+              method: `The gradient is the rise per 1 across: £${rate * 10} per hour, <strong>the hourly rate</strong>.` };
+        }
+        const k = pick(r, [1.2, 1.25, 1.5, 2]), x = ri(r, 2, 8), y = +(x * k).toFixed(2);
+        return { q: `The graph converts pounds (£) to dollars ($). Use it to change <strong>£${x}</strong> into dollars.${D.grid({ xmin: 0, xmax: 10, ymin: 0, ymax: Math.ceil(10 * k), unit: 20, labelStep: 2, lines: [{ x1: 0, y1: 0, x2: 10, y2: 10 * k }], points: [{ x, y }] })}`, type: "num", answer: y, prefix: "$", tol: 0.3,
+          method: `Go up from £${x} to the line and across: about <strong>$${nfmt(y)}</strong>. Conversion graphs are straight lines through (0, 0).` };
       },
     },
     {

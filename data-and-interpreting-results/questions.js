@@ -25,6 +25,31 @@
       },
     },
     {
+      id: "drawcharts", name: "Constructing charts from data", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const total = pick(r, [18, 20, 24, 30, 36, 40, 45, 60, 72, 90]), f = pick(r, [...Array(total).keys()].filter((k) => k > 0 && (360 * k) % total === 0 && k < total));
+          const item = pick(r, ["chose football", "walk to school", "have a dog", "chose blue"]);
+          return { q: `In a pie chart of <strong>${total}</strong> people, <strong>${f}</strong> ${item}. What angle should their sector be?`, type: "num", answer: (360 * f) / total, suffix: "°",
+            method: `Each person gets 360 ÷ ${total} = ${nfmt(360 / total)}°. ${f} × ${nfmt(360 / total)} = <strong>${(360 * f) / total}°</strong>.` };
+        }
+        if (v === 1) {
+          const key = pick(r, [2, 4, 5, 10]), n = key * ri(r, 1, 6) + pick(r, [0, key / 2]);
+          return { q: `In a pictogram, one symbol stands for <strong>${key}</strong> people. How many symbols should you draw for <strong>${n}</strong> people?`, type: "num", answer: n / key,
+            method: `${n} ÷ ${key} = <strong>${nfmt(n / key)}</strong> symbols${n % key ? " (draw a half symbol for the part)" : ""}.` };
+        }
+        if (v === 2) {
+          const data = shuffle(r, ["red", "red", "red", "blue", "blue", "green", "green", "green", "green", "yellow"]).slice(0, ri(r, 7, 10)), c = pick(r, [...new Set(data)]), h = data.filter((x) => x === c).length;
+          return { q: `These are the favourite colours in a group: <strong>${data.join(", ")}</strong>. How tall should the bar for <strong>${c}</strong> be on a bar chart?`, type: "num", answer: h,
+            method: `Count (tally) the ${c}s: <strong>${h}</strong>. Each bar's height is its frequency; bars have equal widths and gaps between them.` };
+        }
+        const pts = [[ri(r, 1, 9), ri(r, 1, 9)], [ri(r, 1, 9), ri(r, 1, 9)]], [x, y] = pts[0], right = `Across ${x} on the x-axis, then up ${y}`;
+        return { q: `On a scatter graph, how do you plot the point for a student with <strong>${x} hours</strong> revision (x-axis) and a score of <strong>${y}</strong> (y-axis)?`, ...mc(r, right, [`Across ${y}, then up ${x}`, `Draw a bar ${x} high`, `Draw a line from ${x} to ${y}`]),
+          method: `Each person is one cross at (x, y): <strong>${right.toLowerCase()}</strong>. Don't join the points.` };
+      },
+    },
+    {
       id: "stemleaf", name: "Stem and leaf diagrams", grade: 1,
       gen(r) {
         const vals = Array.from({ length: pick(r, [9, 11, 13]) }, () => ri(r, 12, 58)), s = vals.slice().sort((a, b) => a - b);

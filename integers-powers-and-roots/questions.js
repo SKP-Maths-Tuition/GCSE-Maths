@@ -35,6 +35,32 @@
       },
     },
     {
+      id: "multreason", name: "Multiples, divisibility and index notation", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const d = pick(r, [2, 3, 4, 5, 6, 9, 10]), yes = r() < 0.5; let n; do n = ri(r, 100, 999); while ((n % d === 0) !== yes);
+          const rule = { 2: "it's even (ends in 0, 2, 4, 6 or 8)", 3: `its digits add up to a multiple of 3 (${String(n).split("").join(" + ")} = ${String(n).split("").reduce((a, b) => a + +b, 0)})`, 4: `its last two digits (${n % 100}) make a multiple of 4`, 5: "it ends in 0 or 5", 6: "it's even and its digits add up to a multiple of 3", 9: `its digits add up to a multiple of 9 (${String(n).split("").reduce((a, b) => a + +b, 0)})`, 10: "it ends in 0" }[d];
+          return { q: `Is <strong>${n}</strong> a multiple of <strong>${d}</strong>?`, ...mc(r, yes ? "Yes" : "No", [yes ? "No" : "Yes"]),
+            method: `A number is a multiple of ${d} if ${rule.replace(/ \(.*\)$/, "")}. ${n} ÷ ${d} = ${nfmt(+(n / d).toFixed(3))}${yes ? ", a whole number" : ", not a whole number"}, so <strong>${yes ? "yes" : "no"}</strong>.` };
+        }
+        if (v === 1) {
+          const b = ri(r, 2, 5), e = ri(r, 3, 6), sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"[e];
+          return { q: `Write <strong>${Array(e).fill(b).join(" × ")}</strong> using index notation, then work out its value.`, type: "num", answer: b ** e,
+            method: `${b} is multiplied by itself ${e} times: ${b}${sup} = <strong>${b ** e}</strong>.` };
+        }
+        if (v === 2) {
+          const e = ri(r, 3, 5); let b; do b = ri(r, 2, 6); while (b === e);
+          const sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"[e], right = Array(e).fill(b).join(" × ");
+          return { q: `What does <strong>${b}${sup}</strong> mean?`, ...mc(r, right, [`${b} × ${e}`, Array(b).fill(e).join(" × "), Array(e).fill(b).join(" + ")]),
+            method: `The small number (the index or power) says how many ${b}s are multiplied together: ${b}${sup} = <strong>${right}</strong> = ${b ** e}. It is not ${b} × ${e} = ${b * e}.` };
+        }
+        const n = pick(r, [12, 18, 20, 24, 28, 30, 36]), ms = [n, 2 * n, 3 * n], wrongs = [n + 2, n * 2 + 1, n / 2 + 1].map(String);
+        return { q: `Which of these is <strong>not</strong> a multiple of ${n}?`, ...mc(r, wrongs[0], ms.map(String)),
+          method: `Multiples of ${n} are ${n}, ${2 * n}, ${3 * n}, … (the ${n} times table). <strong>${wrongs[0]}</strong> isn't in it: ${wrongs[0]} ÷ ${n} isn't a whole number.` };
+      },
+    },
+    {
       id: "primefactors", name: "Products of prime factors", grade: 1, tiers: "FH",
       gen(r) {
         let n, f;

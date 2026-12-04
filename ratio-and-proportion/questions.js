@@ -56,6 +56,20 @@
 
     /* ---------------- Grade 2 ---------------- */
     {
+      id: "ratiotable", name: "Ratio tables", grade: 1,
+      gen(r) {
+        const [l1, l2] = pick(r, [["Flour (g)", "Butter (g)"], ["Cups of rice", "Cups of water"], ["Red paint (ml)", "Blue paint (ml)"], ["Boys", "Girls"], ["£", "$"]]);
+        const a = ri(r, 2, 6), b = ri(r, 2, 9), ks = pick(r, [[2, 5], [3, 10], [4, 6], [2, 7], [5, 10]]), miss = ri(r, 0, 2);
+        const rows = [[a, b], [a * ks[0], b * ks[0]], [a * ks[1], b * ks[1]]];
+        const col = r() < 0.5 ? 0 : 1, ans = rows[miss][col];
+        const cell = (i, j) => (i === miss && j === col ? `<strong style="color:var(--orange)">?</strong>` : rows[i][j]);
+        const table = `<table class="qtable" style="border-collapse:collapse;margin:8px 0"><tr><th style="border:1px solid #ccd;padding:4px 10px">${l1}</th>${rows.map((_, i) => `<td style="border:1px solid #ccd;padding:4px 12px;text-align:center">${cell(i, 0)}</td>`).join("")}</tr><tr><th style="border:1px solid #ccd;padding:4px 10px">${l2}</th>${rows.map((_, i) => `<td style="border:1px solid #ccd;padding:4px 12px;text-align:center">${cell(i, 1)}</td>`).join("")}</tr></table>`;
+        return { q: `The two rows are in the same ratio, <strong>${a} : ${b}</strong>. Find the missing number.${table}`, type: "num", answer: ans,
+          method: miss === 0 ? `Go back from another column: ${rows[1][1 - col]} ÷ ${ks[0]} = ${rows[0][1 - col]}, so every number in that column was × ${ks[0]}. ? = ${rows[1][col]} ÷ ${ks[0]} = <strong>${ans}</strong>.`
+            : `The first column is ${a} : ${b}. This column is the first one × ${ks[miss - 1]} (${rows[0][1 - col]} × ${ks[miss - 1]} = ${rows[miss][1 - col]}). So ? = ${rows[0][col]} × ${ks[miss - 1]} = <strong>${ans}</strong>.` };
+      },
+    },
+    {
       id: "unitary", name: "Unitary method (find one first)", grade: 2, tiers: "F",
       gen(r) {
         const item = pick(r, ["pens", "bread rolls", "notebooks", "cans of drink", "pencils", "tennis balls"]);

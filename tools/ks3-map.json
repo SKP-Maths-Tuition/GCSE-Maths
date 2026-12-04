@@ -20,13 +20,14 @@
    "unit": "Place value",
    "code": "1.1.1.2",
    "idea": "Understand place value in decimals, including recognising exponent and fractional representations of the column headings",
-   "practice": "Place value (Calculations and accuracy, gr 1); Ordering decimals (Fractions, decimals and percentages, gr 1)",
+   "practice": "Place value (Calculations and accuracy, gr 1); Ordering decimals (Fractions, decimals and percentages, gr 1); Decimal place value and measures (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Place value practice is integer-focused; needs decimal columns written as fractions and powers of 10.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "calculations-and-accuracy:placevalue",
-    "fractions-decimals-and-percentages:orderdec"
+    "fractions-decimals-and-percentages:orderdec",
+    "calculations-and-accuracy:decplace"
    ]
   },
   {
@@ -35,12 +36,13 @@
    "unit": "Place value",
    "code": "1.1.1.3",
    "idea": "Understand place value in the context of measure",
-   "practice": "Converting metric units (Measures, gr 2)",
+   "practice": "Converting metric units (Measures, gr 2); Decimal place value and measures (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Metric conversions practise it indirectly.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "measures:metric"
+    "measures:metric",
+    "calculations-and-accuracy:decplace"
    ]
   },
   {
@@ -49,13 +51,14 @@
    "unit": "Place value",
    "code": "1.1.1.4",
    "idea": "Order and compare numbers and measures using <, >, =",
-   "practice": "Ordering decimals (Fractions, decimals and percentages, gr 1); Inequality symbols (Inequalities, gr 2)",
+   "practice": "Ordering decimals (Fractions, decimals and percentages, gr 1); Inequality symbols (Inequalities, gr 2); Decimal place value and measures (Calculations and accuracy, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Ordering measures with mixed units not covered.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "fractions-decimals-and-percentages:orderdec",
-    "inequalities:symbols"
+    "inequalities:symbols",
+    "calculations-and-accuracy:decplace"
    ]
   },
   {
@@ -78,12 +81,13 @@
    "unit": "Properties of number: factors, multiples, squares and cubes",
    "code": "1.2.1.2",
    "idea": "Identify and explain whether a number is or is not a multiple of a given integer",
-   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1)",
+   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1); Multiples, divisibility and index notation (Integers, powers and roots, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Explaining why (divisibility reasoning) needs multiple-choice reasoning questions.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "integers-powers-and-roots:fmp"
+    "integers-powers-and-roots:fmp",
+    "integers-powers-and-roots:multreason"
    ]
   },
   {
@@ -120,13 +124,14 @@
    "unit": "Properties of number: factors, multiples, squares and cubes",
    "code": "1.2.2.3",
    "idea": "Understand and use correct notation for positive integer exponents",
-   "practice": "Squares, cubes and roots (Integers, powers and roots, gr 1); Index laws (multiply and divide) (Integers, powers and roots, gr 3)",
+   "practice": "Squares, cubes and roots (Integers, powers and roots, gr 1); Index laws (multiply and divide) (Integers, powers and roots, gr 3); Multiples, divisibility and index notation (Integers, powers and roots, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Index notation for positive powers beyond cubes.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "integers-powers-and-roots:squares",
-    "integers-powers-and-roots:indexlaws"
+    "integers-powers-and-roots:indexlaws",
+    "integers-powers-and-roots:multreason"
    ]
   },
   {
@@ -261,12 +266,13 @@
    "unit": "Arithmetic procedures with integers and decimals",
    "code": "2.1.2.2",
    "idea": "Factorise multiples of 10ⁿ in order to simplify multiplication and division of both integers and decimals, e.g. 300 × 7000, 0.3 × 0.007, 0.9 ÷ 0.03, etc.",
-   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3); Multiplying and dividing with multiples of 10 (Calculations and accuracy, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "e.g. 300 × 7000, 0.9 ÷ 0.03.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:changes"
+    "calculations-and-accuracy:changes",
+    "calculations-and-accuracy:powersten"
    ]
   },
   {
@@ -389,12 +395,13 @@
    "unit": "Expressions and equations",
    "code": "1.4.1.1",
    "idea": "Understand that a letter can be used to represent a generalised number",
-   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2)",
+   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2); Algebraic notation and vocabulary (Simplifying and substituting, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Algebra as generalised number: needs early \"letters as numbers\" questions.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "forming-and-solving-equations:form1"
+    "forming-and-solving-equations:form1",
+    "simplifying-and-substituting:notation"
    ]
   },
   {
@@ -403,13 +410,14 @@
    "unit": "Expressions and equations",
    "code": "1.4.1.2",
    "idea": "Understand that algebraic notation follows particular conventions and that following these aids clear communication",
-   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2); Collecting like terms (Simplifying and substituting, gr 2)",
+   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2); Collecting like terms (Simplifying and substituting, gr 2); Algebraic notation and vocabulary (Simplifying and substituting, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Algebraic notation conventions (2a, a², a/3) need their own practice.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "forming-and-solving-equations:form1",
-    "simplifying-and-substituting:collect"
+    "simplifying-and-substituting:collect",
+    "simplifying-and-substituting:notation"
    ]
   },
   {
@@ -418,12 +426,13 @@
    "unit": "Expressions and equations",
    "code": "1.4.1.3",
    "idea": "Know the meaning of and identify: term, coefficient, factor, product, expression, formula and equation",
-   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4)",
+   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4); Algebraic notation and vocabulary (Simplifying and substituting, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Identity skill covers expression/equation/formula/identity; term, coefficient, factor and product need adding.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "simplifying-and-substituting:identity"
+    "simplifying-and-substituting:identity",
+    "simplifying-and-substituting:notation"
    ]
   },
   {
@@ -432,12 +441,13 @@
    "unit": "Expressions and equations",
    "code": "1.4.1.4",
    "idea": "Understand and recognise that a letter can be used to represent a specific unknown value or a variable",
-   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Algebraic notation and vocabulary (Simplifying and substituting, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:solve1"
+    "forming-and-solving-equations:solve1",
+    "simplifying-and-substituting:notation"
    ]
   },
   {
@@ -530,12 +540,13 @@
    "unit": "Expressions and equations",
    "code": "1.4.3.3",
    "idea": "Apply understanding of the distributive law to a range of problem- solving situations and contexts (including collecting like terms, multiplying an expression by a single term and factorising), e.g. 10 – 2(3a + 5), 3(a ± 2b) ± 4(2ab ± 6b), etc.",
-   "practice": "Expanding single brackets (Simplifying and substituting, gr 3)",
+   "practice": "Expanding single brackets (Simplifying and substituting, gr 3); Expanding and simplifying, including (a + b)(a − b) (Simplifying and substituting, gr 3)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Expand-and-simplify, e.g. 10 − 2(3a + 5).",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "simplifying-and-substituting:expand1"
+    "simplifying-and-substituting:expand1",
+    "simplifying-and-substituting:expandsimp"
    ]
   },
   {
@@ -544,12 +555,13 @@
    "unit": "Plotting coordinates",
    "code": "4.2.1.1",
    "idea": "Describe and plot coordinates, including non-integer values, in all four quadrants",
-   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1)",
+   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1); Coordinate problems (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Non-integer coordinates.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "sequences-functions-and-graphs:coords"
+    "sequences-functions-and-graphs:coords",
+    "sequences-functions-and-graphs:coordprob"
    ]
   },
   {
@@ -558,12 +570,13 @@
    "unit": "Plotting coordinates",
    "code": "4.2.1.2",
    "idea": "Solve a range of problems involving coordinates",
-   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1)",
+   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1); Coordinate problems (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Coordinate problems (missing vertices, midpoints).",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "sequences-functions-and-graphs:coords"
+    "sequences-functions-and-graphs:coords",
+    "sequences-functions-and-graphs:coordprob"
    ]
   },
   {
@@ -586,13 +599,15 @@
    "unit": "Plotting coordinates",
    "code": "4.2.1.4",
    "idea": "Understand that a graphical representation shows all of the points (within a range) that satisfy a relationship",
-   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2)",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2); Coordinate problems (Sequences, functions and graphs, gr 2); Real-life graphs (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
     "sequences-functions-and-graphs:tablevalues",
-    "sequences-functions-and-graphs:hvlines"
+    "sequences-functions-and-graphs:hvlines",
+    "sequences-functions-and-graphs:coordprob",
+    "sequences-functions-and-graphs:reallife"
    ]
   },
   {
@@ -601,13 +616,14 @@
    "unit": "Perimeter and area",
    "code": "6.2.1.1",
    "idea": "Use the properties of a range of polygons to deduce their perimeters",
-   "practice": "Area and perimeter of rectangles and squares (Area and perimeter, gr 1); Compound shapes (Area and perimeter, gr 3)",
+   "practice": "Area and perimeter of rectangles and squares (Area and perimeter, gr 1); Compound shapes (Area and perimeter, gr 3); Perimeter of polygons (Area and perimeter, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Perimeter of other polygons.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "area-and-perimeter:rectangle",
-    "area-and-perimeter:compound"
+    "area-and-perimeter:compound",
+    "area-and-perimeter:polyperim"
    ]
   },
   {
@@ -644,12 +660,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.1.1",
    "idea": "Understand that 1 can be written in the form n/n (where n is any integer) and vice versa",
-   "practice": "Equivalent fractions (Fractions, decimals and percentages, gr 1)",
+   "practice": "Equivalent fractions (Fractions, decimals and percentages, gr 1); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "1 = n/n not asked directly.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:equivfrac"
+    "fractions-decimals-and-percentages:equivfrac",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -658,12 +675,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.1.2",
    "idea": "Understand that fractions of the form a/b where a > b are greater than 1 and use this awareness to convert between improper fractions and mixed numbers",
-   "practice": "Calculating with mixed numbers (Fractions, decimals and percentages, gr 4)",
+   "practice": "Calculating with mixed numbers (Fractions, decimals and percentages, gr 4); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Converting improper fractions and mixed numbers on its own.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:mixednum"
+    "fractions-decimals-and-percentages:mixednum",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -714,12 +732,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.1.6",
    "idea": "Know how to convert from fractions to decimals and back again using the converter key on a calculator",
-   "practice": "Using a calculator (Calculations and accuracy, gr 3)",
+   "practice": "Using a calculator (Calculations and accuracy, gr 3); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Fraction key on a calculator: explanation only, hard to practise online.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:calculator"
+    "calculations-and-accuracy:calculator",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -728,12 +747,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.1.7",
    "idea": "Know how to enter fractions as divisions on a calculator and understand the limitations of the decimal representation that results",
-   "practice": "Recurring decimals and fractions (Fractions, decimals and percentages, gr 6)",
+   "practice": "Recurring decimals and fractions (Fractions, decimals and percentages, gr 6); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Recurring decimals practice is GCSE grade 6; a KS3 version is needed.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:recurring"
+    "fractions-decimals-and-percentages:recurring",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -799,12 +819,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.2.5",
    "idea": "Order a variety of positive and negative fractions and decimals using appropriate methods of conversion and recognising when conversion to a common format is not required",
-   "practice": "Comparing fractions, decimals and percentages (Fractions, decimals and percentages, gr 3)",
+   "practice": "Comparing fractions, decimals and percentages (Fractions, decimals and percentages, gr 3); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Mixing negative fractions and decimals.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:comparefdp"
+    "fractions-decimals-and-percentages:comparefdp",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -827,12 +848,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "2.1.3.1",
    "idea": "Understand the mathematical structures that underpin the addition and subtraction of fractions",
-   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracops"
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -856,12 +878,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "2.1.4.1",
    "idea": "Understand the mathematical structures that underpin the multiplication of fractions",
-   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Understanding fractions (wholes, improper fractions, decimals) (Fractions, decimals and percentages, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracops"
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:fracsense"
    ]
   },
   {
@@ -898,12 +921,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "2.1.4.4",
    "idea": "Understand the mathematical structures that underpin the division of fractions",
-   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Dividing with fractions, and reverse fractions (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracops"
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:fracdivide"
    ]
   },
   {
@@ -912,12 +936,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "2.1.4.5",
    "idea": "Divide a fraction by a whole number",
-   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Dividing with fractions, and reverse fractions (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Fraction ÷ whole number on its own.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracops"
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:fracdivide"
    ]
   },
   {
@@ -926,12 +951,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "2.1.4.6",
    "idea": "Divide a whole number by a fraction",
-   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Dividing with fractions, and reverse fractions (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Whole number ÷ fraction on its own.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracops"
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:fracdivide"
    ]
   },
   {
@@ -1025,13 +1051,14 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.2.2",
    "idea": "Understand the language and notation of ratio and use a ratio table to represent a multiplicative relationship and connect to other known representations",
-   "practice": "Simplifying ratios (Ratio and proportion, gr 1); Recipes (Ratio and proportion, gr 2)",
+   "practice": "Simplifying ratios (Ratio and proportion, gr 1); Recipes (Ratio and proportion, gr 2); Ratio tables (Ratio and proportion, gr 1)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Ratio tables.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
     "ratio-and-proportion:simplify",
-    "ratio-and-proportion:recipes"
+    "ratio-and-proportion:recipes",
+    "ratio-and-proportion:ratiotable"
    ]
   },
   {
@@ -1054,12 +1081,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.3.2",
    "idea": "Given a fraction and the result, find the original amount",
-   "practice": "Fractions of amounts (Fractions, decimals and percentages, gr 2)",
+   "practice": "Fractions of amounts (Fractions, decimals and percentages, gr 2); Dividing with fractions, and reverse fractions (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Reverse fraction problems.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:fracof"
+    "fractions-decimals-and-percentages:fracof",
+    "fractions-decimals-and-percentages:fracdivide"
    ]
   },
   {
@@ -1068,12 +1096,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.3.3",
    "idea": "Express one number as a fraction of another",
-   "practice": "Ratios and fractions (Ratio and proportion, gr 3)",
+   "practice": "Ratios and fractions (Ratio and proportion, gr 3); Dividing with fractions, and reverse fractions (Fractions, decimals and percentages, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "\"Express one number as a fraction of another\" on its own.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "ratio-and-proportion:ratiofraction"
+    "ratio-and-proportion:ratiofraction",
+    "fractions-decimals-and-percentages:fracdivide"
    ]
   },
   {
@@ -1139,12 +1168,13 @@
    "unit": "Transformations",
    "code": "6.3.1.1",
    "idea": "Understand the nature of a translation and appreciate what changes and what is invariant",
-   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "transformations:translate"
+    "transformations:translate",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1153,12 +1183,13 @@
    "unit": "Transformations",
    "code": "6.3.1.2",
    "idea": "Understand the minimum information required to describe a translation (vertical and horizontal displacement)",
-   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Describing a translation by itself (KS3 level).",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "transformations:translate"
+    "transformations:translate",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1167,12 +1198,13 @@
    "unit": "Transformations",
    "code": "6.3.1.3",
    "idea": "Translate objects from information given in a variety of forms",
-   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "The existing skill is GCSE grade 5; a simpler KS3 translation skill is needed.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "transformations:translate"
+    "transformations:translate",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1181,12 +1213,13 @@
    "unit": "Transformations",
    "code": "6.3.2.1",
    "idea": "Understand the nature of rotations and appreciate what changes and what is invariant",
-   "practice": "Rotating about the origin (Transformations, gr 4)",
+   "practice": "Rotating about the origin (Transformations, gr 4); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "transformations:rotateorigin"
+    "transformations:rotateorigin",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1195,13 +1228,14 @@
    "unit": "Transformations",
    "code": "6.3.2.2",
    "idea": "Understand the minimum information required to describe a rotation (centre of rotation, size and direction of rotation)",
-   "practice": "Rotating about the origin (Transformations, gr 4); Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "practice": "Rotating about the origin (Transformations, gr 4); Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
     "transformations:rotateorigin",
-    "transformations:translate"
+    "transformations:translate",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1224,12 +1258,13 @@
    "unit": "Transformations",
    "code": "6.3.3.1",
    "idea": "Understand the nature of reflections and appreciate what changes and what is invariant",
-   "practice": "Reflecting in the axes (Transformations, gr 3)",
+   "practice": "Reflecting in the axes (Transformations, gr 3); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "transformations:reflectaxes"
+    "transformations:reflectaxes",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1267,12 +1302,13 @@
    "unit": "Transformations",
    "code": "6.3.4.1",
    "idea": "Understand the nature of enlargements and appreciate what changes and what is invariant",
-   "practice": "Scale factors of enlargements (Transformations, gr 2)",
+   "practice": "Scale factors of enlargements (Transformations, gr 2); Translations and what transformations change (Transformations, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "transformations:scalefactor"
+    "transformations:scalefactor",
+    "transformations:ks3transform"
    ]
   },
   {
@@ -1380,12 +1416,13 @@
    "unit": "Estimation and rounding",
    "code": "1.1.4.1",
    "idea": "Understand what is meant by a sensible degree of accuracy",
-   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3)",
+   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3); Sensible accuracy, estimates and checking (Calculations and accuracy, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Choosing a sensible degree of accuracy isn't asked directly.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:roundsf"
+    "calculations-and-accuracy:roundsf",
+    "calculations-and-accuracy:sensible"
    ]
   },
   {
@@ -1408,12 +1445,13 @@
    "unit": "Estimation and rounding",
    "code": "1.1.4.3",
    "idea": "Estimate and check if solutions to problems are of the correct magnitude",
-   "practice": "Estimating (Calculations and accuracy, gr 4)",
+   "practice": "Estimating (Calculations and accuracy, gr 4); Sensible accuracy, estimates and checking (Calculations and accuracy, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Checking magnitude of an answer not asked directly.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:estimate"
+    "calculations-and-accuracy:estimate",
+    "calculations-and-accuracy:sensible"
    ]
   },
   {
@@ -1422,12 +1460,13 @@
    "unit": "Estimation and rounding",
    "code": "1.1.4.4",
    "idea": "Determine whether calculations using rounding will give an underestimate or overestimate",
-   "practice": "Estimating (Calculations and accuracy, gr 4)",
+   "practice": "Estimating (Calculations and accuracy, gr 4); Sensible accuracy, estimates and checking (Calculations and accuracy, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Over/underestimate questions needed.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:estimate"
+    "calculations-and-accuracy:estimate",
+    "calculations-and-accuracy:sensible"
    ]
   },
   {
@@ -1506,12 +1545,13 @@
    "unit": "Sequences",
    "code": "4.1.2.1",
    "idea": "Understand the features of an arithmetic sequence and be able to recognise one",
-   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2); Arithmetic sequences: recognising and checking terms (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Recognising an arithmetic sequence.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "sequences-functions-and-graphs:nthterm"
+    "sequences-functions-and-graphs:nthterm",
+    "sequences-functions-and-graphs:arithseq"
    ]
   },
   {
@@ -1548,12 +1588,13 @@
    "unit": "Sequences",
    "code": "4.1.2.4",
    "idea": "Determine whether a number is a term of a given arithmetic sequence",
-   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2); Arithmetic sequences: recognising and checking terms (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "\"Is 100 in the sequence?\" questions.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "sequences-functions-and-graphs:nthterm"
+    "sequences-functions-and-graphs:nthterm",
+    "sequences-functions-and-graphs:arithseq"
    ]
   },
   {
@@ -1576,13 +1617,15 @@
    "unit": "Graphical representations of linear relationships",
    "code": "4.2.1.4",
    "idea": "Understand that a graphical representation shows all of the points (within a range) that satisfy a relationship",
-   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2)",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2); Coordinate problems (Sequences, functions and graphs, gr 2); Real-life graphs (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
     "sequences-functions-and-graphs:tablevalues",
-    "sequences-functions-and-graphs:hvlines"
+    "sequences-functions-and-graphs:hvlines",
+    "sequences-functions-and-graphs:coordprob",
+    "sequences-functions-and-graphs:reallife"
    ]
   },
   {
@@ -1591,13 +1634,14 @@
    "unit": "Graphical representations of linear relationships",
    "code": "4.2.2.1",
    "idea": "Recognise that linear relationships have particular algebraic and graphical features as a result of the constant rate of change",
-   "practice": "Gradient of a straight line (Sequences, functions and graphs, gr 3); Equations of lines and parallel lines (Sequences, functions and graphs, gr 5)",
+   "practice": "Gradient of a straight line (Sequences, functions and graphs, gr 3); Equations of lines and parallel lines (Sequences, functions and graphs, gr 5); Real-life graphs (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
     "sequences-functions-and-graphs:gradient",
-    "sequences-functions-and-graphs:lineq"
+    "sequences-functions-and-graphs:lineq",
+    "sequences-functions-and-graphs:reallife"
    ]
   },
   {
@@ -1648,12 +1692,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.1.1",
    "idea": "Recognise that there are many different types of equations of which linear is one type",
-   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4)",
+   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "simplifying-and-substituting:identity"
+    "simplifying-and-substituting:identity",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1662,12 +1707,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.1.2",
    "idea": "Understand that in an equation the two sides of the 'equals' sign balance",
-   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:solve1"
+    "forming-and-solving-equations:solve1",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1676,12 +1722,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.1.3",
    "idea": "Understand that a solution is a value that makes the two sides of an equation balance",
-   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "\"Is x = 3 a solution?\" checking questions.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "forming-and-solving-equations:solve1"
+    "forming-and-solving-equations:solve1",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1732,13 +1779,14 @@
    "unit": "Solving linear equations",
    "code": "2.2.3.1",
    "idea": "Understand that an equation needs to be in a format to be 'ready' to be solved, through collecting like terms on each side of the equation",
-   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Unknowns on both sides and brackets (Forming and solving equations, gr 3)",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Unknowns on both sides and brackets (Forming and solving equations, gr 3); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
     "forming-and-solving-equations:solve1",
-    "forming-and-solving-equations:bothsides"
+    "forming-and-solving-equations:bothsides",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1775,12 +1823,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.3.4",
    "idea": "Solve complex linear equations, including those involving reciprocals",
-   "practice": "Equations with x in the denominator (Forming and solving equations, gr 7)",
+   "practice": "Equations with x in the denominator (Forming and solving equations, gr 7); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Fraction equations practice is GCSE grade 7; simpler reciprocal equations needed.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "forming-and-solving-equations:fraceq"
+    "forming-and-solving-equations:fraceq",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1789,12 +1838,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.4.1",
    "idea": "Appreciate the significance of the bracket in an equation",
-   "practice": "Unknowns on both sides and brackets (Forming and solving equations, gr 3)",
+   "practice": "Unknowns on both sides and brackets (Forming and solving equations, gr 3); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:bothsides"
+    "forming-and-solving-equations:bothsides",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1803,12 +1853,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.4.2",
    "idea": "Recognise that there is more than one way to remove a bracket when solving an equation",
-   "practice": "Equations with brackets on both sides (Forming and solving equations, gr 4)",
+   "practice": "Equations with brackets on both sides (Forming and solving equations, gr 4); Equations: balancing and checking solutions (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:bothbrackets"
+    "forming-and-solving-equations:bothbrackets",
+    "forming-and-solving-equations:balance"
    ]
   },
   {
@@ -1859,12 +1910,13 @@
    "unit": "Understanding multiplicative relationships: percentages and proportionality",
    "code": "3.1.5.1",
    "idea": "Describe one number as a percentage of another",
-   "practice": "Percentage change (Fractions, decimals and percentages, gr 4)",
+   "practice": "Percentage change (Fractions, decimals and percentages, gr 4); One number as a percentage of another (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "\"A as a percentage of B\" on its own.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "fractions-decimals-and-percentages:pcchange"
+    "fractions-decimals-and-percentages:pcchange",
+    "fractions-decimals-and-percentages:pcof"
    ]
   },
   {
@@ -2031,12 +2083,13 @@
    "unit": "Statistical representations and measures",
    "code": "5.1.2.1",
    "idea": "Construct bar charts from data presented in a number of different ways",
-   "practice": "Bar charts (Data and interpreting results, gr 2)",
+   "practice": "Bar charts (Data and interpreting results, gr 2); Constructing charts from data (Data and interpreting results, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Reading charts is covered; constructing them needs drawing tools.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "data-and-interpreting-results:barchart"
+    "data-and-interpreting-results:barchart",
+    "data-and-interpreting-results:drawcharts"
    ]
   },
   {
@@ -2045,12 +2098,13 @@
    "unit": "Statistical representations and measures",
    "code": "5.1.2.2",
    "idea": "Construct pie charts from data presented in a number of different ways",
-   "practice": "Pie charts (Data and interpreting results, gr 3)",
+   "practice": "Pie charts (Data and interpreting results, gr 3); Constructing charts from data (Data and interpreting results, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "As above.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "data-and-interpreting-results:piechart"
+    "data-and-interpreting-results:piechart",
+    "data-and-interpreting-results:drawcharts"
    ]
   },
   {
@@ -2059,12 +2113,13 @@
    "unit": "Statistical representations and measures",
    "code": "5.1.2.3",
    "idea": "Construct pictograms from data presented in a number of different ways",
-   "practice": "Pictograms and tally charts (Data and interpreting results, gr 1)",
+   "practice": "Pictograms and tally charts (Data and interpreting results, gr 1); Constructing charts from data (Data and interpreting results, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "As above.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "data-and-interpreting-results:pictogram"
+    "data-and-interpreting-results:pictogram",
+    "data-and-interpreting-results:drawcharts"
    ]
   },
   {
@@ -2073,12 +2128,13 @@
    "unit": "Statistical representations and measures",
    "code": "5.1.2.4",
    "idea": "Construct scatter graphs from data presented in a number of different ways",
-   "practice": "Scatter graphs and correlation (Data and interpreting results, gr 3)",
+   "practice": "Scatter graphs and correlation (Data and interpreting results, gr 3); Constructing charts from data (Data and interpreting results, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "As above.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "data-and-interpreting-results:correlation"
+    "data-and-interpreting-results:correlation",
+    "data-and-interpreting-results:drawcharts"
    ]
   },
   {
@@ -2087,12 +2143,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.1.1",
    "idea": "Understand that the different measures of central tendency offer a summary of a set of data",
-   "practice": "Comparing distributions (Statistical inquiry, gr 3)",
+   "practice": "Comparing distributions (Statistical inquiry, gr 3); Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "statistical-inquiry:compare"
+    "statistical-inquiry:compare",
+    "statistical-inquiry:choosestats"
    ]
   },
   {
@@ -2115,12 +2172,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.1.3",
    "idea": "Understand range as a measure of spread, including a consideration of outliers",
-   "practice": "Mean, range and median of an even set (Statistical inquiry, gr 2)",
+   "practice": "Mean, range and median of an even set (Statistical inquiry, gr 2); How averages change when the data changes (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Outliers.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "statistical-inquiry:meanrange"
+    "statistical-inquiry:meanrange",
+    "statistical-inquiry:changedata"
    ]
   },
   {
@@ -2157,12 +2215,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.1.6",
    "idea": "Use the different statistical representations to compare two sets of data",
-   "practice": "Comparing distributions (Statistical inquiry, gr 3)",
+   "practice": "Comparing distributions (Statistical inquiry, gr 3); Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "statistical-inquiry:compare"
+    "statistical-inquiry:compare",
+    "statistical-inquiry:choosestats"
    ]
   },
   {
@@ -2185,12 +2244,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.2.1",
    "idea": "Given a statistical problem, choose what data needs to be analysed to explore that problem",
-   "practice": "Types of data, sampling and questionnaires (Statistical inquiry, gr 4)",
+   "practice": "Types of data, sampling and questionnaires (Statistical inquiry, gr 4); Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "statistical-inquiry:datatypes"
+    "statistical-inquiry:datatypes",
+    "statistical-inquiry:choosestats"
    ]
   },
   {
@@ -2241,12 +2301,13 @@
    "unit": "Perimeter, area and volume",
    "code": "6.2.1.2",
    "idea": "Recognise that there is constant multiplicative relationship (π) between the diameter and circumference of a circle",
-   "practice": "Area and circumference of circles (Area and perimeter, gr 4)",
+   "practice": "Area and circumference of circles (Area and perimeter, gr 4); Geometric reasoning: proof, congruence and prisms (Lines, angles and shapes, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "area-and-perimeter:circles"
+    "area-and-perimeter:circles",
+    "lines-angles-and-shapes:georeason"
    ]
   },
   {
@@ -2314,12 +2375,13 @@
    "unit": "Perimeter, area and volume",
    "code": "6.2.3.1",
    "idea": "Be aware that all prisms have two congruent polygonal parallel faces (bases) with parallelogram faces joining the corresponding vertices of the bases",
-   "practice": "Triangular prisms (Volume and surface area, gr 4)",
+   "practice": "Triangular prisms (Volume and surface area, gr 4); Geometric reasoning: proof, congruence and prisms (Lines, angles and shapes, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "volume-and-surface-area:prism"
+    "volume-and-surface-area:prism",
+    "lines-angles-and-shapes:georeason"
    ]
   },
   {
@@ -2357,12 +2419,13 @@
    "unit": "Geometrical properties: polygons",
    "code": "6.1.1.2",
    "idea": "Know and understand proofs that in a triangle, the sum of interior angles is 180 degrees",
-   "practice": "Angles on a line, around a point and in a triangle (Lines, angles and shapes, gr 2)",
+   "practice": "Angles on a line, around a point and in a triangle (Lines, angles and shapes, gr 2); Geometric reasoning: proof, congruence and prisms (Lines, angles and shapes, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Proof is best done in lessons; using the fact is covered.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "lines-angles-and-shapes:anglefacts"
+    "lines-angles-and-shapes:anglefacts",
+    "lines-angles-and-shapes:georeason"
    ]
   },
   {
@@ -2527,12 +2590,13 @@
    "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
    "code": "6.1.2.3",
    "idea": "Understand and use the criteria by which triangles are congruent",
-   "practice": "Congruence and similarity (Lines, angles and shapes, gr 5)",
+   "practice": "Congruence and similarity (Lines, angles and shapes, gr 5); Geometric reasoning: proof, congruence and prisms (Lines, angles and shapes, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "SSS, SAS, ASA and RHS criteria.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "lines-angles-and-shapes:congruence"
+    "lines-angles-and-shapes:congruence",
+    "lines-angles-and-shapes:georeason"
    ]
   },
   {
@@ -2555,12 +2619,13 @@
    "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
    "code": "6.1.3.1",
    "idea": "Be aware that there is a relationship between the lengths of the sides of a right-angled triangle",
-   "practice": "Pythagoras: finding the hypotenuse (Pythagoras' theorem and trigonometry, gr 4)",
+   "practice": "Pythagoras: finding the hypotenuse (Pythagoras' theorem and trigonometry, gr 4); Geometric reasoning: proof, congruence and prisms (Lines, angles and shapes, gr 3)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "pythagoras-and-trigonometry:hyp"
+    "pythagoras-and-trigonometry:hyp",
+    "lines-angles-and-shapes:georeason"
    ]
   },
   {
@@ -2643,12 +2708,13 @@
    "unit": "Probability",
    "code": "5.3.2.2",
    "idea": "Systematically identify all possible outcomes for more than two events using appropriate diagrams, e.g. lists",
-   "practice": "Listing outcomes (Probability, gr 1)",
+   "practice": "Listing outcomes (Probability, gr 1); Listing outcomes for three or more events (Probability, gr 2)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "More than two events.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "probability:listing"
+    "probability:listing",
+    "probability:listing3"
    ]
   },
   {
@@ -2759,12 +2825,13 @@
    "unit": "Non-linear relationships",
    "code": "4.1.3.3",
    "idea": "Appreciate that there are other number sequences",
-   "practice": "Special sequences (square, cube, triangular, Fibonacci) (Sequences, functions and graphs, gr 4)",
+   "practice": "Special sequences (square, cube, triangular, Fibonacci) (Sequences, functions and graphs, gr 4); Arithmetic sequences: recognising and checking terms (Sequences, functions and graphs, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "sequences-functions-and-graphs:special"
+    "sequences-functions-and-graphs:special",
+    "sequences-functions-and-graphs:arithseq"
    ]
   },
   {
@@ -2787,12 +2854,13 @@
    "unit": "Expressions and formulae",
    "code": "1.4.4.2",
    "idea": "Understand and use the special case when the product of two binomials is the difference of two squares",
-   "practice": "Factorising quadratics and the difference of two squares (Simplifying and substituting, gr 5)",
+   "practice": "Factorising quadratics and the difference of two squares (Simplifying and substituting, gr 5); Expanding and simplifying, including (a + b)(a − b) (Simplifying and substituting, gr 3)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Covered as factorising; expanding (a+b)(a−b) to be added.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "simplifying-and-substituting:factorquad"
+    "simplifying-and-substituting:factorquad",
+    "simplifying-and-substituting:expandsimp"
    ]
   },
   {
@@ -2816,12 +2884,13 @@
    "unit": "Expressions and formulae",
    "code": "1.4.5.1",
    "idea": "Understand that an additive relationship between variables can be written in a number of different ways",
-   "practice": "Rearranging formulae (Forming and solving equations, gr 4)",
+   "practice": "Rearranging formulae (Forming and solving equations, gr 4); Writing a relationship in different ways (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:rearrange1"
+    "forming-and-solving-equations:rearrange1",
+    "forming-and-solving-equations:relations"
    ]
   },
   {
@@ -2830,12 +2899,13 @@
    "unit": "Expressions and formulae",
    "code": "1.4.5.2",
    "idea": "Understand that a multiplicative relationship between variables can be written in a number of different ways",
-   "practice": "Rearranging formulae (Forming and solving equations, gr 4)",
+   "practice": "Rearranging formulae (Forming and solving equations, gr 4); Writing a relationship in different ways (Forming and solving equations, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "forming-and-solving-equations:rearrange1"
+    "forming-and-solving-equations:rearrange1",
+    "forming-and-solving-equations:relations"
    ]
   },
   {
@@ -3000,12 +3070,13 @@
    "unit": "Graphical representations",
    "code": "4.2.3.2",
    "idea": "Read and interpret points from a graph to solve problems",
-   "practice": "Distance–time graphs (Measures, gr 4)",
-   "lesson": "",
-   "coverage": "Partly covered",
-   "note": "Reading from a range of real-life graphs.",
+   "practice": "Distance–time graphs (Measures, gr 4); Real-life graphs (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "measures:dtgraph"
+    "measures:dtgraph",
+    "sequences-functions-and-graphs:reallife"
    ]
   },
   {
@@ -3014,12 +3085,13 @@
    "unit": "Graphical representations",
    "code": "4.2.3.3",
    "idea": "Model real-life situations graphically",
-   "practice": "Distance–time graphs (Measures, gr 4)",
-   "lesson": "",
-   "coverage": "Partly covered",
+   "practice": "Distance–time graphs (Measures, gr 4); Real-life graphs (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "measures:dtgraph"
+    "measures:dtgraph",
+    "sequences-functions-and-graphs:reallife"
    ]
   },
   {

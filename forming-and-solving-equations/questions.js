@@ -46,6 +46,52 @@
       },
     },
     {
+      id: "balance", name: "Equations: balancing and checking solutions", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 5), x = ri(r, 2, 9), a = ri(r, 2, 6), b = ri(r, 1, 12);
+        if (v === 0) {
+          const test = pick(r, [x, x + 1, x - 1]), lhs = a * test + b, right = test === x ? "Yes" : "No";
+          return { q: `Is <strong>x = ${test}</strong> a solution of <strong>${a}x + ${b} = ${a * x + b}</strong>?`, ...mc(r, right, [right === "Yes" ? "No" : "Yes"]),
+            method: `Substitute x = ${test}: ${a} × ${test} + ${b} = ${lhs}. ${lhs === a * x + b ? `That equals ${a * x + b}, so both sides balance: <strong>yes</strong>.` : `That's not ${a * x + b}, so the sides don't balance: <strong>no</strong>.`}` };
+        }
+        if (v === 1) {
+          const right = `Subtract ${b} from both sides`;
+          return { q: `To solve <strong>${a}x + ${b} = ${a * x + b}</strong>, what's a good first step that keeps the equation balanced?`, ...mc(r, right, [`Subtract ${b} from the left side only`, `Divide the left side by ${a}`, `Add ${b} to both sides`]),
+            method: `Whatever you do to one side you must do to the other. ${right}: ${a}x = ${a * x}, then divide both sides by ${a}: x = ${x}.` };
+        }
+        if (v === 2) {
+          const [eq, ans] = pick(r, [["3x + 2 = 11", "Linear"], ["x² = 16", "Quadratic"], ["2x − 5 = x + 1", "Linear"], ["x² + 3x = 10", "Quadratic"], ["x³ = 27", "Cubic"], ["12/x = 4", "Reciprocal"]]);
+          return { q: `What type of equation is <strong>${eq}</strong>?`, ...mc(r, ans, ["Linear", "Quadratic", "Cubic", "Reciprocal"].filter((y) => y !== ans)),
+            method: `Linear equations have x only to the power 1; quadratics have x²; cubics x³; reciprocal equations have x on the bottom of a fraction. So it's <strong>${ans.toLowerCase()}</strong>.` };
+        }
+        if (v === 3) {
+          const p = ri(r, 2, 5), q = ri(r, 1, 6), rhs = p * (x + q), right = `${p}x + ${p * q} = ${rhs}`;
+          return { q: `Which equation is the same as <strong>${p}(x + ${q}) = ${rhs}</strong> with the bracket removed?`, ...mc(r, right, [`${p}x + ${q} = ${rhs}`, `x + ${q} = ${rhs}`, `${p}x + ${p + q} = ${rhs}`]),
+            method: `The ${p} multiplies everything in the bracket: ${p} × x + ${p} × ${q} = <strong>${right}</strong>.<br>Another way: divide both sides by ${p} first: x + ${q} = ${x + q}. Both give x = ${x}.` };
+        }
+        if (v === 4) {
+          const k = pick(r, [12, 18, 20, 24, 30, 36, 40, 60]), divs = [2, 3, 4, 5, 6].filter((d) => k % d === 0), s = pick(r, divs);
+          return { q: `Solve <strong>${k}/x = ${k / s}</strong>.`, type: "num", answer: s, prefix: "x =",
+            method: `Multiply both sides by x: ${k} = ${k / s}x. Divide by ${k / s}: x = <strong>${s}</strong>. Check: ${k} ÷ ${s} = ${k / s}.` };
+        }
+        const c = ri(r, 1, 5);
+        return { q: `Collect like terms to get the equation ready to solve, then solve: <strong>${a}x + ${b} + ${c}x = ${(a + c) * x + b}</strong>`, type: "num", answer: x, prefix: "x =",
+          method: `Collect the x terms: ${a + c}x + ${b} = ${(a + c) * x + b}. Subtract ${b}: ${a + c}x = ${(a + c) * x}. Divide by ${a + c}: <strong>x = ${x}</strong>.` };
+      },
+    },
+    {
+      id: "relations", name: "Writing a relationship in different ways", grade: 2,
+      gen(r) {
+        const [p, q, s] = pick(r, [["a", "b", "c"], ["x", "y", "z"], ["p", "q", "r"]]), add = r() < 0.5, which = pick(r, [q, s]), other = which === q ? s : q;
+        if (add) { const right = `${which} = ${p} − ${other}`;
+          return { q: `<strong>${p} = ${q} + ${s}</strong>. Which of these is also true?`, ...mc(r, right, [`${which} = ${p} + ${other}`, `${which} = ${other} − ${p}`, `${p} = ${which} − ${other}`]),
+            method: `An addition fact gives subtraction facts too (like 7 = 4 + 3 gives 3 = 7 − 4). So <strong>${right}</strong>.` }; }
+        const right = `${which} = ${p}/${other}`;
+        return { q: `<strong>${p} = ${q}${s}</strong> (that's ${q} × ${s}). Which of these is also true?`, ...mc(r, right, [`${which} = ${p}${other}`, `${which} = ${other}/${p}`, `${which} = ${p} − ${other}`]),
+          method: `A multiplication fact gives division facts (like 12 = 3 × 4 gives 4 = 12/3). So <strong>${right}</strong>.` };
+      },
+    },
+    {
       id: "form1", name: "Writing expressions and formulae from words", grade: 2,
       gen(r) {
         const [it1, v1, it2, v2] = pick(r, [["pens", "p", "rulers", "r"], ["apples", "a", "bananas", "b"], ["adult tickets", "a", "child tickets", "c"], ["books", "b", "comics", "c"]]);

@@ -28,6 +28,22 @@
       },
     },
     {
+      id: "georeason", name: "Geometric reasoning: proof, congruence and prisms", grade: 3,
+      gen(r) {
+        const [qq, ans, wrong, why] = pick(r, [
+          ["Why do the angles in a triangle add up to 180°? Draw a line through one corner parallel to the opposite side. Then…", "The three angles make a straight line, using alternate angles", ["The angles are all 60°", "A triangle is half a square", "You can measure them with a protractor"], "The two angles next to the parallel line are alternate angles equal to the triangle's other two angles, and all three sit on a straight line (180°)."],
+          ["Two triangles have all three pairs of sides equal. Which congruence condition is that?", "SSS", ["SAS", "ASA", "AAA"], "Three sides equal (SSS) means the triangles are congruent."],
+          ["Two triangles have two sides and the angle between them equal. Which condition is that?", "SAS", ["SSS", "ASA", "RHS"], "Two sides and the included angle (SAS) means congruent."],
+          ["Two triangles both have the same three angles. Must they be congruent?", "No, they could be different sizes", ["Yes, always", "Only if they're right-angled", "Only if they're isosceles"], "Equal angles (AAA) means similar, not necessarily congruent: one could be an enlargement."],
+          ["Two right-angled triangles have equal hypotenuses and one other pair of equal sides. Which condition is that?", "RHS", ["SAS", "SSS", "ASA"], "Right angle, hypotenuse and side (RHS) means congruent."],
+          ["Which of these solids is a prism?", "A triangular-based solid with the same triangle all the way through", ["A cone", "A square-based pyramid", "A sphere"], "A prism has two identical parallel ends joined by flat faces: the same cross-section all the way through."],
+          ["A prism has a hexagon at each end. How many faces does it have?", "8", ["6", "12", "7"], "2 hexagonal ends + 6 rectangles joining them = 8 faces."],
+          ["For any circle, circumference ÷ diameter is always…", "π (about 3.14)", ["2", "The radius", "Different for each circle"], "Every circle's circumference is π times its diameter, so C ÷ d = π."],
+          ["In a right-angled triangle, the longest side is called…", "The hypotenuse", ["The adjacent", "The base", "The diagonal"], "The longest side, opposite the right angle, is the hypotenuse. Pythagoras' theorem links it to the other two sides: a² + b² = c²."]]);
+        return { q: qq, ...mc(r, ans, wrong), method: `${why}<br>Answer: <strong>${ans}</strong>.` };
+      },
+    },
+    {
       id: "parallel", name: "Angles in parallel lines", grade: 3,
       gen(r) {
         const rel = pick(r, ["corresponding", "alternate", "co-interior", "vertically opposite"]);

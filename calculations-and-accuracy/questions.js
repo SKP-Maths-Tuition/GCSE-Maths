@@ -44,6 +44,34 @@
       },
     },
     {
+      id: "decplace", name: "Decimal place value and measures", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const [col, frac, pow] = pick(r, [["tenths", "1/10", "10⁻¹"], ["hundredths", "1/100", "10⁻²"], ["thousandths", "1/1000", "10⁻³"]]), form = pick(r, ["fraction", "power"]);
+          const right = form === "fraction" ? frac : pow, all = form === "fraction" ? ["1/10", "1/100", "1/1000", "10"] : ["10⁻¹", "10⁻²", "10⁻³", "10²"];
+          return { q: `The <strong>${col}</strong> column is worth what, written as a ${form === "fraction" ? "fraction" : "power of 10"}?`, ...mc(r, right, all.filter((x) => x !== right)),
+            method: `Each column to the right of the decimal point is ten times smaller: tenths = 1/10 = 10⁻¹, hundredths = 1/100 = 10⁻², thousandths = 1/1000 = 10⁻³.<br>So ${col} = <strong>${right}</strong>.` };
+        }
+        if (v === 1) {
+          const digits = [ri(r, 1, 9), ri(r, 1, 9), ri(r, 1, 9), ri(r, 1, 9)], n = +(`${digits[0]}.${digits[1]}${digits[2]}${digits[3]}`), k = ri(r, 1, 3), val = digits[k] / 10 ** k;
+          return { q: `What is the value of the digit <strong>${digits[k]}</strong> in the ${["", "first", "second", "third"][k]} decimal place of <strong>${n.toFixed(3)}</strong>? Give it as a decimal.`, type: "num", answer: val,
+            method: `It's in the ${["", "tenths", "hundredths", "thousandths"][k]} column, so it's worth ${digits[k]} × 1/${10 ** k} = <strong>${nfmt(val)}</strong>.` };
+        }
+        if (v === 2) {
+          const [big, small, f] = pick(r, [["m", "cm", 100], ["kg", "g", 1000], ["km", "m", 1000], ["L", "ml", 1000], ["cm", "mm", 10]]), a = ri(r, 11, 99) / 10, b = Math.round(a * f + pick(r, [-1, 1]) * ri(r, 1, Math.max(1, f / 10)));
+          const sign = a * f > b ? ">" : a * f < b ? "<" : "=";
+          return { q: `Which sign goes in the box?<br><strong>${nfmt(a)} ${big} &nbsp;☐&nbsp; ${b} ${small}</strong>`, ...mc(r, sign, ["<", ">", "="].filter((x) => x !== sign)),
+            method: `Use the same units: ${nfmt(a)} ${big} = ${nfmt(a * f)} ${small}. ${nfmt(a * f)} ${sign} ${b}, so <strong>${sign}</strong>.` };
+        }
+        const [big, small, f] = pick(r, [["m", "cm", 100], ["kg", "g", 1000], ["km", "m", 1000]]), vals = shuffle(r, [ri(r, 11, 29) / 10, ri(r, 31, 49) / 10]).map((x) => x), list = [[vals[0], big], [Math.round(vals[1] * f), small], [Math.round((vals[0] + 0.05) * f), small]];
+        const sorted = list.slice().sort((p, q) => (p[1] === big ? p[0] * f : p[0]) - (q[1] === big ? q[0] * f : q[0])), right = sorted.map((p) => `${nfmt(p[0])} ${p[1]}`).join(", ");
+        const wrong = [list.slice().sort((p, q) => p[0] - q[0]).map((p) => `${nfmt(p[0])} ${p[1]}`).join(", "), sorted.slice().reverse().map((p) => `${nfmt(p[0])} ${p[1]}`).join(", "), [sorted[1], sorted[0], sorted[2]].map((p) => `${nfmt(p[0])} ${p[1]}`).join(", ")];
+        return { q: `Put these in order, <strong>smallest first</strong>: ${list.map((p) => `${nfmt(p[0])} ${p[1]}`).join(", ")}`, ...mc(r, right, wrong),
+          method: `Change them all to ${small}: ${list.map((p) => `${nfmt(p[1] === big ? p[0] * f : p[0])} ${small}`).join(", ")}. Smallest first: <strong>${right}</strong>.` };
+      },
+    },
+    {
       id: "laws", name: "Laws of arithmetic (commutative, associative, distributive)", grade: 1,
       gen(r) {
         const v = ri(r, 0, 4);
@@ -71,6 +99,49 @@
         const [eq, law] = pick(r, [[`${a} × (${b * 10} + ${c}) = ${a} × ${b * 10} + ${a} × ${c}`, "Distributive law"], [`${a} × ${b} = ${b} × ${a}`, "Commutative law"], [`(${a} × ${b}) × ${c} = ${a} × (${b} × ${c})`, "Associative law"], [`${a} + ${b * 10} = ${b * 10} + ${a}`, "Commutative law"], [`(${a} + ${b}) + ${c * 10} = ${a} + (${b} + ${c * 10})`, "Associative law"]]);
         return { q: `Which law does this show?<br><strong>${eq}</strong>`, ...mc(r, law, ["Distributive law", "Commutative law", "Associative law", "None of these"].filter((x) => x !== law).slice(0, 3)),
           method: `<strong>Commutative</strong>: swap the order. <strong>Associative</strong>: change which pair you do first (move the brackets). <strong>Distributive</strong>: multiply each part of a bracket.<br>This is the <strong>${law.toLowerCase()}</strong>.` };
+      },
+    },
+    {
+      id: "powersten", name: "Multiplying and dividing with multiples of 10", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        if (v === 0) {
+          const a = ri(r, 2, 9), b = ri(r, 2, 9), p = ri(r, 1, 3), q = ri(r, 1, 3), A = a * 10 ** p, B = b * 10 ** q, ans = A * B;
+          return { q: `Work out <strong>${A.toLocaleString("en-GB")} × ${B.toLocaleString("en-GB")}</strong> without a calculator.`, type: "num", answer: ans,
+            method: `${A} = ${a} × ${10 ** p} and ${B} = ${b} × ${10 ** q}. So ${a} × ${b} = ${a * b}, then × ${10 ** p} × ${10 ** q} = ${(10 ** (p + q)).toLocaleString("en-GB")}: <strong>${ans.toLocaleString("en-GB")}</strong>.` };
+        }
+        if (v === 1) {
+          const a = ri(r, 2, 9), b = ri(r, 2, 9), A = a / 10, B = b / pick(r, [10, 100]), ans = +(A * B).toPrecision(6);
+          return { q: `Work out <strong>${nfmt(A)} × ${nfmt(B)}</strong> without a calculator.`, type: "num", answer: ans,
+            method: `Ignore the decimal points: ${a} × ${b} = ${a * b}. There are ${String(A).split(".")[1].length + String(B).split(".")[1].length} decimal places in the question, so the answer has the same: <strong>${nfmt(ans)}</strong>.` };
+        }
+        const b = ri(r, 2, 9), k = ri(r, 2, 9), A = +(b * k / 10).toFixed(2), B = +(b / 100).toFixed(2), ans = +(A / B).toPrecision(6);
+        return { q: `Work out <strong>${nfmt(A)} ÷ ${nfmt(B)}</strong> without a calculator.`, type: "num", answer: ans,
+          method: `Multiply both numbers by 100 so you're dividing by a whole number: ${nfmt(A)} ÷ ${nfmt(B)} = ${nfmt(+(A * 100).toFixed(2))} ÷ ${b} = <strong>${nfmt(ans)}</strong>.` };
+      },
+    },
+    {
+      id: "sensible", name: "Sensible accuracy, estimates and checking", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const [qq, ans, wrong] = pick(r, [
+            ["A room is measured as 4.2 m long. A calculator says its area is 17.6400 m². What's the most sensible way to give the area?", "17.6 m²", ["17.6400 m²", "20 m²", "17.64000 m²"]],
+            ["£50 is shared equally between 3 people. The calculator shows 16.66666667. What should you write?", "£16.67", ["£16.66666667", "£16.6", "£17"]],
+            ["The average number of goals per match is 2.384615385. What's a sensible answer?", "2.4 goals", ["2.384615385 goals", "2 goals exactly", "3 goals"]],
+            ["A builder needs 3.2 bags of cement. How many bags must they buy?", "4", ["3", "3.2", "3.5"]],
+            ["A minibus holds 15. How many minibuses are needed for 62 people? (62 ÷ 15 = 4.13…)", "5", ["4", "4.13", "4.1"]]]);
+          return { q: qq, ...mc(r, ans, wrong), method: `Give answers to an accuracy that makes sense in the context${/bags|minibus/.test(qq) ? " – here you need a whole number and must round up" : ""}: <strong>${ans}</strong>.` };
+        }
+        if (v === 1) {
+          const a = ri(r, 21, 89), b = ri(r, 21, 89), real = a * b, right = real.toLocaleString("en-GB"), wrong = [(real * 10).toLocaleString("en-GB"), Math.round(real / 10).toLocaleString("en-GB"), (real + 1000).toLocaleString("en-GB")];
+          return { q: `Without working it out exactly, which is the right answer to <strong>${a} × ${b}</strong>? Estimate first.`, ...mc(r, right, wrong),
+            method: `Estimate: ${Math.round(a / 10) * 10} × ${Math.round(b / 10) * 10} = ${Math.round(a / 10) * 10 * Math.round(b / 10) * 10}. Only <strong>${right}</strong> is close to that.` };
+        }
+        const a = ri(r, 12, 98) + pick(r, [0.2, 0.3, 0.7, 0.8]), b = ri(r, 2, 9) + pick(r, [0.1, 0.3, 0.7, 0.9]), op = pick(r, ["×", "+"]);
+        const ra = Math.round(a), rb = Math.round(b), upA = ra > a, upB = rb > b, ans = upA && upB ? "An overestimate" : !upA && !upB ? "An underestimate" : "You can't tell without working it out";
+        return { q: `To estimate <strong>${nfmt(a)} ${op} ${nfmt(b)}</strong>, Kim rounds to ${ra} ${op} ${rb}. Is the estimate an overestimate or an underestimate?`, ...mc(r, ans, ["An overestimate", "An underestimate", "You can't tell without working it out"].filter((x) => x !== ans)),
+          method: `${nfmt(a)} was rounded ${upA ? "up" : "down"} and ${nfmt(b)} was rounded ${upB ? "up" : "down"}. ${ans === "You can't tell without working it out" ? "One went up and one went down, so you can't be sure." : `Both went ${upA ? "up" : "down"}, so the answer is <strong>${ans.toLowerCase()}</strong>.`}` };
       },
     },
     {
