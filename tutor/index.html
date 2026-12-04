@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-15">
-<script src="../shared/theme.js?v=20261202-15"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-16">
+<script src="../shared/theme.js?v=20261202-16"></script>
 <style>
   main { max-width: 900px; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
@@ -54,12 +54,12 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-15"></script>
-<script src="../shared/notes.js?v=20261202-15"></script>
-<script src="../shared/student.js?v=20261202-15"></script>
-<script src="../shared/sets.js?v=20261202-15"></script>
-<script src="../shared/catalogue.js?v=20261202-15"></script>
-<script src="planner.js?v=20261202-15"></script>
+<script src="../shared/config.js?v=20261202-16"></script>
+<script src="../shared/notes.js?v=20261202-16"></script>
+<script src="../shared/student.js?v=20261202-16"></script>
+<script src="../shared/sets.js?v=20261202-16"></script>
+<script src="../shared/catalogue.js?v=20261202-16"></script>
+<script src="planner.js?v=20261202-16"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -233,11 +233,12 @@ function manageCard() {
     <h3 style="margin-top:16px">Add a student</h3>
     <form class="row" id="addForm"><input type="text" id="newName" placeholder="First name" style="flex:1;margin:0" ${DEMO ? "disabled" : ""}><button class="primary" ${DEMO ? "disabled" : ""}>Create link</button></form>
     <div id="newLink"></div>
+    <p class="note">Students set up their password and PIN with their personal link. After that, they can use the link, or sign in at <a href="../signin/" target="_blank" rel="noopener">${esc(new URL("../signin/", location.href).href)}</a> with their name, password and PIN.</p>
     <h3 style="margin-top:20px">Your students</h3>
-    ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>PIN</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
-      <td><strong>${esc(p.name)}</strong></td><td>${p.hasPin ? "✓ Set" : `<span class="muted">Not yet</span>`}</td>
+    ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>Set up</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
+      <td><strong>${esc(p.name)}</strong></td><td>${p.hasPin ? (p.hasPassword ? "✓ PIN and password" : "✓ PIN <span class=\"muted\">(no password yet)</span>") : `<span class="muted">Not yet</span>`}</td>
       <td><button class="copy-link" data-id="${esc(p.id)}">📋 Copy link</button></td>
-      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
+      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     <p id="manageMsg" class="note"></p>
@@ -264,7 +265,7 @@ function wireManage() {
     e.preventDefault();
     const name = app.querySelector("#newName").value.trim(); if (!name) return;
     const res = await tutorPost("addStudent", { name });
-    if (!res.ok) return say("Couldn't add the student. Try again.");
+    if (!res.ok) return say(res.error === "same-name" ? `You already have a student called ${esc(name)}. Students sign in with their name, so use something different, e.g. ${esc(name)} P.` : "Couldn't add the student. Try again.");
     await load(getKey()); render(); keepOpen();
     const link = studentLink(res.id);
     app.querySelector("#newLink").innerHTML = `<div class="notice" style="margin-top:12px">✓ Added <strong>${esc(res.name)}</strong>. Send them this link:<br><code style="word-break:break-all">${esc(link)}</code><br><button class="primary" id="copyNew" style="margin-top:8px">📋 Copy link</button></div>`;
@@ -282,7 +283,7 @@ function wireManage() {
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = `Tap again to ${label}`; b.classList.add("orange"); return; }
     const res = await tutorPost(act, { studentId: b.dataset.id });
     await load(getKey()); render(); keepOpen();
-    app.querySelector("#manageMsg").innerHTML = res.ok ? `✓ ${esc(b.dataset.name)}'s PIN has been reset. They can choose a new one using their link.` : "Something went wrong.";
+    app.querySelector("#manageMsg").innerHTML = res.ok ? `✓ ${esc(b.dataset.name)}'s PIN and password have been reset. Send them their link again so they can choose new ones.` : "Something went wrong.";
   });
   app.querySelectorAll(".reset").forEach((b) => confirmBtn(b, "reset", "resetPin"));
   // Removing a student: choose whether to keep or delete their results.

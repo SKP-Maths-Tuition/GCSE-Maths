@@ -484,3 +484,7 @@ Choose a student (with a personal link) in the portal to see **🗓 Lesson plann
 - **📋 Copy plan** copies the whole plan as text.
 
 Plans are saved in the **Plans** tab of the Google Sheet. `shared/catalogue.js` (every topic and skill) is made by `tools/make-catalogue.py`; run it again after adding skills.
+
+## Student sign-in page
+
+`signin/` (which opens `me/`) lets students sign in **without their link**, using their **first name, password and PIN**. Students choose the password and PIN when they first open their personal link (existing students who only have a PIN are asked to choose a password on their page). Personal links still work with just the PIN. Student names must be different from each other (the portal won't add a second "Sophie"; use "Sophie P"). 5 wrong tries locks sign-in for 15 minutes. **Reset PIN & password** in the portal clears both, and the student sets them up again with their link.

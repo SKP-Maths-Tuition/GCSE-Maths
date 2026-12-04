@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-15">
-<script src="../shared/theme.js?v=20261202-15"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-16">
+<script src="../shared/theme.js?v=20261202-16"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,10 +52,10 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-15"></script>
-<script src="../shared/student.js?v=20261202-15"></script>
-<script src="../shared/sets.js?v=20261202-15"></script>
-<script src="../shared/notes.js?v=20261202-15"></script>
+<script src="../shared/config.js?v=20261202-16"></script>
+<script src="../shared/student.js?v=20261202-16"></script>
+<script src="../shared/sets.js?v=20261202-16"></script>
+<script src="../shared/notes.js?v=20261202-16"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -76,7 +76,7 @@ async function start() {
   if (!sid) {
     const s = Student.get();
     if (s) { location.replace(Student.pageUrl(s)); return; }
-    return message("Use your personal link", "Open the link your tutor sent you to get to your page.");
+    return signInName();
   }
   const saved = Student.get();
   if (saved && saved.sid === sid) return load(saved);
@@ -92,23 +92,29 @@ function choosePin(name) {
   app.innerHTML = `${header}
     <h1>Hi ${esc(name)} 👋</h1>
     <form class="card" id="f">
-      <h2>Choose your PIN</h2>
-      <p>Pick a PIN of <strong>4 to 6 numbers</strong> that you'll remember. You'll use it with this link to get to your page.</p>
-      <label class="field">Your PIN <input type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" class="pin" id="p1"></label>
-      <label class="field">Type it again <input type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" class="pin" id="p2"></label>
+      <h2>Set up your page</h2>
+      <p>Choose a <strong>password</strong> and a <strong>PIN</strong> that you'll remember. You'll need both (and your name, <strong>${esc(name)}</strong>) to sign in on the sign-in page. With this link, you'll only need your PIN.</p>
+      <label class="field">Password (at least 6 letters or numbers) <input type="password" autocomplete="new-password" maxlength="100" id="pw1"></label>
+      <label class="field">Type your password again <input type="password" autocomplete="new-password" maxlength="100" id="pw2"></label>
+      <label class="field">PIN (4 to 6 numbers) <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p1"></label>
+      <label class="field">Type your PIN again <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p2"></label>
       <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
       <p class="note">Untick this on a shared or school computer.</p>
       <p class="warn" id="w" hidden></p>
-      <button class="primary">Save my PIN</button>
+      <button class="primary">Save and go to my page</button>
+      <p class="note" style="margin-top:12px">Keep them secret, and don't use the same password as another website.</p>
     </form>`;
   styleInputs();
   app.querySelector("#f").onsubmit = async (e) => {
     e.preventDefault();
     const p1 = app.querySelector("#p1").value.trim(), p2 = app.querySelector("#p2").value.trim(), w = app.querySelector("#w");
+    const pw1 = app.querySelector("#pw1").value, pw2 = app.querySelector("#pw2").value;
+    if (pw1.length < 6) { w.textContent = "Your password needs at least 6 letters or numbers."; w.hidden = false; return; }
+    if (pw1 !== pw2) { w.textContent = "The two passwords don't match. Try again."; w.hidden = false; return; }
     if (!/^\d{4,6}$/.test(p1)) { w.textContent = "Your PIN must be 4 to 6 numbers."; w.hidden = false; return; }
     if (p1 !== p2) { w.textContent = "The two PINs don't match. Try again."; w.hidden = false; return; }
     const remember = app.querySelector("#rem").checked;
-    const res = await Student.api("setPin", { studentId: sid, pin: p1, remember });
+    const res = await Student.api("setPin", { studentId: sid, pin: p1, password: pw1, remember });
     if (!res.ok) { w.textContent = res.error === "pin-already-set" ? "A PIN has already been set. Sign in instead." : "Something went wrong. Try again."; w.hidden = false; return; }
     const s = { sid, token: res.token, name: res.name };
     Student.set(s, remember); load(s);
@@ -124,7 +130,7 @@ function signIn(name, msg) {
       <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
       <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg)}</p>
       <button class="primary">Go to my page</button>
-      <p class="note" style="margin-top:12px">Forgotten your PIN? Ask your tutor to reset it.</p>
+      <p class="note" style="margin-top:12px">Forgotten your PIN? Ask your tutor to reset it.<br>No link? Use the <a href="./">sign-in page</a> instead.</p>
     </form>`;
   styleInputs();
   app.querySelector("#p").focus();
@@ -137,6 +143,39 @@ function signIn(name, msg) {
     w.hidden = false;
     w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.` : res.error === "wrong-pin" ? `That PIN isn't right. ${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock.` : res.error === "no-pin" ? "You need to choose a PIN first." : "Something went wrong. Try again.";
     app.querySelector("#p").value = "";
+  };
+}
+/* ---------- the sign-in page: name + password + PIN ---------- */
+function signInName(msg) {
+  document.title = "Sign in · SKP Maths Tuition";
+  app.innerHTML = `${header}
+    <h1>🔑 Student sign in</h1>
+    <form class="card" id="f" autocomplete="on">
+      <label class="field">First name <input type="text" id="n" autocomplete="username" autocapitalize="words" maxlength="40"></label>
+      <label class="field">Password <input type="password" id="pw" autocomplete="current-password" maxlength="100"></label>
+      <label class="field">PIN <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p"></label>
+      <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+      <p class="note">Untick this on a shared or school computer.</p>
+      <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg || "")}</p>
+      <button class="primary">Sign in</button>
+      <p class="note" style="margin-top:12px">First time? Open the personal link your tutor sent you to set up your password and PIN.<br>Forgotten your password or PIN? Ask your tutor to reset them.</p>
+    </form>`;
+  app.querySelectorAll("#n").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; });
+  styleInputs();
+  app.querySelector("#n").focus();
+  app.querySelector("#f").onsubmit = async (e) => {
+    e.preventDefault();
+    const name = app.querySelector("#n").value.trim(), password = app.querySelector("#pw").value, pin = app.querySelector("#p").value.trim(), remember = app.querySelector("#rem").checked, w = app.querySelector("#w");
+    if (!name || !password || !pin) { w.textContent = "Fill in your name, password and PIN."; w.hidden = false; return; }
+    const btn = app.querySelector("#f button"); btn.disabled = true;
+    let res; try { res = await Student.api("loginName", { name, password, pin, remember }); } catch (err) { res = { error: "offline" }; }
+    btn.disabled = false;
+    if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name }; Student.set(s, remember); location.replace(Student.pageUrl(s)); return; }
+    w.hidden = false;
+    w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.`
+      : res.error === "offline" ? "Can't connect. Check your internet and try again."
+      : `Those details don't match.${res.triesLeft ? ` Check your name, password and PIN (${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock).` : ""}`;
+    app.querySelector("#p").value = ""; app.querySelector("#pw").value = "";
   };
 }
 function styleInputs() { app.querySelectorAll("input[type=password]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
@@ -198,6 +237,11 @@ function render(s, d) {
     <div class="print-only print-head"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="120"><div><h1>${esc(d.name)}'s maths progress</h1>
       <p>Report made ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · ${total} practice${total === 1 ? "" : "s"} completed · ${tasks.length ? `${done.length} of ${tasks.length} tasks done` : "no tasks set"}</p></div></div>
     <div class="head-row no-print"><h1>Hi ${esc(d.name)} 👋</h1><div class="row"><button type="button" id="pdf">📄 Download my progress (PDF)</button><button type="button" class="linkish" id="out">Sign out</button></div></div>
+    ${d.hasPassword === false ? `<form class="card no-print" id="pwForm"><h2>🔑 Choose a password</h2>
+      <p>You can now sign in on the <a href="./">sign-in page</a> with your name, a password and your PIN, so you don't need your link. Choose a password (at least 6 letters or numbers).</p>
+      <label class="field">Password <input type="password" autocomplete="new-password" maxlength="100" id="npw1"></label>
+      <label class="field">Type it again <input type="password" autocomplete="new-password" maxlength="100" id="npw2"></label>
+      <p class="warn" id="pww" hidden></p><button class="primary">Save my password</button></form>` : ""}
     <p class="note no-print" id="pdfTip" hidden>In the print window, choose <strong>Save as PDF</strong> (on an iPad: tap <strong>Share</strong> at the top of the print window, then <strong>Save to Files</strong>).</p>
 
     <div class="card"><h2>📌 Tasks from your tutor</h2>
@@ -240,6 +284,17 @@ function render(s, d) {
       <a class="button primary" href="../">See all practice →</a>
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
+  const pf = app.querySelector("#pwForm");
+  if (pf) { pf.querySelectorAll("input").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; });
+    pf.onsubmit = async (e) => {
+      e.preventDefault(); const a = pf.querySelector("#npw1").value, b = pf.querySelector("#npw2").value, w = pf.querySelector("#pww");
+      if (a.length < 6) { w.textContent = "At least 6 letters or numbers, please."; w.hidden = false; return; }
+      if (a !== b) { w.textContent = "The two passwords don't match."; w.hidden = false; return; }
+      const r = await Student.api("setPassword", { studentId: s.sid, token: s.token, password: a }).catch(() => ({}));
+      if (!r.ok) { w.textContent = "Couldn't save it. Try again."; w.hidden = false; return; }
+      pf.innerHTML = `<p>✓ Password saved. Next time, you can sign in at the <a href="./">sign-in page</a> with your name, password and PIN.</p>`;
+    };
+  }
   app.querySelectorAll(".open-note").forEach((b) => (b.onclick = () => {
     const x = notes.find((n) => n.id === b.dataset.id);
     NoteViewer.open(x.title, x.created, () => Student.api("getNote", { studentId: s.sid, token: s.token, noteId: x.id }));
