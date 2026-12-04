@@ -1,0 +1,7282 @@
+{
+ "units": [
+  {
+   "id": "f10-au-1",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Integers, powers and roots",
+   "grades": "1–3",
+   "topics": [
+    "integers-powers-and-roots"
+   ],
+   "ready": [
+    "Integers, powers and roots: Factors, multiples and primes",
+    "Integers, powers and roots: Products of prime factors",
+    "Integers, powers and roots: Squares, cubes and roots"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:fmp",
+    "integers-powers-and-roots:primefactors",
+    "integers-powers-and-roots:squares"
+   ],
+   "ideas": [
+    {
+     "code": "fmp",
+     "text": "Factors, multiples and primes",
+     "grade": 1,
+     "skills": [
+      "integers-powers-and-roots:fmp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "primefactors",
+     "text": "Products of prime factors",
+     "grade": 1,
+     "skills": [
+      "integers-powers-and-roots:primefactors"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "squares",
+     "text": "Squares, cubes and roots",
+     "grade": 1,
+     "skills": [
+      "integers-powers-and-roots:squares"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "hcflcm",
+     "text": "HCF and LCM",
+     "grade": 2,
+     "skills": [
+      "integers-powers-and-roots:hcflcm"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "indexlaws",
+     "text": "Index laws (multiply and divide)",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:indexlaws"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3",
+      "A2"
+     ]
+    },
+    {
+     "code": "reciprocal",
+     "text": "Reciprocals",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:reciprocal"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-au-2",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Calculations and accuracy",
+   "grades": "1–3",
+   "topics": [
+    "calculations-and-accuracy"
+   ],
+   "ready": [
+    "Calculations and accuracy: Written methods: +, −, ×, ÷",
+    "Calculations and accuracy: Negative numbers",
+    "Calculations and accuracy: Place value"
+   ],
+   "readySkills": [
+    "calculations-and-accuracy:fourops",
+    "calculations-and-accuracy:directed",
+    "calculations-and-accuracy:placevalue"
+   ],
+   "ideas": [
+    {
+     "code": "fourops",
+     "text": "Written methods: +, −, ×, ÷",
+     "grade": 1,
+     "skills": [
+      "calculations-and-accuracy:fourops"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "directed",
+     "text": "Negative numbers",
+     "grade": 1,
+     "skills": [
+      "calculations-and-accuracy:directed"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "placevalue",
+     "text": "Place value",
+     "grade": 1,
+     "skills": [
+      "calculations-and-accuracy:placevalue"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bidmas",
+     "text": "Order of operations (BIDMAS)",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:bidmas"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "money",
+     "text": "Money problems",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:money"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rounddp",
+     "text": "Rounding to decimal places",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:rounddp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "roundsf",
+     "text": "Rounding to significant figures",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:roundsf"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "changes",
+     "text": "Using one calculation to find another",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:changes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "calculator",
+     "text": "Using a calculator",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:calculator"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-au-3",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Fractions, decimals and percentages",
+   "grades": "1–3",
+   "topics": [
+    "fractions-decimals-and-percentages"
+   ],
+   "ready": [
+    "Fractions, decimals and percentages: Equivalent fractions",
+    "Fractions, decimals and percentages: Simplifying fractions",
+    "Fractions, decimals and percentages: Ordering decimals"
+   ],
+   "readySkills": [
+    "fractions-decimals-and-percentages:equivfrac",
+    "fractions-decimals-and-percentages:simplifyfrac",
+    "fractions-decimals-and-percentages:orderdec"
+   ],
+   "ideas": [
+    {
+     "code": "equivfrac",
+     "text": "Equivalent fractions",
+     "grade": 1,
+     "skills": [
+      "fractions-decimals-and-percentages:equivfrac"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "simplifyfrac",
+     "text": "Simplifying fractions",
+     "grade": 1,
+     "skills": [
+      "fractions-decimals-and-percentages:simplifyfrac"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "orderdec",
+     "text": "Ordering decimals",
+     "grade": 1,
+     "skills": [
+      "fractions-decimals-and-percentages:orderdec"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "fracof",
+     "text": "Fractions of amounts",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:fracof"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "fdpconvert",
+     "text": "Converting fractions, decimals and percentages",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:fdpconvert"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "percentof",
+     "text": "Percentages of amounts",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:percentof"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "fracops",
+     "text": "Adding, subtracting, multiplying and dividing fractions",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:fracops"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "decimalops",
+     "text": "Multiplying and dividing decimals",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:decimalops"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pcincdec",
+     "text": "Percentage increase and decrease",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:pcincdec"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "comparefdp",
+     "text": "Comparing fractions, decimals and percentages",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:comparefdp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-au-4",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Simplifying and substituting",
+   "grades": "1–3",
+   "topics": [
+    "simplifying-and-substituting"
+   ],
+   "ready": [
+    "Forming and solving equations: Function machines",
+    "Calculations and accuracy: Order of operations (BIDMAS)"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:machines",
+    "calculations-and-accuracy:bidmas"
+   ],
+   "ideas": [
+    {
+     "code": "collect",
+     "text": "Collecting like terms",
+     "grade": 2,
+     "skills": [
+      "simplifying-and-substituting:collect"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "subsimple",
+     "text": "Substituting into simple expressions",
+     "grade": 2,
+     "skills": [
+      "simplifying-and-substituting:subsimple"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "expand1",
+     "text": "Expanding single brackets",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:expand1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "subcomplex",
+     "text": "Substituting into formulae",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:subcomplex"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-au-5",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Forming and solving equations",
+   "grades": "1–3",
+   "topics": [
+    "forming-and-solving-equations"
+   ],
+   "ready": [
+    "Forming and solving equations: Function machines"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:machines"
+   ],
+   "ideas": [
+    {
+     "code": "machines",
+     "text": "Function machines",
+     "grade": 1,
+     "skills": [
+      "forming-and-solving-equations:machines"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A4"
+     ]
+    },
+    {
+     "code": "solve1",
+     "text": "Solving one- and two-step equations",
+     "grade": 2,
+     "skills": [
+      "forming-and-solving-equations:solve1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "form1",
+     "text": "Writing expressions and formulae from words",
+     "grade": 2,
+     "skills": [
+      "forming-and-solving-equations:form1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A15"
+     ]
+    },
+    {
+     "code": "bothsides",
+     "text": "Unknowns on both sides and brackets",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:bothsides"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "form2",
+     "text": "Forming and solving equations from shapes and words",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:form2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-1",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Sequences, functions and graphs",
+   "grades": "1–3",
+   "topics": [
+    "sequences-functions-and-graphs"
+   ],
+   "ready": [
+    "Sequences, functions and graphs: Term-to-term rules",
+    "Sequences, functions and graphs: Coordinates in four quadrants"
+   ],
+   "readySkills": [
+    "sequences-functions-and-graphs:termtoterm",
+    "sequences-functions-and-graphs:coords"
+   ],
+   "ideas": [
+    {
+     "code": "termtoterm",
+     "text": "Term-to-term rules",
+     "grade": 1,
+     "skills": [
+      "sequences-functions-and-graphs:termtoterm"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "coords",
+     "text": "Coordinates in four quadrants",
+     "grade": 1,
+     "skills": [
+      "sequences-functions-and-graphs:coords"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "hvlines",
+     "text": "Lines like x = 3 and y = −2",
+     "grade": 2,
+     "skills": [
+      "sequences-functions-and-graphs:hvlines"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "nthterm",
+     "text": "nth term of a linear sequence",
+     "grade": 2,
+     "skills": [
+      "sequences-functions-and-graphs:nthterm"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A18"
+     ]
+    },
+    {
+     "code": "tablevalues",
+     "text": "Tables of values for straight lines",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:tablevalues"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7",
+      "A9"
+     ]
+    },
+    {
+     "code": "gradient",
+     "text": "Gradient of a straight line",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:gradient"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5",
+      "R4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-2",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Inequalities",
+   "grades": "1–3",
+   "topics": [
+    "inequalities"
+   ],
+   "ready": [
+    "Calculations and accuracy: Negative numbers",
+    "Forming and solving equations: Solving one- and two-step equations"
+   ],
+   "readySkills": [
+    "calculations-and-accuracy:directed",
+    "forming-and-solving-equations:solve1"
+   ],
+   "ideas": [
+    {
+     "code": "symbols",
+     "text": "Inequality symbols",
+     "grade": 2,
+     "skills": [
+      "inequalities:symbols"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "numberline",
+     "text": "Inequalities on a number line",
+     "grade": 3,
+     "skills": [
+      "inequalities:numberline"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-3",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Ratio and proportion",
+   "grades": "1–3",
+   "topics": [
+    "ratio-and-proportion"
+   ],
+   "ready": [
+    "Ratio and proportion: Simplifying ratios"
+   ],
+   "readySkills": [
+    "ratio-and-proportion:simplify"
+   ],
+   "ideas": [
+    {
+     "code": "simplify",
+     "text": "Simplifying ratios",
+     "grade": 1,
+     "skills": [
+      "ratio-and-proportion:simplify"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "unitary",
+     "text": "Unitary method (find one first)",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:unitary"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "recipes",
+     "text": "Recipes",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:recipes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bestbuy",
+     "text": "Best buys",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:bestbuy"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "share",
+     "text": "Sharing in a ratio",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:share"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "ratiofraction",
+     "text": "Ratios and fractions",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:ratiofraction"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N7"
+     ]
+    },
+    {
+     "code": "exchange",
+     "text": "Exchange rates",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:exchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-4",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Measures",
+   "grades": "1–3",
+   "topics": [
+    "measures"
+   ],
+   "ready": [
+    "Measures: Reading scales",
+    "Measures: Reading timetables"
+   ],
+   "readySkills": [
+    "measures:scales",
+    "measures:timetable"
+   ],
+   "ideas": [
+    {
+     "code": "scales",
+     "text": "Reading scales",
+     "grade": 1,
+     "skills": [
+      "measures:scales"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "timetable",
+     "text": "Reading timetables",
+     "grade": 1,
+     "skills": [
+      "measures:timetable"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "metric",
+     "text": "Converting metric units",
+     "grade": 2,
+     "skills": [
+      "measures:metric"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "speed1",
+     "text": "Speed, distance and time",
+     "grade": 3,
+     "skills": [
+      "measures:speed1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-5",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Lines, angles and shapes",
+   "grades": "1–3",
+   "topics": [
+    "lines-angles-and-shapes"
+   ],
+   "ready": [
+    "Lines, angles and shapes: Types of angles and triangles"
+   ],
+   "readySkills": [
+    "lines-angles-and-shapes:angletypes"
+   ],
+   "ideas": [
+    {
+     "code": "angletypes",
+     "text": "Types of angles and triangles",
+     "grade": 1,
+     "skills": [
+      "lines-angles-and-shapes:angletypes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "anglefacts",
+     "text": "Angles on a line, around a point and in a triangle",
+     "grade": 2,
+     "skills": [
+      "lines-angles-and-shapes:anglefacts"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "parallel",
+     "text": "Angles in parallel lines",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:parallel"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "isosceles",
+     "text": "Angle problems with triangles",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:isosceles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-6",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Area and perimeter",
+   "grades": "1–3",
+   "topics": [
+    "area-and-perimeter"
+   ],
+   "ready": [
+    "Area and perimeter: Area and perimeter of rectangles and squares"
+   ],
+   "readySkills": [
+    "area-and-perimeter:rectangle"
+   ],
+   "ideas": [
+    {
+     "code": "rectangle",
+     "text": "Area and perimeter of rectangles and squares",
+     "grade": 1,
+     "skills": [
+      "area-and-perimeter:rectangle"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "shapes",
+     "text": "Area of triangles, parallelograms, trapezia and kites",
+     "grade": 2,
+     "skills": [
+      "area-and-perimeter:shapes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "compound",
+     "text": "Compound shapes",
+     "grade": 3,
+     "skills": [
+      "area-and-perimeter:compound"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-sp-7",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Spring",
+   "title": "Volume and surface area",
+   "grades": "1–3",
+   "topics": [
+    "volume-and-surface-area"
+   ],
+   "ready": [
+    "Area and perimeter: Area and perimeter of rectangles and squares",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "area-and-perimeter:rectangle",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "cuboid",
+     "text": "Volume and surface area of cuboids",
+     "grade": 3,
+     "skills": [
+      "volume-and-surface-area:cuboid"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-su-1",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Summer",
+   "title": "Transformations",
+   "grades": "1–3",
+   "topics": [
+    "transformations"
+   ],
+   "ready": [
+    "Transformations: Lines of symmetry and rotational symmetry"
+   ],
+   "readySkills": [
+    "transformations:symmetry"
+   ],
+   "ideas": [
+    {
+     "code": "symmetry",
+     "text": "Lines of symmetry and rotational symmetry",
+     "grade": 1,
+     "skills": [
+      "transformations:symmetry"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "scalefactor",
+     "text": "Scale factors of enlargements",
+     "grade": 2,
+     "skills": [
+      "transformations:scalefactor"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1"
+     ]
+    },
+    {
+     "code": "reflectaxes",
+     "text": "Reflecting in the axes",
+     "grade": 3,
+     "skills": [
+      "transformations:reflectaxes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlarge1",
+     "text": "Enlarging by a positive scale factor",
+     "grade": 3,
+     "skills": [
+      "transformations:enlarge1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f10-su-2",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Summer",
+   "title": "Probability",
+   "grades": "1–3",
+   "topics": [
+    "probability"
+   ],
+   "ready": [
+    "Probability: The language and scale of probability",
+    "Probability: Listing outcomes"
+   ],
+   "readySkills": [
+    "probability:scale",
+    "probability:listing"
+   ],
+   "ideas": [
+    {
+     "code": "scale",
+     "text": "The language and scale of probability",
+     "grade": 1,
+     "skills": [
+      "probability:scale"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "listing",
+     "text": "Listing outcomes",
+     "grade": 1,
+     "skills": [
+      "probability:listing"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N1"
+     ]
+    },
+    {
+     "code": "fraction",
+     "text": "Probability as a fraction",
+     "grade": 2,
+     "skills": [
+      "probability:fraction"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "sumto1",
+     "text": "Probabilities that add up to 1",
+     "grade": 2,
+     "skills": [
+      "probability:sumto1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P1"
+     ]
+    },
+    {
+     "code": "twoway",
+     "text": "Two-way tables",
+     "grade": 2,
+     "skills": [
+      "probability:twoway"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    },
+    {
+     "code": "relfreq",
+     "text": "Relative frequency and expected outcomes",
+     "grade": 3,
+     "skills": [
+      "probability:relfreq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "samplespace",
+     "text": "Sample space diagrams",
+     "grade": 3,
+     "skills": [
+      "probability:samplespace"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-su-3",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Summer",
+   "title": "Statistical inquiry",
+   "grades": "1–3",
+   "topics": [
+    "statistical-inquiry"
+   ],
+   "ready": [
+    "Statistical inquiry: Mode and median"
+   ],
+   "readySkills": [
+    "statistical-inquiry:modemedian"
+   ],
+   "ideas": [
+    {
+     "code": "modemedian",
+     "text": "Mode and median",
+     "grade": 1,
+     "skills": [
+      "statistical-inquiry:modemedian"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "meanrange",
+     "text": "Mean, range and median of an even set",
+     "grade": 2,
+     "skills": [
+      "statistical-inquiry:meanrange"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "compare",
+     "text": "Comparing distributions",
+     "grade": 3,
+     "skills": [
+      "statistical-inquiry:compare"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4",
+      "S5",
+      "S6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f10-su-4",
+   "route": "Foundation",
+   "year": 10,
+   "term": "Summer",
+   "title": "Data and interpreting results",
+   "grades": "1–3",
+   "topics": [
+    "data-and-interpreting-results"
+   ],
+   "ready": [
+    "Data and interpreting results: Pictograms and tally charts",
+    "Data and interpreting results: Stem and leaf diagrams"
+   ],
+   "readySkills": [
+    "data-and-interpreting-results:pictogram",
+    "data-and-interpreting-results:stemleaf"
+   ],
+   "ideas": [
+    {
+     "code": "pictogram",
+     "text": "Pictograms and tally charts",
+     "grade": 1,
+     "skills": [
+      "data-and-interpreting-results:pictogram"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "stemleaf",
+     "text": "Stem and leaf diagrams",
+     "grade": 1,
+     "skills": [
+      "data-and-interpreting-results:stemleaf"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "barchart",
+     "text": "Bar charts",
+     "grade": 2,
+     "skills": [
+      "data-and-interpreting-results:barchart"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4"
+     ]
+    },
+    {
+     "code": "piechart",
+     "text": "Pie charts",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:piechart"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4"
+     ]
+    },
+    {
+     "code": "correlation",
+     "text": "Scatter graphs and correlation",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:correlation"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-1",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Integers, powers and roots",
+   "grades": "4–5",
+   "topics": [
+    "integers-powers-and-roots"
+   ],
+   "ready": [
+    "Integers, powers and roots: HCF and LCM",
+    "Integers, powers and roots: Index laws (multiply and divide)",
+    "Integers, powers and roots: Reciprocals"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:hcflcm",
+    "integers-powers-and-roots:indexlaws",
+    "integers-powers-and-roots:reciprocal"
+   ],
+   "ideas": [
+    {
+     "code": "negindices",
+     "text": "Powers of powers and negative indices",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:negindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdform",
+     "text": "Converting to and from standard form",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:stdform"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    },
+    {
+     "code": "fracindices",
+     "text": "Fractional indices",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:fracindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdcalc",
+     "text": "Calculating with standard form",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:stdcalc"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-2",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Calculations and accuracy",
+   "grades": "4–5",
+   "topics": [
+    "calculations-and-accuracy"
+   ],
+   "ready": [
+    "Calculations and accuracy: Order of operations (BIDMAS)",
+    "Calculations and accuracy: Money problems",
+    "Calculations and accuracy: Rounding to decimal places",
+    "Calculations and accuracy: Rounding to significant figures"
+   ],
+   "readySkills": [
+    "calculations-and-accuracy:bidmas",
+    "calculations-and-accuracy:money",
+    "calculations-and-accuracy:rounddp",
+    "calculations-and-accuracy:roundsf"
+   ],
+   "ideas": [
+    {
+     "code": "estimate",
+     "text": "Estimating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:estimate"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bounds",
+     "text": "Upper and lower bounds",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:bounds"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "errorint",
+     "text": "Error intervals",
+     "grade": 5,
+     "skills": [
+      "calculations-and-accuracy:errorint"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "N8",
+     "text": "Find limits of accuracy after truncating",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-3",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Fractions, decimals and percentages",
+   "grades": "4–5",
+   "topics": [
+    "fractions-decimals-and-percentages"
+   ],
+   "ready": [
+    "Fractions, decimals and percentages: Fractions of amounts",
+    "Fractions, decimals and percentages: Converting fractions, decimals and percentages",
+    "Fractions, decimals and percentages: Percentages of amounts",
+    "Fractions, decimals and percentages: Adding, subtracting, multiplying and dividing fractions"
+   ],
+   "readySkills": [
+    "fractions-decimals-and-percentages:fracof",
+    "fractions-decimals-and-percentages:fdpconvert",
+    "fractions-decimals-and-percentages:percentof",
+    "fractions-decimals-and-percentages:fracops"
+   ],
+   "ideas": [
+    {
+     "code": "pcchange",
+     "text": "Percentage change",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:pcchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "mixednum",
+     "text": "Calculating with mixed numbers",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:mixednum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "reversepc",
+     "text": "Reverse percentages",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:reversepc"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "compound",
+     "text": "Compound interest and depreciation",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-4",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Simplifying and substituting",
+   "grades": "4–5",
+   "topics": [
+    "simplifying-and-substituting"
+   ],
+   "ready": [
+    "Simplifying and substituting: Collecting like terms",
+    "Simplifying and substituting: Substituting into simple expressions",
+    "Simplifying and substituting: Expanding single brackets",
+    "Simplifying and substituting: Substituting into formulae"
+   ],
+   "readySkills": [
+    "simplifying-and-substituting:collect",
+    "simplifying-and-substituting:subsimple",
+    "simplifying-and-substituting:expand1",
+    "simplifying-and-substituting:subcomplex"
+   ],
+   "ideas": [
+    {
+     "code": "factorise1",
+     "text": "Factorising into a single bracket",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:factorise1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "expand2",
+     "text": "Expanding double brackets",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:expand2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "identity",
+     "text": "Equations, expressions, formulae and identities",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:identity"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A3"
+     ]
+    },
+    {
+     "code": "factorquad",
+     "text": "Factorising quadratics and the difference of two squares",
+     "grade": 5,
+     "skills": [
+      "simplifying-and-substituting:factorquad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-5",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Forming and solving equations",
+   "grades": "4–5",
+   "topics": [
+    "forming-and-solving-equations"
+   ],
+   "ready": [
+    "Forming and solving equations: Solving one- and two-step equations",
+    "Forming and solving equations: Writing expressions and formulae from words",
+    "Forming and solving equations: Unknowns on both sides and brackets",
+    "Forming and solving equations: Forming and solving equations from shapes and words"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:solve1",
+    "forming-and-solving-equations:form1",
+    "forming-and-solving-equations:bothsides",
+    "forming-and-solving-equations:form2"
+   ],
+   "ideas": [
+    {
+     "code": "bothbrackets",
+     "text": "Equations with brackets on both sides",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:bothbrackets"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rearrange1",
+     "text": "Rearranging formulae",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:rearrange1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "solvequad",
+     "text": "Solving quadratics by factorising",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:solvequad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A6",
+      "A12"
+     ]
+    },
+    {
+     "code": "simultaneous",
+     "text": "Simultaneous equations",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:simultaneous"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13",
+      "A15"
+     ]
+    },
+    {
+     "code": "rearrange2",
+     "text": "Rearranging harder formulae",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:rearrange2"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "A12",
+     "text": "Find approximate solutions to quadratic equations from a graph",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "A12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-au-6",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Sequences, functions and graphs",
+   "grades": "4–5",
+   "topics": [
+    "sequences-functions-and-graphs"
+   ],
+   "ready": [
+    "Sequences, functions and graphs: Lines like x = 3 and y = −2",
+    "Sequences, functions and graphs: nth term of a linear sequence",
+    "Sequences, functions and graphs: Tables of values for straight lines",
+    "Sequences, functions and graphs: Gradient of a straight line"
+   ],
+   "readySkills": [
+    "sequences-functions-and-graphs:hvlines",
+    "sequences-functions-and-graphs:nthterm",
+    "sequences-functions-and-graphs:tablevalues",
+    "sequences-functions-and-graphs:gradient"
+   ],
+   "ideas": [
+    {
+     "code": "simgraph",
+     "text": "Solving simultaneous equations with graphs",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:simgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13"
+     ]
+    },
+    {
+     "code": "special",
+     "text": "Special sequences (square, cube, triangular, Fibonacci)",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:special"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "lineq",
+     "text": "Equations of lines and parallel lines",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:lineq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5"
+     ]
+    },
+    {
+     "code": "geometric",
+     "text": "Geometric and quadratic sequences",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:geometric"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "graphshapes",
+     "text": "Recognising graph shapes",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:graphshapes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-1",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Inequalities",
+   "grades": "4–5",
+   "topics": [
+    "inequalities"
+   ],
+   "ready": [
+    "Inequalities: Inequality symbols",
+    "Inequalities: Inequalities on a number line"
+   ],
+   "readySkills": [
+    "inequalities:symbols",
+    "inequalities:numberline"
+   ],
+   "ideas": [
+    {
+     "code": "solve1",
+     "text": "Solving linear inequalities",
+     "grade": 4,
+     "skills": [
+      "inequalities:solve1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "solve2",
+     "text": "Inequalities with unknowns on both sides",
+     "grade": 5,
+     "skills": [
+      "inequalities:solve2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-2",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Ratio and proportion",
+   "grades": "4–5",
+   "topics": [
+    "ratio-and-proportion"
+   ],
+   "ready": [
+    "Ratio and proportion: Unitary method (find one first)",
+    "Ratio and proportion: Recipes",
+    "Ratio and proportion: Best buys",
+    "Ratio and proportion: Sharing in a ratio"
+   ],
+   "readySkills": [
+    "ratio-and-proportion:unitary",
+    "ratio-and-proportion:recipes",
+    "ratio-and-proportion:bestbuy",
+    "ratio-and-proportion:share"
+   ],
+   "ideas": [
+    {
+     "code": "ratioparts",
+     "text": "Ratio problems from one part",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:ratioparts"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "propgraph",
+     "text": "Recognising direct and inverse proportion",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:propgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R4"
+     ]
+    },
+    {
+     "code": "inverseword",
+     "text": "Inverse proportion problems",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:inverseword"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    },
+    {
+     "code": "propalg",
+     "text": "Direct and inverse proportion with algebra",
+     "grade": 5,
+     "skills": [
+      "ratio-and-proportion:propalg"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-3",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Measures",
+   "grades": "4–5",
+   "topics": [
+    "measures"
+   ],
+   "ready": [
+    "Measures: Converting metric units",
+    "Measures: Speed, distance and time"
+   ],
+   "readySkills": [
+    "measures:metric",
+    "measures:speed1"
+   ],
+   "ideas": [
+    {
+     "code": "compound",
+     "text": "Compound measures: speed and density",
+     "grade": 4,
+     "skills": [
+      "measures:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "dtgraph",
+     "text": "Distance–time graphs",
+     "grade": 4,
+     "skills": [
+      "measures:dtgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A9",
+      "R4"
+     ]
+    },
+    {
+     "code": "similar",
+     "text": "Missing lengths in similar shapes",
+     "grade": 5,
+     "skills": [
+      "measures:similar"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1",
+      "G9"
+     ]
+    },
+    {
+     "code": "avgspeed",
+     "text": "Average speed over a whole journey",
+     "grade": 5,
+     "skills": [
+      "measures:avgspeed"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "R2",
+     "text": "Convert compound units including pressure and rates of pay",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "R2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-4",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Lines, angles and shapes",
+   "grades": "4–5",
+   "topics": [
+    "lines-angles-and-shapes"
+   ],
+   "ready": [
+    "Lines, angles and shapes: Angles on a line, around a point and in a triangle",
+    "Lines, angles and shapes: Angles in parallel lines",
+    "Lines, angles and shapes: Angle problems with triangles"
+   ],
+   "readySkills": [
+    "lines-angles-and-shapes:anglefacts",
+    "lines-angles-and-shapes:parallel",
+    "lines-angles-and-shapes:isosceles"
+   ],
+   "ideas": [
+    {
+     "code": "polygons",
+     "text": "Interior and exterior angles of polygons",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:polygons"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "circleparts",
+     "text": "Parts of a circle",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:circleparts"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G3"
+     ]
+    },
+    {
+     "code": "congruence",
+     "text": "Congruence and similarity",
+     "grade": 5,
+     "skills": [
+      "lines-angles-and-shapes:congruence"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G9"
+     ]
+    },
+    {
+     "code": "G6",
+     "text": "Interpret and use bearings",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-5",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Area and perimeter",
+   "grades": "4–5",
+   "topics": [
+    "area-and-perimeter"
+   ],
+   "ready": [
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites",
+    "Area and perimeter: Compound shapes"
+   ],
+   "readySkills": [
+    "area-and-perimeter:shapes",
+    "area-and-perimeter:compound"
+   ],
+   "ideas": [
+    {
+     "code": "circles",
+     "text": "Area and circumference of circles",
+     "grade": 4,
+     "skills": [
+      "area-and-perimeter:circles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "sectors",
+     "text": "Arcs and sectors",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:sectors"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G7"
+     ]
+    },
+    {
+     "code": "problems",
+     "text": "Area and perimeter problems",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:problems"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "N4",
+     "text": "Give exact answers in terms of π",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-6",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Volume and surface area",
+   "grades": "4–5",
+   "topics": [
+    "volume-and-surface-area"
+   ],
+   "ready": [
+    "Volume and surface area: Volume and surface area of cuboids"
+   ],
+   "readySkills": [
+    "volume-and-surface-area:cuboid"
+   ],
+   "ideas": [
+    {
+     "code": "prism",
+     "text": "Triangular prisms",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:prism"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "cylinder",
+     "text": "Cylinders",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:cylinder"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pyramidsphere",
+     "text": "Pyramids, cones and spheres",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:pyramidsphere"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "frustum",
+     "text": "Frustums",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:frustum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "vsaproblems",
+     "text": "Volume problems",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:vsaproblems"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "G5",
+     "text": "Draw and interpret plans and elevations of 3D shapes",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-7",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Transformations",
+   "grades": "4–5",
+   "topics": [
+    "transformations"
+   ],
+   "ready": [
+    "Transformations: Scale factors of enlargements",
+    "Transformations: Reflecting in the axes",
+    "Transformations: Enlarging by a positive scale factor"
+   ],
+   "readySkills": [
+    "transformations:scalefactor",
+    "transformations:reflectaxes",
+    "transformations:enlarge1"
+   ],
+   "ideas": [
+    {
+     "code": "reflectlines",
+     "text": "Reflecting in lines like x = 2 and y = −1",
+     "grade": 4,
+     "skills": [
+      "transformations:reflectlines"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rotateorigin",
+     "text": "Rotating about the origin",
+     "grade": 4,
+     "skills": [
+      "transformations:rotateorigin"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlargecentre",
+     "text": "Enlarging from a given centre",
+     "grade": 4,
+     "skills": [
+      "transformations:enlargecentre"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "translate",
+     "text": "Translations, reflections in y = ±x, and rotations about any point",
+     "grade": 5,
+     "skills": [
+      "transformations:translate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-sp-8",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Spring",
+   "title": "Pythagoras' theorem and trigonometry",
+   "grades": "4–5",
+   "topics": [
+    "pythagoras-and-trigonometry"
+   ],
+   "ready": [
+    "Integers, powers and roots: Squares, cubes and roots",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:squares",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "hyp",
+     "text": "Pythagoras: finding the hypotenuse",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:hyp"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "short",
+     "text": "Pythagoras: finding a shorter side",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:short"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "distance",
+     "text": "Pythagoras: distances and real problems",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:distance"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "sohcahtoa",
+     "text": "Trigonometry (SOH CAH TOA)",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:sohcahtoa"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "exact",
+     "text": "Exact trigonometric values",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:exact"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4",
+      "G11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-su-1",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Summer",
+   "title": "Probability",
+   "grades": "4–5",
+   "topics": [
+    "probability"
+   ],
+   "ready": [
+    "Probability: Probability as a fraction",
+    "Probability: Probabilities that add up to 1",
+    "Probability: Two-way tables",
+    "Probability: Relative frequency and expected outcomes"
+   ],
+   "readySkills": [
+    "probability:fraction",
+    "probability:sumto1",
+    "probability:twoway",
+    "probability:relfreq"
+   ],
+   "ideas": [
+    {
+     "code": "fair",
+     "text": "Comparing experiments and fairness",
+     "grade": 4,
+     "skills": [
+      "probability:fair"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "independent",
+     "text": "Tree diagrams: independent events",
+     "grade": 5,
+     "skills": [
+      "probability:independent"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "vennprob",
+     "text": "Venn diagrams",
+     "grade": 5,
+     "skills": [
+      "probability:vennprob"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-su-2",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Summer",
+   "title": "Statistical inquiry",
+   "grades": "4–5",
+   "topics": [
+    "statistical-inquiry"
+   ],
+   "ready": [
+    "Statistical inquiry: Mean, range and median of an even set",
+    "Statistical inquiry: Comparing distributions"
+   ],
+   "readySkills": [
+    "statistical-inquiry:meanrange",
+    "statistical-inquiry:compare"
+   ],
+   "ideas": [
+    {
+     "code": "datatypes",
+     "text": "Types of data, sampling and questionnaires",
+     "grade": 4,
+     "skills": [
+      "statistical-inquiry:datatypes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "freqmean",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:freqmean"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "stratified",
+     "text": "Stratified sampling",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:stratified"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "timeseries",
+     "text": "Time series graphs",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:timeseries"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f11-su-3",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Summer",
+   "title": "Data and interpreting results",
+   "grades": "4–5",
+   "topics": [
+    "data-and-interpreting-results"
+   ],
+   "ready": [
+    "Data and interpreting results: Bar charts",
+    "Data and interpreting results: Pie charts",
+    "Data and interpreting results: Scatter graphs and correlation"
+   ],
+   "readySkills": [
+    "data-and-interpreting-results:barchart",
+    "data-and-interpreting-results:piechart",
+    "data-and-interpreting-results:correlation"
+   ],
+   "ideas": [
+    {
+     "code": "bestfit",
+     "text": "Lines of best fit",
+     "grade": 4,
+     "skills": [
+      "data-and-interpreting-results:bestfit"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    },
+    {
+     "code": "freqtable",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "data-and-interpreting-results:freqtable"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "f11-su-4",
+   "route": "Foundation",
+   "year": 11,
+   "term": "Summer",
+   "title": "Exam practice",
+   "grades": "4–5",
+   "exam": true,
+   "ready": [],
+   "readySkills": [],
+   "ideas": []
+  },
+  {
+   "id": "h10-au-1",
+   "route": "Higher",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Integers, powers and roots",
+   "grades": "3–5",
+   "topics": [
+    "integers-powers-and-roots"
+   ],
+   "ready": [
+    "Integers, powers and roots: Factors, multiples and primes",
+    "Integers, powers and roots: Products of prime factors",
+    "Integers, powers and roots: Squares, cubes and roots",
+    "Integers, powers and roots: HCF and LCM"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:fmp",
+    "integers-powers-and-roots:primefactors",
+    "integers-powers-and-roots:squares",
+    "integers-powers-and-roots:hcflcm"
+   ],
+   "ideas": [
+    {
+     "code": "indexlaws",
+     "text": "Index laws (multiply and divide)",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:indexlaws"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3",
+      "A2"
+     ]
+    },
+    {
+     "code": "reciprocal",
+     "text": "Reciprocals",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:reciprocal"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "negindices",
+     "text": "Powers of powers and negative indices",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:negindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdform",
+     "text": "Converting to and from standard form",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:stdform"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    },
+    {
+     "code": "fracindices",
+     "text": "Fractional indices",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:fracindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdcalc",
+     "text": "Calculating with standard form",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:stdcalc"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-au-2",
+   "route": "Higher",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Calculations and accuracy",
+   "grades": "3–5",
+   "topics": [
+    "calculations-and-accuracy"
+   ],
+   "ready": [
+    "Calculations and accuracy: Written methods: +, −, ×, ÷",
+    "Calculations and accuracy: Negative numbers",
+    "Calculations and accuracy: Place value",
+    "Calculations and accuracy: Order of operations (BIDMAS)"
+   ],
+   "readySkills": [
+    "calculations-and-accuracy:fourops",
+    "calculations-and-accuracy:directed",
+    "calculations-and-accuracy:placevalue",
+    "calculations-and-accuracy:bidmas"
+   ],
+   "ideas": [
+    {
+     "code": "roundsf",
+     "text": "Rounding to significant figures",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:roundsf"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "changes",
+     "text": "Using one calculation to find another",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:changes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "calculator",
+     "text": "Using a calculator",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:calculator"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "estimate",
+     "text": "Estimating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:estimate"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bounds",
+     "text": "Upper and lower bounds",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:bounds"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "errorint",
+     "text": "Error intervals",
+     "grade": 5,
+     "skills": [
+      "calculations-and-accuracy:errorint"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "N8",
+     "text": "Find limits of accuracy after truncating",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-au-3",
+   "route": "Higher",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Fractions, decimals and percentages",
+   "grades": "3–5",
+   "topics": [
+    "fractions-decimals-and-percentages"
+   ],
+   "ready": [
+    "Fractions, decimals and percentages: Equivalent fractions",
+    "Fractions, decimals and percentages: Simplifying fractions",
+    "Fractions, decimals and percentages: Ordering decimals",
+    "Fractions, decimals and percentages: Fractions of amounts"
+   ],
+   "readySkills": [
+    "fractions-decimals-and-percentages:equivfrac",
+    "fractions-decimals-and-percentages:simplifyfrac",
+    "fractions-decimals-and-percentages:orderdec",
+    "fractions-decimals-and-percentages:fracof"
+   ],
+   "ideas": [
+    {
+     "code": "fracops",
+     "text": "Adding, subtracting, multiplying and dividing fractions",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:fracops"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "decimalops",
+     "text": "Multiplying and dividing decimals",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:decimalops"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pcincdec",
+     "text": "Percentage increase and decrease",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:pcincdec"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "comparefdp",
+     "text": "Comparing fractions, decimals and percentages",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:comparefdp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pcchange",
+     "text": "Percentage change",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:pcchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "mixednum",
+     "text": "Calculating with mixed numbers",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:mixednum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "reversepc",
+     "text": "Reverse percentages",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:reversepc"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "compound",
+     "text": "Compound interest and depreciation",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-au-4",
+   "route": "Higher",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Simplifying and substituting",
+   "grades": "3–5",
+   "topics": [
+    "simplifying-and-substituting"
+   ],
+   "ready": [
+    "Simplifying and substituting: Collecting like terms",
+    "Simplifying and substituting: Substituting into simple expressions"
+   ],
+   "readySkills": [
+    "simplifying-and-substituting:collect",
+    "simplifying-and-substituting:subsimple"
+   ],
+   "ideas": [
+    {
+     "code": "expand1",
+     "text": "Expanding single brackets",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:expand1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "subcomplex",
+     "text": "Substituting into formulae",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:subcomplex"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "factorise1",
+     "text": "Factorising into a single bracket",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:factorise1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "expand2",
+     "text": "Expanding double brackets",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:expand2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "identity",
+     "text": "Equations, expressions, formulae and identities",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:identity"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A3"
+     ]
+    },
+    {
+     "code": "factorquad",
+     "text": "Factorising quadratics and the difference of two squares",
+     "grade": 5,
+     "skills": [
+      "simplifying-and-substituting:factorquad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-au-5",
+   "route": "Higher",
+   "year": 10,
+   "term": "Autumn",
+   "title": "Forming and solving equations",
+   "grades": "3–5",
+   "topics": [
+    "forming-and-solving-equations"
+   ],
+   "ready": [
+    "Forming and solving equations: Function machines",
+    "Forming and solving equations: Solving one- and two-step equations",
+    "Forming and solving equations: Writing expressions and formulae from words"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:machines",
+    "forming-and-solving-equations:solve1",
+    "forming-and-solving-equations:form1"
+   ],
+   "ideas": [
+    {
+     "code": "bothsides",
+     "text": "Unknowns on both sides and brackets",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:bothsides"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "form2",
+     "text": "Forming and solving equations from shapes and words",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:form2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A15"
+     ]
+    },
+    {
+     "code": "bothbrackets",
+     "text": "Equations with brackets on both sides",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:bothbrackets"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rearrange1",
+     "text": "Rearranging formulae",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:rearrange1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "solvequad",
+     "text": "Solving quadratics by factorising",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:solvequad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A6",
+      "A12"
+     ]
+    },
+    {
+     "code": "simultaneous",
+     "text": "Simultaneous equations",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:simultaneous"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13",
+      "A15"
+     ]
+    },
+    {
+     "code": "rearrange2",
+     "text": "Rearranging harder formulae",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:rearrange2"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "A12",
+     "text": "Find approximate solutions to quadratic equations from a graph",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "A12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-1",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Sequences, functions and graphs",
+   "grades": "3–5",
+   "topics": [
+    "sequences-functions-and-graphs"
+   ],
+   "ready": [
+    "Sequences, functions and graphs: Term-to-term rules",
+    "Sequences, functions and graphs: Coordinates in four quadrants",
+    "Sequences, functions and graphs: Lines like x = 3 and y = −2",
+    "Sequences, functions and graphs: nth term of a linear sequence"
+   ],
+   "readySkills": [
+    "sequences-functions-and-graphs:termtoterm",
+    "sequences-functions-and-graphs:coords",
+    "sequences-functions-and-graphs:hvlines",
+    "sequences-functions-and-graphs:nthterm"
+   ],
+   "ideas": [
+    {
+     "code": "tablevalues",
+     "text": "Tables of values for straight lines",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:tablevalues"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7",
+      "A9"
+     ]
+    },
+    {
+     "code": "gradient",
+     "text": "Gradient of a straight line",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:gradient"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5",
+      "R4"
+     ]
+    },
+    {
+     "code": "simgraph",
+     "text": "Solving simultaneous equations with graphs",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:simgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13"
+     ]
+    },
+    {
+     "code": "special",
+     "text": "Special sequences (square, cube, triangular, Fibonacci)",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:special"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "lineq",
+     "text": "Equations of lines and parallel lines",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:lineq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5"
+     ]
+    },
+    {
+     "code": "geometric",
+     "text": "Geometric and quadratic sequences",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:geometric"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "graphshapes",
+     "text": "Recognising graph shapes",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:graphshapes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-2",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Inequalities",
+   "grades": "3–5",
+   "topics": [
+    "inequalities"
+   ],
+   "ready": [
+    "Inequalities: Inequality symbols"
+   ],
+   "readySkills": [
+    "inequalities:symbols"
+   ],
+   "ideas": [
+    {
+     "code": "numberline",
+     "text": "Inequalities on a number line",
+     "grade": 3,
+     "skills": [
+      "inequalities:numberline"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "solve1",
+     "text": "Solving linear inequalities",
+     "grade": 4,
+     "skills": [
+      "inequalities:solve1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "solve2",
+     "text": "Inequalities with unknowns on both sides",
+     "grade": 5,
+     "skills": [
+      "inequalities:solve2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-3",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Ratio and proportion",
+   "grades": "3–5",
+   "topics": [
+    "ratio-and-proportion"
+   ],
+   "ready": [
+    "Ratio and proportion: Simplifying ratios",
+    "Ratio and proportion: Unitary method (find one first)",
+    "Ratio and proportion: Recipes",
+    "Ratio and proportion: Best buys"
+   ],
+   "readySkills": [
+    "ratio-and-proportion:simplify",
+    "ratio-and-proportion:unitary",
+    "ratio-and-proportion:recipes",
+    "ratio-and-proportion:bestbuy"
+   ],
+   "ideas": [
+    {
+     "code": "share",
+     "text": "Sharing in a ratio",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:share"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "ratiofraction",
+     "text": "Ratios and fractions",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:ratiofraction"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N7"
+     ]
+    },
+    {
+     "code": "exchange",
+     "text": "Exchange rates",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:exchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "ratioparts",
+     "text": "Ratio problems from one part",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:ratioparts"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "propgraph",
+     "text": "Recognising direct and inverse proportion",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:propgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R4"
+     ]
+    },
+    {
+     "code": "inverseword",
+     "text": "Inverse proportion problems",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:inverseword"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    },
+    {
+     "code": "propalg",
+     "text": "Direct and inverse proportion with algebra",
+     "grade": 5,
+     "skills": [
+      "ratio-and-proportion:propalg"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-4",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Measures",
+   "grades": "3–5",
+   "topics": [
+    "measures"
+   ],
+   "ready": [
+    "Measures: Reading scales",
+    "Measures: Reading timetables",
+    "Measures: Converting metric units"
+   ],
+   "readySkills": [
+    "measures:scales",
+    "measures:timetable",
+    "measures:metric"
+   ],
+   "ideas": [
+    {
+     "code": "speed1",
+     "text": "Speed, distance and time",
+     "grade": 3,
+     "skills": [
+      "measures:speed1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "compound",
+     "text": "Compound measures: speed and density",
+     "grade": 4,
+     "skills": [
+      "measures:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "dtgraph",
+     "text": "Distance–time graphs",
+     "grade": 4,
+     "skills": [
+      "measures:dtgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A9",
+      "R4"
+     ]
+    },
+    {
+     "code": "similar",
+     "text": "Missing lengths in similar shapes",
+     "grade": 5,
+     "skills": [
+      "measures:similar"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1",
+      "G9"
+     ]
+    },
+    {
+     "code": "avgspeed",
+     "text": "Average speed over a whole journey",
+     "grade": 5,
+     "skills": [
+      "measures:avgspeed"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "R2",
+     "text": "Convert compound units including pressure and rates of pay",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "R2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-5",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Lines, angles and shapes",
+   "grades": "3–5",
+   "topics": [
+    "lines-angles-and-shapes"
+   ],
+   "ready": [
+    "Lines, angles and shapes: Types of angles and triangles",
+    "Lines, angles and shapes: Angles on a line, around a point and in a triangle"
+   ],
+   "readySkills": [
+    "lines-angles-and-shapes:angletypes",
+    "lines-angles-and-shapes:anglefacts"
+   ],
+   "ideas": [
+    {
+     "code": "parallel",
+     "text": "Angles in parallel lines",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:parallel"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "isosceles",
+     "text": "Angle problems with triangles",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:isosceles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "polygons",
+     "text": "Interior and exterior angles of polygons",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:polygons"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "circleparts",
+     "text": "Parts of a circle",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:circleparts"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G3"
+     ]
+    },
+    {
+     "code": "congruence",
+     "text": "Congruence and similarity",
+     "grade": 5,
+     "skills": [
+      "lines-angles-and-shapes:congruence"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G9"
+     ]
+    },
+    {
+     "code": "G6",
+     "text": "Interpret and use bearings",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-6",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Area and perimeter",
+   "grades": "3–5",
+   "topics": [
+    "area-and-perimeter"
+   ],
+   "ready": [
+    "Area and perimeter: Area and perimeter of rectangles and squares",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "area-and-perimeter:rectangle",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "compound",
+     "text": "Compound shapes",
+     "grade": 3,
+     "skills": [
+      "area-and-perimeter:compound"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "circles",
+     "text": "Area and circumference of circles",
+     "grade": 4,
+     "skills": [
+      "area-and-perimeter:circles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "sectors",
+     "text": "Arcs and sectors",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:sectors"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G7"
+     ]
+    },
+    {
+     "code": "problems",
+     "text": "Area and perimeter problems",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:problems"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "N4",
+     "text": "Give exact answers in terms of π",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-sp-7",
+   "route": "Higher",
+   "year": 10,
+   "term": "Spring",
+   "title": "Volume and surface area",
+   "grades": "3–5",
+   "topics": [
+    "volume-and-surface-area"
+   ],
+   "ready": [
+    "Area and perimeter: Area and perimeter of rectangles and squares",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "area-and-perimeter:rectangle",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "cuboid",
+     "text": "Volume and surface area of cuboids",
+     "grade": 3,
+     "skills": [
+      "volume-and-surface-area:cuboid"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "prism",
+     "text": "Triangular prisms",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:prism"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "cylinder",
+     "text": "Cylinders",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:cylinder"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pyramidsphere",
+     "text": "Pyramids, cones and spheres",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:pyramidsphere"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "frustum",
+     "text": "Frustums",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:frustum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "vsaproblems",
+     "text": "Volume problems",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:vsaproblems"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "G5",
+     "text": "Draw and interpret plans and elevations of 3D shapes",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-su-1",
+   "route": "Higher",
+   "year": 10,
+   "term": "Summer",
+   "title": "Transformations",
+   "grades": "3–5",
+   "topics": [
+    "transformations"
+   ],
+   "ready": [
+    "Transformations: Lines of symmetry and rotational symmetry",
+    "Transformations: Scale factors of enlargements"
+   ],
+   "readySkills": [
+    "transformations:symmetry",
+    "transformations:scalefactor"
+   ],
+   "ideas": [
+    {
+     "code": "reflectaxes",
+     "text": "Reflecting in the axes",
+     "grade": 3,
+     "skills": [
+      "transformations:reflectaxes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlarge1",
+     "text": "Enlarging by a positive scale factor",
+     "grade": 3,
+     "skills": [
+      "transformations:enlarge1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "reflectlines",
+     "text": "Reflecting in lines like x = 2 and y = −1",
+     "grade": 4,
+     "skills": [
+      "transformations:reflectlines"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rotateorigin",
+     "text": "Rotating about the origin",
+     "grade": 4,
+     "skills": [
+      "transformations:rotateorigin"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlargecentre",
+     "text": "Enlarging from a given centre",
+     "grade": 4,
+     "skills": [
+      "transformations:enlargecentre"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "translate",
+     "text": "Translations, reflections in y = ±x, and rotations about any point",
+     "grade": 5,
+     "skills": [
+      "transformations:translate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-su-2",
+   "route": "Higher",
+   "year": 10,
+   "term": "Summer",
+   "title": "Pythagoras' theorem and trigonometry",
+   "grades": "3–5",
+   "topics": [
+    "pythagoras-and-trigonometry"
+   ],
+   "ready": [
+    "Integers, powers and roots: Squares, cubes and roots",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:squares",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "hyp",
+     "text": "Pythagoras: finding the hypotenuse",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:hyp"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "short",
+     "text": "Pythagoras: finding a shorter side",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:short"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "distance",
+     "text": "Pythagoras: distances and real problems",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:distance"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "sohcahtoa",
+     "text": "Trigonometry (SOH CAH TOA)",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:sohcahtoa"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "exact",
+     "text": "Exact trigonometric values",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:exact"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4",
+      "G11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-su-3",
+   "route": "Higher",
+   "year": 10,
+   "term": "Summer",
+   "title": "Probability",
+   "grades": "3–5",
+   "topics": [
+    "probability"
+   ],
+   "ready": [
+    "Probability: The language and scale of probability",
+    "Probability: Listing outcomes",
+    "Probability: Probability as a fraction",
+    "Probability: Probabilities that add up to 1"
+   ],
+   "readySkills": [
+    "probability:scale",
+    "probability:listing",
+    "probability:fraction",
+    "probability:sumto1"
+   ],
+   "ideas": [
+    {
+     "code": "relfreq",
+     "text": "Relative frequency and expected outcomes",
+     "grade": 3,
+     "skills": [
+      "probability:relfreq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "samplespace",
+     "text": "Sample space diagrams",
+     "grade": 3,
+     "skills": [
+      "probability:samplespace"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "fair",
+     "text": "Comparing experiments and fairness",
+     "grade": 4,
+     "skills": [
+      "probability:fair"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "independent",
+     "text": "Tree diagrams: independent events",
+     "grade": 5,
+     "skills": [
+      "probability:independent"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "vennprob",
+     "text": "Venn diagrams",
+     "grade": 5,
+     "skills": [
+      "probability:vennprob"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-su-4",
+   "route": "Higher",
+   "year": 10,
+   "term": "Summer",
+   "title": "Statistical inquiry",
+   "grades": "3–5",
+   "topics": [
+    "statistical-inquiry"
+   ],
+   "ready": [
+    "Statistical inquiry: Mode and median",
+    "Statistical inquiry: Mean, range and median of an even set"
+   ],
+   "readySkills": [
+    "statistical-inquiry:modemedian",
+    "statistical-inquiry:meanrange"
+   ],
+   "ideas": [
+    {
+     "code": "compare",
+     "text": "Comparing distributions",
+     "grade": 3,
+     "skills": [
+      "statistical-inquiry:compare"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "code": "datatypes",
+     "text": "Types of data, sampling and questionnaires",
+     "grade": 4,
+     "skills": [
+      "statistical-inquiry:datatypes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "freqmean",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:freqmean"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "stratified",
+     "text": "Stratified sampling",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:stratified"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "timeseries",
+     "text": "Time series graphs",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:timeseries"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10-su-5",
+   "route": "Higher",
+   "year": 10,
+   "term": "Summer",
+   "title": "Data and interpreting results",
+   "grades": "3–5",
+   "topics": [
+    "data-and-interpreting-results"
+   ],
+   "ready": [
+    "Data and interpreting results: Pictograms and tally charts",
+    "Data and interpreting results: Stem and leaf diagrams",
+    "Data and interpreting results: Bar charts"
+   ],
+   "readySkills": [
+    "data-and-interpreting-results:pictogram",
+    "data-and-interpreting-results:stemleaf",
+    "data-and-interpreting-results:barchart"
+   ],
+   "ideas": [
+    {
+     "code": "piechart",
+     "text": "Pie charts",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:piechart"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4"
+     ]
+    },
+    {
+     "code": "correlation",
+     "text": "Scatter graphs and correlation",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:correlation"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    },
+    {
+     "code": "bestfit",
+     "text": "Lines of best fit",
+     "grade": 4,
+     "skills": [
+      "data-and-interpreting-results:bestfit"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    },
+    {
+     "code": "freqtable",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "data-and-interpreting-results:freqtable"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "h11-au-1",
+   "route": "Higher",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Number",
+   "grades": "6–9",
+   "topics": [
+    "integers-powers-and-roots",
+    "calculations-and-accuracy",
+    "fractions-decimals-and-percentages"
+   ],
+   "ready": [
+    "Integers, powers and roots: Powers of powers and negative indices",
+    "Integers, powers and roots: Converting to and from standard form",
+    "Integers, powers and roots: Fractional indices",
+    "Integers, powers and roots: Calculating with standard form"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:negindices",
+    "integers-powers-and-roots:stdform",
+    "integers-powers-and-roots:fracindices",
+    "integers-powers-and-roots:stdcalc"
+   ],
+   "ideas": [
+    {
+     "code": "surds",
+     "text": "Simplifying surds",
+     "grade": 6,
+     "skills": [
+      "integers-powers-and-roots:surds"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "surdexpand",
+     "text": "Expanding surds and rationalising",
+     "grade": 7,
+     "skills": [
+      "integers-powers-and-roots:surdexpand"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "rationalise2",
+     "text": "Rationalising harder denominators",
+     "grade": 8,
+     "skills": [
+      "integers-powers-and-roots:rationalise2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "proof",
+     "text": "Algebraic proof of number facts",
+     "grade": 8,
+     "skills": [
+      "integers-powers-and-roots:proof"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A3"
+     ]
+    },
+    {
+     "code": "boundscalc",
+     "text": "Bounds in calculations",
+     "grade": 6,
+     "skills": [
+      "calculations-and-accuracy:boundscalc"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "recurring",
+     "text": "Recurring decimals and fractions",
+     "grade": 6,
+     "skills": [
+      "fractions-decimals-and-percentages:recurring"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N6"
+     ]
+    },
+    {
+     "code": "N2",
+     "text": "Estimate powers and roots of any positive number",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-au-2",
+   "route": "Higher",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Simplifying and substituting",
+   "grades": "6–9",
+   "topics": [
+    "simplifying-and-substituting"
+   ],
+   "ready": [
+    "Simplifying and substituting: Factorising into a single bracket",
+    "Simplifying and substituting: Expanding double brackets",
+    "Simplifying and substituting: Equations, expressions, formulae and identities",
+    "Simplifying and substituting: Factorising quadratics and the difference of two squares"
+   ],
+   "readySkills": [
+    "simplifying-and-substituting:factorise1",
+    "simplifying-and-substituting:expand2",
+    "simplifying-and-substituting:identity",
+    "simplifying-and-substituting:factorquad"
+   ],
+   "ideas": [
+    {
+     "code": "factorquad2",
+     "text": "Factorising quadratics where a > 1",
+     "grade": 6,
+     "skills": [
+      "simplifying-and-substituting:factorquad2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A1"
+     ]
+    },
+    {
+     "code": "algfrac",
+     "text": "Simplifying algebraic fractions",
+     "grade": 7,
+     "skills": [
+      "simplifying-and-substituting:algfrac"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A1"
+     ]
+    },
+    {
+     "code": "expand3",
+     "text": "Expanding three brackets",
+     "grade": 8,
+     "skills": [
+      "simplifying-and-substituting:expand3"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "functions",
+     "text": "Composite and inverse functions",
+     "grade": 9,
+     "skills": [
+      "simplifying-and-substituting:functions"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-au-3",
+   "route": "Higher",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Forming and solving equations",
+   "grades": "6–9",
+   "topics": [
+    "forming-and-solving-equations"
+   ],
+   "ready": [
+    "Forming and solving equations: Equations with brackets on both sides",
+    "Forming and solving equations: Rearranging formulae",
+    "Forming and solving equations: Solving quadratics by factorising",
+    "Forming and solving equations: Simultaneous equations"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:bothbrackets",
+    "forming-and-solving-equations:rearrange1",
+    "forming-and-solving-equations:solvequad",
+    "forming-and-solving-equations:simultaneous"
+   ],
+   "ideas": [
+    {
+     "code": "iteration",
+     "text": "Iteration",
+     "grade": 6,
+     "skills": [
+      "forming-and-solving-equations:iteration"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A14"
+     ]
+    },
+    {
+     "code": "quadformula",
+     "text": "Quadratics with a > 1 and the quadratic formula",
+     "grade": 6,
+     "skills": [
+      "forming-and-solving-equations:quadformula"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
+     "code": "fraceq",
+     "text": "Equations with x in the denominator",
+     "grade": 7,
+     "skills": [
+      "forming-and-solving-equations:fraceq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
+     "code": "completesq",
+     "text": "Completing the square",
+     "grade": 7,
+     "skills": [
+      "forming-and-solving-equations:completesq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
+     "code": "nonlinear",
+     "text": "Fractional quadratics and non-linear simultaneous equations",
+     "grade": 8,
+     "skills": [
+      "forming-and-solving-equations:nonlinear"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13"
+     ]
+    },
+    {
+     "code": "turning",
+     "text": "Turning points by completing the square",
+     "grade": 9,
+     "skills": [
+      "forming-and-solving-equations:turning"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-au-4",
+   "route": "Higher",
+   "year": 11,
+   "term": "Autumn",
+   "title": "Sequences, functions and graphs",
+   "grades": "6–9",
+   "topics": [
+    "sequences-functions-and-graphs"
+   ],
+   "ready": [
+    "Sequences, functions and graphs: Solving simultaneous equations with graphs",
+    "Sequences, functions and graphs: Special sequences (square, cube, triangular, Fibonacci)",
+    "Sequences, functions and graphs: Equations of lines and parallel lines",
+    "Sequences, functions and graphs: Geometric and quadratic sequences"
+   ],
+   "readySkills": [
+    "sequences-functions-and-graphs:simgraph",
+    "sequences-functions-and-graphs:special",
+    "sequences-functions-and-graphs:lineq",
+    "sequences-functions-and-graphs:geometric"
+   ],
+   "ideas": [
+    {
+     "code": "perpendicular",
+     "text": "Perpendicular lines",
+     "grade": 6,
+     "skills": [
+      "sequences-functions-and-graphs:perpendicular"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5"
+     ]
+    },
+    {
+     "code": "transform",
+     "text": "Transformations of graphs",
+     "grade": 7,
+     "skills": [
+      "sequences-functions-and-graphs:transform"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A8"
+     ]
+    },
+    {
+     "code": "turningpt",
+     "text": "Turning points of quadratics",
+     "grade": 7,
+     "skills": [
+      "sequences-functions-and-graphs:turningpt"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A6"
+     ]
+    },
+    {
+     "code": "circle",
+     "text": "Equation of a circle and quadratic nth term",
+     "grade": 8,
+     "skills": [
+      "sequences-functions-and-graphs:circle"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A11",
+      "A18"
+     ]
+    },
+    {
+     "code": "tangent",
+     "text": "Tangents to circles and area under graphs",
+     "grade": 9,
+     "skills": [
+      "sequences-functions-and-graphs:tangent"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A10",
+      "A11",
+      "R5"
+     ]
+    },
+    {
+     "code": "A7",
+     "text": "Recognise and sketch exponential graphs and trigonometric graphs for any angle",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "A7"
+     ]
+    },
+    {
+     "code": "R5",
+     "text": "Find average rates of change from chords and instantaneous rates from tangents",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "R5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-1",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Inequalities",
+   "grades": "6–9",
+   "topics": [
+    "inequalities"
+   ],
+   "ready": [
+    "Inequalities: Solving linear inequalities",
+    "Inequalities: Inequalities with unknowns on both sides"
+   ],
+   "readySkills": [
+    "inequalities:solve1",
+    "inequalities:solve2"
+   ],
+   "ideas": [
+    {
+     "code": "graphical",
+     "text": "Inequalities on a graph",
+     "grade": 6,
+     "skills": [
+      "inequalities:graphical"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "regions",
+     "text": "Regions satisfying several inequalities",
+     "grade": 7,
+     "skills": [
+      "inequalities:regions"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "quadineq",
+     "text": "Quadratic inequalities",
+     "grade": 8,
+     "skills": [
+      "inequalities:quadineq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "A16",
+     "text": "Write solution sets of inequalities in set notation",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "A16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-2",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Ratio and proportion",
+   "grades": "6–9",
+   "topics": [
+    "ratio-and-proportion"
+   ],
+   "ready": [
+    "Ratio and proportion: Ratio problems from one part",
+    "Ratio and proportion: Recognising direct and inverse proportion",
+    "Ratio and proportion: Inverse proportion problems",
+    "Ratio and proportion: Direct and inverse proportion with algebra"
+   ],
+   "readySkills": [
+    "ratio-and-proportion:ratioparts",
+    "ratio-and-proportion:propgraph",
+    "ratio-and-proportion:inverseword",
+    "ratio-and-proportion:propalg"
+   ],
+   "ideas": [
+    {
+     "code": "proppowers",
+     "text": "Proportion with squares, cubes and roots",
+     "grade": 6,
+     "skills": [
+      "ratio-and-proportion:proppowers"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    },
+    {
+     "code": "expgrowth",
+     "text": "Exponential growth and decay",
+     "grade": 6,
+     "skills": [
+      "ratio-and-proportion:expgrowth"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R6"
+     ]
+    },
+    {
+     "code": "combine",
+     "text": "Combining ratios",
+     "grade": 7,
+     "skills": [
+      "ratio-and-proportion:combine"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "growthreverse",
+     "text": "Reverse and iterative growth problems",
+     "grade": 8,
+     "skills": [
+      "ratio-and-proportion:growthreverse"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R6"
+     ]
+    },
+    {
+     "code": "ratiochange",
+     "text": "Ratio problems where the amounts change",
+     "grade": 9,
+     "skills": [
+      "ratio-and-proportion:ratiochange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-3",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Measures",
+   "grades": "6–9",
+   "topics": [
+    "measures"
+   ],
+   "ready": [
+    "Measures: Compound measures: speed and density",
+    "Measures: Distance–time graphs",
+    "Measures: Missing lengths in similar shapes",
+    "Measures: Average speed over a whole journey"
+   ],
+   "readySkills": [
+    "measures:compound",
+    "measures:dtgraph",
+    "measures:similar",
+    "measures:avgspeed"
+   ],
+   "ideas": [
+    {
+     "code": "similarav",
+     "text": "Area and volume of similar shapes",
+     "grade": 6,
+     "skills": [
+      "measures:similarav"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1",
+      "G9"
+     ]
+    },
+    {
+     "code": "vtgraph",
+     "text": "Velocity–time graphs: acceleration",
+     "grade": 7,
+     "skills": [
+      "measures:vtgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A9",
+      "A10"
+     ]
+    },
+    {
+     "code": "vtarea",
+     "text": "Distance from the area under a velocity–time graph",
+     "grade": 8,
+     "skills": [
+      "measures:vtarea"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-4",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Lines, angles and shapes",
+   "grades": "6–9",
+   "topics": [
+    "lines-angles-and-shapes"
+   ],
+   "ready": [
+    "Lines, angles and shapes: Interior and exterior angles of polygons",
+    "Lines, angles and shapes: Parts of a circle",
+    "Lines, angles and shapes: Congruence and similarity"
+   ],
+   "readySkills": [
+    "lines-angles-and-shapes:polygons",
+    "lines-angles-and-shapes:circleparts",
+    "lines-angles-and-shapes:congruence"
+   ],
+   "ideas": [
+    {
+     "code": "tangentradius",
+     "text": "Tangents and radii",
+     "grade": 6,
+     "skills": [
+      "lines-angles-and-shapes:tangentradius"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G3"
+     ]
+    },
+    {
+     "code": "circletheorems",
+     "text": "Circle theorems",
+     "grade": 7,
+     "skills": [
+      "lines-angles-and-shapes:circletheorems"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G4"
+     ]
+    },
+    {
+     "code": "proofs",
+     "text": "Geometric proof",
+     "grade": 8,
+     "skills": [
+      "lines-angles-and-shapes:proofs"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-5",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Transformations",
+   "grades": "6–9",
+   "topics": [
+    "transformations"
+   ],
+   "ready": [
+    "Transformations: Reflecting in lines like x = 2 and y = −1",
+    "Transformations: Rotating about the origin",
+    "Transformations: Enlarging from a given centre",
+    "Transformations: Translations, reflections in y = ±x, and rotations about any point"
+   ],
+   "readySkills": [
+    "transformations:reflectlines",
+    "transformations:rotateorigin",
+    "transformations:enlargecentre",
+    "transformations:translate"
+   ],
+   "ideas": [
+    {
+     "code": "enlargefrac",
+     "text": "Fractional and negative scale factors",
+     "grade": 6,
+     "skills": [
+      "transformations:enlargefrac"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G1"
+     ]
+    },
+    {
+     "code": "combined",
+     "text": "Combined transformations",
+     "grade": 7,
+     "skills": [
+      "transformations:combined"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G2"
+     ]
+    },
+    {
+     "code": "vectors",
+     "text": "Adding, subtracting and multiplying vectors",
+     "grade": 7,
+     "skills": [
+      "transformations:vectors"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G15"
+     ]
+    },
+    {
+     "code": "parallelvec",
+     "text": "Parallel vectors",
+     "grade": 8,
+     "skills": [
+      "transformations:parallelvec"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-sp-6",
+   "route": "Higher",
+   "year": 11,
+   "term": "Spring",
+   "title": "Pythagoras' theorem and trigonometry",
+   "grades": "6–9",
+   "topics": [
+    "pythagoras-and-trigonometry"
+   ],
+   "ready": [
+    "Pythagoras' theorem and trigonometry: Pythagoras: finding the hypotenuse",
+    "Pythagoras' theorem and trigonometry: Pythagoras: finding a shorter side",
+    "Pythagoras' theorem and trigonometry: Pythagoras: distances and real problems",
+    "Pythagoras' theorem and trigonometry: Trigonometry (SOH CAH TOA)"
+   ],
+   "readySkills": [
+    "pythagoras-and-trigonometry:hyp",
+    "pythagoras-and-trigonometry:short",
+    "pythagoras-and-trigonometry:distance",
+    "pythagoras-and-trigonometry:sohcahtoa"
+   ],
+   "ideas": [
+    {
+     "code": "pyth3d",
+     "text": "3D Pythagoras and angles with planes",
+     "grade": 6,
+     "skills": [
+      "pythagoras-and-trigonometry:pyth3d"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "areaabsinc",
+     "text": "Area = ½ab sin C",
+     "grade": 6,
+     "skills": [
+      "pythagoras-and-trigonometry:areaabsinc"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G13"
+     ]
+    },
+    {
+     "code": "sinerule",
+     "text": "The sine rule",
+     "grade": 7,
+     "skills": [
+      "pythagoras-and-trigonometry:sinerule"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G12"
+     ]
+    },
+    {
+     "code": "cosrule",
+     "text": "The cosine rule",
+     "grade": 7,
+     "skills": [
+      "pythagoras-and-trigonometry:cosrule"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G12"
+     ]
+    },
+    {
+     "code": "choose",
+     "text": "Choosing the rule, and trig graphs",
+     "grade": 8,
+     "skills": [
+      "pythagoras-and-trigonometry:choose"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7",
+      "G12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-su-1",
+   "route": "Higher",
+   "year": 11,
+   "term": "Summer",
+   "title": "Probability",
+   "grades": "6–9",
+   "topics": [
+    "probability"
+   ],
+   "ready": [
+    "Probability: Comparing experiments and fairness",
+    "Probability: Tree diagrams: independent events",
+    "Probability: Venn diagrams"
+   ],
+   "readySkills": [
+    "probability:fair",
+    "probability:independent",
+    "probability:vennprob"
+   ],
+   "ideas": [
+    {
+     "code": "dependent",
+     "text": "Tree diagrams: dependent events (without replacement)",
+     "grade": 6,
+     "skills": [
+      "probability:dependent"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "conditional",
+     "text": "Conditional probability",
+     "grade": 7,
+     "skills": [
+      "probability:conditional"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    },
+    {
+     "code": "N1",
+     "text": "Use the product rule for counting (e.g. how many 4-digit codes there are)",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-su-2",
+   "route": "Higher",
+   "year": 11,
+   "term": "Summer",
+   "title": "Statistical inquiry",
+   "grades": "6–9",
+   "topics": [
+    "statistical-inquiry"
+   ],
+   "ready": [
+    "Statistical inquiry: Types of data, sampling and questionnaires",
+    "Statistical inquiry: Mean from a frequency table",
+    "Statistical inquiry: Stratified sampling",
+    "Statistical inquiry: Time series graphs"
+   ],
+   "readySkills": [
+    "statistical-inquiry:datatypes",
+    "statistical-inquiry:freqmean",
+    "statistical-inquiry:stratified",
+    "statistical-inquiry:timeseries"
+   ],
+   "ideas": [
+    {
+     "code": "grouped",
+     "text": "Estimating the mean from grouped data",
+     "grade": 6,
+     "skills": [
+      "statistical-inquiry:grouped"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "capture",
+     "text": "Capture–recapture",
+     "grade": 7,
+     "skills": [
+      "statistical-inquiry:capture"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1",
+      "S6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-su-3",
+   "route": "Higher",
+   "year": 11,
+   "term": "Summer",
+   "title": "Data and interpreting results",
+   "grades": "6–9",
+   "topics": [
+    "data-and-interpreting-results"
+   ],
+   "ready": [
+    "Data and interpreting results: Lines of best fit",
+    "Data and interpreting results: Mean from a frequency table"
+   ],
+   "readySkills": [
+    "data-and-interpreting-results:bestfit",
+    "data-and-interpreting-results:freqtable"
+   ],
+   "ideas": [
+    {
+     "code": "groupedmean",
+     "text": "Estimating the mean from grouped data",
+     "grade": 6,
+     "skills": [
+      "data-and-interpreting-results:groupedmean"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "boxplot",
+     "text": "Cumulative frequency and box plots",
+     "grade": 7,
+     "skills": [
+      "data-and-interpreting-results:boxplot"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S3",
+      "S4",
+      "S5"
+     ]
+    },
+    {
+     "code": "histogram",
+     "text": "Histograms and moving averages",
+     "grade": 8,
+     "skills": [
+      "data-and-interpreting-results:histogram"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11-su-4",
+   "route": "Higher",
+   "year": 11,
+   "term": "Summer",
+   "title": "Exam practice",
+   "grades": "6–9",
+   "exam": true,
+   "ready": [],
+   "readySkills": [],
+   "ideas": []
+  },
+  {
+   "id": "r-au-1",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Autumn",
+   "title": "Number",
+   "grades": "2–5",
+   "topics": [
+    "integers-powers-and-roots",
+    "calculations-and-accuracy"
+   ],
+   "ready": [
+    "Integers, powers and roots: Factors, multiples and primes",
+    "Integers, powers and roots: Products of prime factors",
+    "Integers, powers and roots: Squares, cubes and roots",
+    "Calculations and accuracy: Written methods: +, −, ×, ÷"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:fmp",
+    "integers-powers-and-roots:primefactors",
+    "integers-powers-and-roots:squares",
+    "calculations-and-accuracy:fourops"
+   ],
+   "ideas": [
+    {
+     "code": "hcflcm",
+     "text": "HCF and LCM",
+     "grade": 2,
+     "skills": [
+      "integers-powers-and-roots:hcflcm"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "indexlaws",
+     "text": "Index laws (multiply and divide)",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:indexlaws"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3",
+      "A2"
+     ]
+    },
+    {
+     "code": "reciprocal",
+     "text": "Reciprocals",
+     "grade": 3,
+     "skills": [
+      "integers-powers-and-roots:reciprocal"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "negindices",
+     "text": "Powers of powers and negative indices",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:negindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdform",
+     "text": "Converting to and from standard form",
+     "grade": 4,
+     "skills": [
+      "integers-powers-and-roots:stdform"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    },
+    {
+     "code": "fracindices",
+     "text": "Fractional indices",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:fracindices"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N3"
+     ]
+    },
+    {
+     "code": "stdcalc",
+     "text": "Calculating with standard form",
+     "grade": 5,
+     "skills": [
+      "integers-powers-and-roots:stdcalc"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N5"
+     ]
+    },
+    {
+     "code": "bidmas",
+     "text": "Order of operations (BIDMAS)",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:bidmas"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "money",
+     "text": "Money problems",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:money"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rounddp",
+     "text": "Rounding to decimal places",
+     "grade": 2,
+     "skills": [
+      "calculations-and-accuracy:rounddp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "roundsf",
+     "text": "Rounding to significant figures",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:roundsf"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "changes",
+     "text": "Using one calculation to find another",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:changes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "calculator",
+     "text": "Using a calculator",
+     "grade": 3,
+     "skills": [
+      "calculations-and-accuracy:calculator"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "estimate",
+     "text": "Estimating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:estimate"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bounds",
+     "text": "Upper and lower bounds",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:bounds"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "errorint",
+     "text": "Error intervals",
+     "grade": 5,
+     "skills": [
+      "calculations-and-accuracy:errorint"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
+     "code": "N8",
+     "text": "Find limits of accuracy after truncating",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-au-2",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Autumn",
+   "title": "Fractions, decimals and percentages",
+   "grades": "2–5",
+   "topics": [
+    "fractions-decimals-and-percentages"
+   ],
+   "ready": [
+    "Fractions, decimals and percentages: Equivalent fractions",
+    "Fractions, decimals and percentages: Simplifying fractions",
+    "Fractions, decimals and percentages: Ordering decimals"
+   ],
+   "readySkills": [
+    "fractions-decimals-and-percentages:equivfrac",
+    "fractions-decimals-and-percentages:simplifyfrac",
+    "fractions-decimals-and-percentages:orderdec"
+   ],
+   "ideas": [
+    {
+     "code": "fracof",
+     "text": "Fractions of amounts",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:fracof"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "fdpconvert",
+     "text": "Converting fractions, decimals and percentages",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:fdpconvert"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "percentof",
+     "text": "Percentages of amounts",
+     "grade": 2,
+     "skills": [
+      "fractions-decimals-and-percentages:percentof"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "fracops",
+     "text": "Adding, subtracting, multiplying and dividing fractions",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:fracops"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "decimalops",
+     "text": "Multiplying and dividing decimals",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:decimalops"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pcincdec",
+     "text": "Percentage increase and decrease",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:pcincdec"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "comparefdp",
+     "text": "Comparing fractions, decimals and percentages",
+     "grade": 3,
+     "skills": [
+      "fractions-decimals-and-percentages:comparefdp"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pcchange",
+     "text": "Percentage change",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:pcchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "mixednum",
+     "text": "Calculating with mixed numbers",
+     "grade": 4,
+     "skills": [
+      "fractions-decimals-and-percentages:mixednum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "reversepc",
+     "text": "Reverse percentages",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:reversepc"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "compound",
+     "text": "Compound interest and depreciation",
+     "grade": 5,
+     "skills": [
+      "fractions-decimals-and-percentages:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-au-3",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Autumn",
+   "title": "Expressions and equations",
+   "grades": "2–5",
+   "topics": [
+    "simplifying-and-substituting",
+    "forming-and-solving-equations"
+   ],
+   "ready": [
+    "Forming and solving equations: Function machines"
+   ],
+   "readySkills": [
+    "forming-and-solving-equations:machines"
+   ],
+   "ideas": [
+    {
+     "code": "collect",
+     "text": "Collecting like terms",
+     "grade": 2,
+     "skills": [
+      "simplifying-and-substituting:collect"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "subsimple",
+     "text": "Substituting into simple expressions",
+     "grade": 2,
+     "skills": [
+      "simplifying-and-substituting:subsimple"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "expand1",
+     "text": "Expanding single brackets",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:expand1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "subcomplex",
+     "text": "Substituting into formulae",
+     "grade": 3,
+     "skills": [
+      "simplifying-and-substituting:subcomplex"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "factorise1",
+     "text": "Factorising into a single bracket",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:factorise1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "expand2",
+     "text": "Expanding double brackets",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:expand2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A2"
+     ]
+    },
+    {
+     "code": "identity",
+     "text": "Equations, expressions, formulae and identities",
+     "grade": 4,
+     "skills": [
+      "simplifying-and-substituting:identity"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A3"
+     ]
+    },
+    {
+     "code": "factorquad",
+     "text": "Factorising quadratics and the difference of two squares",
+     "grade": 5,
+     "skills": [
+      "simplifying-and-substituting:factorquad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A1"
+     ]
+    },
+    {
+     "code": "solve1",
+     "text": "Solving one- and two-step equations",
+     "grade": 2,
+     "skills": [
+      "forming-and-solving-equations:solve1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "form1",
+     "text": "Writing expressions and formulae from words",
+     "grade": 2,
+     "skills": [
+      "forming-and-solving-equations:form1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A15"
+     ]
+    },
+    {
+     "code": "bothsides",
+     "text": "Unknowns on both sides and brackets",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:bothsides"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "form2",
+     "text": "Forming and solving equations from shapes and words",
+     "grade": 3,
+     "skills": [
+      "forming-and-solving-equations:form2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A15"
+     ]
+    },
+    {
+     "code": "bothbrackets",
+     "text": "Equations with brackets on both sides",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:bothbrackets"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rearrange1",
+     "text": "Rearranging formulae",
+     "grade": 4,
+     "skills": [
+      "forming-and-solving-equations:rearrange1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "solvequad",
+     "text": "Solving quadratics by factorising",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:solvequad"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A6",
+      "A12"
+     ]
+    },
+    {
+     "code": "simultaneous",
+     "text": "Simultaneous equations",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:simultaneous"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13",
+      "A15"
+     ]
+    },
+    {
+     "code": "rearrange2",
+     "text": "Rearranging harder formulae",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:rearrange2"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "A12",
+     "text": "Find approximate solutions to quadratic equations from a graph",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "A12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-au-4",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Autumn",
+   "title": "Graphs, sequences and inequalities",
+   "grades": "2–5",
+   "topics": [
+    "sequences-functions-and-graphs",
+    "inequalities"
+   ],
+   "ready": [
+    "Sequences, functions and graphs: Term-to-term rules",
+    "Sequences, functions and graphs: Coordinates in four quadrants"
+   ],
+   "readySkills": [
+    "sequences-functions-and-graphs:termtoterm",
+    "sequences-functions-and-graphs:coords"
+   ],
+   "ideas": [
+    {
+     "code": "hvlines",
+     "text": "Lines like x = 3 and y = −2",
+     "grade": 2,
+     "skills": [
+      "sequences-functions-and-graphs:hvlines"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "nthterm",
+     "text": "nth term of a linear sequence",
+     "grade": 2,
+     "skills": [
+      "sequences-functions-and-graphs:nthterm"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A18"
+     ]
+    },
+    {
+     "code": "tablevalues",
+     "text": "Tables of values for straight lines",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:tablevalues"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7",
+      "A9"
+     ]
+    },
+    {
+     "code": "gradient",
+     "text": "Gradient of a straight line",
+     "grade": 3,
+     "skills": [
+      "sequences-functions-and-graphs:gradient"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5",
+      "R4"
+     ]
+    },
+    {
+     "code": "simgraph",
+     "text": "Solving simultaneous equations with graphs",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:simgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A13"
+     ]
+    },
+    {
+     "code": "special",
+     "text": "Special sequences (square, cube, triangular, Fibonacci)",
+     "grade": 4,
+     "skills": [
+      "sequences-functions-and-graphs:special"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "lineq",
+     "text": "Equations of lines and parallel lines",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:lineq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A5"
+     ]
+    },
+    {
+     "code": "geometric",
+     "text": "Geometric and quadratic sequences",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:geometric"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A17"
+     ]
+    },
+    {
+     "code": "graphshapes",
+     "text": "Recognising graph shapes",
+     "grade": 5,
+     "skills": [
+      "sequences-functions-and-graphs:graphshapes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7"
+     ]
+    },
+    {
+     "code": "symbols",
+     "text": "Inequality symbols",
+     "grade": 2,
+     "skills": [
+      "inequalities:symbols"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "numberline",
+     "text": "Inequalities on a number line",
+     "grade": 3,
+     "skills": [
+      "inequalities:numberline"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "solve1",
+     "text": "Solving linear inequalities",
+     "grade": 4,
+     "skills": [
+      "inequalities:solve1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
+     "code": "solve2",
+     "text": "Inequalities with unknowns on both sides",
+     "grade": 5,
+     "skills": [
+      "inequalities:solve2"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-sp-1",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Spring",
+   "title": "Ratio and proportion",
+   "grades": "2–5",
+   "topics": [
+    "ratio-and-proportion"
+   ],
+   "ready": [
+    "Ratio and proportion: Simplifying ratios"
+   ],
+   "readySkills": [
+    "ratio-and-proportion:simplify"
+   ],
+   "ideas": [
+    {
+     "code": "unitary",
+     "text": "Unitary method (find one first)",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:unitary"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "recipes",
+     "text": "Recipes",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:recipes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "bestbuy",
+     "text": "Best buys",
+     "grade": 2,
+     "skills": [
+      "ratio-and-proportion:bestbuy"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "share",
+     "text": "Sharing in a ratio",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:share"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "ratiofraction",
+     "text": "Ratios and fractions",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:ratiofraction"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N7"
+     ]
+    },
+    {
+     "code": "exchange",
+     "text": "Exchange rates",
+     "grade": 3,
+     "skills": [
+      "ratio-and-proportion:exchange"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "ratioparts",
+     "text": "Ratio problems from one part",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:ratioparts"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "propgraph",
+     "text": "Recognising direct and inverse proportion",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:propgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R4"
+     ]
+    },
+    {
+     "code": "inverseword",
+     "text": "Inverse proportion problems",
+     "grade": 4,
+     "skills": [
+      "ratio-and-proportion:inverseword"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    },
+    {
+     "code": "propalg",
+     "text": "Direct and inverse proportion with algebra",
+     "grade": 5,
+     "skills": [
+      "ratio-and-proportion:propalg"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-sp-2",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Spring",
+   "title": "Measures",
+   "grades": "2–5",
+   "topics": [
+    "measures"
+   ],
+   "ready": [
+    "Measures: Reading scales",
+    "Measures: Reading timetables"
+   ],
+   "readySkills": [
+    "measures:scales",
+    "measures:timetable"
+   ],
+   "ideas": [
+    {
+     "code": "metric",
+     "text": "Converting metric units",
+     "grade": 2,
+     "skills": [
+      "measures:metric"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "speed1",
+     "text": "Speed, distance and time",
+     "grade": 3,
+     "skills": [
+      "measures:speed1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "compound",
+     "text": "Compound measures: speed and density",
+     "grade": 4,
+     "skills": [
+      "measures:compound"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "dtgraph",
+     "text": "Distance–time graphs",
+     "grade": 4,
+     "skills": [
+      "measures:dtgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A9",
+      "R4"
+     ]
+    },
+    {
+     "code": "similar",
+     "text": "Missing lengths in similar shapes",
+     "grade": 5,
+     "skills": [
+      "measures:similar"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1",
+      "G9"
+     ]
+    },
+    {
+     "code": "avgspeed",
+     "text": "Average speed over a whole journey",
+     "grade": 5,
+     "skills": [
+      "measures:avgspeed"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
+     "code": "R2",
+     "text": "Convert compound units including pressure and rates of pay",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "R2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-sp-3",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Spring",
+   "title": "Angles, area and volume",
+   "grades": "2–5",
+   "topics": [
+    "lines-angles-and-shapes",
+    "area-and-perimeter",
+    "volume-and-surface-area"
+   ],
+   "ready": [
+    "Lines, angles and shapes: Types of angles and triangles",
+    "Area and perimeter: Area and perimeter of rectangles and squares"
+   ],
+   "readySkills": [
+    "lines-angles-and-shapes:angletypes",
+    "area-and-perimeter:rectangle"
+   ],
+   "ideas": [
+    {
+     "code": "anglefacts",
+     "text": "Angles on a line, around a point and in a triangle",
+     "grade": 2,
+     "skills": [
+      "lines-angles-and-shapes:anglefacts"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "parallel",
+     "text": "Angles in parallel lines",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:parallel"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "isosceles",
+     "text": "Angle problems with triangles",
+     "grade": 3,
+     "skills": [
+      "lines-angles-and-shapes:isosceles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "polygons",
+     "text": "Interior and exterior angles of polygons",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:polygons"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "circleparts",
+     "text": "Parts of a circle",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:circleparts"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G3"
+     ]
+    },
+    {
+     "code": "congruence",
+     "text": "Congruence and similarity",
+     "grade": 5,
+     "skills": [
+      "lines-angles-and-shapes:congruence"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G9"
+     ]
+    },
+    {
+     "code": "shapes",
+     "text": "Area of triangles, parallelograms, trapezia and kites",
+     "grade": 2,
+     "skills": [
+      "area-and-perimeter:shapes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "compound",
+     "text": "Compound shapes",
+     "grade": 3,
+     "skills": [
+      "area-and-perimeter:compound"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "circles",
+     "text": "Area and circumference of circles",
+     "grade": 4,
+     "skills": [
+      "area-and-perimeter:circles"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "sectors",
+     "text": "Arcs and sectors",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:sectors"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G7"
+     ]
+    },
+    {
+     "code": "problems",
+     "text": "Area and perimeter problems",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:problems"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "cuboid",
+     "text": "Volume and surface area of cuboids",
+     "grade": 3,
+     "skills": [
+      "volume-and-surface-area:cuboid"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "prism",
+     "text": "Triangular prisms",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:prism"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "cylinder",
+     "text": "Cylinders",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:cylinder"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "pyramidsphere",
+     "text": "Pyramids, cones and spheres",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:pyramidsphere"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "frustum",
+     "text": "Frustums",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:frustum"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "vsaproblems",
+     "text": "Volume problems",
+     "grade": 5,
+     "skills": [
+      "volume-and-surface-area:vsaproblems"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G8"
+     ]
+    },
+    {
+     "code": "G6",
+     "text": "Interpret and use bearings",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G6"
+     ]
+    },
+    {
+     "code": "N4",
+     "text": "Give exact answers in terms of π",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
+     "code": "G5",
+     "text": "Draw and interpret plans and elevations of 3D shapes",
+     "grade": null,
+     "skills": [],
+     "coverage": "n",
+     "ks4": [
+      "G5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-sp-4",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Spring",
+   "title": "Transformations",
+   "grades": "2–5",
+   "topics": [
+    "transformations"
+   ],
+   "ready": [
+    "Transformations: Lines of symmetry and rotational symmetry"
+   ],
+   "readySkills": [
+    "transformations:symmetry"
+   ],
+   "ideas": [
+    {
+     "code": "scalefactor",
+     "text": "Scale factors of enlargements",
+     "grade": 2,
+     "skills": [
+      "transformations:scalefactor"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R1"
+     ]
+    },
+    {
+     "code": "reflectaxes",
+     "text": "Reflecting in the axes",
+     "grade": 3,
+     "skills": [
+      "transformations:reflectaxes"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlarge1",
+     "text": "Enlarging by a positive scale factor",
+     "grade": 3,
+     "skills": [
+      "transformations:enlarge1"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "reflectlines",
+     "text": "Reflecting in lines like x = 2 and y = −1",
+     "grade": 4,
+     "skills": [
+      "transformations:reflectlines"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "rotateorigin",
+     "text": "Rotating about the origin",
+     "grade": 4,
+     "skills": [
+      "transformations:rotateorigin"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "enlargecentre",
+     "text": "Enlarging from a given centre",
+     "grade": 4,
+     "skills": [
+      "transformations:enlargecentre"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "translate",
+     "text": "Translations, reflections in y = ±x, and rotations about any point",
+     "grade": 5,
+     "skills": [
+      "transformations:translate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-sp-5",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Spring",
+   "title": "Pythagoras and trigonometry",
+   "grades": "2–5",
+   "topics": [
+    "pythagoras-and-trigonometry"
+   ],
+   "ready": [
+    "Integers, powers and roots: Squares, cubes and roots",
+    "Area and perimeter: Area of triangles, parallelograms, trapezia and kites"
+   ],
+   "readySkills": [
+    "integers-powers-and-roots:squares",
+    "area-and-perimeter:shapes"
+   ],
+   "ideas": [
+    {
+     "code": "hyp",
+     "text": "Pythagoras: finding the hypotenuse",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:hyp"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "short",
+     "text": "Pythagoras: finding a shorter side",
+     "grade": 4,
+     "skills": [
+      "pythagoras-and-trigonometry:short"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "distance",
+     "text": "Pythagoras: distances and real problems",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:distance"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "sohcahtoa",
+     "text": "Trigonometry (SOH CAH TOA)",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:sohcahtoa"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G10"
+     ]
+    },
+    {
+     "code": "exact",
+     "text": "Exact trigonometric values",
+     "grade": 5,
+     "skills": [
+      "pythagoras-and-trigonometry:exact"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4",
+      "G11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-su-1",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Summer",
+   "title": "Probability and statistics",
+   "grades": "2–5",
+   "topics": [
+    "probability",
+    "statistical-inquiry",
+    "data-and-interpreting-results"
+   ],
+   "ready": [
+    "Probability: The language and scale of probability",
+    "Probability: Listing outcomes",
+    "Statistical inquiry: Mode and median",
+    "Data and interpreting results: Pictograms and tally charts"
+   ],
+   "readySkills": [
+    "probability:scale",
+    "probability:listing",
+    "statistical-inquiry:modemedian",
+    "data-and-interpreting-results:pictogram"
+   ],
+   "ideas": [
+    {
+     "code": "fraction",
+     "text": "Probability as a fraction",
+     "grade": 2,
+     "skills": [
+      "probability:fraction"
+     ],
+     "coverage": "c",
+     "ks4": []
+    },
+    {
+     "code": "sumto1",
+     "text": "Probabilities that add up to 1",
+     "grade": 2,
+     "skills": [
+      "probability:sumto1"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P1"
+     ]
+    },
+    {
+     "code": "twoway",
+     "text": "Two-way tables",
+     "grade": 2,
+     "skills": [
+      "probability:twoway"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    },
+    {
+     "code": "relfreq",
+     "text": "Relative frequency and expected outcomes",
+     "grade": 3,
+     "skills": [
+      "probability:relfreq"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "samplespace",
+     "text": "Sample space diagrams",
+     "grade": 3,
+     "skills": [
+      "probability:samplespace"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "fair",
+     "text": "Comparing experiments and fairness",
+     "grade": 4,
+     "skills": [
+      "probability:fair"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P2"
+     ]
+    },
+    {
+     "code": "independent",
+     "text": "Tree diagrams: independent events",
+     "grade": 5,
+     "skills": [
+      "probability:independent"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P3"
+     ]
+    },
+    {
+     "code": "vennprob",
+     "text": "Venn diagrams",
+     "grade": 5,
+     "skills": [
+      "probability:vennprob"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "P4"
+     ]
+    },
+    {
+     "code": "meanrange",
+     "text": "Mean, range and median of an even set",
+     "grade": 2,
+     "skills": [
+      "statistical-inquiry:meanrange"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "compare",
+     "text": "Comparing distributions",
+     "grade": 3,
+     "skills": [
+      "statistical-inquiry:compare"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "code": "datatypes",
+     "text": "Types of data, sampling and questionnaires",
+     "grade": 4,
+     "skills": [
+      "statistical-inquiry:datatypes"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "freqmean",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:freqmean"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S5"
+     ]
+    },
+    {
+     "code": "stratified",
+     "text": "Stratified sampling",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:stratified"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S1"
+     ]
+    },
+    {
+     "code": "timeseries",
+     "text": "Time series graphs",
+     "grade": 5,
+     "skills": [
+      "statistical-inquiry:timeseries"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S2"
+     ]
+    },
+    {
+     "code": "barchart",
+     "text": "Bar charts",
+     "grade": 2,
+     "skills": [
+      "data-and-interpreting-results:barchart"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4"
+     ]
+    },
+    {
+     "code": "piechart",
+     "text": "Pie charts",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:piechart"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S4"
+     ]
+    },
+    {
+     "code": "correlation",
+     "text": "Scatter graphs and correlation",
+     "grade": 3,
+     "skills": [
+      "data-and-interpreting-results:correlation"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    },
+    {
+     "code": "bestfit",
+     "text": "Lines of best fit",
+     "grade": 4,
+     "skills": [
+      "data-and-interpreting-results:bestfit"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "S7"
+     ]
+    },
+    {
+     "code": "freqtable",
+     "text": "Mean from a frequency table",
+     "grade": 5,
+     "skills": [
+      "data-and-interpreting-results:freqtable"
+     ],
+     "coverage": "c",
+     "ks4": []
+    }
+   ]
+  },
+  {
+   "id": "r-su-2",
+   "route": "Resit",
+   "year": "Resit",
+   "term": "Summer",
+   "title": "Exam practice",
+   "grades": "2–5",
+   "exam": true,
+   "ready": [],
+   "readySkills": [],
+   "ideas": []
+  }
+ ],
+ "statements": [
+  {
+   "code": "N1",
+   "domain": "Number",
+   "text": "apply systematic listing strategies, {including use of the product rule for counting}",
+   "level": "Both",
+   "skills": [
+    "probability:listing"
+   ],
+   "coverage": "Partly covered",
+   "note": "Product rule for counting (e.g. how many 4-digit codes) needs building (Higher)."
+  },
+  {
+   "code": "N2",
+   "domain": "Number",
+   "text": "{estimate powers and roots of any given positive number}",
+   "level": "Higher",
+   "skills": [],
+   "coverage": "Needs building",
+   "note": "Estimating e.g. √50 or 2.9³."
+  },
+  {
+   "code": "N3",
+   "domain": "Number",
+   "text": "calculate with roots, and with integer {and fractional} indices",
+   "level": "Both",
+   "skills": [
+    "integers-powers-and-roots:squares",
+    "integers-powers-and-roots:indexlaws",
+    "integers-powers-and-roots:negindices",
+    "integers-powers-and-roots:fracindices"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "N4",
+   "domain": "Number",
+   "text": "calculate exactly with fractions, {surds} and multiples of π; {simplify surd expressions involving squares and rationalise denominators}",
+   "level": "Both",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:mixednum",
+    "integers-powers-and-roots:surds",
+    "integers-powers-and-roots:surdexpand",
+    "integers-powers-and-roots:rationalise2",
+    "pythagoras-and-trigonometry:exact"
+   ],
+   "coverage": "Partly covered",
+   "note": "Exact answers in terms of π (e.g. area = 25π) need adding."
+  },
+  {
+   "code": "N5",
+   "domain": "Number",
+   "text": "calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer",
+   "level": "Both",
+   "skills": [
+    "integers-powers-and-roots:stdform",
+    "integers-powers-and-roots:stdcalc"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "N6",
+   "domain": "Number",
+   "text": "{change recurring decimals into their corresponding fractions and vice versa}",
+   "level": "Higher",
+   "skills": [
+    "fractions-decimals-and-percentages:recurring"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "N7",
+   "domain": "Number",
+   "text": "identify and work with fractions in ratio problems",
+   "level": "Both",
+   "skills": [
+    "ratio-and-proportion:ratiofraction"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "N8",
+   "domain": "Number",
+   "text": "apply and interpret limits of accuracy when rounding or truncating, {including upper and lower bounds}",
+   "level": "Both",
+   "skills": [
+    "calculations-and-accuracy:errorint",
+    "calculations-and-accuracy:bounds",
+    "calculations-and-accuracy:boundscalc"
+   ],
+   "coverage": "Partly covered",
+   "note": "Truncating (as opposed to rounding) needs adding."
+  },
+  {
+   "code": "A1",
+   "domain": "Algebra",
+   "text": "simplify and manipulate algebraic expressions (including those involving surds {and algebraic fractions}) by factorising quadratic expressions of the form x² + bx + c, including the difference of two squares; {factorising quadratic expressions of the form ax² + bx + c}",
+   "level": "Both",
+   "skills": [
+    "simplifying-and-substituting:factorquad",
+    "simplifying-and-substituting:factorquad2",
+    "simplifying-and-substituting:algfrac"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A2",
+   "domain": "Algebra",
+   "text": "simplify and manipulate algebraic expressions by simplifying expressions involving sums, products and powers, including the laws of indices",
+   "level": "Both",
+   "skills": [
+    "simplifying-and-substituting:collect",
+    "simplifying-and-substituting:expand1",
+    "simplifying-and-substituting:expand2",
+    "simplifying-and-substituting:expand3",
+    "integers-powers-and-roots:indexlaws"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A3",
+   "domain": "Algebra",
+   "text": "know the difference between an equation and an identity; argue mathematically to show algebraic expressions are equivalent, and use algebra to support and construct arguments {and proofs}",
+   "level": "Both",
+   "skills": [
+    "simplifying-and-substituting:identity",
+    "integers-powers-and-roots:proof"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A4",
+   "domain": "Algebra",
+   "text": "where appropriate, interpret simple expressions as functions with inputs and outputs; {interpret the reverse process as the ‘inverse function’; interpret the succession of two functions as a ‘composite function’}",
+   "level": "Both",
+   "skills": [
+    "forming-and-solving-equations:machines",
+    "simplifying-and-substituting:functions"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A5",
+   "domain": "Algebra",
+   "text": "use the form y = mx + c to identify parallel {and perpendicular} lines; find the equation of the line through two given points, or through one point with a given gradient",
+   "level": "Both",
+   "skills": [
+    "sequences-functions-and-graphs:gradient",
+    "sequences-functions-and-graphs:lineq",
+    "sequences-functions-and-graphs:perpendicular"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A6",
+   "domain": "Algebra",
+   "text": "identify and interpret roots, intercepts and turning points of quadratic functions graphically; deduce roots algebraically {and turning points by completing the square}",
+   "level": "Both",
+   "skills": [
+    "sequences-functions-and-graphs:turningpt",
+    "forming-and-solving-equations:solvequad",
+    "forming-and-solving-equations:turning"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A7",
+   "domain": "Algebra",
+   "text": "recognise, sketch and interpret graphs of linear functions, quadratic functions, simple cubic functions, the reciprocal function y = 1/x with x ≠ 0, {the exponential function y = kˣ for positive values of k, and the trigonometric functions (with arguments in degrees) y = sin x, y = cos x and y = tan x for angles of any size}",
+   "level": "Both",
+   "skills": [
+    "sequences-functions-and-graphs:graphshapes",
+    "sequences-functions-and-graphs:tablevalues",
+    "pythagoras-and-trigonometry:choose"
+   ],
+   "coverage": "Partly covered",
+   "note": "Trig graphs for angles of any size, and exponential graphs, only partly covered."
+  },
+  {
+   "code": "A8",
+   "domain": "Algebra",
+   "text": "{sketch translations and reflections of the graph of a given function}",
+   "level": "Higher",
+   "skills": [
+    "sequences-functions-and-graphs:transform"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A9",
+   "domain": "Algebra",
+   "text": "plot and interpret graphs (including reciprocal graphs {and exponential graphs}) and graphs of non-standard functions in real contexts, to find approximate solutions to problems such as simple kinematic problems involving distance, speed and acceleration",
+   "level": "Both",
+   "skills": [
+    "measures:dtgraph",
+    "measures:vtgraph",
+    "sequences-functions-and-graphs:tablevalues"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A10",
+   "domain": "Algebra",
+   "text": "{calculate or estimate gradients of graphs and areas under graphs (including quadratic and other non-linear graphs), and interpret results in cases such as distance-time graphs, velocity-time graphs and graphs in financial contexts}",
+   "level": "Higher",
+   "skills": [
+    "sequences-functions-and-graphs:tangent",
+    "measures:vtarea",
+    "measures:vtgraph"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A11",
+   "domain": "Algebra",
+   "text": "{recognise and use the equation of a circle with centre at the origin; find the equation of a tangent to a circle at a given point}",
+   "level": "Higher",
+   "skills": [
+    "sequences-functions-and-graphs:circle",
+    "sequences-functions-and-graphs:tangent"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A12",
+   "domain": "Algebra",
+   "text": "solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph",
+   "level": "Both",
+   "skills": [
+    "forming-and-solving-equations:solvequad",
+    "forming-and-solving-equations:quadformula",
+    "forming-and-solving-equations:completesq",
+    "forming-and-solving-equations:fraceq"
+   ],
+   "coverage": "Partly covered",
+   "note": "Approximate solutions from a graph need adding."
+  },
+  {
+   "code": "A13",
+   "domain": "Algebra",
+   "text": "solve two simultaneous equations in two variables (linear/linear {or linear/quadratic}) algebraically; find approximate solutions using a graph",
+   "level": "Both",
+   "skills": [
+    "forming-and-solving-equations:simultaneous",
+    "forming-and-solving-equations:nonlinear",
+    "sequences-functions-and-graphs:simgraph"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A14",
+   "domain": "Algebra",
+   "text": "{find approximate solutions to equations numerically using iteration}",
+   "level": "Higher",
+   "skills": [
+    "forming-and-solving-equations:iteration"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A15",
+   "domain": "Algebra",
+   "text": "translate simple situations or procedures into algebraic expressions or formulae; derive an equation (or two simultaneous equations), solve the equation(s) and interpret the solution",
+   "level": "Both",
+   "skills": [
+    "forming-and-solving-equations:form1",
+    "forming-and-solving-equations:form2",
+    "forming-and-solving-equations:simultaneous"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A16",
+   "domain": "Algebra",
+   "text": "solve linear inequalities in one {or two} variable{s}, {and quadratic inequalities in one variable}; represent the solution set on a number line, {using set notation and on a graph}",
+   "level": "Both",
+   "skills": [
+    "inequalities:numberline",
+    "inequalities:solve1",
+    "inequalities:solve2",
+    "inequalities:graphical",
+    "inequalities:regions",
+    "inequalities:quadineq"
+   ],
+   "coverage": "Partly covered",
+   "note": "Writing answers in set notation, e.g. {x : x > 3}, needs adding."
+  },
+  {
+   "code": "A17",
+   "domain": "Algebra",
+   "text": "recognise and use sequences of triangular, square and cube numbers, simple arithmetic progressions, Fibonacci type sequences, quadratic sequences, and simple geometric progressions (rⁿ where n is an integer, and r is a positive rational number {or a surd}) {and other sequences}",
+   "level": "Both",
+   "skills": [
+    "sequences-functions-and-graphs:termtoterm",
+    "sequences-functions-and-graphs:special",
+    "sequences-functions-and-graphs:geometric"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "A18",
+   "domain": "Algebra",
+   "text": "deduce expressions to calculate the nth term of linear {and quadratic} sequences",
+   "level": "Both",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm",
+    "sequences-functions-and-graphs:circle"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "R1",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "compare lengths, areas and volumes using ratio notation and/or scale factors; make links to similarity (including trigonometric ratios)",
+   "level": "Both",
+   "skills": [
+    "measures:similar",
+    "measures:similarav",
+    "transformations:scalefactor"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "R2",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "convert between related compound units (speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+   "level": "Both",
+   "skills": [
+    "measures:speed1",
+    "measures:compound",
+    "measures:avgspeed"
+   ],
+   "coverage": "Partly covered",
+   "note": "Pressure and rates of pay need adding."
+  },
+  {
+   "code": "R3",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "understand that X is inversely proportional to Y is equivalent to X is proportional to 1/Y; {construct and} interpret equations that describe direct and inverse proportion",
+   "level": "Both",
+   "skills": [
+    "ratio-and-proportion:propalg",
+    "ratio-and-proportion:proppowers",
+    "ratio-and-proportion:inverseword"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "R4",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "interpret the gradient of a straight line graph as a rate of change; recognise and interpret graphs that illustrate direct and inverse proportion",
+   "level": "Both",
+   "skills": [
+    "ratio-and-proportion:propgraph",
+    "sequences-functions-and-graphs:gradient",
+    "measures:dtgraph"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "R5",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "{interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of instantaneous and average rate of change (gradients of tangents and chords) in numerical, algebraic and graphical contexts}",
+   "level": "Higher",
+   "skills": [
+    "sequences-functions-and-graphs:tangent"
+   ],
+   "coverage": "Partly covered",
+   "note": "Average rate of change from a chord needs adding."
+  },
+  {
+   "code": "R6",
+   "domain": "Ratio, proportion and rates of change",
+   "text": "set up, solve and interpret the answers in growth and decay problems, including compound interest {and work with general iterative processes}",
+   "level": "Both",
+   "skills": [
+    "fractions-decimals-and-percentages:compound",
+    "ratio-and-proportion:expgrowth",
+    "ratio-and-proportion:growthreverse"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G1",
+   "domain": "Geometry and measures",
+   "text": "interpret and use fractional {and negative} scale factors for enlargements",
+   "level": "Both",
+   "skills": [
+    "transformations:enlargefrac"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G2",
+   "domain": "Geometry and measures",
+   "text": "{describe the changes and invariance achieved by combinations of rotations, reflections and translations}",
+   "level": "Higher",
+   "skills": [
+    "transformations:combined"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G3",
+   "domain": "Geometry and measures",
+   "text": "identify and apply circle definitions and properties, including: centre, radius, chord, diameter, circumference, tangent, arc, sector and segment",
+   "level": "Both",
+   "skills": [
+    "lines-angles-and-shapes:circleparts",
+    "lines-angles-and-shapes:tangentradius"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G4",
+   "domain": "Geometry and measures",
+   "text": "{apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results}",
+   "level": "Higher",
+   "skills": [
+    "lines-angles-and-shapes:circletheorems",
+    "lines-angles-and-shapes:proofs"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G5",
+   "domain": "Geometry and measures",
+   "text": "construct and interpret plans and elevations of 3D shapes",
+   "level": "Both",
+   "skills": [],
+   "coverage": "Needs building",
+   "note": "Plans and elevations (needs diagrams)."
+  },
+  {
+   "code": "G6",
+   "domain": "Geometry and measures",
+   "text": "interpret and use bearings",
+   "level": "Both",
+   "skills": [],
+   "coverage": "Needs building",
+   "note": "Bearings: reading, drawing and calculating back bearings."
+  },
+  {
+   "code": "G7",
+   "domain": "Geometry and measures",
+   "text": "calculate arc lengths, angles and areas of sectors of circles",
+   "level": "Both",
+   "skills": [
+    "area-and-perimeter:sectors"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G8",
+   "domain": "Geometry and measures",
+   "text": "calculate surface areas and volumes of spheres, pyramids, cones and composite solids",
+   "level": "Both",
+   "skills": [
+    "volume-and-surface-area:pyramidsphere",
+    "volume-and-surface-area:frustum",
+    "volume-and-surface-area:vsaproblems"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G9",
+   "domain": "Geometry and measures",
+   "text": "apply the concepts of congruence and similarity, including the relationships between lengths, {areas and volumes} in similar figures",
+   "level": "Both",
+   "skills": [
+    "lines-angles-and-shapes:congruence",
+    "measures:similar",
+    "measures:similarav"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G10",
+   "domain": "Geometry and measures",
+   "text": "apply Pythagoras’ Theorem and trigonometric ratios to find angles and lengths in right-angled triangles {and, where possible, general triangles} in two {and three} dimensional figures",
+   "level": "Both",
+   "skills": [
+    "pythagoras-and-trigonometry:hyp",
+    "pythagoras-and-trigonometry:short",
+    "pythagoras-and-trigonometry:distance",
+    "pythagoras-and-trigonometry:sohcahtoa",
+    "pythagoras-and-trigonometry:pyth3d"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G11",
+   "domain": "Geometry and measures",
+   "text": "know the exact values of sin θ and cos θ for θ = 0°, 30°, 45°, 60° and 90°; know the exact value of tan θ for θ = 0°, 30°, 45° and 60°",
+   "level": "Both",
+   "skills": [
+    "pythagoras-and-trigonometry:exact"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G12",
+   "domain": "Geometry and measures",
+   "text": "{know and apply the sine rule and cosine rule to find unknown lengths and angles}",
+   "level": "Higher",
+   "skills": [
+    "pythagoras-and-trigonometry:sinerule",
+    "pythagoras-and-trigonometry:cosrule",
+    "pythagoras-and-trigonometry:choose"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G13",
+   "domain": "Geometry and measures",
+   "text": "{know and apply Area = ½ab sin C to calculate the area, sides or angles of any triangle}",
+   "level": "Higher",
+   "skills": [
+    "pythagoras-and-trigonometry:areaabsinc"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G14",
+   "domain": "Geometry and measures",
+   "text": "describe translations as 2D vectors",
+   "level": "Both",
+   "skills": [
+    "transformations:translate"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "G15",
+   "domain": "Geometry and measures",
+   "text": "apply addition and subtraction of vectors, multiplication of vectors by a scalar, and diagrammatic and column representations of vectors; {use vectors to construct geometric arguments and proofs}",
+   "level": "Both",
+   "skills": [
+    "transformations:vectors",
+    "transformations:parallelvec"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "P1",
+   "domain": "Probability",
+   "text": "apply the property that the probabilities of an exhaustive set of mutually exclusive events sum to one",
+   "level": "Both",
+   "skills": [
+    "probability:sumto1"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "P2",
+   "domain": "Probability",
+   "text": "use a probability model to predict the outcomes of future experiments; understand that empirical unbiased samples tend towards theoretical probability distributions, with increasing sample size",
+   "level": "Both",
+   "skills": [
+    "probability:relfreq",
+    "probability:fair"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "P3",
+   "domain": "Probability",
+   "text": "calculate the probability of independent and dependent combined events, including using tree diagrams and other representations, and know the underlying assumptions",
+   "level": "Both",
+   "skills": [
+    "probability:samplespace",
+    "probability:independent",
+    "probability:dependent"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "P4",
+   "domain": "Probability",
+   "text": "{calculate and interpret conditional probabilities through representation using expected frequencies with two-way tables, tree diagrams and Venn diagrams}",
+   "level": "Higher",
+   "skills": [
+    "probability:conditional",
+    "probability:twoway",
+    "probability:vennprob"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "S1",
+   "domain": "Statistics",
+   "text": "infer properties of populations or distributions from a sample, whilst knowing the limitations of sampling",
+   "level": "Both",
+   "skills": [
+    "statistical-inquiry:datatypes",
+    "statistical-inquiry:stratified",
+    "statistical-inquiry:capture"
+   ],
+   "coverage": "Partly covered",
+   "note": "Judging what a sample can and can't tell you."
+  },
+  {
+   "code": "S2",
+   "domain": "Statistics",
+   "text": "interpret and construct tables and line graphs for time series data",
+   "level": "Both",
+   "skills": [
+    "statistical-inquiry:timeseries"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "S3",
+   "domain": "Statistics",
+   "text": "{construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use}",
+   "level": "Higher",
+   "skills": [
+    "data-and-interpreting-results:histogram",
+    "data-and-interpreting-results:boxplot"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "S4",
+   "domain": "Statistics",
+   "text": "interpret, analyse and compare the distributions of data sets from univariate empirical distributions through appropriate graphical representation involving discrete, continuous and grouped data, {including box plots}",
+   "level": "Both",
+   "skills": [
+    "data-and-interpreting-results:barchart",
+    "data-and-interpreting-results:piechart",
+    "data-and-interpreting-results:boxplot",
+    "statistical-inquiry:compare"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "S5",
+   "domain": "Statistics",
+   "text": "interpret, analyse and compare distributions through appropriate measures of central tendency (including modal class) and spread {including quartiles and inter-quartile range}",
+   "level": "Both",
+   "skills": [
+    "statistical-inquiry:meanrange",
+    "statistical-inquiry:freqmean",
+    "statistical-inquiry:grouped",
+    "statistical-inquiry:compare",
+    "data-and-interpreting-results:boxplot"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  },
+  {
+   "code": "S6",
+   "domain": "Statistics",
+   "text": "apply statistics to describe a population",
+   "level": "Both",
+   "skills": [
+    "statistical-inquiry:compare",
+    "statistical-inquiry:capture"
+   ],
+   "coverage": "Partly covered",
+   "note": ""
+  },
+  {
+   "code": "S7",
+   "domain": "Statistics",
+   "text": "use and interpret scatter graphs of bivariate data; recognise correlation and know that it does not indicate causation; draw estimated lines of best fit; make predictions; interpolate and extrapolate apparent trends whilst knowing the dangers of so doing",
+   "level": "Both",
+   "skills": [
+    "data-and-interpreting-results:correlation",
+    "data-and-interpreting-results:bestfit"
+   ],
+   "coverage": "Covered",
+   "note": ""
+  }
+ ]
+}
