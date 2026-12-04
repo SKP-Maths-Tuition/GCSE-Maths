@@ -8,11 +8,16 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-20">
-<script src="../shared/theme.js?v=20261202-20"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-21">
+<script src="../shared/theme.js?v=20261202-21"></script>
 <style>
   main { max-width: 900px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
+  .tabs button[data-tab] { border-radius: 999px; padding: 9px 16px; }
+  .tabs button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .tabs-end { margin-left: auto; display: flex; gap: 6px; }
   .brand-mini { margin-bottom: 8px; }
+  [data-theme="dark"] .btn-wb { background: var(--blue); color: #fff; }
   .brand-mini img { display: block; height: auto; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
   #planner .pl-adds { margin: 8px 0; }
@@ -56,14 +61,14 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-20"></script>
-<script src="../shared/notes.js?v=20261202-20"></script>
-<script src="../shared/student.js?v=20261202-20"></script>
-<script src="../shared/sets.js?v=20261202-20"></script>
-<script src="../shared/catalogue.js?v=20261202-20"></script>
-<script src="planner.js?v=20261202-20"></script>
-<script src="../shared/ks3.js?v=20261202-20"></script>
-<script src="../shared/ks3-view.js?v=20261202-20"></script>
+<script src="../shared/config.js?v=20261202-21"></script>
+<script src="../shared/notes.js?v=20261202-21"></script>
+<script src="../shared/student.js?v=20261202-21"></script>
+<script src="../shared/sets.js?v=20261202-21"></script>
+<script src="../shared/catalogue.js?v=20261202-21"></script>
+<script src="planner.js?v=20261202-21"></script>
+<script src="../shared/ks3.js?v=20261202-21"></script>
+<script src="../shared/ks3-view.js?v=20261202-21"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -172,23 +177,37 @@ function trend(s) {
   return `<span class="trend same">same</span>`;
 }
 
+/* ---------- tabs ---------- */
+let TAB = (() => { try { return sessionStorage.getItem("skp-portal-tab") || "results"; } catch (e) { return "results"; } })();
+function showTab(t) {
+  TAB = t; try { sessionStorage.setItem("skp-portal-tab", t); } catch (e) {}
+  app.querySelectorAll(".tabs [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  app.querySelectorAll(".panel").forEach((p) => (p.hidden = p.dataset.panel !== t));
+  window.scrollTo(0, 0);
+}
+
 /* ---------- page ---------- */
 function render() {
   const list = students();
   const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const tabs = [["results", "📊 Results"], ["students", "👥 Students"], ["parents", "👪 Parents"], ["tasks", "📌 Tasks"]];
   app.innerHTML = `${header}
     ${DEMO ? `<div class="demo-banner">Example data only. These aren't real students.</div>` : ""}
+    <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${TAB === k}" class="${TAB === k ? "on" : ""}">${l}</button>`).join("")}
+      <span class="tabs-end"><button id="refresh">↻ Refresh</button>${DEMO ? "" : `<button id="out">Sign out</button>`}</span></nav>
+    <section class="panel" data-panel="results" ${TAB === "results" ? "" : "hidden"}>
     <div class="card pick">
       <label class="field" style="margin:0">Student
         <select id="who">
           <option value="">Choose a student…</option>
           ${list.map((s) => `<option value="${esc(s.key)}" ${s.key.toLowerCase() === wanted ? "selected" : ""}>${esc(s.name)} · ${s.attempts.length ? `${s.attempts.length} attempt${s.attempts.length > 1 ? "s" : ""}, last ${day(s.last)}` : "nothing yet"}</option>`).join("")}
         </select></label>
-      <div class="row"><button id="refresh">↻ Refresh</button>${DEMO ? "" : `<button id="out">Sign out</button>`}</div>
     </div>
     ${list.length ? "" : `<div class="card"><p>No results yet. They'll appear here as soon as a student finishes a practice.</p></div>`}
     <div id="view"></div>
+    </section>
     ${manageCard()}`;
+  app.querySelectorAll(".tabs [data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   wireManage();
   const sel = app.querySelector("#who");
   const show = () => {
@@ -237,18 +256,18 @@ function taskLine(t, withName) {
 function parentsSection() {
   const nameOf = (id) => (people.find((p) => p.id === id) || {}).name || "(removed)";
   const status = (p) => (p.temp ? "🔑 Temporary sign-in given" : p.hasPassword ? "✓ Signed up" : `<span class="muted">Not yet</span>`);
-  return `<h3 style="margin-top:24px">👪 Parents</h3>
+  return `<h2>👪 Parents</h2>
     <p class="note">Parents sign in at <a href="../parent/" target="_blank" rel="noopener">${esc(new URL("../parent/", location.href).href)}</a> with their name, password and PIN to see their child's programme, tasks, practice and lesson notes. They can't change anything.</p>
     <form id="parentForm" class="pl-form" style="align-items:flex-start">
       <label style="flex:1;min-width:200px">Parent's name (as they'll type it) <input type="text" id="parentName" placeholder="e.g. Mrs Jones" maxlength="60" style="margin:4px 0 0"></label>
       <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.9rem">Their child(ren)</legend>
-        <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px">${people.map((p) => `<label style="font-weight:400;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" name="kid" value="${esc(p.id)}"> ${esc(p.name)}</label>`).join("")}</div></fieldset>
+        <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px">${people.map((p) => `<label style="font-weight:400;display:inline-flex;flex-direction:row;gap:6px;align-items:center"><input type="checkbox" name="kid" value="${esc(p.id)}"> ${esc(p.name)}</label>`).join("")}</div></fieldset>
       <button class="primary" ${DEMO ? "disabled" : ""}>Add parent</button>
     </form>
     ${parents.length ? `<table class="skills"><thead><tr><th>Parent</th><th>Child(ren)</th><th>Set up</th><th></th></tr></thead><tbody>${parents.map((p) => `<tr>
       <td><strong>${esc(p.name)}</strong></td><td>${p.children.map((c) => esc(nameOf(c))).join(", ")}</td><td>${status(p)}</td>
       <td class="row"><button class="ptemp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="pkids" data-id="${esc(p.id)}">Children…</button><button class="premove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button></td></tr>
-      <tr class="pkids-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="row" style="gap:10px;flex-wrap:wrap">${people.map((k) => `<label style="font-weight:400;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(k.id)}" ${p.children.includes(k.id) ? "checked" : ""}> ${esc(k.name)}</label>`).join("")}<button class="primary psave" data-id="${esc(p.id)}">Save</button></div></td></tr>`).join("")}</tbody></table>` : ""}
+      <tr class="pkids-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="row" style="gap:10px;flex-wrap:wrap">${people.map((k) => `<label style="font-weight:400;display:inline-flex;flex-direction:row;gap:6px;align-items:center"><input type="checkbox" value="${esc(k.id)}" ${p.children.includes(k.id) ? "checked" : ""}> ${esc(k.name)}</label>`).join("")}<button class="primary psave" data-id="${esc(p.id)}">Save</button></div></td></tr>`).join("")}</tbody></table>` : ""}
     <div id="parentMsg"></div>`;
 }
 function wireParents(keepOpen) {
@@ -308,8 +327,9 @@ function wireParents(keepOpen) {
 /* ---------- managing students and tasks ---------- */
 function manageCard() {
   const opts = SETS.map((x, i) => `${i === 0 || SETS[i - 1].group !== x.group ? `${i ? "</optgroup>" : ""}<optgroup label="${esc(x.group)}">` : ""}<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("") + "</optgroup>";
-  return `<details class="card" id="manage" ${people.length ? "" : "open"}><summary><strong>👥 Students, links and tasks</strong></summary>
-    <h3 style="margin-top:16px">Add a student</h3>
+  return `<section class="panel" data-panel="students" ${TAB === "students" ? "" : "hidden"}><div class="card" id="manage">
+    <h2>👥 Students</h2>
+    <h3 style="margin-top:8px">Add a student</h3>
     <form class="row" id="addForm"><input type="text" id="newName" placeholder="First name" style="flex:1;margin:0" ${DEMO ? "disabled" : ""}><button class="primary" ${DEMO ? "disabled" : ""}>Create link</button></form>
     <div id="newLink"></div>
     <p class="note">Students set up their password and PIN with their personal link. After that, they can use the link, or sign in at <a href="../signin/" target="_blank" rel="noopener">${esc(new URL("../signin/", location.href).href)}</a> with their name, password and PIN.</p>
@@ -321,8 +341,13 @@ function manageCard() {
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     <p id="manageMsg" class="note"></p>
-    ${people.length ? parentsSection() : ""}
-    ${people.length ? `<h3 style="margin-top:20px">Set a task</h3>
+  </div></section>
+  <section class="panel" data-panel="parents" ${TAB === "parents" ? "" : "hidden"}><div class="card">
+    ${people.length ? parentsSection() : `<h2>👪 Parents</h2><p class="muted">Add a student first, then you can give their parent a sign-in.</p>`}
+  </div></section>
+  <section class="panel" data-panel="tasks" ${TAB === "tasks" ? "" : "hidden"}><div class="card">
+    <h2>📌 Tasks</h2>
+    ${people.length ? `<h3 style="margin-top:8px">Set a task</h3>
     <form id="taskForm">
       <label class="field">Student <select id="tStudent">${people.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></label>
       <label class="field">Practice <select id="tSet">${opts}</select></label>
@@ -334,12 +359,12 @@ function manageCard() {
       <label class="field">Note for the student (optional) <input type="text" id="tNote" placeholder="e.g. Focus on the exchange rate questions"></label>
       <button class="primary" ${DEMO ? "disabled" : ""}>Set task</button>
     </form>` : ""}
-    ${tasks.length ? `<h3 style="margin-top:20px">Tasks set</h3><table class="skills"><tbody>${tasks.slice().reverse().map((t) => taskLine(t, true)).join("")}</tbody></table>` : ""}
-  </details>`;
+    ${tasks.length ? `<h3 style="margin-top:20px">Tasks set</h3><table class="skills"><tbody>${tasks.slice().reverse().map((t) => taskLine(t, true)).join("")}</tbody></table>` : people.length ? `<p class="muted" style="margin-top:14px">No tasks set yet.</p>` : `<p class="muted">Add a student first, then you can set them tasks.</p>`}
+  </div></section>`;
 }
 function wireManage() {
   const msg = app.querySelector("#manageMsg"), say = (t) => { if (msg) msg.innerHTML = t; };
-  const keepOpen = () => { app.querySelector("#manage").open = true; };
+  const keepOpen = () => {};      // the tab stays as it was
   wireParents(keepOpen);
   const addForm = app.querySelector("#addForm");
   if (addForm) addForm.onsubmit = async (e) => {
@@ -354,8 +379,8 @@ function wireManage() {
   };
   // Open a student's results and tasks at the top of the page.
   app.querySelectorAll(".view-student").forEach((b) => (b.onclick = () => {
+    showTab("results");
     const sel = app.querySelector("#who"); sel.value = b.dataset.key; sel.dispatchEvent(new Event("change"));
-    app.querySelector(".pick").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   app.querySelectorAll(".copy-link").forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(studentLink(b.dataset.id)); b.textContent = "✓ Copied"; } catch (e) { say(`Link: <code>${esc(studentLink(b.dataset.id))}</code>`); } }));
   // Temporary sign-in: a password (and PIN if needed) the student must change straight away.
