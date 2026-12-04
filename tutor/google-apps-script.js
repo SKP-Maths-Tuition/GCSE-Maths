@@ -512,15 +512,23 @@ function deletePlan_(d) {
   return { ok: false, error: "no-plan" };
 }
 
-/* ---------- KS3 programme: which year and unit a student is on ---------- */
+/* ---------- KS3 or GCSE (KS4) programme: which unit a student is on ---------- */
 function programme_(r) { try { return r[11] ? JSON.parse(r[11]) : null; } catch (e) { return null; } }
 function setProgramme_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
   const p = d.programme;
   if (!p) { st.sh.getRange(st.row, 12).setValue(""); return { ok: true }; }
-  const year = Number(p.year), unit = String(p.unit || "");
-  if ([7, 8, 9].indexOf(year) < 0 || !/^y[789]-(au|sp|su)-\d+$/.test(unit)) return { ok: false, error: "bad-programme" };
-  st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks3", year: year, unit: unit, since: new Date().toISOString().slice(0, 10) }));
+  const course = p.course === "ks4" ? "ks4" : "ks3", unit = String(p.unit || ""), since = new Date().toISOString().slice(0, 10);
+  if (course === "ks3") {
+    const year = Number(p.year);
+    if ([7, 8, 9].indexOf(year) < 0 || !/^y[789]-(au|sp|su)-\d+$/.test(unit)) return { ok: false, error: "bad-programme" };
+    st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks3", year: year, unit: unit, since: since }));
+  } else {
+    const m = /^(?:([fh])(1[01])|r)-(au|sp|su)-\d+$/.exec(unit);
+    if (!m) return { ok: false, error: "bad-programme" };
+    const route = m[1] === "f" ? "Foundation" : m[1] === "h" ? "Higher" : "Resit";
+    st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks4", route: route, year: m[2] ? Number(m[2]) : "Resit", unit: unit, since: since }));
+  }
   return { ok: true };
 }
 

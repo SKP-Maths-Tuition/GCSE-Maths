@@ -508,10 +508,13 @@ In the portal, **🔑 Temporary sign-in** next to a student makes a temporary pa
 - `ks3/` with no settings shows the whole programme. `ks3/?unit=y7-au-1&mode=ready|check|idea&code=1.1.1.2` runs a practice. Results go to the tutor like any other practice.
 - In the tutor portal, **📚 KS3 programme** sets a student's current unit (or **Move on to …**). Their page then shows **📚 My KS3 programme**: the current unit with ✅ secure / 🟡 working on it / ⚪ not started for each key idea (from their latest results), what's next, and the rest of their year. Saved in the **Programme** column of the Students sheet.
 
-## Parent accounts
+## GCSE programme (KS4: Years 10–11 and resits)
 
-`parent/` is a read-only page for parents. In the tutor portal (**👥 Students, links and tasks → 👪 Parents**), add a parent with the name they'll sign in with and tick their child(ren). That gives a temporary password and PIN (14 days) in a message to copy and send. At `parent/` they sign in with name, password and PIN, choose their own password and PIN, then see for each child: a summary (practices, last 30 days, average score, tasks to do), the KS3 programme (current unit and key ideas), tasks, skills to work on, recent practice and lesson notes. They can't change anything, see working out, or see any other child. Parents are kept in the **Parents** tab (same sign-in columns as students, plus the children's IDs). **Children…** changes which children a parent sees; **Remove** stops their sign-in.
+`ks4/` is the GCSE course in the order of the SKP medium-term plans (one MTP topic per unit, split by grade band), with each "I can" statement matched to the KS4 national curriculum (2014). 76 units, 434 statements, three routes:
 
-## Messages with parents
-
-Parents have **💬 Messages** at the top of their page; the tutor portal has a **💬 Messages** tab (with an unread count) with one conversation per parent. When a parent writes, the tutor gets an email (to `ALERT_EMAIL` in the Google script, simon@skpmaths.com) with who it's from and the start of the message, and no more emails from that parent until it's read. Parents see "New" on replies when they next sign in (no email addresses are stored). Messages are in the **Messages** tab of the sheet and are deleted when the parent is removed. Sending email needs Google's permission once, when the script is deployed.
+- **Foundation**: Year 10 grades 1–3, Year 11 grades 4–5. **Higher**: Year 10 grades 3–5, Year 11 grades 6–9. **Resit**: one year, grades 2–5, in 10 merged units.
+- Each term order: Autumn number and algebra, Spring graphs, ratio, measures and shape, Summer transformations, trigonometry, probability and statistics. Year 11 and the resit year end with **Exam practice** (tier papers and grade sets).
+- Each unit has a **Ready?** check (the same topic's lower-grade skills), practice for each **"I can" statement** and an **end-of-unit check**. Statements with no practice yet (bearings, plans and elevations, estimating powers and roots, and a few others) say "We'll cover this in lessons".
+- `tools/make-ks4-map.py` (with `tools/ks4-statements.py`) builds `tools/ks4-map.json` (the "KS4 programme map" spreadsheet); `python3 tools/make-ks4.py` turns it into `shared/ks4.js`.
+- `ks4/?route=Foundation|Higher|Resit` shows a route; `ks4/?unit=f10-au-1&mode=ready|check|idea&code=squares` runs a practice.
+- `shared/programmes.js` runs both KS3 and GCSE programmes (window.KS3, window.KS4). In the tutor portal, the **📚 Programme** card puts a student on any KS3 or GCSE unit; their page and their parent's page show it.

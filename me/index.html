@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-23">
-<script src="../shared/theme.js?v=20261202-23"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261204-1">
+<script src="../shared/theme.js?v=20261204-1"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,12 +52,13 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-23"></script>
-<script src="../shared/student.js?v=20261202-23"></script>
-<script src="../shared/sets.js?v=20261202-23"></script>
-<script src="../shared/notes.js?v=20261202-23"></script>
-<script src="../shared/ks3.js?v=20261202-23"></script>
-<script src="../shared/ks3-view.js?v=20261202-23"></script>
+<script src="../shared/config.js?v=20261204-1"></script>
+<script src="../shared/student.js?v=20261204-1"></script>
+<script src="../shared/sets.js?v=20261204-1"></script>
+<script src="../shared/notes.js?v=20261204-1"></script>
+<script src="../shared/ks3.js?v=20261204-1"></script>
+<script src="../shared/ks4.js?v=20261204-1"></script>
+<script src="../shared/programmes.js?v=20261204-1"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -235,19 +236,19 @@ function mustChange(s, d) {
 }
 function styleInputs() { app.querySelectorAll("input[type=password]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
 
-/* ---------- KS3 programme (when the tutor has set a year and unit) ---------- */
+/* ---------- KS3 or GCSE programme (when the tutor has put the student on a unit) ---------- */
 function ks3Card(d) {
-  const p = d.programme; if (!p || p.course !== "ks3" || !window.KS3) return "";
-  const cur = KS3.byId(p.unit); if (!cur) return "";
-  const pic = KS3.picture(d.results), next = KS3.nextUnit(cur.id), pr = KS3.unitProgress(cur, pic);
-  KS3.style();
-  return `<div class="card"><h2>📚 My KS3 programme</h2>
-    <p>You're on <strong>${esc(cur.title)}</strong> (Year ${cur.year}, ${esc(cur.term)} term)${pr.total ? `: <strong>${pr.secure} of ${pr.total}</strong> key ideas secure so far` : ""}. Start with the <strong>Ready?</strong> check, practise each key idea, then do the end-of-unit check.</p>
-    ${KS3.keyHtml()}
-    ${KS3.unitHtml(cur, { root: "../", pic, current: cur.id, open: cur.id, links: true, back: location.href })}
-    ${next ? `<p class="muted">Coming up next: <strong>${esc(next.title)}</strong> (Year ${next.year}, ${esc(next.term)} term)</p>` : ""}
-    <details class="no-print"><summary><strong>See all of Year ${cur.year}</strong></summary>${KS3.programmeHtml({ root: "../", pic, current: cur.id, links: true, years: [cur.year], back: location.href }).replace(KS3.keyHtml(), "")}</details>
-    <p class="no-print" style="margin-top:10px"><a href="../ks3/">The whole KS3 programme (Years 7 to 9) →</a></p>
+  const f = window.SKPProgramme && SKPProgramme.find(d.programme); if (!f) return "";
+  const P = f.P, cur = f.unit, ks4 = P.course === "ks4";
+  const pic = P.picture(d.results), next = P.nextUnit(cur.id), pr = P.unitProgress(cur, pic);
+  P.style();
+  return `<div class="card"><h2>${ks4 ? "🎓 My GCSE programme" : "📚 My KS3 programme"}</h2>
+    <p>You're on <strong>${esc(cur.title)}</strong> (${esc(cur.when)})${pr.total ? `: <strong>${pr.secure} of ${pr.total}</strong> ${P.ideaWord} secure so far` : ""}. ${cur.exam ? "Work through the papers and grade sets below." : `Start with the <strong>Ready?</strong> check, practise each ${ks4 ? "“I can” statement" : "key idea"}, then do the end-of-unit check.`}</p>
+    ${P.keyHtml()}
+    ${P.unitHtml(cur, { root: "../", pic, current: cur.id, open: cur.id, links: true, back: location.href })}
+    ${next ? `<p class="muted">Coming up next: <strong>${esc(next.title)}</strong> (${esc(next.when)})</p>` : ""}
+    <details class="no-print"><summary><strong>See all of ${esc(cur.group)}</strong></summary>${P.programmeHtml({ root: "../", pic, current: cur.id, links: true, groups: [cur.group], back: location.href }).replace(P.keyHtml(), "")}</details>
+    <p class="no-print" style="margin-top:10px">${ks4 ? `<a href="../ks4/?route=${cur.route}">The whole ${cur.route === "Resit" ? "resit" : cur.route} programme →</a>` : `<a href="../ks3/">The whole KS3 programme (Years 7 to 9) →</a>`}</p>
   </div>`;
 }
 
