@@ -139,6 +139,27 @@
       },
     },
     {
+      id: "estpower", name: "Estimating powers and roots", grade: 6, tiers: "H",
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0 || v === 2) {
+          const cube = v === 2, p = cube ? 3 : 2, a = ri(r, cube ? 2 : 3, cube ? 6 : 12), n = ri(r, a ** p + 1, (a + 1) ** p - 1), sym = cube ? "∛" : "√";
+          const c = `${a} and ${a + 1}`;
+          return { q: `<strong>${sym}${n}</strong> lies between which two whole numbers?`, ...mc(r, c, [`${a - 1} and ${a}`, `${a + 1} and ${a + 2}`, `${Math.floor(n / (cube ? 3 : 2))} and ${Math.floor(n / (cube ? 3 : 2)) + 1}`]),
+            method: `${a}${cube ? "³" : "²"} = ${a ** p} and ${a + 1}${cube ? "³" : "²"} = ${(a + 1) ** p}. ${n} is between them, so ${sym}${n} is between <strong>${c}</strong>.` };
+        }
+        if (v === 1) {
+          const a = ri(r, 3, 11), n = ri(r, a * a + 1, (a + 1) * (a + 1) - 1), val = Math.sqrt(n), ans = Math.round(val * 10) / 10;
+          return { q: `Without a calculator, estimate <strong>√${n}</strong> to 1 decimal place.`, type: "num", answer: ans, tol: 0.15,
+            method: `${a}² = ${a * a} and ${a + 1}² = ${(a + 1) * (a + 1)}. ${n} is ${n - a * a} of the ${2 * a + 1} steps from ${a * a} to ${(a + 1) * (a + 1)}, so √${n} ≈ ${a} + ${n - a * a}/${2 * a + 1} ≈ <strong>${ans}</strong> (anything from ${(ans - 0.1).toFixed(1)} to ${(ans + 0.1).toFixed(1)} is a good estimate).` };
+        }
+        const [b, k] = pick(r, [[3, 3], [2, 4], [2, 5], [4, 3], [5, 3], [3, 4], [10, 3], [6, 2], [9, 2], [20, 2], [2, 6]]);
+        const x = +(b + pick(r, [-1, 1]) * pick(r, [0.1, 0.2, 0.03, 0.05, 0.08]) * (b >= 10 ? 4 : 1)).toFixed(2), ans = b ** k;
+        return { q: `Estimate the value of <strong>${x}${["", "", "²", "³", "⁴", "⁵", "⁶"][k]}</strong> by rounding first.`, type: "num", answer: ans,
+          method: `Round ${x} to ${b}: ${b}${["", "", "²", "³", "⁴", "⁵", "⁶"][k]} = <strong>${ans}</strong>.` };
+      },
+    },
+    {
       id: "surds", name: "Simplifying surds", grade: 6, tiers: "H",
       gen(r) {
         const k = pick(r, [2, 3, 4, 5, 6, 10]), s = pick(r, [2, 3, 5, 6, 7]);

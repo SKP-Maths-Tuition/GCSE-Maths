@@ -66,6 +66,35 @@
       },
     },
     {
+      id: "bearings", name: "Bearings", grade: 4,
+      gen(r) {
+        const v = ri(r, 0, 4), three = (b) => String(b).padStart(3, "0") + "°";
+        if (v === 0) {
+          const b = ri(r, 19, 35) * 10 + pick(r, [0, 5]), t = 360 - b;
+          return { q: `Work out the <strong>bearing of B from A</strong>. The angle marked is measured anticlockwise from North.${D.bearing({ b, mark: "acw", label: t + "°" })}`, type: "num", answer: b, suffix: "°", show: three(b),
+            method: `Bearings are measured <strong>clockwise from North</strong>. The angle marked goes the other way, so the bearing is 360 − ${t} = <strong>${three(b)}</strong>.` };
+        }
+        if (v === 1) {
+          const b = ri(r, 2, 17) * 10 + pick(r, [0, 5]);
+          return { q: `Write down the <strong>bearing of B from A</strong>. Give it as three figures.${D.bearing({ b, mark: "bearing" })}`, type: "num", answer: b, suffix: "°", show: three(b),
+            method: `Start facing North at A and turn clockwise to the line AB: ${b}°. Bearings always have three figures, so it's <strong>${three(b)}</strong>.` };
+        }
+        if (v === 2) {
+          const b = ri(r, 1, 34) * 10 + pick(r, [0, 5]), back = (b + 180) % 360;
+          return { q: `The bearing of B from A is <strong>${three(b)}</strong>. Work out the <strong>bearing of A from B</strong>.${D.bearing({ b, mark: "bearing", label: three(b), northAtB: true })}`, type: "num", answer: back, suffix: "°", show: three(back),
+            method: `The two bearings differ by 180° (the North lines are parallel).<br>${b < 180 ? `${b} + 180` : `${b} − 180`} = <strong>${three(back)}</strong>.` };
+        }
+        if (v === 3) {
+          const [dir, b] = pick(r, [["north-east", 45], ["east", 90], ["south-east", 135], ["south", 180], ["south-west", 225], ["west", 270], ["north-west", 315]]);
+          return { q: `A ship sails due <strong>${dir}</strong>. What bearing is that?`, type: "num", answer: b, suffix: "°", show: three(b),
+            method: `Measure clockwise from North: East is 090°, South is 180°, West is 270°, and the in-between directions are halfway.<br>${dir[0].toUpperCase() + dir.slice(1)} is <strong>${three(b)}</strong>.` };
+        }
+        const b = ri(r, 1, 9) * 10 - pick(r, [0, 5]), c = three(b);
+        return { q: `Which is the correct way to write a bearing of <strong>${b}°</strong>?`, ...mc(r, c, [`${b}°`, `${b}0°`, `${360 - b}°`, `0${b}0°`]),
+          method: `Bearings are always written with <strong>three figures</strong>, so ${b}° is written <strong>${c}</strong>.` };
+      },
+    },
+    {
       id: "circleparts", name: "Parts of a circle", grade: 4,
       gen(r) {
         const parts = [["Tangent", "a straight line that touches the circle at exactly one point"], ["Chord", "a straight line joining two points on the circle"], ["Arc", "part of the circumference"], ["Sector", "a 'pizza slice' region between two radii and an arc"], ["Segment", "the region between a chord and an arc"], ["Radius", "a line from the centre to the circumference"]];

@@ -80,6 +80,28 @@
       },
     },
     {
+      id: "exactpi", name: "Exact answers in terms of π", grade: 5,
+      gen(r) {
+        const v = ri(r, 0, 4), hint = "Give your answer in terms of π: type the number in front of π (typing π as well is fine).";
+        const ans = (k, unit, how) => ({ type: "num", answer: k, suffix: `π ${unit}`, show: `${nfmt(k)}π ${unit}`, hint, method: `${how} = <strong>${nfmt(k)}π ${unit}</strong>.<br>Leaving π in the answer keeps it exact: no rounding.` });
+        if (v === 0) { const rad = ri(r, 2, 15), d = r() < 0.5;
+          return { q: `Work out the <strong>circumference</strong> of this circle. Give your answer in terms of π.${d ? D.circle({ diameter: `${2 * rad} cm` }) : D.circle({ r: `${rad} cm` })}`, ...ans(2 * rad, "cm", d ? `C = πd = π × ${2 * rad}` : `C = 2πr = 2 × π × ${rad}`) }; }
+        if (v === 1) { const rad = ri(r, 2, 12), d = r() < 0.4;
+          return { q: `Work out the <strong>area</strong> of this circle. Give your answer in terms of π.${d ? D.circle({ diameter: `${2 * rad} cm` }) : D.circle({ r: `${rad} cm` })}`, ...ans(rad * rad, "cm²", `${d ? `Radius = ${2 * rad} ÷ 2 = ${rad} cm.<br>` : ""}A = πr² = π × ${rad}²`) }; }
+        if (v === 2) { const rad = ri(r, 1, 6) * 2;
+          return { q: `A <strong>semicircle</strong> has radius <strong>${rad} cm</strong>. Work out its area in terms of π.`, ...ans((rad * rad) / 2, "cm²", `Area = ½ × πr² = ½ × π × ${rad}² = ½ × ${rad * rad}π`) }; }
+        if (v === 3) {
+          const [ang, rads] = pick(r, [[90, [2, 4, 6, 8, 10]], [60, [6, 12]], [120, [3, 6, 9]], [45, [4, 8]], [30, [6, 12]], [270, [2, 4, 6]]]), rad = pick(r, rads), arcQ = r() < 0.5;
+          const k = arcQ ? (ang / 360) * 2 * rad : (ang / 360) * rad * rad;
+          return { q: `Work out the <strong>${arcQ ? "arc length" : "area"}</strong> of this sector in terms of π.${D.circle({ r: `${rad} cm`, angle: ang })}`,
+            ...ans(k, arcQ ? "cm" : "cm²", arcQ ? `Arc length = ${ang}/360 × 2πr = ${ang}/360 × ${2 * rad}π` : `Area = ${ang}/360 × πr² = ${ang}/360 × ${rad * rad}π`) };
+        }
+        const rad = ri(r, 2, 12), circ = r() < 0.5;
+        return { q: `A circle has ${circ ? "circumference" : "area"} <strong>${circ ? 2 * rad : rad * rad}π cm${circ ? "" : "²"}</strong>. Work out its radius.`, type: "num", answer: rad, suffix: "cm",
+          method: circ ? `2πr = ${2 * rad}π, so 2r = ${2 * rad} and r = <strong>${rad} cm</strong>.` : `πr² = ${rad * rad}π, so r² = ${rad * rad} and r = √${rad * rad} = <strong>${rad} cm</strong>.` };
+      },
+    },
+    {
       id: "problems", name: "Area and perimeter problems", grade: 5,
       gen(r) {
         const v = ri(r, 0, 2);

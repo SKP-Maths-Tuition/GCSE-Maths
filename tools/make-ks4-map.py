@@ -1,6 +1,7 @@
 import json
-exec(open('/tmp/ks4w/stmts.py').read())
-s=open('/home/claude/gcse-maths/shared/catalogue.js').read(); cat=json.loads(s[s.index('['):s.rindex(']')+1])
+# Run from the repo root:  python3 tools/make-ks4-map.py && python3 tools/make-ks4.py
+exec(open('tools/ks4-statements.py').read())
+s=open('shared/catalogue.js').read(); cat=json.loads(s[s.index('['):s.rindex(']')+1])
 T={t['id']:t for t in cat}
 LT={'ratio-and-proportion','simplifying-and-substituting','forming-and-solving-equations','inequalities','sequences-functions-and-graphs'}
 def stm_for(key): return [r[0] for r in S if key in r[4]]
@@ -11,8 +12,8 @@ RES=[('Autumn',[('Number',[IPR,CA]),('Fractions, decimals and percentages',[FDP]
      ('Summer',[('Probability and statistics',[PR,SI,DI]),('EXAM',[])])]
 FALLBACK={PT:[f'{IPR}:squares',f'{AP}:shapes'],VS:[f'{AP}:rectangle',f'{AP}:shapes'],IN:[f'{CA}:directed',f'{FS}:solve1'],SS:[f'{FS}:machines',f'{CA}:bidmas'],TR:[f'{SFG}:coords'],AP:[f'{CA}:fourops'],SI:[f'{CA}:fourops'],LAS:[f'{CA}:fourops']}
 GAPS={  # (route, year, topic) -> gap statement codes to show in that unit
- ('Higher',11,PR):['N1'],('Higher',11,IPR):['N2'],('Foundation',11,VS):['G5'],('Higher',10,VS):['G5'],('Foundation',11,LAS):['G6'],('Higher',10,LAS):['G6'],
- ('Foundation',11,AP):['N4'],('Higher',10,AP):['N4'],('Foundation',11,CA):['N8'],('Higher',10,CA):['N8'],('Foundation',11,FS):['A12'],('Higher',10,FS):['A12'],
+ ('Higher',11,PR):['N1'],
+ ('Foundation',11,CA):['N8'],('Higher',10,CA):['N8'],('Foundation',11,FS):['A12'],('Higher',10,FS):['A12'],
  ('Higher',11,IN):['A16'],('Higher',11,SFG):['A7','R5'],('Foundation',11,ME):['R2'],('Higher',10,ME):['R2']}
 GAPTEXT={'N1':'Use the product rule for counting (e.g. how many 4-digit codes there are)','N2':'Estimate powers and roots of any positive number','G5':'Draw and interpret plans and elevations of 3D shapes','G6':'Interpret and use bearings','N4':'Give exact answers in terms of π','N8':'Find limits of accuracy after truncating','A12':'Find approximate solutions to quadratic equations from a graph','A16':'Write solution sets of inequalities in set notation','A7':'Recognise and sketch exponential graphs and trigonometric graphs for any angle','R5':'Find average rates of change from chords and instantaneous rates from tangents','R2':'Convert compound units including pressure and rates of pay'}
 SN={r[0]:r for r in S}
@@ -58,7 +59,7 @@ for term,us in RES:
 cnt={}
 for u in units:
     p=u['id'].rsplit('-',1)[0]; cnt[p]=cnt.get(p,0)+1; u['id']=f"{p}-{cnt[p]}"
-json.dump({'units':units,'statements':[{'code':r[0],'domain':r[1],'text':r[2],'level':r[3],'skills':r[4],'coverage':r[5],'note':r[6]} for r in S]},open('/tmp/ks4w/ks4.json','w'),ensure_ascii=False,indent=1)
+json.dump({'units':units,'statements':[{'code':r[0],'domain':r[1],'text':r[2],'level':r[3],'skills':r[4],'coverage':r[5],'note':r[6]} for r in S]},open('tools/ks4-map.json','w'),ensure_ascii=False,indent=1)
 for u in units: print(u['id'],u['route'][:1],u['year'],u['term'][:2],u['title'][:34],u['grades'],len(u['ideas']),'ready',len(u['readySkills']))
 print(len(units),'units')
 # KS4 statements not used anywhere in programme (skills not in any unit)?

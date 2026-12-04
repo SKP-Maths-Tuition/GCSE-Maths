@@ -200,5 +200,58 @@
     return svg(W, H, b, "Number line");
   }
 
-  window.Diagrams = { grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
+  /* Bearing sketch: a North line at A and a line to B on bearing b (degrees, drawn to scale).
+     o: { b, from: "A", to: "B", mark: "bearing" (arc from North, clockwise) | "acw" (arc from North, anticlockwise, labelled 360 − b) | "none", label, northAtB } */
+  function bearing(o) {
+    const cx = 0, cy = 0, R = 92, rad = ((o.b - 90) * Math.PI) / 180;
+    const bx = cx + R * Math.cos(rad), by = cy + R * Math.sin(rad);
+    const xs = [cx - 30, cx + 30, bx - 26, bx + 26], ys = [cy - 120, cy + 28, by - 22, by + 22];
+    const north = (x, y, len) => { xs.push(x - 14, x + 14); ys.push(y - len - 22); return `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x)}" y2="${f1(y - len)}" stroke="${INK}" stroke-width="1.8"/><path d="M${f1(x - 6)},${f1(y - len + 10)} L${f1(x)},${f1(y - len)} L${f1(x + 6)},${f1(y - len + 10)}" fill="none" stroke="${INK}" stroke-width="1.8"/>` + txt(x, y - len - 10, "N", { bold: true, size: 13 }); };
+    let b = north(cx, cy, 100);
+    b += `<line x1="${cx}" y1="${cy}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${BLUE}" stroke-width="2.4"/>`;
+    b += `<circle cx="${cx}" cy="${cy}" r="4" fill="${INK}"/><circle cx="${f1(bx)}" cy="${f1(by)}" r="4" fill="${INK}"/>`;
+    b += txt(cx - 12, cy + 14, o.from || "A", { bold: true }) + txt(bx + (bx >= cx ? 14 : -14), by + (by >= cy ? 12 : -10), o.to || "B", { bold: true });
+    if (o.northAtB) b += north(bx, by, 50);
+    const r = 30, arc = (a0, a1) => { const p = (a) => [cx + r * Math.cos(((a - 90) * Math.PI) / 180), cy + r * Math.sin(((a - 90) * Math.PI) / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1);
+      return `<path d="M${f1(x0)},${f1(y0)} A${r},${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0},1 ${f1(x1)},${f1(y1)}" fill="none" stroke="${ORANGE}" stroke-width="2"/>`; };
+    const label = (mid, span, t, side) => { const m = ((mid - 90) * Math.PI) / 180, d = span < 50 ? 44 : 48, x = cx + d * Math.cos(m) + (span < 50 ? side * 42 : 0), y = cy + d * Math.sin(m) + (span < 50 ? 8 : 0); xs.push(x - 26, x + 26); ys.push(y - 10, y + 10); return txt(x, y, t, { size: 13, bold: true, fill: ORANGE }); };
+    if (o.mark === "bearing") b += arc(0, o.b) + label(o.b / 2, o.b, o.label || o.b + "°", 1);
+    if (o.mark === "acw") b += arc(o.b, 360) + label((o.b + 360) / 2, 360 - o.b, o.label || 360 - o.b + "°", -1);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
+    return svg(Math.round(W), Math.round(H), `<g transform="translate(${f1(-x0)},${f1(-y0)})">${b}</g>`, "Bearing diagram");
+  }
+
+  /* Isometric drawing of a solid made of cubes. h[x][y] = height of the column at x (left to right) and y (front to back).
+     The front is the face nearest the bottom right, marked with an arrow. */
+  function cubes(h, o = {}) {
+    const a = o.size || 22, c = a * Math.cos(Math.PI / 6), nx = h.length, ny = h[0].length, maxz = Math.max(...h.flat());
+    const P = (x, y, z) => [(x - y) * c, -(x + y) * a * 0.5 - z * a];
+    const all = [];
+    for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < h[x][y]; z++) all.push([x, y, z]);
+    all.sort((p, q) => q[0] + q[1] - (p[0] + p[1]) || p[2] - q[2]);
+    const minX = P(0, ny, 0)[0] - 10, maxX = P(nx, 0, 0)[0] + 10, minY = P(nx, ny, maxz)[1] - 10, maxY = P(0, 0, 0)[1] + 40;
+    const T = ([X, Y]) => `${f1(X - minX)},${f1(Y - minY)}`;
+    const face = (pts, fill) => `<polygon points="${pts.map((p) => T(p)).join(" ")}" fill="${fill}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
+    let b = "";
+    for (const [x, y, z] of all) {
+      b += face([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], "#ffffff");
+      b += face([P(x, y, z), P(x + 1, y, z), P(x + 1, y, z + 1), P(x, y, z + 1)], "#cfe6f6");
+      b += face([P(x, y, z), P(x, y + 1, z), P(x, y + 1, z + 1), P(x, y, z + 1)], "#8fc3e6");
+    }
+    const [fx, fy] = P(nx / 2, 0, 0), ax = fx - minX + 18, ay = fy - minY + 24;
+    b += `<line x1="${f1(ax + 22)}" y1="${f1(ay + 12)}" x2="${f1(ax + 4)}" y2="${f1(ay + 2)}" stroke="${ORANGE}" stroke-width="2.4"/><path d="M${f1(ax + 3)},${f1(ay + 11)} L${f1(ax)},${f1(ay)} L${f1(ax + 11)},${f1(ay - 1)}" fill="none" stroke="${ORANGE}" stroke-width="2.4"/>` + txt(ax + 40, ay + 16, "Front", { size: 12, bold: true, fill: ORANGE });
+    return svg(Math.max(maxX - minX, ax + 70), maxY - minY + 10, b, "3D solid made of cubes");
+  }
+
+  /* A 2D view on squared paper: cells = [[col, row]] with row 0 at the bottom; w × hgt squares. */
+  function squares(cells, w, hgt, o = {}) {
+    const u = o.unit || 18, pad = 6, W = w * u + 2 * pad, H = hgt * u + 2 * pad;
+    let b = "";
+    for (let x = 0; x <= w; x++) b += `<line x1="${pad + x * u}" y1="${pad}" x2="${pad + x * u}" y2="${pad + hgt * u}" stroke="#e3e6ef"/>`;
+    for (let y = 0; y <= hgt; y++) b += `<line x1="${pad}" y1="${pad + y * u}" x2="${pad + w * u}" y2="${pad + y * u}" stroke="#e3e6ef"/>`;
+    for (const [x, y] of cells) b += `<rect x="${pad + x * u}" y="${pad + (hgt - 1 - y) * u}" width="${u}" height="${u}" fill="#cfe6f6" stroke="${INK}" stroke-width="1.5"/>`;
+    return svg(W, H, b, "View on squared paper");
+  }
+
+  window.Diagrams = { bearing, cubes, squares, grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
 })();

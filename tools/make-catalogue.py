@@ -6,6 +6,8 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8811"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg = b.new_page()
+    # The practice pages need a sign-in (shared/gate.js): any tutor key lets the page load locally.
+    pg.goto(base + "/privacy/"); pg.evaluate("localStorage.setItem('skp-tutor-password', 'local')")
     pg.goto(base + "/grade-1-2/"); pg.wait_for_timeout(800)
     cat = pg.evaluate("ALL.map(t => ({ id: t.id, title: t.title, strand: t.strand || '', skills: t.skills.map(s => ({ id: s.id, name: s.name, grade: s.grade })) }))")
 open("shared/catalogue.js", "w").write("/* Every topic and skill (made by tools/make-catalogue.py). Used by the tutor's lesson planner. */\nwindow.SKP_CATALOGUE = " + json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + ";\n")

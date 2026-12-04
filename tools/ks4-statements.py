@@ -4,9 +4,9 @@ k=lambda t,*s: [f"{t}:{x}" for x in s]
 # (code, domain, statement, level, skills, coverage, note)
 S=[
 ('N1','Number','apply systematic listing strategies, {including use of the product rule for counting}','Both',k(PR,'listing'),P,'Product rule for counting (e.g. how many 4-digit codes) needs building (Higher).'),
-('N2','Number','{estimate powers and roots of any given positive number}','Higher',[],N,'Estimating e.g. √50 or 2.9³.'),
+('N2','Number','{estimate powers and roots of any given positive number}','Higher',k(IPR,'estpower'),C,''),
 ('N3','Number','calculate with roots, and with integer {and fractional} indices','Both',k(IPR,'squares','indexlaws','negindices','fracindices'),C,''),
-('N4','Number','calculate exactly with fractions, {surds} and multiples of π; {simplify surd expressions involving squares and rationalise denominators}','Both',k(FDP,'fracops','mixednum')+k(IPR,'surds','surdexpand','rationalise2')+k(PT,'exact'),P,'Exact answers in terms of π (e.g. area = 25π) need adding.'),
+('N4','Number','calculate exactly with fractions, {surds} and multiples of π; {simplify surd expressions involving squares and rationalise denominators}','Both',k(FDP,'fracops','mixednum')+k(IPR,'surds','surdexpand','rationalise2')+k(PT,'exact')+k(AP,'exactpi'),C,''),
 ('N5','Number','calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer','Both',k(IPR,'stdform','stdcalc'),C,''),
 ('N6','Number','{change recurring decimals into their corresponding fractions and vice versa}','Higher',k(FDP,'recurring'),C,''),
 ('N7','Number','identify and work with fractions in ratio problems','Both',k(RP,'ratiofraction'),C,''),
@@ -39,8 +39,8 @@ S=[
 ('G2','Geometry and measures','{describe the changes and invariance achieved by combinations of rotations, reflections and translations}','Higher',k(TR,'combined'),C,''),
 ('G3','Geometry and measures','identify and apply circle definitions and properties, including: centre, radius, chord, diameter, circumference, tangent, arc, sector and segment','Both',k(LAS,'circleparts','tangentradius'),C,''),
 ('G4','Geometry and measures','{apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results}','Higher',k(LAS,'circletheorems','proofs'),C,''),
-('G5','Geometry and measures','construct and interpret plans and elevations of 3D shapes','Both',[],N,'Plans and elevations (needs diagrams).'),
-('G6','Geometry and measures','interpret and use bearings','Both',[],N,'Bearings: reading, drawing and calculating back bearings.'),
+('G5','Geometry and measures','construct and interpret plans and elevations of 3D shapes','Both',k(VS,'planelev'),C,''),
+('G6','Geometry and measures','interpret and use bearings','Both',k(LAS,'bearings'),C,''),
 ('G7','Geometry and measures','calculate arc lengths, angles and areas of sectors of circles','Both',k(AP,'sectors'),C,''),
 ('G8','Geometry and measures','calculate surface areas and volumes of spheres, pyramids, cones and composite solids','Both',k(VS,'pyramidsphere','frustum','vsaproblems'),C,''),
 ('G9','Geometry and measures','apply the concepts of congruence and similarity, including the relationships between lengths, {areas and volumes} in similar figures','Both',k(LAS,'congruence')+k(ME,'similar','similarav'),C,''),

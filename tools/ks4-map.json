@@ -1872,6 +1872,18 @@
      "ks4": []
     },
     {
+     "code": "bearings",
+     "text": "Bearings",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:bearings"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G6"
+     ]
+    },
+    {
      "code": "circleparts",
      "text": "Parts of a circle",
      "grade": 4,
@@ -1893,16 +1905,6 @@
      "coverage": "c",
      "ks4": [
       "G9"
-     ]
-    },
-    {
-     "code": "G6",
-     "text": "Interpret and use bearings",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G6"
      ]
     }
    ]
@@ -1949,6 +1951,18 @@
      ]
     },
     {
+     "code": "exactpi",
+     "text": "Exact answers in terms of π",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:exactpi"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
      "code": "problems",
      "text": "Area and perimeter problems",
      "grade": 5,
@@ -1957,16 +1971,6 @@
      ],
      "coverage": "c",
      "ks4": []
-    },
-    {
-     "code": "N4",
-     "text": "Give exact answers in terms of π",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "N4"
-     ]
     }
    ]
   },
@@ -2008,6 +2012,18 @@
      "ks4": []
     },
     {
+     "code": "planelev",
+     "text": "Plans and elevations",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:planelev"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G5"
+     ]
+    },
+    {
      "code": "pyramidsphere",
      "text": "Pyramids, cones and spheres",
      "grade": 5,
@@ -2041,16 +2057,6 @@
      "coverage": "c",
      "ks4": [
       "G8"
-     ]
-    },
-    {
-     "code": "G5",
-     "text": "Draw and interpret plans and elevations of 3D shapes",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G5"
      ]
     }
    ]
@@ -3309,6 +3315,18 @@
      "ks4": []
     },
     {
+     "code": "bearings",
+     "text": "Bearings",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:bearings"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G6"
+     ]
+    },
+    {
      "code": "circleparts",
      "text": "Parts of a circle",
      "grade": 4,
@@ -3330,16 +3348,6 @@
      "coverage": "c",
      "ks4": [
       "G9"
-     ]
-    },
-    {
-     "code": "G6",
-     "text": "Interpret and use bearings",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G6"
      ]
     }
    ]
@@ -3396,6 +3404,18 @@
      ]
     },
     {
+     "code": "exactpi",
+     "text": "Exact answers in terms of π",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:exactpi"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
      "code": "problems",
      "text": "Area and perimeter problems",
      "grade": 5,
@@ -3404,16 +3424,6 @@
      ],
      "coverage": "c",
      "ks4": []
-    },
-    {
-     "code": "N4",
-     "text": "Give exact answers in terms of π",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "N4"
-     ]
     }
    ]
   },
@@ -3467,6 +3477,18 @@
      "ks4": []
     },
     {
+     "code": "planelev",
+     "text": "Plans and elevations",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:planelev"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G5"
+     ]
+    },
+    {
      "code": "pyramidsphere",
      "text": "Pyramids, cones and spheres",
      "grade": 5,
@@ -3500,16 +3522,6 @@
      "coverage": "c",
      "ks4": [
       "G8"
-     ]
-    },
-    {
-     "code": "G5",
-     "text": "Draw and interpret plans and elevations of 3D shapes",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G5"
      ]
     }
    ]
@@ -3942,6 +3954,18 @@
    ],
    "ideas": [
     {
+     "code": "estpower",
+     "text": "Estimating powers and roots",
+     "grade": 6,
+     "skills": [
+      "integers-powers-and-roots:estpower"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N2"
+     ]
+    },
+    {
      "code": "surds",
      "text": "Simplifying surds",
      "grade": 6,
@@ -4011,16 +4035,6 @@
      "coverage": "c",
      "ks4": [
       "N6"
-     ]
-    },
-    {
-     "code": "N2",
-     "text": "Estimate powers and roots of any positive number",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "N2"
      ]
     }
    ]
@@ -4526,11 +4540,13 @@
    ],
    "ready": [
     "Lines, angles and shapes: Interior and exterior angles of polygons",
+    "Lines, angles and shapes: Bearings",
     "Lines, angles and shapes: Parts of a circle",
     "Lines, angles and shapes: Congruence and similarity"
    ],
    "readySkills": [
     "lines-angles-and-shapes:polygons",
+    "lines-angles-and-shapes:bearings",
     "lines-angles-and-shapes:circleparts",
     "lines-angles-and-shapes:congruence"
    ],
@@ -5946,6 +5962,18 @@
      "ks4": []
     },
     {
+     "code": "bearings",
+     "text": "Bearings",
+     "grade": 4,
+     "skills": [
+      "lines-angles-and-shapes:bearings"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G6"
+     ]
+    },
+    {
      "code": "circleparts",
      "text": "Parts of a circle",
      "grade": 4,
@@ -6012,6 +6040,18 @@
      ]
     },
     {
+     "code": "exactpi",
+     "text": "Exact answers in terms of π",
+     "grade": 5,
+     "skills": [
+      "area-and-perimeter:exactpi"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N4"
+     ]
+    },
+    {
      "code": "problems",
      "text": "Area and perimeter problems",
      "grade": 5,
@@ -6052,6 +6092,18 @@
      "ks4": []
     },
     {
+     "code": "planelev",
+     "text": "Plans and elevations",
+     "grade": 4,
+     "skills": [
+      "volume-and-surface-area:planelev"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "G5"
+     ]
+    },
+    {
      "code": "pyramidsphere",
      "text": "Pyramids, cones and spheres",
      "grade": 5,
@@ -6085,36 +6137,6 @@
      "coverage": "c",
      "ks4": [
       "G8"
-     ]
-    },
-    {
-     "code": "G6",
-     "text": "Interpret and use bearings",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G6"
-     ]
-    },
-    {
-     "code": "N4",
-     "text": "Give exact answers in terms of π",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "N4"
-     ]
-    },
-    {
-     "code": "G5",
-     "text": "Draw and interpret plans and elevations of 3D shapes",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "G5"
      ]
     }
    ]
@@ -6577,9 +6599,11 @@
    "domain": "Number",
    "text": "{estimate powers and roots of any given positive number}",
    "level": "Higher",
-   "skills": [],
-   "coverage": "Needs building",
-   "note": "Estimating e.g. √50 or 2.9³."
+   "skills": [
+    "integers-powers-and-roots:estpower"
+   ],
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "N3",
@@ -6606,10 +6630,11 @@
     "integers-powers-and-roots:surds",
     "integers-powers-and-roots:surdexpand",
     "integers-powers-and-roots:rationalise2",
-    "pythagoras-and-trigonometry:exact"
+    "pythagoras-and-trigonometry:exact",
+    "area-and-perimeter:exactpi"
    ],
-   "coverage": "Partly covered",
-   "note": "Exact answers in terms of π (e.g. area = 25π) need adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "N5",
@@ -7017,18 +7042,22 @@
    "domain": "Geometry and measures",
    "text": "construct and interpret plans and elevations of 3D shapes",
    "level": "Both",
-   "skills": [],
-   "coverage": "Needs building",
-   "note": "Plans and elevations (needs diagrams)."
+   "skills": [
+    "volume-and-surface-area:planelev"
+   ],
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "G6",
    "domain": "Geometry and measures",
    "text": "interpret and use bearings",
    "level": "Both",
-   "skills": [],
-   "coverage": "Needs building",
-   "note": "Bearings: reading, drawing and calculating back bearings."
+   "skills": [
+    "lines-angles-and-shapes:bearings"
+   ],
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "G7",
