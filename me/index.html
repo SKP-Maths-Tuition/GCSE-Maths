@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-18">
-<script src="../shared/theme.js?v=20261202-18"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-19">
+<script src="../shared/theme.js?v=20261202-19"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,10 +52,12 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-18"></script>
-<script src="../shared/student.js?v=20261202-18"></script>
-<script src="../shared/sets.js?v=20261202-18"></script>
-<script src="../shared/notes.js?v=20261202-18"></script>
+<script src="../shared/config.js?v=20261202-19"></script>
+<script src="../shared/student.js?v=20261202-19"></script>
+<script src="../shared/sets.js?v=20261202-19"></script>
+<script src="../shared/notes.js?v=20261202-19"></script>
+<script src="../shared/ks3.js?v=20261202-19"></script>
+<script src="../shared/ks3-view.js?v=20261202-19"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -233,6 +235,22 @@ function mustChange(s, d) {
 }
 function styleInputs() { app.querySelectorAll("input[type=password]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
 
+/* ---------- KS3 programme (when the tutor has set a year and unit) ---------- */
+function ks3Card(d) {
+  const p = d.programme; if (!p || p.course !== "ks3" || !window.KS3) return "";
+  const cur = KS3.byId(p.unit); if (!cur) return "";
+  const pic = KS3.picture(d.results), next = KS3.nextUnit(cur.id), pr = KS3.unitProgress(cur, pic);
+  KS3.style();
+  return `<div class="card"><h2>📚 My KS3 programme</h2>
+    <p>You're on <strong>${esc(cur.title)}</strong> (Year ${cur.year}, ${esc(cur.term)} term)${pr.total ? `: <strong>${pr.secure} of ${pr.total}</strong> key ideas secure so far` : ""}. Start with the <strong>Ready?</strong> check, practise each key idea, then do the end-of-unit check.</p>
+    ${KS3.keyHtml()}
+    ${KS3.unitHtml(cur, { root: "../", pic, current: cur.id, open: cur.id, links: true, back: location.href })}
+    ${next ? `<p class="muted">Coming up next: <strong>${esc(next.title)}</strong> (Year ${next.year}, ${esc(next.term)} term)</p>` : ""}
+    <details class="no-print"><summary><strong>See all of Year ${cur.year}</strong></summary>${KS3.programmeHtml({ root: "../", pic, current: cur.id, links: true, years: [cur.year], back: location.href }).replace(KS3.keyHtml(), "")}</details>
+    <p class="no-print" style="margin-top:10px"><a href="../ks3/">The whole KS3 programme (Years 7 to 9) →</a></p>
+  </div>`;
+}
+
 /* ---------- the student's page ---------- */
 async function load(s) {
   app.innerHTML = `${header}<div class="card"><p>Loading your page…</p></div>`;
@@ -303,6 +321,8 @@ function render(s, d) {
       ${open.length ? open.map(taskRow).join("") : `<p class="muted"><span class="no-print">No tasks right now. Choose your own practice below!</span><span class="print-only">No open tasks.</span></p>`}
       ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
     </div>
+
+    ${ks3Card(d)}
 
     ${(d.progress || []).length ? `<div class="card no-print"><h2>⏸ Not finished yet</h2>
       <p class="muted">Practice you've started. Carry on here or on any device where you're signed in.</p>

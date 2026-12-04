@@ -1,0 +1,3974 @@
+{
+ "rows": [
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "code": "1.1.1.1",
+   "idea": "Understand place value in integers",
+   "practice": "Place value (Calculations and accuracy, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:placevalue"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "code": "1.1.1.2",
+   "idea": "Understand place value in decimals, including recognising exponent and fractional representations of the column headings",
+   "practice": "Place value (Calculations and accuracy, gr 1); Ordering decimals (Fractions, decimals and percentages, gr 1)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Place value practice is integer-focused; needs decimal columns written as fractions and powers of 10.",
+   "skills": [
+    "calculations-and-accuracy:placevalue",
+    "fractions-decimals-and-percentages:orderdec"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "code": "1.1.1.3",
+   "idea": "Understand place value in the context of measure",
+   "practice": "Converting metric units (Measures, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Metric conversions practise it indirectly.",
+   "skills": [
+    "measures:metric"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "code": "1.1.1.4",
+   "idea": "Order and compare numbers and measures using <, >, =",
+   "practice": "Ordering decimals (Fractions, decimals and percentages, gr 1); Inequality symbols (Inequalities, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Ordering measures with mixed units not covered.",
+   "skills": [
+    "fractions-decimals-and-percentages:orderdec",
+    "inequalities:symbols"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.1.1",
+   "idea": "Understand what a multiple is and be able to list multiples of n",
+   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:fmp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.1.2",
+   "idea": "Identify and explain whether a number is or is not a multiple of a given integer",
+   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Explaining why (divisibility reasoning) needs multiple-choice reasoning questions.",
+   "skills": [
+    "integers-powers-and-roots:fmp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.2.1",
+   "idea": "Understand the concept of square and cube",
+   "practice": "Squares, cubes and roots (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:squares"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.2.2",
+   "idea": "Understand the concept of square root and cube root",
+   "practice": "Squares, cubes and roots (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:squares"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.2.3",
+   "idea": "Understand and use correct notation for positive integer exponents",
+   "practice": "Squares, cubes and roots (Integers, powers and roots, gr 1); Index laws (multiply and divide) (Integers, powers and roots, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Index notation for positive powers beyond cubes.",
+   "skills": [
+    "integers-powers-and-roots:squares",
+    "integers-powers-and-roots:indexlaws"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.2.4",
+   "idea": "Understand how to use the keys for squares and other powers and square root on a calculator",
+   "practice": "Using a calculator (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:calculator"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.3.1",
+   "idea": "Understand what a factor is and be able to identify factors of positive integers",
+   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:fmp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.3.2",
+   "idea": "Understand what a prime number is and be able to identify prime numbers",
+   "practice": "Factors, multiples and primes (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:fmp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.3.3",
+   "idea": "Understand that a positive integer can be written uniquely as a product of its prime factors",
+   "practice": "Products of prime factors (Integers, powers and roots, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:primefactors"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.3.4",
+   "idea": "Use the prime factorisation of two or more positive integers to efficiently identify the highest common factor",
+   "practice": "HCF and LCM (Integers, powers and roots, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:hcflcm"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "code": "1.2.3.5",
+   "idea": "Use the prime factorisation of two or more positive integers to efficiently find their lowest common multiple",
+   "practice": "HCF and LCM (Integers, powers and roots, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:hcflcm"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.1.1",
+   "idea": "Understand the mathematical structures that underpin addition and subtraction of positive and negative integers",
+   "practice": "Negative numbers (Calculations and accuracy, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:directed"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.1.2",
+   "idea": "Generalise and fluently use written addition and subtraction strategies, including columnar formats, with decimals",
+   "practice": "Written methods: +, −, ×, ÷ (Calculations and accuracy, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:fourops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.2.1",
+   "idea": "Understand the mathematical structures that underpin multiplication and division of positive and negative integers",
+   "practice": "Negative numbers (Calculations and accuracy, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:directed"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.2.2",
+   "idea": "Factorise multiples of 10ⁿ in order to simplify multiplication and division of both integers and decimals, e.g. 300 × 7000, 0.3 × 0.007, 0.9 ÷ 0.03, etc.",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "e.g. 300 × 7000, 0.9 ÷ 0.03.",
+   "skills": [
+    "calculations-and-accuracy:changes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.2.3",
+   "idea": "Generalise and fluently use written multiplication strategies to calculate accurately with decimals",
+   "practice": "Multiplying and dividing decimals (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:decimalops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.2.4",
+   "idea": "Generalise and fluently use written division strategies to calculate accurately with decimals",
+   "practice": "Multiplying and dividing decimals (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:decimalops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.1",
+   "idea": "Know the commutative law and use it to calculate efficiently",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Using the laws of arithmetic to calculate efficiently.",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.2",
+   "idea": "Know the associative law and use it to calculate efficiently",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.3",
+   "idea": "Know the distributive law and use it to calculate efficiently",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "As above.",
+   "skills": [
+    "calculations-and-accuracy:changes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.4",
+   "idea": "Calculate using priority of operations, including brackets, powers, exponents and reciprocals",
+   "practice": "Order of operations (BIDMAS) (Calculations and accuracy, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:bidmas"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.5",
+   "idea": "Use the associative, distributive and commutative laws to flexibly and efficiently solve problems",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:changes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "code": "2.1.5.6",
+   "idea": "Know how to fluently use certain calculator functions and use a calculator appropriately",
+   "practice": "Using a calculator (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:calculator"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.1",
+   "idea": "Understand that a letter can be used to represent a generalised number",
+   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Algebra as generalised number: needs early \"letters as numbers\" questions.",
+   "skills": [
+    "forming-and-solving-equations:form1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.2",
+   "idea": "Understand that algebraic notation follows particular conventions and that following these aids clear communication",
+   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2); Collecting like terms (Simplifying and substituting, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Algebraic notation conventions (2a, a², a/3) need their own practice.",
+   "skills": [
+    "forming-and-solving-equations:form1",
+    "simplifying-and-substituting:collect"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.3",
+   "idea": "Know the meaning of and identify: term, coefficient, factor, product, expression, formula and equation",
+   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Identity skill covers expression/equation/formula/identity; term, coefficient, factor and product need adding.",
+   "skills": [
+    "simplifying-and-substituting:identity"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.4",
+   "idea": "Understand and recognise that a letter can be used to represent a specific unknown value or a variable",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.5",
+   "idea": "Understand that relationships can be generalised using algebraic statements",
+   "practice": "Writing expressions and formulae from words (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:form1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.1.6",
+   "idea": "Understand that substituting particular values into a generalised algebraic statement gives a sense of how the value of the expression changes",
+   "practice": "Substituting into simple expressions (Simplifying and substituting, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:subsimple"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.2.1",
+   "idea": "Identify like terms in an expression, generalising an understanding of unitising",
+   "practice": "Collecting like terms (Simplifying and substituting, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:collect"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.2.2",
+   "idea": "Simplify expressions by collecting like terms",
+   "practice": "Collecting like terms (Simplifying and substituting, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:collect"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.3.1",
+   "idea": "Understand how to use the distributive law to multiply an expression by a term such as 3(a + 4b) and 3p2(2p + 3b)",
+   "practice": "Expanding single brackets (Simplifying and substituting, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:expand1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.3.2",
+   "idea": "Understand how to use the distributive law to factorise expressions where there is a common factor, such as 3a + 12b and 6p3 + 9p2b",
+   "practice": "Factorising into a single bracket (Simplifying and substituting, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:factorise1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "code": "1.4.3.3",
+   "idea": "Apply understanding of the distributive law to a range of problem- solving situations and contexts (including collecting like terms, multiplying an expression by a single term and factorising), e.g. 10 – 2(3a + 5), 3(a ± 2b) ± 4(2ab ± 6b), etc.",
+   "practice": "Expanding single brackets (Simplifying and substituting, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Expand-and-simplify, e.g. 10 − 2(3a + 5).",
+   "skills": [
+    "simplifying-and-substituting:expand1"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "code": "4.2.1.1",
+   "idea": "Describe and plot coordinates, including non-integer values, in all four quadrants",
+   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Non-integer coordinates.",
+   "skills": [
+    "sequences-functions-and-graphs:coords"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "code": "4.2.1.2",
+   "idea": "Solve a range of problems involving coordinates",
+   "practice": "Coordinates in four quadrants (Sequences, functions and graphs, gr 1)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Coordinate problems (missing vertices, midpoints).",
+   "skills": [
+    "sequences-functions-and-graphs:coords"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "code": "4.2.1.3",
+   "idea": "Know that a set of coordinates, constructed according to a mathematical rule, can be represented algebraically and graphically",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:tablevalues"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "code": "4.2.1.4",
+   "idea": "Understand that a graphical representation shows all of the points (within a range) that satisfy a relationship",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:tablevalues",
+    "sequences-functions-and-graphs:hvlines"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "code": "6.2.1.1",
+   "idea": "Use the properties of a range of polygons to deduce their perimeters",
+   "practice": "Area and perimeter of rectangles and squares (Area and perimeter, gr 1); Compound shapes (Area and perimeter, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Perimeter of other polygons.",
+   "skills": [
+    "area-and-perimeter:rectangle",
+    "area-and-perimeter:compound"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "code": "6.2.2.1",
+   "idea": "Derive and use the formula for the area of a trapezium",
+   "practice": "Area of triangles, parallelograms, trapezia and kites (Area and perimeter, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:shapes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "code": "6.2.2.2",
+   "idea": "Understand that the areas of composite shapes can be found in different ways",
+   "practice": "Compound shapes (Area and perimeter, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:compound"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.1",
+   "idea": "Understand that 1 can be written in the form n/n (where n is any integer) and vice versa",
+   "practice": "Equivalent fractions (Fractions, decimals and percentages, gr 1)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "1 = n/n not asked directly.",
+   "skills": [
+    "fractions-decimals-and-percentages:equivfrac"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.2",
+   "idea": "Understand that fractions of the form a/b where a > b are greater than 1 and use this awareness to convert between improper fractions and mixed numbers",
+   "practice": "Calculating with mixed numbers (Fractions, decimals and percentages, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Converting improper fractions and mixed numbers on its own.",
+   "skills": [
+    "fractions-decimals-and-percentages:mixednum"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.3",
+   "idea": "Understand that a fraction represents a division and that performing that division results in an equivalent decimal",
+   "practice": "Converting fractions, decimals and percentages (Fractions, decimals and percentages, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fdpconvert"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.4",
+   "idea": "Appreciate that any terminating decimal can be written as a fraction with a denominator of the form 10ⁿ (e.g. 0.56 = 56/100 = 560/1000)",
+   "practice": "Converting fractions, decimals and percentages (Fractions, decimals and percentages, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fdpconvert"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.5",
+   "idea": "Understand the process of simplifying fractions through dividing both numerator and denominator by common factors",
+   "practice": "Simplifying fractions (Fractions, decimals and percentages, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:simplifyfrac"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.6",
+   "idea": "Know how to convert from fractions to decimals and back again using the converter key on a calculator",
+   "practice": "Using a calculator (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Fraction key on a calculator: explanation only, hard to practise online.",
+   "skills": [
+    "calculations-and-accuracy:calculator"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.1.7",
+   "idea": "Know how to enter fractions as divisions on a calculator and understand the limitations of the decimal representation that results",
+   "practice": "Recurring decimals and fractions (Fractions, decimals and percentages, gr 6)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Recurring decimals practice is GCSE grade 6; a KS3 version is needed.",
+   "skills": [
+    "fractions-decimals-and-percentages:recurring"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.1",
+   "idea": "Compare negative integers using < and >",
+   "practice": "Negative numbers (Calculations and accuracy, gr 1); Inequality symbols (Inequalities, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:directed",
+    "inequalities:symbols"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.2",
+   "idea": "Compare decimals using < and >",
+   "practice": "Ordering decimals (Fractions, decimals and percentages, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:orderdec"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.3",
+   "idea": "Compare and order fractions by converting to decimals",
+   "practice": "Comparing fractions, decimals and percentages (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:comparefdp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.4",
+   "idea": "Compare and order fractions by converting to fractions with a common denominator",
+   "practice": "Comparing fractions, decimals and percentages (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:comparefdp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.5",
+   "idea": "Order a variety of positive and negative fractions and decimals using appropriate methods of conversion and recognising when conversion to a common format is not required",
+   "practice": "Comparing fractions, decimals and percentages (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Mixing negative fractions and decimals.",
+   "skills": [
+    "fractions-decimals-and-percentages:comparefdp"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "1.3.2.6",
+   "idea": "Appreciate that, for any two numbers there is always another number in between them",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "\"Find a number between\" questions.",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.3.1",
+   "idea": "Understand the mathematical structures that underpin the addition and subtraction of fractions",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.3.2",
+   "idea": "Generalise and fluently use addition and subtraction strategies to calculate with fractions and mixed numbers",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3); Calculating with mixed numbers (Fractions, decimals and percentages, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops",
+    "fractions-decimals-and-percentages:mixednum"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.1",
+   "idea": "Understand the mathematical structures that underpin the multiplication of fractions",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.2",
+   "idea": "Understand how to multiply unit, non-unit and improper fractions",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.3",
+   "idea": "Generalise and fluently use strategies to multiply with mixed numbers (e.g. 2¾ × 1⅔)",
+   "practice": "Calculating with mixed numbers (Fractions, decimals and percentages, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:mixednum"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.4",
+   "idea": "Understand the mathematical structures that underpin the division of fractions",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.5",
+   "idea": "Divide a fraction by a whole number",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Fraction ÷ whole number on its own.",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.6",
+   "idea": "Divide a whole number by a fraction",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Whole number ÷ fraction on its own.",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "code": "2.1.4.7",
+   "idea": "Divide a fraction by a fraction",
+   "practice": "Adding, subtracting, multiplying and dividing fractions (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracops"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.1.1",
+   "idea": "Appreciate that any two numbers can be connected via a multiplicative relationship",
+   "practice": "Unitary method (find one first) (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Multiplicative relationships (the multiplier between any two numbers).",
+   "skills": [
+    "ratio-and-proportion:unitary"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.1.2",
+   "idea": "Understand that a multiplicative relationship can be expressed as a ratio and as a fraction",
+   "practice": "Ratios and fractions (Ratio and proportion, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:ratiofraction"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.1.3",
+   "idea": "Be able to calculate the multiplier for any given two numbers",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Finding the multiplier between two numbers, e.g. 6 → 15 is × 2.5.",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.1.4",
+   "idea": "Appreciate that there are an infinite number of pairs of numbers for any given multiplicative relationship (equivalence)",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.2.1",
+   "idea": "Use a double number line to represent a multiplicative relationship and connect to other known representations",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Double number lines (needs diagrams).",
+   "skills": []
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.2.2",
+   "idea": "Understand the language and notation of ratio and use a ratio table to represent a multiplicative relationship and connect to other known representations",
+   "practice": "Simplifying ratios (Ratio and proportion, gr 1); Recipes (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Ratio tables.",
+   "skills": [
+    "ratio-and-proportion:simplify",
+    "ratio-and-proportion:recipes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.3.1",
+   "idea": "Find a fraction of a given amount",
+   "practice": "Fractions of amounts (Fractions, decimals and percentages, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:fracof"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.3.2",
+   "idea": "Given a fraction and the result, find the original amount",
+   "practice": "Fractions of amounts (Fractions, decimals and percentages, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Reverse fraction problems.",
+   "skills": [
+    "fractions-decimals-and-percentages:fracof"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.3.3",
+   "idea": "Express one number as a fraction of another",
+   "practice": "Ratios and fractions (Ratio and proportion, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "\"Express one number as a fraction of another\" on its own.",
+   "skills": [
+    "ratio-and-proportion:ratiofraction"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.4.1",
+   "idea": "Be able to divide a quantity into a given ratio",
+   "practice": "Sharing in a ratio (Ratio and proportion, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:share"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.4.2",
+   "idea": "Be able to determine the whole, given one part and the ratio",
+   "practice": "Ratio problems from one part (Ratio and proportion, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:ratioparts"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.4.3",
+   "idea": "Be able to determine one part, given the other part and the ratio",
+   "practice": "Ratio problems from one part (Ratio and proportion, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:ratioparts"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "code": "3.1.4.4",
+   "idea": "Use ratio to describe rates (e.g. exchange rates, conversions, cogs, etc.)",
+   "practice": "Exchange rates (Ratio and proportion, gr 3); Converting metric units (Measures, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:exchange",
+    "measures:metric"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.1.1",
+   "idea": "Understand the nature of a translation and appreciate what changes and what is invariant",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "transformations:translate"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.1.2",
+   "idea": "Understand the minimum information required to describe a translation (vertical and horizontal displacement)",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Describing a translation by itself (KS3 level).",
+   "skills": [
+    "transformations:translate"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.1.3",
+   "idea": "Translate objects from information given in a variety of forms",
+   "practice": "Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "The existing skill is GCSE grade 5; a simpler KS3 translation skill is needed.",
+   "skills": [
+    "transformations:translate"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.2.1",
+   "idea": "Understand the nature of rotations and appreciate what changes and what is invariant",
+   "practice": "Rotating about the origin (Transformations, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "transformations:rotateorigin"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.2.2",
+   "idea": "Understand the minimum information required to describe a rotation (centre of rotation, size and direction of rotation)",
+   "practice": "Rotating about the origin (Transformations, gr 4); Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "transformations:rotateorigin",
+    "transformations:translate"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.2.3",
+   "idea": "Rotate objects using information about centre, size and direction of rotation",
+   "practice": "Rotating about the origin (Transformations, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:rotateorigin"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.3.1",
+   "idea": "Understand the nature of reflections and appreciate what changes and what is invariant",
+   "practice": "Reflecting in the axes (Transformations, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "transformations:reflectaxes"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.3.2",
+   "idea": "Understand the minimum information required to describe a reflection (line of reflection)",
+   "practice": "Reflecting in lines like x = 2 and y = −1 (Transformations, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:reflectlines"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.3.3",
+   "idea": "Reflect objects using a range of lines of reflection (including non- vertical and non-horizontal)",
+   "practice": "Reflecting in lines like x = 2 and y = −1 (Transformations, gr 4); Translations, reflections in y = ±x, and rotations about any point (Transformations, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:reflectlines",
+    "transformations:translate"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.4.1",
+   "idea": "Understand the nature of enlargements and appreciate what changes and what is invariant",
+   "practice": "Scale factors of enlargements (Transformations, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "transformations:scalefactor"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.4.2",
+   "idea": "Understand the minimum information required to describe an enlargement (centre of enlargement and scale factor)",
+   "practice": "Enlarging from a given centre (Transformations, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:enlargecentre"
+   ]
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "code": "6.3.4.3",
+   "idea": "Enlarge objects using information about the centre of enlargement and scale factor",
+   "practice": "Enlarging by a positive scale factor (Transformations, gr 3); Enlarging from a given centre (Transformations, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:enlarge1",
+    "transformations:enlargecentre"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.2.1",
+   "idea": "Round numbers to up to three decimal places",
+   "practice": "Rounding to decimal places (Calculations and accuracy, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:rounddp"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.2.2",
+   "idea": "Round numbers to any number of decimal places",
+   "practice": "Rounding to decimal places (Calculations and accuracy, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:rounddp"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.3.1",
+   "idea": "Understand the concept of significant figures",
+   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:roundsf"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.3.2",
+   "idea": "Round integers to a required number of significant figures",
+   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:roundsf"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.3.3",
+   "idea": "Round decimals to a required number of significant figures",
+   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:roundsf"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.1",
+   "idea": "Understand what is meant by a sensible degree of accuracy",
+   "practice": "Rounding to significant figures (Calculations and accuracy, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Choosing a sensible degree of accuracy isn't asked directly.",
+   "skills": [
+    "calculations-and-accuracy:roundsf"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.2",
+   "idea": "Estimate numerical calculations",
+   "practice": "Estimating (Calculations and accuracy, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:estimate"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.3",
+   "idea": "Estimate and check if solutions to problems are of the correct magnitude",
+   "practice": "Estimating (Calculations and accuracy, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Checking magnitude of an answer not asked directly.",
+   "skills": [
+    "calculations-and-accuracy:estimate"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.4",
+   "idea": "Determine whether calculations using rounding will give an underestimate or overestimate",
+   "practice": "Estimating (Calculations and accuracy, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Over/underestimate questions needed.",
+   "skills": [
+    "calculations-and-accuracy:estimate"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.5",
+   "idea": "Understand the impact of rounding errors when using a calculator, and the way that these can be compounded to result in large inaccuracies",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Rounding errors compounding on a calculator.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "code": "1.1.4.6",
+   "idea": "Calculate possible errors expressed using inequality notation a < x ≤ b",
+   "practice": "Error intervals (Calculations and accuracy, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:errorint"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.1.1",
+   "idea": "Appreciate that a sequence is a succession of terms formed according to a rule",
+   "practice": "Term-to-term rules (Sequences, functions and graphs, gr 1)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:termtoterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.1.2",
+   "idea": "Understand that a sequence can be generated and described using term-to-term approaches",
+   "practice": "Term-to-term rules (Sequences, functions and graphs, gr 1)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:termtoterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.1.3",
+   "idea": "Understand that a sequence can be generated and described by a position-to-term rule",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.2.1",
+   "idea": "Understand the features of an arithmetic sequence and be able to recognise one",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Recognising an arithmetic sequence.",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.2.2",
+   "idea": "Understand that any term in an arithmetic sequence can be expressed in terms of its position in the sequence (nth term)",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.2.3",
+   "idea": "Understand that the nth term allows for the calculation of any term",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "code": "4.1.2.4",
+   "idea": "Determine whether a number is a term of a given arithmetic sequence",
+   "practice": "nth term of a linear sequence (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "\"Is 100 in the sequence?\" questions.",
+   "skills": [
+    "sequences-functions-and-graphs:nthterm"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.1.3",
+   "idea": "Know that a set of coordinates, constructed according to a mathematical rule, can be represented algebraically and graphically",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:tablevalues"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.1.4",
+   "idea": "Understand that a graphical representation shows all of the points (within a range) that satisfy a relationship",
+   "practice": "Tables of values for straight lines (Sequences, functions and graphs, gr 3); Lines like x = 3 and y = −2 (Sequences, functions and graphs, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:tablevalues",
+    "sequences-functions-and-graphs:hvlines"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.2.1",
+   "idea": "Recognise that linear relationships have particular algebraic and graphical features as a result of the constant rate of change",
+   "practice": "Gradient of a straight line (Sequences, functions and graphs, gr 3); Equations of lines and parallel lines (Sequences, functions and graphs, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:gradient",
+    "sequences-functions-and-graphs:lineq"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.2.2",
+   "idea": "Understand that there are two key elements to any linear relationship: rate of change and intercept point",
+   "practice": "Gradient of a straight line (Sequences, functions and graphs, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:gradient"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.2.3",
+   "idea": "That writing linear equations in the form y = mx + c helps to reveal the structure",
+   "practice": "Equations of lines and parallel lines (Sequences, functions and graphs, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:lineq"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "code": "4.2.2.4",
+   "idea": "Solve a range of problems involving graphical and algebraic aspects of linear relationships",
+   "practice": "Equations of lines and parallel lines (Sequences, functions and graphs, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:lineq"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.1.1",
+   "idea": "Recognise that there are many different types of equations of which linear is one type",
+   "practice": "Equations, expressions, formulae and identities (Simplifying and substituting, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:identity"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.1.2",
+   "idea": "Understand that in an equation the two sides of the 'equals' sign balance",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.1.3",
+   "idea": "Understand that a solution is a value that makes the two sides of an equation balance",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "\"Is x = 3 a solution?\" checking questions.",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.1.4",
+   "idea": "Understand that a family of linear equations can all have the same solution",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Families of equations with the same solution.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.2.1",
+   "idea": "Solve a linear equation requiring a single additive step",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.2.2",
+   "idea": "Solve a linear equation requiring a single multiplicative step",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.3.1",
+   "idea": "Understand that an equation needs to be in a format to be 'ready' to be solved, through collecting like terms on each side of the equation",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2); Unknowns on both sides and brackets (Forming and solving equations, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1",
+    "forming-and-solving-equations:bothsides"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.3.2",
+   "idea": "Know that when an additive step and a multiplicative step are required, the order of operations will not affect the solution",
+   "practice": "Solving one- and two-step equations (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:solve1"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.3.3",
+   "idea": "Recognise that equations with unknowns on both sides of the equation can be manipulated so that the unknowns are on one side",
+   "practice": "Unknowns on both sides and brackets (Forming and solving equations, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:bothsides"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.3.4",
+   "idea": "Solve complex linear equations, including those involving reciprocals",
+   "practice": "Equations with x in the denominator (Forming and solving equations, gr 7)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Fraction equations practice is GCSE grade 7; simpler reciprocal equations needed.",
+   "skills": [
+    "forming-and-solving-equations:fraceq"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.4.1",
+   "idea": "Appreciate the significance of the bracket in an equation",
+   "practice": "Unknowns on both sides and brackets (Forming and solving equations, gr 3)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:bothsides"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.4.2",
+   "idea": "Recognise that there is more than one way to remove a bracket when solving an equation",
+   "practice": "Equations with brackets on both sides (Forming and solving equations, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:bothbrackets"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "code": "2.2.4.3",
+   "idea": "Solve equations involving brackets where simplification is necessary first",
+   "practice": "Equations with brackets on both sides (Forming and solving equations, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:bothbrackets"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.2.3",
+   "idea": "Use a graph to represent a multiplicative relationship and connect to other known representations",
+   "practice": "Recognising direct and inverse proportion (Ratio and proportion, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:propgraph"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.2.4",
+   "idea": "Use a scaling diagram to represent a multiplicative relationship and connect to other known representations",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Scaling diagrams.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.5.1",
+   "idea": "Describe one number as a percentage of another",
+   "practice": "Percentage change (Fractions, decimals and percentages, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "\"A as a percentage of B\" on its own.",
+   "skills": [
+    "fractions-decimals-and-percentages:pcchange"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.5.2",
+   "idea": "Find a percentage of a quantity using a multiplier",
+   "practice": "Percentages of amounts (Fractions, decimals and percentages, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:percentof"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.5.3",
+   "idea": "Calculate percentage changes (increases and decreases)",
+   "practice": "Percentage increase and decrease (Fractions, decimals and percentages, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:pcincdec"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.5.4",
+   "idea": "Calculate the original value, given the final value after a stated percentage increase or decrease",
+   "practice": "Reverse percentages (Fractions, decimals and percentages, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:reversepc"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.5.5",
+   "idea": "Find the percentage increase or decrease, given start and finish quantities",
+   "practice": "Percentage change (Fractions, decimals and percentages, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:pcchange"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.6.1",
+   "idea": "Understand the connection between multiplicative relationships and direct proportion",
+   "practice": "Unitary method (find one first) (Ratio and proportion, gr 2); Recognising direct and inverse proportion (Ratio and proportion, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:unitary",
+    "ratio-and-proportion:propgraph"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.6.2",
+   "idea": "Recognise direct proportion and use in a range of contexts including compound measures",
+   "practice": "Unitary method (find one first) (Ratio and proportion, gr 2); Compound measures: speed and density (Measures, gr 4); Best buys (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:unitary",
+    "measures:compound",
+    "ratio-and-proportion:bestbuy"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "code": "3.1.6.3",
+   "idea": "Recognise and use inverse proportionality in a range of contexts",
+   "practice": "Inverse proportion problems (Ratio and proportion, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:inverseword"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.1.1",
+   "idea": "Understand what the mean is measuring, how it is measuring it and calculate the mean from data presented in a range of different ways",
+   "practice": "Mean, range and median of an even set (Statistical inquiry, gr 2); Mean from a frequency table (Statistical inquiry, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:meanrange",
+    "statistical-inquiry:freqmean"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.1.2",
+   "idea": "Understand what the median is measuring, how it is measuring it and find the median from data presented in a range of different ways",
+   "practice": "Mode and median (Statistical inquiry, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:modemedian"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.1.3",
+   "idea": "Understand what the mode is measuring, how it is measuring it and identify the mode from data presented in a range of different ways",
+   "practice": "Mode and median (Statistical inquiry, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:modemedian"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.1.4",
+   "idea": "Understand what the range is measuring, how it is measuring it and calculate the range from data presented in a range of different ways",
+   "practice": "Mean, range and median of an even set (Statistical inquiry, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:meanrange"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.2.1",
+   "idea": "Construct bar charts from data presented in a number of different ways",
+   "practice": "Bar charts (Data and interpreting results, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Reading charts is covered; constructing them needs drawing tools.",
+   "skills": [
+    "data-and-interpreting-results:barchart"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.2.2",
+   "idea": "Construct pie charts from data presented in a number of different ways",
+   "practice": "Pie charts (Data and interpreting results, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "As above.",
+   "skills": [
+    "data-and-interpreting-results:piechart"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.2.3",
+   "idea": "Construct pictograms from data presented in a number of different ways",
+   "practice": "Pictograms and tally charts (Data and interpreting results, gr 1)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "As above.",
+   "skills": [
+    "data-and-interpreting-results:pictogram"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "code": "5.1.2.4",
+   "idea": "Construct scatter graphs from data presented in a number of different ways",
+   "practice": "Scatter graphs and correlation (Data and interpreting results, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "As above.",
+   "skills": [
+    "data-and-interpreting-results:correlation"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.1",
+   "idea": "Understand that the different measures of central tendency offer a summary of a set of data",
+   "practice": "Comparing distributions (Statistical inquiry, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:compare"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.2",
+   "idea": "Understand how certain statistical measures may change as a result in changes of data",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "\"What happens to the mean if…\" questions.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.3",
+   "idea": "Understand range as a measure of spread, including a consideration of outliers",
+   "practice": "Mean, range and median of an even set (Statistical inquiry, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Outliers.",
+   "skills": [
+    "statistical-inquiry:meanrange"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.4",
+   "idea": "Understand that the different statistical representations offer different insights into a set of data",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Choosing between representations.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.5",
+   "idea": "Use the different measures of central tendency and spread to compare two sets of data",
+   "practice": "Comparing distributions (Statistical inquiry, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:compare"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.6",
+   "idea": "Use the different statistical representations to compare two sets of data",
+   "practice": "Comparing distributions (Statistical inquiry, gr 3)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:compare"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.1.7",
+   "idea": "Recognise relationships between bivariate data represented on a scatter graph",
+   "practice": "Scatter graphs and correlation (Data and interpreting results, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "data-and-interpreting-results:correlation"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.2.1",
+   "idea": "Given a statistical problem, choose what data needs to be analysed to explore that problem",
+   "practice": "Types of data, sampling and questionnaires (Statistical inquiry, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:datatypes"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.2.2",
+   "idea": "Given a statistical problem, choose appropriate statistical measures to explore that problem",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Choosing an appropriate average.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.2.3",
+   "idea": "Given a statistical problem, choose appropriate representations to explore that problem",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Choosing an appropriate chart.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "code": "5.2.2.4",
+   "idea": "Given a statistical problem, choose appropriate measures and representations to effectively summarise and communicate conclusions",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above (best done in lessons).",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.1.2",
+   "idea": "Recognise that there is constant multiplicative relationship (π) between the diameter and circumference of a circle",
+   "practice": "Area and circumference of circles (Area and perimeter, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:circles"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.1.3",
+   "idea": "Use the relationship C = πd to calculate unknown lengths in contexts involving the circumference of circles",
+   "practice": "Area and circumference of circles (Area and perimeter, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:circles"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.2.3",
+   "idea": "Understand the derivation of, and use the formula for, the area of a circle",
+   "practice": "Area and circumference of circles (Area and perimeter, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:circles"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.2.4",
+   "idea": "Solve area problems of composite shapes involving whole and/or part circles, including finding the radius or diameter given the area",
+   "practice": "Arcs and sectors (Area and perimeter, gr 5); Area and perimeter problems (Area and perimeter, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "area-and-perimeter:sectors",
+    "area-and-perimeter:problems"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.2.5",
+   "idea": "Understand the concept of surface area and find the surface area of 3D shapes in an efficient way",
+   "practice": "Volume and surface area of cuboids (Volume and surface area, gr 3); Triangular prisms (Volume and surface area, gr 4); Cylinders (Volume and surface area, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "volume-and-surface-area:cuboid",
+    "volume-and-surface-area:prism",
+    "volume-and-surface-area:cylinder"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.3.1",
+   "idea": "Be aware that all prisms have two congruent polygonal parallel faces (bases) with parallelogram faces joining the corresponding vertices of the bases",
+   "practice": "Triangular prisms (Volume and surface area, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "volume-and-surface-area:prism"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "code": "6.2.3.2",
+   "idea": "Use the constant cross-sectional area property of prisms and cylinders to determine their volume",
+   "practice": "Triangular prisms (Volume and surface area, gr 4); Cylinders (Volume and surface area, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "volume-and-surface-area:prism",
+    "volume-and-surface-area:cylinder"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "code": "6.1.1.1",
+   "idea": "Understand that a pair of parallel lines traversed by a straight line produces sets of equal and supplementary angles",
+   "practice": "Angles in parallel lines (Lines, angles and shapes, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:parallel"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "code": "6.1.1.2",
+   "idea": "Know and understand proofs that in a triangle, the sum of interior angles is 180 degrees",
+   "practice": "Angles on a line, around a point and in a triangle (Lines, angles and shapes, gr 2)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Proof is best done in lessons; using the fact is covered.",
+   "skills": [
+    "lines-angles-and-shapes:anglefacts"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "code": "6.1.1.3",
+   "idea": "Know and understand proofs for finding the interior and exterior angle of any regular polygon",
+   "practice": "Interior and exterior angles of polygons (Lines, angles and shapes, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:polygons"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "code": "6.1.1.4",
+   "idea": "Solve problems that require use of a combination of angle facts to identify values of missing angles, providing explanations of reasoning and logic used",
+   "practice": "Angle problems with triangles (Lines, angles and shapes, gr 3); Angles in parallel lines (Lines, angles and shapes, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:isosceles",
+    "lines-angles-and-shapes:parallel"
+   ]
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.1.1",
+   "idea": "Understand a circle as the locus of a point equidistant from a fixed point",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Constructions need on-screen compasses (could use the whiteboard tools).",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.1.2",
+   "idea": "Use intersecting circles to construct triangles and rhombuses from given lengths",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.2.1",
+   "idea": "Be aware that the diagonals of a rhombus bisect one another at right angles",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Rhombus properties: could be multiple-choice.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.2.2",
+   "idea": "Be aware that the diagonals of a rhombus bisect the angles",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.2.3",
+   "idea": "Use the properties of a rhombus to construct a perpendicular bisector of a line segment",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Constructions: best in lessons with the whiteboard.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.2.4",
+   "idea": "Use the properties of a rhombus to construct a perpendicular to a given line through a given point",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "code": "6.4.2.5",
+   "idea": "Use the properties of a rhombus to construct an angle bisector",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.2.1",
+   "idea": "Recognise that similar shapes have sides in proportion to each other but angle sizes are preserved",
+   "practice": "Missing lengths in similar shapes (Measures, gr 5); Congruence and similarity (Lines, angles and shapes, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "measures:similar",
+    "lines-angles-and-shapes:congruence"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.2.2",
+   "idea": "Recognise that for congruent shapes both side lengths and angle sizes are preserved",
+   "practice": "Congruence and similarity (Lines, angles and shapes, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:congruence"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.2.3",
+   "idea": "Understand and use the criteria by which triangles are congruent",
+   "practice": "Congruence and similarity (Lines, angles and shapes, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "SSS, SAS, ASA and RHS criteria.",
+   "skills": [
+    "lines-angles-and-shapes:congruence"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.2.4",
+   "idea": "Recognise rotational symmetry in shapes",
+   "practice": "Lines of symmetry and rotational symmetry (Transformations, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "transformations:symmetry"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.3.1",
+   "idea": "Be aware that there is a relationship between the lengths of the sides of a right-angled triangle",
+   "practice": "Pythagoras: finding the hypotenuse (Pythagoras' theorem and trigonometry, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:hyp"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "code": "6.1.3.2",
+   "idea": "Use and apply Pythagoras' theorem to solve problems in a range of contexts",
+   "practice": "Pythagoras: finding the hypotenuse (Pythagoras' theorem and trigonometry, gr 4); Pythagoras: finding a shorter side (Pythagoras' theorem and trigonometry, gr 4); Pythagoras: distances and real problems (Pythagoras' theorem and trigonometry, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:hyp",
+    "pythagoras-and-trigonometry:short",
+    "pythagoras-and-trigonometry:distance"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.1.1",
+   "idea": "Understand that some outcomes are equally likely, and some are not",
+   "practice": "The language and scale of probability (Probability, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:scale"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.1.2",
+   "idea": "Understand that the likelihood of events happening can be ordered on a scale from impossible to certain",
+   "practice": "The language and scale of probability (Probability, gr 1)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:scale"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.1.3",
+   "idea": "Understand that the likelihood of outcomes can be determined by designing and carrying out a probability experiment",
+   "practice": "Relative frequency and expected outcomes (Probability, gr 3); Comparing experiments and fairness (Probability, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:relfreq",
+    "probability:fair"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.2.1",
+   "idea": "Systematically find all the possible outcomes for two events using a range of appropriate diagrams",
+   "practice": "Listing outcomes (Probability, gr 1); Sample space diagrams (Probability, gr 3)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:listing",
+    "probability:samplespace"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.2.2",
+   "idea": "Systematically identify all possible outcomes for more than two events using appropriate diagrams, e.g. lists",
+   "practice": "Listing outcomes (Probability, gr 1)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "More than two events.",
+   "skills": [
+    "probability:listing"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.2.3",
+   "idea": "Find theoretical probabilities from sets of outcomes organised in a systematic way from a range of appropriate representations",
+   "practice": "Sample space diagrams (Probability, gr 3); Two-way tables (Probability, gr 2); Venn diagrams (Probability, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:samplespace",
+    "probability:twoway",
+    "probability:vennprob"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.3.1",
+   "idea": "Understand that probability is a measure of the likelihood of an event happening and that it can be assigned a numerical value",
+   "practice": "The language and scale of probability (Probability, gr 1); Probability as a fraction (Probability, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:scale",
+    "probability:fraction"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.3.2",
+   "idea": "Calculate and use theoretical probabilities for single events",
+   "practice": "Probability as a fraction (Probability, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:fraction"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.3.3",
+   "idea": "Understand that the probabilities of all possible outcomes sum to one",
+   "practice": "Probabilities that add up to 1 (Probability, gr 2)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:sumto1"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "code": "5.3.3.4",
+   "idea": "Calculate and use theoretical probabilities for combined events using a variety of appropriate representations, including Venn diagrams",
+   "practice": "Sample space diagrams (Probability, gr 3); Tree diagrams: independent events (Probability, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "probability:samplespace",
+    "probability:independent"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "code": "4.1.3.1",
+   "idea": "Understand the features of a geometric sequence and be able to recognise one",
+   "practice": "Geometric and quadratic sequences (Sequences, functions and graphs, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:geometric"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "code": "4.1.3.2",
+   "idea": "Understand the features of special number sequences, such as square, triangle and cube, and be able to recognise one",
+   "practice": "Special sequences (square, cube, triangular, Fibonacci) (Sequences, functions and graphs, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:special"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "code": "4.1.3.3",
+   "idea": "Appreciate that there are other number sequences",
+   "practice": "Special sequences (square, cube, triangular, Fibonacci) (Sequences, functions and graphs, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:special"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.4.1",
+   "idea": "Use the distributive law to find the product of two binomials",
+   "practice": "Expanding double brackets (Simplifying and substituting, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:expand2"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.4.2",
+   "idea": "Understand and use the special case when the product of two binomials is the difference of two squares",
+   "practice": "Factorising quadratics and the difference of two squares (Simplifying and substituting, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "Covered as factorising; expanding (a+b)(a−b) to be added.",
+   "skills": [
+    "simplifying-and-substituting:factorquad"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.4.3",
+   "idea": "Find more complex binomial products",
+   "practice": "Expanding double brackets (Simplifying and substituting, gr 4); Expanding three brackets (Simplifying and substituting, gr 8)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "simplifying-and-substituting:expand2",
+    "simplifying-and-substituting:expand3"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.5.1",
+   "idea": "Understand that an additive relationship between variables can be written in a number of different ways",
+   "practice": "Rearranging formulae (Forming and solving equations, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:rearrange1"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.5.2",
+   "idea": "Understand that a multiplicative relationship between variables can be written in a number of different ways",
+   "practice": "Rearranging formulae (Forming and solving equations, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:rearrange1"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "code": "1.4.5.3",
+   "idea": "Apply an understanding of inverse operations to a formula in order to make a specific variable the subject (in a wide variety of increasingly complex mix of operations)",
+   "practice": "Rearranging formulae (Forming and solving equations, gr 4); Rearranging harder formulae (Forming and solving equations, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:rearrange1",
+    "forming-and-solving-equations:rearrange2"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.1.1",
+   "idea": "Understand that the trigonometric functions are derived from measurements within a unit circle",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Unit circle: explanation-based, best as a guided lesson.",
+   "skills": []
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.1.2",
+   "idea": "Recognise the right-angled triangle within a unit circle and use proportion to scale to similar triangles",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "As above.",
+   "skills": []
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.1.3",
+   "idea": "Know how the sine, cosine and tangent ratios are derived from the sides of a right-angled triangle",
+   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:sohcahtoa"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.2.1",
+   "idea": "Choose appropriate trigonometric relationships to use to solve problems in right-angled triangles",
+   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:sohcahtoa"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.2.2",
+   "idea": "Use trigonometric ratios to find a missing side in a right-angled triangle",
+   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:sohcahtoa"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "code": "3.2.2.3",
+   "idea": "Use trigonometric ratios to find a missing angle in a right-angled triangle",
+   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:sohcahtoa"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "code": "1.3.3.1",
+   "idea": "Be able to write any integer in a range of forms, e.g. 53 = 5.3 × 10, 530 × 1/10, 5 300 × 0.01, etc.",
+   "practice": "",
+   "lesson": "",
+   "coverage": "Needs building",
+   "note": "Writing a number in different forms, e.g. 53 = 530 × 1/10.",
+   "skills": []
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "code": "1.3.3.2",
+   "idea": "Understand that very large numbers can be written in the form a × 10n, (where 1 < a ≤ 10) and appreciate the real-life contexts where this format is usefully used",
+   "practice": "Converting to and from standard form (Integers, powers and roots, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:stdform"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "code": "1.3.3.3",
+   "idea": "Understand that very small numbers can be written in the form a × 10−n, (where 1 < a ≤ 10) and appreciate the real-life contexts where this format is usefully used",
+   "practice": "Converting to and from standard form (Integers, powers and roots, gr 4)",
+   "lesson": "",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:stdform"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "code": "4.2.3.1",
+   "idea": "Understand that different types of equation give rise to different graph shapes, identifying quadratics in particular",
+   "practice": "Recognising graph shapes (Sequences, functions and graphs, gr 5)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:graphshapes"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "code": "4.2.3.2",
+   "idea": "Read and interpret points from a graph to solve problems",
+   "practice": "Distance–time graphs (Measures, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "Reading from a range of real-life graphs.",
+   "skills": [
+    "measures:dtgraph"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "code": "4.2.3.3",
+   "idea": "Model real-life situations graphically",
+   "practice": "Distance–time graphs (Measures, gr 4)",
+   "lesson": "",
+   "coverage": "Partly covered",
+   "note": "",
+   "skills": [
+    "measures:dtgraph"
+   ]
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "code": "4.2.3.4",
+   "idea": "Recognise that the point of intersection of two linear graphs satisfies both relationships and hence represents the solution to both those equations",
+   "practice": "Solving simultaneous equations with graphs (Sequences, functions and graphs, gr 4)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "sequences-functions-and-graphs:simgraph"
+   ]
+  }
+ ],
+ "ready": [
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "y6": "Read, write, order and compare numbers up to 10 000 000 and determine the value of each digit."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "y6": "Round any whole number to a required degree of accuracy."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value",
+   "y6": "Identify the value of each digit in numbers given to three decimal places and multiply and divide numbers by 10, 100 and 1 000 giving answers up to three decimal places."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Identify multiples and factors, including finding all factor pairs of a number, and common factors of two numbers."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Know and use the vocabulary of prime numbers, prime factors and composite numbers (non-prime, greater than one)."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Establish whether a number up to 100 is prime and recall prime numbers up to 19."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Recognise and use square numbers and cube numbers, and the notation for squared (²) and cubed (³)."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Solve problems involving multiplication and division, including using their knowledge of factors and multiples, squares and cubes."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Identify common factors, common multiples and prime numbers."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes",
+   "y6": "Use common factors to simplify fractions; use common multiples to express fractions in the same denomination."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Add and subtract whole numbers with more than four digits, including using formal written methods (columnar addition and subtraction)."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Multiply and divide whole numbers and those involving decimals by 10, 100 and 1 000."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Multiply multi-digit numbers up to four digits by a two-digit whole number using the formal written method of long multiplication."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Divide numbers up to four digits by a two-digit whole number using the formal written method of long division, and interpret remainders as whole number remainders, fractions, or by rounding, as appropriate for the context."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Divide numbers up to four digits by a two-digit number using the formal written method of short division where appropriate, interpreting remainders according to the context."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Use their knowledge of the order of operations to carry out calculations involving the four operations."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Solve addition and subtraction multi-step problems in contexts, deciding which operations and methods to use and why."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Solve problems involving addition, subtraction, multiplication and division."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Use estimation to check answers to calculations and determine, in the context of a problem, an appropriate degree of accuracy."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Multiply one-digit numbers with up to two decimal places by whole numbers."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Use written division methods in cases where the answer has up to two decimal places."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals",
+   "y6": "Use negative numbers in context, and calculate intervals across zero."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Use their knowledge of the order of operations to carry out calculations involving the four operations."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Use simple formulae."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Express missing number problems algebraically."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Enumerate possibilities of combinations of two variables."
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations",
+   "y6": "Be introduced to the use of symbols and letters to represent variables and unknowns in mathematical situations that they already understand (non-statutory guidance)."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "y6": "Describe positions on the full coordinate grid (all four quadrants)"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates",
+   "y6": "Enumerate possibilities of combinations of two variables"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Find the area of rectilinear shapes by counting squares."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Measure and calculate the perimeter of composite rectilinear shapes in centimetres and metres."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Calculate and compare the area of rectangles (including squares), and including using standard units, square centimetres (cm²) and square metres (m²) and estimate the area of irregular shapes."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Recognise that shapes with the same areas can have different perimeters and vice versa."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Recognise when it is possible to use formulae for area of shapes."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area",
+   "y6": "Calculate the area of parallelograms and triangles."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Multiply and divide whole numbers and those involving decimals by 10, 100 and 1 000."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Recognise and use thousandths and relate them to tenths, hundredths and decimal equivalents."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Identify, name and write equivalent fractions of a given fraction, represented visually, including tenths and hundredths."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Use common factors to simplify fractions; use common multiples to express fractions in the same denomination."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Recognise mixed numbers and improper fractions and convert from one form to 2 4 the other, and write mathematical statements > 1 as a mixed number (e.g. + = 5 5 6 1 = 1 ). 5 5"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Read and write decimal numbers as fractions (e.g. 0.71 = )."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Recognise the per cent symbol (%) and understand that per cent relates to number of parts per hundred, and write percentages as a fraction with denominator 100, and as a decimal."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Recall and use equivalences between simple fractions, decimals and percentages, including in different contexts."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Use negative numbers in context and calculate intervals across zero."
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Understand the value of digits in decimals, measure and integers"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Understand integer exponents and roots"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions",
+   "y6": "Compare and order positive and negative integers, decimals and fractions"
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "y6": "Multiply proper fractions and mixed numbers by whole numbers, supported by materials and diagrams."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "y6": "Use all four operations to solve problems involving measure (for example, length, mass, volume, money) using decimal notation, including scaling."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "y6": "Solve problems involving the relative sizes of two quantities where missing values can be found by using integer multiplication and division facts."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "y6": "Solve problems involving similar shapes where the scale factor is known or can be found."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio",
+   "y6": "Solve problems involving unequal sharing and grouping, using knowledge of fractions and multiples. The NCETM has created the following Key Stage 2 ready-to-progress criteria to support teachers in making judgements about students’ understanding and knowledge."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "y6": "Identify, describe and represent the position of a shape following a reflection or translation, using the appropriate language, and know that the shape has not changed."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "y6": "Draw and translate simple shapes on the coordinate plane and reflect them in the axes."
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations",
+   "y6": "Solve problems involving similar shapes where the scale factor is known or can be found. The NCETM has created the following Key Stage 2 ready-to-progress criteria to support teachers in making judgements about students’ understanding and knowledge."
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "y6": "Read, write, order and compare numbers up to 10 000 000 and determine the value of each digit."
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "y6": "Round any whole number to a required degree of accuracy."
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding",
+   "y6": "Identify the value of each digit in numbers given to three decimal places and multiply and divide numbers by 10, 100 and 1 000 giving answers up to three decimal places."
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "y6": "Generate and describe linear number sequences"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "y6": "Use simple formulae"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "y6": "Understand multiples"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "y6": "Understand integer exponents and roots"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences",
+   "y6": "Understand and use the conventions and vocabulary of algebra, including forming and interpreting algebraic expressions and equations"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "y6": "Describe positions on the full coordinate grid (all four quadrants)"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "y6": "Enumerate possibilities of combinations of two variables"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships",
+   "y6": "Understand and use the conventions and vocabulary of algebra, including forming and interpreting algebraic expressions and equations"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Express missing number problems algebraically"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Enumerate possibilities of combinations of two variables"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Understand and use the conventions and vocabulary of algebra including forming and interpreting algebraic expressions and equations"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Simplify algebraic expressions by collecting like terms to maintain equivalence"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Manipulate algebraic expressions using the distributive law to maintain equivalence"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Understand and use the structures that underpin addition and subtraction strategies"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Understand and use the structures that underpin multiplication and division strategies"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Know, understand and use fluently a range of calculation strategies for addition and subtraction of fractions"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Know, understand and use fluently a range of calculation strategies for multiplication and division of fractions"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations",
+   "y6": "Use the laws and conventions of arithmetic to calculate efficiently"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Recognise the per cent symbol (%) and understand that per cent relates to ‘number of parts per hundred’, and write percentages as a fraction with denominator 100, and as a decimal."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Use all four operations to solve problems involving measure (for example, length, mass, volume, money) using decimal notation, including scaling."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Solve problems involving the relative sizes of two quantities where missing values can be found by using integer multiplication and division facts."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Solve problems involving the calculation of percentages (for example, of measures, and such as 15% of 360) and the use of percentages for comparison."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Solve problems involving similar shapes where the scale factor is known or can be found."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality",
+   "y6": "Solve problems involving unequal sharing and grouping, using knowledge of fractions and multiples. The NCETM has created the following Key Stage 2 ready-to-progress criteria to support teachers in making judgements about students’ understanding and knowledge."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "y6": "Calculate and interpret the mean as an average."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "y6": "Draw given angles and measure them in degrees ()."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures",
+   "y6": "Interpret and construct pie charts and line graphs and use these to solve problems."
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Interpret and present discrete and continuous data using appropriate graphical methods, including bar charts and time graphs"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Solve comparison, sum and difference problems using information presented in bar charts, pictograms, tables and other graphs"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Solve comparison, sum and difference problems using information presented in a line graph"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Complete, read and interpret information in tables, including timetables"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Interpret and construct pie charts and line graphs and use these to solve problems"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Calculate and interpret the mean as an average"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Understand and calculate accurately measures of central tendency and spread"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis",
+   "y6": "Construct accurately statistical representations"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Find the area of rectilinear shapes by counting squares."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Measure and calculate the perimeter of composite rectilinear shapes in centimetres and metres."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Calculate and compare the area of rectangles (including squares), and including using standard units, square centimetres (cm²) and square metres (m²) and estimate the area of irregular shapes."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Estimate volume (for example, using 1 cm³ blocks to build cuboids [including cubes]) and capacity (for example, using water)."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Recognise that shapes with the same areas can have different perimeters and vice versa"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Recognise when it is possible to use formulae for area and volume of shapes"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Calculate the area of parallelograms and triangles"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Calculate, estimate and compare volume of cubes and cuboids using standard units, including cubic centimetres (cm³) and cubic metres (m³), and extending to other units [for example, mm³ and km³]"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Use the properties of a range of polygons to deduce their perimeters"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Derive and use the formula for the area of a trapezium"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume",
+   "y6": "Understand that the areas of composite shapes can be found in different ways."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "y6": "Recognise angles where they meet at a point, are on a straight line, or are vertically opposite, and find missing angles."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons",
+   "y6": "Compare and classify geometric shapes based on their properties and sizes and find unknown angles in any triangles, quadrilaterals, and regular polygons."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "y6": "Draw 2D shapes using given dimensions and angles."
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions",
+   "y6": "Compare and classify geometric shapes based on their properties and sizes and find unknown angles in any triangles, quadrilaterals, and regular polygons."
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Compare and classify geometric shapes based on their properties and sizes and find unknown angles in any triangles, quadrilaterals, and regular polygons."
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Solve problems involving similar shapes where the scale factor is known or can be found. and earlier in Key Stage 3:"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Understand and use the conventions and vocabulary of algebra including forming and interpreting algebraic expressions and equations"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Simplify algebraic expressions by collecting like terms to maintain equivalence"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Manipulate algebraic expressions using the distributive law to maintain equivalence"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Find products of binomials"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem",
+   "y6": "Rearrange formulae to change the subject"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "y6": "Understand that fractions are an example of a multiplicative relationship and apply this understanding to a range of contexts"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability",
+   "y6": "Understand that ratios are an example of a multiplicative relationship and apply this understanding to a range of contexts"
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "y6": "Understand multiples."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "y6": "Understand integer exponents and roots."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships",
+   "y6": "Understand and use the conventions and vocabulary of algebra, including forming and interpreting algebraic expressions and equations."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Use their knowledge of the order of operations to carry out calculations involving the four operations."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Use simple formulae."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Express missing number problems algebraically."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Enumerate possibilities of combinations of two variables."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae",
+   "y6": "Use symbols and letters to represent variables and unknowns in mathematical situations that they already understand."
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "y6": "Solve problems involving similar shapes where the scale factor is known or can be found and earlier in Key Stage 3:"
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry",
+   "y6": "Understand and use similarity and congruence"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "y6": "Multiply and divide whole numbers and those involving decimals by 10, 100 and 1 000."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "y6": "Recognise and use thousandths and relate them to tenths, hundredths and decimal equivalents."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form",
+   "y6": "Understand integer exponents and roots."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Describe positions on the full coordinate grid (all four quadrants)."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Find pairs of numbers that satisfy an equation with two unknowns."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Enumerate possibilities of combinations of two variables."
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Understand and use the conventions and vocabulary of algebra, including forming and interpreting algebraic expressions and equations"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Rearrange formulae to change the subject"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Know that a set of coordinates, constructed according to a mathematical rule, can be represented algebraically and graphically"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations",
+   "y6": "Understand that a graphical representation shows all of the points (within a range) that satisfy a relationship"
+  }
+ ],
+ "units": [
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Place value"
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Properties of number: factors, multiples, squares and cubes"
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Arithmetic procedures with integers and decimals"
+  },
+  {
+   "year": 7,
+   "term": "Autumn",
+   "unit": "Expressions and equations"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Plotting coordinates"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Perimeter and area"
+  },
+  {
+   "year": 7,
+   "term": "Spring",
+   "unit": "Arithmetic procedures including fractions"
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Understanding multiplicative relationships: fractions and ratio"
+  },
+  {
+   "year": 7,
+   "term": "Summer",
+   "unit": "Transformations"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Estimation and rounding"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Sequences"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Graphical representations of linear relationships"
+  },
+  {
+   "year": 8,
+   "term": "Autumn",
+   "unit": "Solving linear equations"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Understanding multiplicative relationships: percentages and proportionality"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical representations and measures"
+  },
+  {
+   "year": 8,
+   "term": "Spring",
+   "unit": "Statistical analysis"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Perimeter, area and volume"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Geometrical properties: polygons"
+  },
+  {
+   "year": 8,
+   "term": "Summer",
+   "unit": "Constructions"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Geometrical properties: similarity and Pythagoras’ theorem"
+  },
+  {
+   "year": 9,
+   "term": "Autumn",
+   "unit": "Probability"
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Non-linear relationships"
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Expressions and formulae"
+  },
+  {
+   "year": 9,
+   "term": "Spring",
+   "unit": "Trigonometry"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Standard form"
+  },
+  {
+   "year": 9,
+   "term": "Summer",
+   "unit": "Graphical representations"
+  }
+ ]
+}

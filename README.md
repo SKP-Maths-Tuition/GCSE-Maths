@@ -498,3 +498,12 @@ This is a lock on the website, not on the files: GitHub Pages hosts them publicl
 ### Temporary sign-in
 
 In the portal, **🔑 Temporary sign-in** next to a student makes a temporary password (like `tiger-cloud-82`), plus a temporary PIN if they haven't set one up (or if you tick the box). Copy the message and send it. The student signs in on the sign-in page and has to choose their own password (and PIN) before they can do anything else. They can't reuse the temporary ones, and the temporary sign-in stops working after 14 days. Nothing they've already done is lost.
+
+## KS3 programme (Years 7–9)
+
+`ks3/` follows the DfE/NCETM Key Stage 3 non-statutory guidance (2021): 26 units across Years 7, 8 and 9 (by term), 214 key ideas.
+
+- `tools/ks3-map.json` is the map of every key idea to the site's practice skills (the same as the "KS3 programme map" spreadsheet). `python3 tools/make-ks3.py` turns it into `shared/ks3.js`. Edit the map (or `READY` in the script, the skills each unit's Ready? check uses) and run it again.
+- Each unit has a **Ready?** check (what they should know first: Year 6 / KS2 for Year 7, earlier KS3 units after that), practice for each **key idea** (about 6 questions) and an **end-of-unit check** (2 questions a skill). Key ideas with no practice yet say "We'll cover this in lessons".
+- `ks3/` with no settings shows the whole programme. `ks3/?unit=y7-au-1&mode=ready|check|idea&code=1.1.1.2` runs a practice. Results go to the tutor like any other practice.
+- In the tutor portal, **📚 KS3 programme** sets a student's current unit (or **Move on to …**). Their page then shows **📚 My KS3 programme**: the current unit with ✅ secure / 🟡 working on it / ⚪ not started for each key idea (from their latest results), what's next, and the rest of their year. Saved in the **Programme** column of the Students sheet.

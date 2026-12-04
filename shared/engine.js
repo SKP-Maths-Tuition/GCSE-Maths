@@ -372,7 +372,7 @@
         skills = picked;
       }
       skills.sort((a, b) => a.grade - b.grade);
-      per = 1;
+      per = topic.perSkill || 1;      // KS3 sets ask a few questions on each skill
     } else skills = topic.skills.filter((s) => inTier(s, tier)).slice().sort((a, b) => a.grade - b.grade);
     const qs = [];
     for (const s of skills) {
@@ -399,7 +399,7 @@
     for (const T of topics) for (const s of T.skills) if (o.filter(s, T))
       skills.push({ id: `${T.id}:${s.id}`, topicId: T.id, name: `${s.name} (${T.title})`, grade: s.grade, gen: s.gen.bind(s) });
     const lengths = (o.lengths || [1, 3, 2]).filter((p) => p === 2 ? skills.length <= (o.fullMax || 80) : p === 1 || skills.length > SET_SIZE[p]);
-    return { id: o.id, title: o.title, band: true, skills, lengths, label: o.label || "", notice: o.notice || DISCLAIMER, intro: o.intro(skills) };
+    return { id: o.id, title: o.title, band: true, skills, lengths, label: o.label || "", notice: o.notice || DISCLAIMER, intro: o.intro(skills), perSkill: o.perSkill || 0 };
   }
   // Every skill with a grade from lo to hi, from all topics.
   function makeBand(topics, lo, hi) {
@@ -534,7 +534,7 @@
             <legend>How long?</legend>
             <div class="options">
               ${topic.band ? topic.lengths.map((p) => `<label class="option"><input type="radio" name="per" value="${p}" ${p === (topic.lengths.includes(per) ? per : topic.lengths[0]) ? "checked" : ""}>
-                <span><strong>${LENGTHS[p]}</strong><small>${p === 2 ? `${topic.skills.length} questions, 1 on every skill` : `${Math.min(SET_SIZE[p], topic.skills.length)} questions across the topics`}</small></span></label>`).join("") : `
+                <span><strong>${LENGTHS[p]}</strong><small>${p === 2 ? `${topic.skills.length} questions, 1 on every skill` : topic.perSkill ? `${Math.min(SET_SIZE[p], topic.skills.length) * topic.perSkill} questions` : `${Math.min(SET_SIZE[p], topic.skills.length)} questions across the topics`}</small></span></label>`).join("") : `
               <label class="option"><input type="radio" name="per" value="2" ${per === 2 ? "checked" : ""}>
                 <span><strong>Full practice</strong><small id="fullInfo"></small></span></label>
               <label class="option"><input type="radio" name="per" value="1" ${per === 1 ? "checked" : ""}>

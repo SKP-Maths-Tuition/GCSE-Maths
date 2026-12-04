@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-18">
-<script src="../shared/theme.js?v=20261202-18"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-19">
+<script src="../shared/theme.js?v=20261202-19"></script>
 <style>
   main { max-width: 900px; }
   .brand-mini { margin-bottom: 8px; }
@@ -56,12 +56,14 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-18"></script>
-<script src="../shared/notes.js?v=20261202-18"></script>
-<script src="../shared/student.js?v=20261202-18"></script>
-<script src="../shared/sets.js?v=20261202-18"></script>
-<script src="../shared/catalogue.js?v=20261202-18"></script>
-<script src="planner.js?v=20261202-18"></script>
+<script src="../shared/config.js?v=20261202-19"></script>
+<script src="../shared/notes.js?v=20261202-19"></script>
+<script src="../shared/student.js?v=20261202-19"></script>
+<script src="../shared/sets.js?v=20261202-19"></script>
+<script src="../shared/catalogue.js?v=20261202-19"></script>
+<script src="planner.js?v=20261202-19"></script>
+<script src="../shared/ks3.js?v=20261202-19"></script>
+<script src="../shared/ks3-view.js?v=20261202-19"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -196,6 +198,7 @@ function render() {
     wireTaskDeletes(app.querySelector("#view"));
     wireNotes(app.querySelector("#view"));
     if (s) Planner.wire(app.querySelector("#view"), s, show);
+    if (s) wireKs3(app.querySelector("#view"), s, show);
     const dr = app.querySelector(".del-results");
     if (dr) dr.onclick = async () => {
       if (!dr.dataset.sure) { dr.dataset.sure = "1"; dr.textContent = `Tap again to permanently delete ${s.attempts.length} result${s.attempts.length === 1 ? "" : "s"}`; dr.classList.add("orange"); return; }
@@ -371,9 +374,42 @@ function studentView(s) {
       ${s.attempts.length && !DEMO ? `<p style="margin:10px 0 0"><button class="del-results" data-id="${esc(s.sid || "")}" data-name="${esc(s.name)}">🗑 Delete all ${esc(s.name)}'s results</button></p>` : ""}
     </div>
     ${s.sid && tasks.some((t) => t.studentId === s.sid) ? `<div class="card"><h2>📌 Tasks</h2><table class="skills"><tbody>${tasks.filter((t) => t.studentId === s.sid).slice().reverse().map((t) => taskLine(t, false)).join("")}</tbody></table></div>` : ""}
+    ${ks3Card(s)}
     ${Planner.card(s)}
     ${noteCard(s)}
     ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
+}
+/* ---------- KS3 programme: set the student's year and unit, see their progress ---------- */
+function ks3Card(s) {
+  if (!s.sid || !window.KS3) return "";
+  const person = people.find((p) => p.id === s.sid) || {}, prog = person.programme;
+  const cur = prog && KS3.byId(prog.unit), pic = KS3.picture(s.attempts);
+  const opts = [7, 8, 9].map((y) => `<optgroup label="Year ${y}">${KS3.UNITS.filter((u) => u.year === y).map((u) => `<option value="${u.id}" ${cur && cur.id === u.id ? "selected" : ""}>Y${y} ${u.term}: ${esc(u.title)}</option>`).join("")}</optgroup>`).join("");
+  const next = cur && KS3.nextUnit(cur.id);
+  return `<div class="card" id="ks3card"><h2>📚 KS3 programme</h2>
+    ${cur ? `<p>${esc(s.name)} is on <strong>${esc(cur.title)}</strong> (Year ${cur.year}, ${esc(cur.term)} term)${prog.since ? ` since ${day(prog.since)}` : ""}. It shows on their page with the Ready? check, key ideas and end-of-unit check.</p>`
+      : `<p class="muted">Not on the KS3 programme yet. Choose a unit to put it on ${esc(s.name)}'s page.</p>`}
+    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><select id="ks3Unit" style="flex:1;min-width:240px;margin:0">${cur ? "" : `<option value="">Choose a unit…</option>`}${opts}</select>
+      <button class="primary" id="ks3Save">${cur ? "Change unit" : "Start the programme"}</button>
+      ${next ? `<button id="ks3Next">Move on to ${esc(next.title)} →</button>` : ""}
+      ${cur ? `<button id="ks3Off" class="linkish">Take off the programme</button>` : ""}</div>
+    <p class="note" id="ks3Msg"></p>
+    ${cur ? `<details style="margin-top:8px"><summary><strong>Year ${cur.year} progress</strong></summary>${KS3.programmeHtml({ root: "../", pic, current: cur.id, links: false, years: [cur.year] })}</details>` : ""}
+  </div>`;
+}
+function wireKs3(root, s, rerender) {
+  const box = root.querySelector("#ks3card"); if (!box) return;
+  const msg = (t) => (box.querySelector("#ks3Msg").innerHTML = t);
+  const set = async (unit) => {
+    if (DEMO) return msg("Not available with example data.");
+    const u = unit && KS3.byId(unit);
+    const res = await tutorPost("setProgramme", { studentId: s.sid, programme: u ? { year: u.year, unit: u.id } : null });
+    if (!res.ok) return msg(`<span class="warn">Couldn't save. If you haven't yet, update the Google script.</span>`);
+    await load(getKey()); render();
+  };
+  box.querySelector("#ks3Save").onclick = () => { const v = box.querySelector("#ks3Unit").value; if (v) set(v); };
+  const nx = box.querySelector("#ks3Next"); if (nx) nx.onclick = () => set(KS3.nextUnit((people.find((p) => p.id === s.sid).programme || {}).unit).id);
+  const off = box.querySelector("#ks3Off"); if (off) off.onclick = () => { if (!off.dataset.sure) { off.dataset.sure = 1; off.textContent = "Tap again to take off"; return; } set(""); };
 }
 function noteCard(s) {
   const ids = new Set([s.sid, ...s.attempts.map((a) => a.studentId)].filter(Boolean));

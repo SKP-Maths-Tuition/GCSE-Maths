@@ -23,7 +23,7 @@
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
-const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in"];
+const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Programme"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
 const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
@@ -108,7 +108,7 @@ function allTasks_() {
   });
 }
 function allStudents_() {
-  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10], created: r[4], pinSet: r[5] }; });
+  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10], created: r[4], pinSet: r[5], programme: programme_(r) }; });
 }
 
 /* ---------- web app ---------- */
@@ -149,6 +149,7 @@ function doPost(e) {
     if (a === "saveNote") return json_(saveNote_(d));
     if (a === "savePlan") return json_(savePlan_(d));
     if (a === "setTemp") return json_(setTemp_(d));
+    if (a === "setProgramme") return json_(setProgramme_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
@@ -296,7 +297,7 @@ function logout_(d) {
 function me_(d) {
   const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
   const sid = String(d.studentId);
-  return { ok: true, name: clean_(st.r[1]), hasPassword: !!st.r[9], mustChange: mustChange_(st.r),
+  return { ok: true, name: clean_(st.r[1]), hasPassword: !!st.r[9], mustChange: mustChange_(st.r), programme: programme_(st.r),
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
     notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
@@ -309,7 +310,7 @@ function addStudent_(d) {
   // Names must be different, because students sign in with their name.
   if (rows_(students_()).some(function (r) { return clean_(r[1]).trim().toLowerCase() === name.toLowerCase(); })) return { ok: false, error: "same-name" };
   const id = randomId_(12);
-  students_().appendRow([id, safe_(name, 40), "", "", new Date(), "", 0, "", "[]", "", ""]);
+  students_().appendRow([id, safe_(name, 40), "", "", new Date(), "", 0, "", "[]", "", "", ""]);
   return { ok: true, id: id, name: name };
 }
 function resetPin_(d) {
@@ -486,4 +487,16 @@ function deletePlan_(d) {
   const sh = plans_(), rows = rows_(sh);
   for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === String(d.id)) { sh.deleteRow(i + 2); return { ok: true }; }
   return { ok: false, error: "no-plan" };
+}
+
+/* ---------- KS3 programme: which year and unit a student is on ---------- */
+function programme_(r) { try { return r[11] ? JSON.parse(r[11]) : null; } catch (e) { return null; } }
+function setProgramme_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  const p = d.programme;
+  if (!p) { st.sh.getRange(st.row, 12).setValue(""); return { ok: true }; }
+  const year = Number(p.year), unit = String(p.unit || "");
+  if ([7, 8, 9].indexOf(year) < 0 || !/^y[789]-(au|sp|su)-\d+$/.test(unit)) return { ok: false, error: "bad-programme" };
+  st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks3", year: year, unit: unit, since: new Date().toISOString().slice(0, 10) }));
+  return { ok: true };
 }
