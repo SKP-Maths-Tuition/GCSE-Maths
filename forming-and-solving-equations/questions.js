@@ -25,6 +25,27 @@
       },
     },
     {
+      id: "samesolution", name: "Equations with the same solution", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2), x = ri(r, 2, 9), mk = () => { const a = ri(r, 2, 9), b = ri(r, 1, 15), s = pick(r, [1, -1]); return { a, b: s * b, txt: `${a}x ${s > 0 ? "+" : "−"} ${b} = ${a * x + s * b}` }; };
+        if (v === 0) {
+          const e1 = mk(); let e2; do e2 = mk(); while (e2.a === e1.a);
+          const wrongs = []; while (wrongs.length < 3) { const a = ri(r, 2, 9), b = ri(r, 1, 12), y = x + pick(r, [1, -1, 2]); const t = `${a}x + ${b} = ${a * y + b}`; if (!wrongs.includes(t)) wrongs.push(t); }
+          return { q: `<strong>x = ${x}</strong> is the solution of <strong>${e1.txt}</strong>. Which other equation also has the solution x = ${x}?`, ...mc(r, e2.txt, wrongs),
+            method: `Substitute x = ${x} into each one. ${e2.txt.split(" = ")[0].replace("x", ` × ${x}`)} = ${e2.a * x + e2.b}, which matches, so <strong>${e2.txt}</strong>.<br>Many different equations can share the same solution.` };
+        }
+        if (v === 1) {
+          const a = ri(r, 2, 9), b = ri(r, 1, 20), c = a * x - b;
+          return { q: `Find the missing number so that this equation has the solution <strong>x = ${x}</strong>:<br><strong>${a}x − ? = ${c}</strong>`, type: "num", answer: b,
+            method: `With x = ${x}: ${a} × ${x} = ${a * x}. ${a * x} − ? = ${c}, so ? = <strong>${b}</strong>.` };
+        }
+        const a = ri(r, 2, 6), k = ri(r, 2, 5), b = ri(r, 1, 9);
+        const eqs = [`${a}x = ${a * x}`, `${a}x + ${b} = ${a * x + b}`, `${a * k}x = ${a * k * x}`, `${a}x − ${b} = ${a * x - b}`];
+        return { q: `These equations all have the same solution:<br><strong>${eqs.join("&nbsp;&nbsp;&nbsp;")}</strong><br>What is the solution?`, type: "num", answer: x, prefix: "x =",
+          method: `Each one is made from ${a}x = ${a * x} by doing the same thing to both sides (adding ${b}, multiplying by ${k}, …), so they all balance at the same value: <strong>x = ${x}</strong>.` };
+      },
+    },
+    {
       id: "form1", name: "Writing expressions and formulae from words", grade: 2,
       gen(r) {
         const [it1, v1, it2, v2] = pick(r, [["pens", "p", "rulers", "r"], ["apples", "a", "bananas", "b"], ["adult tickets", "a", "child tickets", "c"], ["books", "b", "comics", "c"]]);

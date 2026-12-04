@@ -40,6 +40,44 @@
       },
     },
     {
+      id: "changedata", name: "How averages change when the data changes", grade: 3,
+      gen(r) {
+        const n = ri(r, 4, 6), data = []; for (let i = 0; i < n; i++) data.push(ri(r, 2, 20));
+        const sum = data.reduce((a, b) => a + b, 0), mean = sum / n, range = Math.max(...data) - Math.min(...data);
+        if (sum % n) data[0] += n - (sum % n);
+        const s2 = data.reduce((a, b) => a + b, 0), m = s2 / n, rg = Math.max(...data) - Math.min(...data), list = data.join(", ");
+        const v = ri(r, 0, 3);
+        if (v === 0) { const k = ri(r, 2, 10);
+          return { q: `The mean of <strong>${list}</strong> is ${nfmt(m)}. Every number is increased by <strong>${k}</strong>. What is the new mean?`, type: "num", answer: m + k,
+            method: `Adding ${k} to every value adds ${k} to the mean: ${nfmt(m)} + ${k} = <strong>${nfmt(m + k)}</strong>.<br>(The range stays the same, ${rg}, because everything moves together.)` }; }
+        if (v === 1) { const k = pick(r, [2, 3, 10]);
+          return { q: `The range of <strong>${list}</strong> is ${rg}. Every number is <strong>multiplied by ${k}</strong>. What is the new range?`, type: "num", answer: rg * k,
+            method: `Multiplying every value by ${k} multiplies the spread by ${k} too: ${rg} × ${k} = <strong>${rg * k}</strong>. (The mean is also multiplied by ${k}.)` }; }
+        if (v === 2) { const extra = pick(r, [Math.round(m) + ri(r, 8, 30), Math.max(0, Math.round(m) - ri(r, 4, 8)), m]), ans = extra > m ? "It goes up" : extra < m ? "It goes down" : "It stays the same";
+          return { q: `The mean of <strong>${list}</strong> is ${nfmt(m)}. The number <strong>${nfmt(extra)}</strong> is added to the list. What happens to the mean?`, ...mc(r, ans, ["It goes up", "It goes down", "It stays the same"].filter((x) => x !== ans)),
+            method: `${nfmt(extra)} is ${extra > m ? "bigger than" : extra < m ? "smaller than" : "equal to"} the mean of ${nfmt(m)}, so the mean ${ans === "It stays the same" ? "stays the same" : ans === "It goes up" ? "goes up" : "goes down"}.` }; }
+        const out = Math.max(...data) + ri(r, 25, 60), all = [...data, out], newR = Math.max(...data) - Math.min(...data);
+        return { q: `In the data <strong>${all.join(", ")}</strong>, the value ${out} is an <strong>outlier</strong>. What is the range once the outlier is removed?`, type: "num", answer: newR,
+          method: `Without ${out}: largest ${Math.max(...data)}, smallest ${Math.min(...data)}. Range = ${Math.max(...data)} − ${Math.min(...data)} = <strong>${newR}</strong>.<br>One extreme value can make the range (and the mean) very misleading.` };
+      },
+    },
+    {
+      id: "choosestats", name: "Choosing averages and charts", grade: 3,
+      gen(r) {
+        const [qq, ans, wrong, why] = pick(r, [
+          ["House prices in a street: £180k, £195k, £200k, £210k, £1.2m. Which average best describes a typical house?", "The median", ["The mean", "The range", "The mode"], "The £1.2m outlier drags the mean up; the median isn't affected by it."],
+          ["A class records their favourite sport. Which average can you use?", "The mode", ["The mean", "The median", "The range"], "Sports are categories, not numbers, so only the mode (most common) makes sense."],
+          ["Which chart is best to show how the temperature changed over a day?", "A line graph", ["A pie chart", "A pictogram", "A scatter graph"], "A line graph shows how something changes over time."],
+          ["Which chart is best to show what fraction of a budget is spent on each thing?", "A pie chart", ["A line graph", "A scatter graph", "A stem-and-leaf diagram"], "A pie chart shows how a whole is split into parts."],
+          ["You want to see whether taller people have bigger hand spans. Which chart should you draw?", "A scatter graph", ["A bar chart", "A pie chart", "A line graph"], "A scatter graph shows whether two sets of measurements are related (correlation)."],
+          ["Two players' scores have the same mean. How can you tell which player is more consistent?", "Compare the ranges", ["Compare the modes", "Compare the totals", "Compare the number of games"], "The smaller range shows the more consistent player."],
+          ["Which chart lets you see every individual value and also the shape of the data?", "A stem-and-leaf diagram", ["A pie chart", "A bar chart of the mean", "A line graph"], "A stem-and-leaf diagram keeps every value while showing the distribution."],
+          ["You want to compare the numbers of boys and girls choosing each club. Which chart is best?", "A dual (side-by-side) bar chart", ["A pie chart", "A scatter graph", "A line graph"], "A dual bar chart puts the two groups side by side for each category."],
+          ["A survey asks 'How many pets do you have?' Which pair of measures best summarises the answers?", "The mean or median, and the range", ["The mode only", "A pie chart only", "The total only"], "Use an average for a typical value and the range for the spread."]]);
+        return { q: qq, ...mc(r, ans, wrong), method: `${why}<br>Answer: <strong>${ans}</strong>.` };
+      },
+    },
+    {
       id: "datatypes", name: "Types of data, sampling and questionnaires", grade: 4,
       gen(r) {
         const v = ri(r, 0, 2);

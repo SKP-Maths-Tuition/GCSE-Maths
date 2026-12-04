@@ -40,6 +40,24 @@
       },
     },
     {
+      id: "unitcircle", name: "Trigonometry and the unit circle", grade: 5,
+      gen(r) {
+        const t = pick(r, [20, 25, 30, 35, 40, 50, 55, 60, 65, 70]), s = +Math.sin((t * Math.PI) / 180).toFixed(3), c = +Math.cos((t * Math.PI) / 180).toFixed(3), v = ri(r, 0, 3);
+        if (v === 0) { const ask = pick(r, ["x", "y"]);
+          return { q: `P is on a circle of radius 1. OP makes an angle of ${t}° with the x-axis. sin ${t}° = ${s} and cos ${t}° = ${c}. What is the <strong>${ask}-coordinate</strong> of P?${D.unitCircle(t, { opp: "", adj: "" })}`, type: "num", answer: ask === "x" ? c : s,
+            method: `In a circle of radius 1, the point at angle θ is (cos θ, sin θ). So the ${ask}-coordinate is ${ask === "x" ? "cos" : "sin"} ${t}° = <strong>${ask === "x" ? c : s}</strong>.` }; }
+        if (v === 1) { const h = ri(r, 2, 15), useSin = r() < 0.5, k = useSin ? s : c, ans = +(h * k).toFixed(2);
+          return { q: `In the unit circle, the triangle with angle ${t}° has hypotenuse 1, ${useSin ? `opposite side sin ${t}° = ${s}` : `adjacent side cos ${t}° = ${c}`}. A similar triangle has the same angle and a hypotenuse of <strong>${h} cm</strong>. How long is its <strong>${useSin ? "opposite" : "adjacent"}</strong> side?${D.unitCircle(t)}`, type: "num", answer: ans, suffix: "cm", tol: 0.01,
+            method: `The triangle is scaled up by ${h}, so every side is multiplied by ${h}: ${h} × ${k} = <strong>${ans} cm</strong>.<br>That's where ${useSin ? "opposite = hypotenuse × sin θ" : "adjacent = hypotenuse × cos θ"} comes from.` }; }
+        if (v === 2) { const which = pick(r, ["sin", "cos"]), right = which === "sin" ? "The vertical side (the height of P)" : "The horizontal side (along the x-axis)";
+          return { q: `In this unit circle triangle (hypotenuse 1), which side has length <strong>${which} ${t}°</strong>?${D.unitCircle(t, { opp: "", adj: "" })}`, ...mc(r, right, ["The vertical side (the height of P)", "The horizontal side (along the x-axis)", "The hypotenuse OP", "The radius of the circle"].filter((x) => x !== right).slice(0, 3)),
+            method: `With hypotenuse 1, sin θ = opposite ÷ 1 = the vertical side, and cos θ = adjacent ÷ 1 = the horizontal side. So ${which} ${t}° is <strong>${right.toLowerCase()}</strong>.` }; }
+        const tn = +(s / c).toFixed(3);
+        return { q: `In the unit circle, sin ${t}° = ${s} and cos ${t}° = ${c}. Use these to work out <strong>tan ${t}°</strong> to 2 decimal places.`, type: "num", answer: +(s / c).toFixed(2), tol: 0.011,
+          method: `tan θ = opposite ÷ adjacent = sin θ ÷ cos θ = ${s} ÷ ${c} = <strong>${(s / c).toFixed(2)}</strong>.` };
+      },
+    },
+    {
       id: "sohcahtoa", name: "Trigonometry (SOH CAH TOA)", grade: 5,
       gen(r) {
         const ang = ri(r, 20, 70), v = ri(r, 0, 3), side = ri(r, 4, 20);

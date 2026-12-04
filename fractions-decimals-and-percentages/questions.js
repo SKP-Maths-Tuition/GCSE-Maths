@@ -35,6 +35,32 @@
       },
     },
     {
+      id: "between", name: "A number between two numbers", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const dp = pick(r, [1, 2]), step = 10 ** -dp, a = +(ri(r, 10, 99) * step).toFixed(dp), b = +(a + step).toFixed(dp), mid = +((a + b) / 2).toFixed(dp + 1);
+          return { q: `Write down a number that is <strong>between ${a.toFixed(dp)} and ${b.toFixed(dp)}</strong>.`, type: "num", answer: mid, tol: (step / 2) * 0.999, show: `${mid} (or any number between them)`,
+            hint: "There's always a number in between: try adding another decimal place.",
+            method: `Add another decimal place: ${a.toFixed(dp)} = ${a.toFixed(dp + 1)} and ${b.toFixed(dp)} = ${b.toFixed(dp + 1)}. Any number in between works, e.g. <strong>${mid}</strong>.` };
+        }
+        if (v === 1) {
+          const dp = pick(r, [0, 1, 2]), step = 10 ** -dp, a = +(ri(r, 1, 99) * step).toFixed(dp), b = +(a + step * ri(r, 1, 3)).toFixed(dp), mid = +((a + b) / 2).toFixed(dp + 1);
+          return { q: `What number is <strong>exactly halfway</strong> between ${nfmt(a)} and ${nfmt(b)}?`, type: "num", answer: mid,
+            method: `Add them and halve: (${nfmt(a)} + ${nfmt(b)}) ÷ 2 = ${nfmt(+(a + b).toFixed(dp))} ÷ 2 = <strong>${nfmt(mid)}</strong>.` };
+        }
+        if (v === 2) {
+          const fv = (t) => { const [n, d] = t.split("/"); return n / d; };
+          const [a, b, right, wrong] = pick(r, [["1/3", "1/2", "5/12", ["1/4", "2/3", "1/6"]], ["1/4", "1/3", "7/24", ["1/5", "1/2", "2/5"]], ["2/5", "1/2", "9/20", ["1/3", "3/5", "3/10"]], ["3/4", "4/5", "31/40", ["7/10", "5/6", "2/3"]], ["1/5", "1/4", "9/40", ["1/6", "1/3", "3/10"]]]);
+          return { q: `Which fraction is <strong>between ${a} and ${b}</strong>?`, ...mc(r, right, wrong),
+            method: `Use a common denominator, or change to decimals: ${a} = ${nfmt(+fv(a).toFixed(3))}, ${b} = ${nfmt(+fv(b).toFixed(3))}, and ${right} = ${nfmt(+fv(right).toFixed(3))}, which is in between.<br>Answer: <strong>${right}</strong>.` };
+        }
+        const [a, b] = pick(r, [["0.1", "0.2"], ["3", "4"], ["0.99", "1"], ["1/2", "3/4"], ["2.5", "2.6"]]);
+        return { q: `How many numbers are there between <strong>${a}</strong> and <strong>${b}</strong>?`, ...mc(r, "Infinitely many", ["None", "9", "10"]),
+          method: `Between any two different numbers there's always another one (for example, halfway between them), and then another between that and either end, for ever. So there are <strong>infinitely many</strong>.` };
+      },
+    },
+    {
       id: "fracof", name: "Fractions of amounts", grade: 2,
       gen(r) {
         const [a, b] = properPair(r, 10), k = ri(r, 3, 15);

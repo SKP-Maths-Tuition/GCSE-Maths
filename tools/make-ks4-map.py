@@ -3,6 +3,9 @@ import json
 exec(open('tools/ks4-statements.py').read())
 s=open('shared/catalogue.js').read(); cat=json.loads(s[s.index('['):s.rindex(']')+1])
 T={t['id']:t for t in cat}
+# Skills written for the KS3 programme only (they stay in the topic pages and grade sets, but aren't GCSE "I can" statements).
+KS3_ONLY={'calculations-and-accuracy:laws','fractions-decimals-and-percentages:between','ratio-and-proportion:multiplier','ratio-and-proportion:doubleline','forming-and-solving-equations:samesolution',
+  'calculations-and-accuracy:roundingerror','statistical-inquiry:changedata','statistical-inquiry:choosestats','lines-angles-and-shapes:constructions','pythagoras-and-trigonometry:unitcircle','integers-powers-and-roots:numforms'}
 LT={'ratio-and-proportion','simplifying-and-substituting','forming-and-solving-equations','inequalities','sequences-functions-and-graphs'}
 def stm_for(key): return [r[0] for r in S if key in r[4]]
 Y10=[('Autumn',[IPR,CA,FDP,SS,FS]),('Spring',[SFG,IN,RP,ME,LAS,AP,VS]),('Summer',[TR,PT,PR,SI,DI])]
@@ -15,9 +18,10 @@ GAPS={  # (route, year, topic) -> gap statement codes to show in that unit (none
 }
 GAPTEXT={'N1':'Use the product rule for counting (e.g. how many 4-digit codes there are)','N2':'Estimate powers and roots of any positive number','G5':'Draw and interpret plans and elevations of 3D shapes','G6':'Interpret and use bearings','N4':'Give exact answers in terms of π','N8':'Find limits of accuracy after truncating','A12':'Find approximate solutions to quadratic equations from a graph','A16':'Write solution sets of inequalities in set notation','A7':'Recognise and sketch exponential graphs and trigonometric graphs for any angle','R5':'Find average rates of change from chords and instantaneous rates from tangents','R2':'Convert compound units including pressure and rates of pay'}
 SN={r[0]:r for r in S}
-def skills(topics, lo, hi): return [f"{t}:{k['id']}" for t in topics for k in T[t]['skills'] if lo<=k['grade']<=hi]
+def skills(topics, lo, hi): return [f"{t}:{k['id']}" for t in topics for k in T[t]['skills'] if lo<=k['grade']<=hi and f"{t}:{k['id']}" not in KS3_ONLY]
 def ready(topics, lo):
     out=[f"{t}:{k['id']}" for t in topics for k in T[t]['skills'] if lo-2<=k['grade']<=lo-1] if lo>1 else [f"{t}:{k['id']}" for t in topics for k in T[t]['skills'] if k['grade']==1]
+    out=[x for x in out if x not in KS3_ONLY]
     if not out:
         for t in topics: out+=FALLBACK.get(t,[])
     return out[:4]

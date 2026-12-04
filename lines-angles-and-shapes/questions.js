@@ -95,6 +95,39 @@
       },
     },
     {
+      id: "constructions", name: "Constructions and loci", grade: 4,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) {
+          const [kind, ans] = pick(r, [["perp", "The perpendicular bisector of AB"], ["angle", "The bisector of the angle at O"], ["point", "The perpendicular from P to the line"], ["triangle", "A triangle from three given side lengths"]]);
+          return { q: `The orange arcs were drawn with compasses. What has been constructed (in blue)?${D.construction(kind)}`, ...mc(r, ans, ["The perpendicular bisector of AB", "The bisector of the angle at O", "The perpendicular from P to the line", "A triangle from three given side lengths"].filter((x) => x !== ans).slice(0, 3)),
+            method: `${{ perp: "Equal arcs from A and B meet above and below the line; joining them gives the perpendicular bisector (it cuts AB in half at 90°).", angle: "An arc from O cuts both arms; equal arcs from those points meet inside the angle; joining to O bisects the angle.", point: "An arc from P cuts the line twice; equal arcs from those points meet below; joining to P gives the perpendicular.", triangle: "Arcs of the two given lengths from A and B meet at the third corner." }[kind]}<br>Answer: <strong>${ans}</strong>.<br>Each of these makes a rhombus from four equal arcs.` };
+        }
+        if (v === 1) {
+          const d = ri(r, 2, 9), right = `A circle, centre A, radius ${d} cm`;
+          return { q: `What is the locus of all points exactly <strong>${d} cm from a point A</strong>?${D.construction("locus", { r: `${d} cm` })}`, ...mc(r, right, [`A straight line ${d} cm long`, `A square with sides ${d} cm`, `A circle, centre A, radius ${2 * d} cm`]),
+            method: `Every point on a circle is the same distance from the centre, so the locus is <strong>${right.toLowerCase()}</strong>.` };
+        }
+        if (v === 2) {
+          const ang = ri(r, 25, 75) * 2, half = ang / 2, ask = pick(r, ["half", "cross", "other"]);
+          if (ask === "cross") return { q: `The two diagonals of a rhombus cross each other. What is the angle between them?`, type: "num", answer: 90, suffix: "°",
+            method: `The diagonals of a rhombus always cross at <strong>90°</strong> and cut each other in half. That's why compass constructions (which make a rhombus) give perpendicular lines.` };
+          if (ask === "other") return { q: `A rhombus has an angle of <strong>${ang}°</strong>. What is the size of the angle next to it?`, type: "num", answer: 180 - ang, suffix: "°",
+            method: `Next-door angles in a rhombus (a parallelogram) add up to 180°: 180 − ${ang} = <strong>${180 - ang}°</strong>.` };
+          return { q: `A rhombus has an angle of <strong>${ang}°</strong>. A diagonal is drawn from that corner. What angle does it make with each side?`, type: "num", answer: half, suffix: "°",
+            method: `The diagonals of a rhombus <strong>bisect</strong> its angles: ${ang} ÷ 2 = <strong>${half}°</strong>. That's why the angle-bisector construction works.` };
+        }
+        if (v === 3) {
+          const ab = ri(r, 6, 10), ac = ri(r, 4, ab), bc = ri(r, Math.max(ab - ac + 1, 3), Math.min(ab + ac - 1, 9)), from = pick(r, ["A", "B"]), ans = from === "A" ? ac : bc;
+          return { q: `To construct triangle ABC with <strong>AB = ${ab} cm, AC = ${ac} cm and BC = ${bc} cm</strong>, you draw AB first. What should the compasses be set to when you draw the arc from <strong>${from}</strong>?`, type: "num", answer: ans, suffix: "cm",
+            method: `The arc from ${from} finds all points ${from === "A" ? "AC" : "BC"} away from ${from}: set the compasses to <strong>${ans} cm</strong>. Where the two arcs cross is C.` };
+        }
+        const len = ri(r, 4, 12) * 2;
+        return { q: `The perpendicular bisector of a line AB is constructed. AB is <strong>${len} cm</strong> long. How far from A does the bisector cross AB?`, type: "num", answer: len / 2, suffix: "cm",
+          method: `The perpendicular bisector cuts AB exactly in half (at 90°): ${len} ÷ 2 = <strong>${len / 2} cm</strong>.` };
+      },
+    },
+    {
       id: "circleparts", name: "Parts of a circle", grade: 4,
       gen(r) {
         const parts = [["Tangent", "a straight line that touches the circle at exactly one point"], ["Chord", "a straight line joining two points on the circle"], ["Arc", "part of the circumference"], ["Sector", "a 'pizza slice' region between two radii and an arc"], ["Segment", "the region between a chord and an arc"], ["Radius", "a line from the centre to the circumference"]];

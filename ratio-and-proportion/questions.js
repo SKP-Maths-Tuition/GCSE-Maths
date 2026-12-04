@@ -10,7 +10,8 @@
  */
 (function () {
   "use strict";
-  const { ri, pick, gcd, lcm, gcdAll, round2, fmt, cur, money, simplify } = window.Practice.util;
+  const { ri, pick, gcd, lcm, gcdAll, round2, fmt, cur, money, simplify, mc, nfmt } = window.Practice.util;
+  const D = window.Diagrams;
 
   const PEOPLE = [["Amy", "Ben"], ["Priya", "Tom"], ["Leo", "Maya"], ["Zara", "Josh"], ["Ella", "Sam"], ["Noah", "Isla"], ["Ava", "Kai"]];
   const THREE = [["Amy", "Ben", "Cara"], ["Priya", "Tom", "Ravi"], ["Leo", "Maya", "Finn"], ["Zara", "Josh", "Lily"]];
@@ -66,6 +67,51 @@
           type: "num", answer: ans, prefix: "£", cur: "£", tol: 0.005,
           method: `Find the cost of one first: ${money((n1 * u) / 100)} ÷ ${n1} = ${money(u / 100)} (${u}p).<br>Then multiply by ${n2}: ${u}p × ${n2} = ${n2 * u}p = <strong>${money(ans)}</strong>.`,
         };
+      },
+    },
+    {
+      id: "multiplier", name: "Multipliers between two numbers", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        const M = [[2.5, 4], [1.5, 2], [0.5, 2], [1.25, 4], [0.25, 4], [3.5, 2], [0.75, 4], [1.2, 5], [0.4, 5]];
+        if (v === 0) {
+          const [k, d] = pick(r, M), a = d * ri(r, 1, 9), b = +(a * k).toFixed(2);
+          return { q: `What do you multiply <strong>${a}</strong> by to get <strong>${nfmt(b)}</strong>?`, type: "num", answer: k, keys: ["/", "."],
+            method: `The multiplier is the second number ÷ the first: ${nfmt(b)} ÷ ${a} = <strong>${nfmt(k)}</strong>.<br>Check: ${a} × ${nfmt(k)} = ${nfmt(b)}.` };
+        }
+        if (v === 1) {
+          const d = pick(r, [3, 4, 5, 6, 7, 8]), b = ri(r, 1, d - 1), a = d * ri(r, 2, 4), t = (a / d) * b;
+          return { q: `What do you multiply <strong>${a}</strong> by to get <strong>${t}</strong>? Give your answer as a fraction.`, type: "num", answer: t / a, tol: 1e-6, show: `${b}/${d}`, keys: ["/"],
+            method: `Multiplier = ${t} ÷ ${a} = ${t}/${a}, which simplifies to <strong>${b}/${d}</strong>.<br>Check: ${a} × ${b}/${d} = ${t}.` };
+        }
+        if (v === 2) {
+          const [k, d] = pick(r, M), a = d * ri(r, 1, 4), b = +(a * k).toFixed(2), c = d * ri(r, 5, 9), right = `${c} → ${nfmt(+(c * k).toFixed(2))}`;
+          return { q: `<strong>${a} → ${nfmt(b)}</strong> has a multiplier of ${nfmt(k)}. Which pair has the <strong>same</strong> multiplier?`, ...mc(r, right, [`${c} → ${nfmt(c + (b - a))}`, `${c} → ${nfmt(+(c * (k + 0.5)).toFixed(2))}`, `${nfmt(+(c * k).toFixed(2))} → ${c}`]),
+            method: `Check each pair: second ÷ first should be ${nfmt(k)}. ${nfmt(+(c * k).toFixed(2))} ÷ ${c} = ${nfmt(k)}, so <strong>${right}</strong>.<br>Adding the same amount (${nfmt(b - a)}) doesn't keep the multiplier. There are infinitely many pairs with the same multiplier.` };
+        }
+        const [k, d] = pick(r, M), a = d * ri(r, 1, 9), ans = +(a * k).toFixed(2);
+        return { q: `The multiplier from one number to another is <strong>${nfmt(k)}</strong>. The first number is ${a}. What is the second number?`, type: "num", answer: ans,
+          method: `${a} × ${nfmt(k)} = <strong>${nfmt(ans)}</strong>.` };
+      },
+    },
+    {
+      id: "doubleline", name: "Double number lines and scaling diagrams", grade: 2,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        const CTX = [["cm", "g"], ["£", "$"], ["hours", "km"], ["litres", "£"], ["eggs", "g flour"], ["minutes", "pages"]];
+        if (v < 2) {
+          const [tu, bu] = pick(r, CTX), a = ri(r, 2, 8), k = pick(r, [2, 3, 4, 5, 1.5, 2.5, 10]), m = pick(r, [2, 3, 1.5, 0.5, 2.5].filter((x) => a * x === Math.round(a * x) && x !== 1));
+          const b = +(a * k).toFixed(2), c = a * m, d = +(c * k).toFixed(2), askTop = v === 1, mx = Math.max(a, c);
+          const ticks = [{ p: 0, top: "0", bottom: "0" }, { p: a / mx * 0.92, top: String(a), bottom: nfmt(b) }, { p: c / mx * 0.92, top: askTop ? "?" : String(c), bottom: askTop ? nfmt(d) : "?" }];
+          return { q: `Use the double number line to find the missing value.${D.doubleLine({ top: tu, bottom: bu, ticks })}`, type: "num", answer: askTop ? c : d,
+            method: askTop ? `Going from top to bottom always multiplies by ${nfmt(b)} ÷ ${a} = ${nfmt(k)}. So ? × ${nfmt(k)} = ${nfmt(d)}, and ? = ${nfmt(d)} ÷ ${nfmt(k)} = <strong>${c}</strong>.`
+              : `Going from top to bottom multiplies by ${nfmt(b)} ÷ ${a} = ${nfmt(k)}. So ? = ${c} × ${nfmt(k)} = <strong>${nfmt(d)}</strong>.<br>(Or: ${a} → ${c} is × ${nfmt(m)}, so ${nfmt(b)} × ${nfmt(m)} = ${nfmt(d)}.)` };
+        }
+        const [k, d] = pick(r, [[2.5, 2], [1.5, 2], [3, 1], [4, 1], [0.5, 2], [1.25, 4], [0.75, 4]]), a = d * ri(r, 2, 6), b = +(a * k).toFixed(2), askM = r() < 0.5;
+        return askM ? { q: `The scaling diagram shows ${a} being scaled to ${nfmt(b)}. What is the multiplier?${D.scaling({ a, b, la: String(a), lb: nfmt(b), mult: "× ?" })}`, type: "num", answer: k, keys: ["/", "."],
+            method: `Multiplier = ${nfmt(b)} ÷ ${a} = <strong>${nfmt(k)}</strong>. ${k > 1 ? "It's bigger than 1, so the bar gets longer." : "It's less than 1, so the bar gets shorter."}` }
+          : { q: `${a} is scaled by the multiplier shown. What is the result?${D.scaling({ a, b, la: String(a), lb: "?", mult: `× ${nfmt(k)}` })}`, type: "num", answer: b,
+            method: `${a} × ${nfmt(k)} = <strong>${nfmt(b)}</strong>.` };
       },
     },
     {

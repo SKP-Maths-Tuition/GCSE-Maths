@@ -303,11 +303,13 @@
    "unit": "Arithmetic procedures with integers and decimals",
    "code": "2.1.5.1",
    "idea": "Know the commutative law and use it to calculate efficiently",
-   "practice": "",
+   "practice": "Laws of arithmetic (commutative, associative, distributive) (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Using the laws of arithmetic to calculate efficiently.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:laws"
+   ]
   },
   {
    "year": 7,
@@ -315,11 +317,13 @@
    "unit": "Arithmetic procedures with integers and decimals",
    "code": "2.1.5.2",
    "idea": "Know the associative law and use it to calculate efficiently",
-   "practice": "",
+   "practice": "Laws of arithmetic (commutative, associative, distributive) (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:laws"
+   ]
   },
   {
    "year": 7,
@@ -327,12 +331,13 @@
    "unit": "Arithmetic procedures with integers and decimals",
    "code": "2.1.5.3",
    "idea": "Know the distributive law and use it to calculate efficiently",
-   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3); Laws of arithmetic (commutative, associative, distributive) (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
-   "note": "As above.",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "calculations-and-accuracy:changes"
+    "calculations-and-accuracy:changes",
+    "calculations-and-accuracy:laws"
    ]
   },
   {
@@ -355,12 +360,13 @@
    "unit": "Arithmetic procedures with integers and decimals",
    "code": "2.1.5.5",
    "idea": "Use the associative, distributive and commutative laws to flexibly and efficiently solve problems",
-   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3)",
+   "practice": "Using one calculation to find another (Calculations and accuracy, gr 3); Laws of arithmetic (commutative, associative, distributive) (Calculations and accuracy, gr 1)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "calculations-and-accuracy:changes"
+    "calculations-and-accuracy:changes",
+    "calculations-and-accuracy:laws"
    ]
   },
   {
@@ -807,11 +813,13 @@
    "unit": "Arithmetic procedures including fractions",
    "code": "1.3.2.6",
    "idea": "Appreciate that, for any two numbers there is always another number in between them",
-   "practice": "",
+   "practice": "A number between two numbers (Fractions, decimals and percentages, gr 2)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "\"Find a number between\" questions.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "fractions-decimals-and-percentages:between"
+   ]
   },
   {
    "year": 7,
@@ -946,12 +954,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.1.1",
    "idea": "Appreciate that any two numbers can be connected via a multiplicative relationship",
-   "practice": "Unitary method (find one first) (Ratio and proportion, gr 2)",
+   "practice": "Unitary method (find one first) (Ratio and proportion, gr 2); Multipliers between two numbers (Ratio and proportion, gr 2)",
    "lesson": "Yes",
-   "coverage": "Partly covered",
-   "note": "Multiplicative relationships (the multiplier between any two numbers).",
+   "coverage": "Covered",
+   "note": "",
    "skills": [
-    "ratio-and-proportion:unitary"
+    "ratio-and-proportion:unitary",
+    "ratio-and-proportion:multiplier"
    ]
   },
   {
@@ -974,11 +983,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.1.3",
    "idea": "Be able to calculate the multiplier for any given two numbers",
-   "practice": "",
-   "lesson": "",
-   "coverage": "Needs building",
-   "note": "Finding the multiplier between two numbers, e.g. 6 → 15 is × 2.5.",
-   "skills": []
+   "practice": "Multipliers between two numbers (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:multiplier"
+   ]
   },
   {
    "year": 7,
@@ -986,11 +997,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.1.4",
    "idea": "Appreciate that there are an infinite number of pairs of numbers for any given multiplicative relationship (equivalence)",
-   "practice": "",
-   "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "practice": "Multipliers between two numbers (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:multiplier"
+   ]
   },
   {
    "year": 7,
@@ -998,11 +1011,13 @@
    "unit": "Understanding multiplicative relationships: fractions and ratio",
    "code": "3.1.2.1",
    "idea": "Use a double number line to represent a multiplicative relationship and connect to other known representations",
-   "practice": "",
-   "lesson": "",
-   "coverage": "Needs building",
-   "note": "Double number lines (needs diagrams).",
-   "skills": []
+   "practice": "Double number lines and scaling diagrams (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:doubleline"
+   ]
   },
   {
    "year": 7,
@@ -1421,11 +1436,13 @@
    "unit": "Estimation and rounding",
    "code": "1.1.4.5",
    "idea": "Understand the impact of rounding errors when using a calculator, and the way that these can be compounded to result in large inaccuracies",
-   "practice": "",
+   "practice": "Rounding errors in calculations (Calculations and accuracy, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Rounding errors compounding on a calculator.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "calculations-and-accuracy:roundingerror"
+   ]
   },
   {
    "year": 8,
@@ -1673,11 +1690,13 @@
    "unit": "Solving linear equations",
    "code": "2.2.1.4",
    "idea": "Understand that a family of linear equations can all have the same solution",
-   "practice": "",
-   "lesson": "",
-   "coverage": "Needs building",
-   "note": "Families of equations with the same solution.",
-   "skills": []
+   "practice": "Equations with the same solution (Forming and solving equations, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "forming-and-solving-equations:samesolution"
+   ]
   },
   {
    "year": 8,
@@ -1826,11 +1845,13 @@
    "unit": "Understanding multiplicative relationships: percentages and proportionality",
    "code": "3.1.2.4",
    "idea": "Use a scaling diagram to represent a multiplicative relationship and connect to other known representations",
-   "practice": "",
-   "lesson": "",
-   "coverage": "Needs building",
-   "note": "Scaling diagrams.",
-   "skills": []
+   "practice": "Double number lines and scaling diagrams (Ratio and proportion, gr 2)",
+   "lesson": "Yes",
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "ratio-and-proportion:doubleline"
+   ]
   },
   {
    "year": 8,
@@ -2080,11 +2101,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.1.2",
    "idea": "Understand how certain statistical measures may change as a result in changes of data",
-   "practice": "",
+   "practice": "How averages change when the data changes (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "\"What happens to the mean if…\" questions.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:changedata"
+   ]
   },
   {
    "year": 8,
@@ -2106,11 +2129,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.1.4",
    "idea": "Understand that the different statistical representations offer different insights into a set of data",
-   "practice": "",
+   "practice": "Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Choosing between representations.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:choosestats"
+   ]
   },
   {
    "year": 8,
@@ -2174,11 +2199,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.2.2",
    "idea": "Given a statistical problem, choose appropriate statistical measures to explore that problem",
-   "practice": "",
+   "practice": "Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Choosing an appropriate average.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:choosestats"
+   ]
   },
   {
    "year": 8,
@@ -2186,11 +2213,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.2.3",
    "idea": "Given a statistical problem, choose appropriate representations to explore that problem",
-   "practice": "",
+   "practice": "Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Choosing an appropriate chart.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:choosestats"
+   ]
   },
   {
    "year": 8,
@@ -2198,11 +2227,13 @@
    "unit": "Statistical analysis",
    "code": "5.2.2.4",
    "idea": "Given a statistical problem, choose appropriate measures and representations to effectively summarise and communicate conclusions",
-   "practice": "",
+   "practice": "Choosing averages and charts (Statistical inquiry, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above (best done in lessons).",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "statistical-inquiry:choosestats"
+   ]
   },
   {
    "year": 8,
@@ -2369,11 +2400,13 @@
    "unit": "Constructions",
    "code": "6.4.1.1",
    "idea": "Understand a circle as the locus of a point equidistant from a fixed point",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Constructions need on-screen compasses (could use the whiteboard tools).",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2381,11 +2414,13 @@
    "unit": "Constructions",
    "code": "6.4.1.2",
    "idea": "Use intersecting circles to construct triangles and rhombuses from given lengths",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2393,11 +2428,13 @@
    "unit": "Constructions",
    "code": "6.4.2.1",
    "idea": "Be aware that the diagonals of a rhombus bisect one another at right angles",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Rhombus properties: could be multiple-choice.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2405,11 +2442,13 @@
    "unit": "Constructions",
    "code": "6.4.2.2",
    "idea": "Be aware that the diagonals of a rhombus bisect the angles",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2417,11 +2456,13 @@
    "unit": "Constructions",
    "code": "6.4.2.3",
    "idea": "Use the properties of a rhombus to construct a perpendicular bisector of a line segment",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Constructions: best in lessons with the whiteboard.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2429,11 +2470,13 @@
    "unit": "Constructions",
    "code": "6.4.2.4",
    "idea": "Use the properties of a rhombus to construct a perpendicular to a given line through a given point",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 8,
@@ -2441,11 +2484,13 @@
    "unit": "Constructions",
    "code": "6.4.2.5",
    "idea": "Use the properties of a rhombus to construct an angle bisector",
-   "practice": "",
+   "practice": "Constructions and loci (Lines, angles and shapes, gr 4)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "lines-angles-and-shapes:constructions"
+   ]
   },
   {
    "year": 9,
@@ -2814,11 +2859,13 @@
    "unit": "Trigonometry",
    "code": "3.2.1.1",
    "idea": "Understand that the trigonometric functions are derived from measurements within a unit circle",
-   "practice": "",
+   "practice": "Trigonometry and the unit circle (Pythagoras' theorem and trigonometry, gr 5)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Unit circle: explanation-based, best as a guided lesson.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:unitcircle"
+   ]
   },
   {
    "year": 9,
@@ -2826,11 +2873,13 @@
    "unit": "Trigonometry",
    "code": "3.2.1.2",
    "idea": "Recognise the right-angled triangle within a unit circle and use proportion to scale to similar triangles",
-   "practice": "",
+   "practice": "Trigonometry and the unit circle (Pythagoras' theorem and trigonometry, gr 5)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "As above.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "pythagoras-and-trigonometry:unitcircle"
+   ]
   },
   {
    "year": 9,
@@ -2838,12 +2887,13 @@
    "unit": "Trigonometry",
    "code": "3.2.1.3",
    "idea": "Know how the sine, cosine and tangent ratios are derived from the sides of a right-angled triangle",
-   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5)",
+   "practice": "Trigonometry (SOH CAH TOA) (Pythagoras' theorem and trigonometry, gr 5); Trigonometry and the unit circle (Pythagoras' theorem and trigonometry, gr 5)",
    "lesson": "",
-   "coverage": "Partly covered",
+   "coverage": "Covered",
    "note": "",
    "skills": [
-    "pythagoras-and-trigonometry:sohcahtoa"
+    "pythagoras-and-trigonometry:sohcahtoa",
+    "pythagoras-and-trigonometry:unitcircle"
    ]
   },
   {
@@ -2894,11 +2944,13 @@
    "unit": "Standard form",
    "code": "1.3.3.1",
    "idea": "Be able to write any integer in a range of forms, e.g. 53 = 5.3 × 10, 530 × 1/10, 5 300 × 0.01, etc.",
-   "practice": "",
+   "practice": "Writing a number in different forms (Integers, powers and roots, gr 3)",
    "lesson": "",
-   "coverage": "Needs building",
-   "note": "Writing a number in different forms, e.g. 53 = 530 × 1/10.",
-   "skills": []
+   "coverage": "Covered",
+   "note": "",
+   "skills": [
+    "integers-powers-and-roots:numforms"
+   ]
   },
   {
    "year": 9,

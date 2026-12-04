@@ -272,5 +272,72 @@
     return svg(W, H, b, `Graph of y = ${fn} x`);
   }
 
-  window.Diagrams = { trig, bearing, cubes, squares, grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
+  /* Double number line. o: { top: "label", bottom: "label", ticks: [{ p: 0..1, top: "…", bottom: "…", ask: "top"|"bottom" }] } */
+  function doubleLine(o) {
+    const W = 420, L = 90, R = 24, y1 = 40, y2 = 96, H = 128, X = (p) => L + p * (W - L - R);
+    let b = txt(L - 10, y1, o.top, { size: 12, bold: true, anchor: "end" }) + txt(L - 10, y2, o.bottom, { size: 12, bold: true, anchor: "end" });
+    b += `<line x1="${L}" y1="${y1}" x2="${W - R + 8}" y2="${y1}" stroke="${INK}" stroke-width="2"/><line x1="${L}" y1="${y2}" x2="${W - R + 8}" y2="${y2}" stroke="${INK}" stroke-width="2"/>`;
+    for (const t of o.ticks) {
+      const x = X(t.p);
+      b += `<line x1="${f1(x)}" y1="${y1 - 7}" x2="${f1(x)}" y2="${y1 + 7}" stroke="${INK}" stroke-width="2"/><line x1="${f1(x)}" y1="${y2 - 7}" x2="${f1(x)}" y2="${y2 + 7}" stroke="${INK}" stroke-width="2"/>`;
+      b += txt(x, y1 - 17, t.top, { size: 13, bold: t.top === "?", fill: t.top === "?" ? ORANGE : INK }) + txt(x, y2 + 19, t.bottom, { size: 13, bold: t.bottom === "?", fill: t.bottom === "?" ? ORANGE : INK });
+    }
+    return svg(W, H + 6, b, "Double number line");
+  }
+
+  /* Scaling diagram: two bars from 0, of lengths a and b, with an arrow from a to b labelled with the multiplier. o: { a, b, la, lb, mult } */
+  function scaling(o) {
+    const W = 420, L = 30, R = 30, top = 30, mx = Math.max(o.a, o.b), X = (v) => L + (v / mx) * (W - L - R), H = 150;
+    let b = `<line x1="${L}" y1="${top - 10}" x2="${L}" y2="${H - 20}" stroke="${INK}" stroke-width="2"/>` + txt(L, H - 8, "0", { size: 12, fill: MUTED });
+    b += `<rect x="${L}" y="${top}" width="${f1(X(o.a) - L)}" height="26" fill="#cfe6f6" stroke="${INK}" stroke-width="1.5"/>` + txt((L + X(o.a)) / 2, top + 13, o.la, { size: 13, bold: true });
+    b += `<rect x="${L}" y="${top + 62}" width="${f1(X(o.b) - L)}" height="26" fill="#fde3cf" stroke="${INK}" stroke-width="1.5"/>` + txt((L + X(o.b)) / 2, top + 75, o.lb, { size: 13, bold: true });
+    const xa = X(o.a), xb = X(o.b);
+    b += `<path d="M${f1(xa)},${top + 30} C${f1(xa + 10)},${top + 46} ${f1(xb - 10)},${top + 44} ${f1(xb)},${top + 58}" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M${f1(xb - 7)},${top + 52} L${f1(xb)},${top + 59} L${f1(xb + 2)},${top + 49}" fill="none" stroke="${ORANGE}" stroke-width="2.2"/>`;
+    b += txt(Math.max(xa, xb) + 8, top + 44, o.mult, { size: 14, bold: true, fill: ORANGE, anchor: "start" });
+    return svg(W, H, b, "Scaling diagram");
+  }
+
+  /* Ruler-and-compass constructions: kind = "perp" | "angle" | "point" | "triangle" | "locus". Construction arcs in orange; the result in blue. */
+  function construction(kind, o = {}) {
+    const W = 300, H = 240, arc = (cx, cy, r, a0, a1) => { const P = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy - r * Math.sin((a * Math.PI) / 180)]; const [x0, y0] = P(a0), [x1, y1] = P(a1);
+      return `<path d="M${f1(x0)},${f1(y0)} A${r},${r} 0 0,0 ${f1(x1)},${f1(y1)}" fill="none" stroke="${ORANGE}" stroke-width="1.8"/>`; };
+    const ln = (x1, y1, x2, y2, c = INK, w = 2) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}"/>`;
+    const dot = (x, y, l, dx = 0, dy = 14) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="${INK}"/>` + (l ? txt(x + dx, y + dy, l, { bold: true }) : "");
+    let b = "";
+    if (kind === "perp") {
+      const ax = 70, bx = 230, y = 120, r = 105, h = Math.sqrt(r * r - 80 * 80);
+      b += ln(ax, y, bx, y) + dot(ax, y, "A", -12, 0) + dot(bx, y, "B", 12, 0) + arc(ax, y, r, -55, 55) + arc(bx, y, r, 125, 235) + ln(150, y - h - 18, 150, y + h + 18, BLUE, 2.4);
+    } else if (kind === "angle") {
+      const ox = 50, oy = 180, a = 50, R = 220, P = (d, r) => [ox + r * Math.cos((d * Math.PI) / 180), oy - r * Math.sin((d * Math.PI) / 180)];
+      const [p1x, p1y] = P(0, 90), [p2x, p2y] = P(a, 90), [ex, ey] = P(0, R), [fx, fy] = P(a, R), [bx, by] = P(a / 2, R);
+      b += ln(ox, oy, ex, ey) + ln(ox, oy, fx, fy) + dot(ox, oy, "O", -12, 4) + arc(ox, oy, 90, -8, a + 8) + arc(p1x, p1y, 70, 60, 120) + arc(p2x, p2y, 70, -40, 20) + ln(ox, oy, bx, by, BLUE, 2.4);
+    } else if (kind === "point") {
+      const y = 140, px = 150, py = 40, r = 140, dx = Math.sqrt(r * r - (y - py) ** 2), m = Math.sqrt(130 * 130 - dx * dx), deg = (Math.atan2(m, dx) * 180) / Math.PI;
+      b += ln(20, y, 280, y) + dot(px, py, "P", 0, -14) + arc(px, py, r, -140, -40) + dot(px - dx, y) + dot(px + dx, y) + arc(px - dx, y, 130, -deg - 14, -deg + 14) + arc(px + dx, y, 130, 180 + deg - 14, 180 + deg + 14) + ln(px, py, px, y + m + 16, BLUE, 2.4);
+    } else if (kind === "triangle") {
+      const ax = 50, ay = 200, bx = 250, c = 200, la = o.la || 150, lb = o.lb || 120, x = (la * la - lb * lb + c * c) / (2 * c), yy = Math.sqrt(Math.max(0, la * la - x * x));
+      const cx = ax + x, cy = ay - yy, angA = (Math.atan2(yy, x) * 180) / Math.PI, angB = 180 - (Math.atan2(yy, c - x) * 180) / Math.PI;
+      b += ln(ax, ay, bx, ay) + arc(ax, ay, la, angA - 12, angA + 12) + arc(bx, ay, lb, angB - 12, angB + 12) + ln(ax, ay, cx, cy, BLUE, 2.4) + ln(bx, ay, cx, cy, BLUE, 2.4) + dot(ax, ay, "A", -12, 4) + dot(bx, ay, "B", 12, 4) + dot(cx, cy, "C", 16, -6);
+    } else if (kind === "locus") {
+      b += `<circle cx="150" cy="110" r="80" fill="none" stroke="${BLUE}" stroke-width="2.4" stroke-dasharray="7 5"/>` + dot(150, 110, "A", 0, 16) + ln(150, 110, 206.6, 53.4, MUTED, 1.5) + txt(190, 92, o.r || "3 cm", { size: 12, fill: MUTED });
+    }
+    return svg(W, H, b, "Construction");
+  }
+
+  /* Unit circle with the point at angle t (degrees, 0–90), the right-angled triangle and its labels. */
+  function unitCircle(t, o = {}) {
+    const W = 300, H = 270, cx = 60, cy = 230, R = 200, rad = (t * Math.PI) / 180, px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+    let b = `<path d="M${cx + R},${cy} A${R},${R} 0 0,0 ${cx},${cy - R}" fill="none" stroke="${MUTED}" stroke-width="1.5"/>`;
+    b += `<line x1="${cx}" y1="${cy}" x2="${cx + R + 16}" y2="${cy}" stroke="${INK}" stroke-width="1.5"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R - 16}" stroke="${INK}" stroke-width="1.5"/>`;
+    b += txt(cx + R, cy + 14, "1", { size: 12, fill: MUTED }) + txt(cx - 10, cy - R, "1", { size: 12, fill: MUTED }) + txt(cx - 10, cy + 10, "O", { size: 12, bold: true });
+    b += `<polygon points="${cx},${cy} ${f1(px)},${f1(py)} ${f1(px)},${cy}" fill="#cfe6f6" fill-opacity=".6" stroke="${BLUE}" stroke-width="2.2"/>`;
+    b += `<path d="M${f1(px - 12)},${cy} L${f1(px - 12)},${cy - 12} L${f1(px)},${cy - 12}" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
+    b += `<path d="M${cx + 36},${cy} A36,36 0 0,0 ${f1(cx + 36 * Math.cos(rad))},${f1(cy - 36 * Math.sin(rad))}" fill="none" stroke="${ORANGE}" stroke-width="2"/>` + txt(cx + 52 * Math.cos(rad / 2), cy - 52 * Math.sin(rad / 2), `${t}°`, { size: 12, bold: true, fill: ORANGE });
+    b += `<circle cx="${f1(px)}" cy="${f1(py)}" r="4" fill="${INK}"/>` + txt(px + 8, py - 12, o.p || "P", { bold: true, anchor: "start" });
+    b += txt((cx + px) / 2 - 10, (cy + py) / 2 - 10, o.hyp || "1", { size: 13, bold: true, fill: BLUE });
+    b += txt(px + 8, (cy + py) / 2, o.opp || "sin " + t + "°", { size: 12, fill: BLUE, anchor: "start" }) + txt((cx + px) / 2, cy + 16, o.adj || "cos " + t + "°", { size: 12, fill: BLUE });
+    return svg(W, H, b, "Unit circle");
+  }
+
+  window.Diagrams = { doubleLine, scaling, construction, unitCircle, trig, bearing, cubes, squares, grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
 })();

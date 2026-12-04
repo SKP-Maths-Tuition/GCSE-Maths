@@ -47,7 +47,7 @@ function make(DATA, C) {
     }
     const want = new Set(keys);
     // About 6–8 questions for a key idea or a Ready? check, 2 a skill for the end-of-unit check.
-    const perSkill = mode === "check" ? 2 : Math.max(2, Math.ceil((mode === "ready" ? 8 : 6) / Math.max(1, want.size)));
+    const perSkill = mode === "check" ? Math.max(2, Math.ceil(10 / Math.max(1, want.size))) : Math.max(2, Math.ceil((mode === "ready" ? 8 : 6) / Math.max(1, want.size)));
     const t = window.Practice.makeSet(all, { id, title, lengths, perSkill, filter: (s, T) => want.has(`${T.id}:${s.id}`), intro,
       label: `📚 ${C.short} · ${u.group} ${u.term}`, notice: C.notice });
     return t.skills.length ? t : null;

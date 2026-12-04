@@ -1,7 +1,7 @@
 /* Integers, powers and roots – question makers (see ratio-and-proportion/questions.js for the format). */
 (function () {
   "use strict";
-  const { ri, pick, gcd, lcm, fmt, mc, shuffle } = window.Practice.util;
+  const { ri, pick, gcd, lcm, fmt, nfmt, mc, shuffle } = window.Practice.util;
   const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
   const isPrime = (n) => PRIMES.includes(n);
   const SUP = (n) => String(n).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
@@ -52,6 +52,17 @@
         if (v === 2) { const n = ri(r, 2, 6); return { q: `Work out <strong>∛${n ** 3}</strong>.`, type: "num", answer: n, method: `${n} × ${n} × ${n} = ${n ** 3}, so the cube root is <strong>${n}</strong>.` }; }
         const n = ri(r, 11, 15);
         return { q: `Work out <strong>${n}²</strong>.`, type: "num", answer: n * n, method: `${n}² = ${n} × ${n} = <strong>${n * n}</strong>.` };
+      },
+    },
+    {
+      id: "numforms", name: "Writing a number in different forms", grade: 3,
+      gen(r) {
+        const n = pick(r, [ri(r, 11, 99), ri(r, 101, 999)]), F = [[10, "10"], [100, "100"], [0.1, "0.1"], [0.01, "0.01"], [0.1, "1/10"], [1000, "1000"], [0.001, "0.001"]];
+        const [k, ks] = pick(r, F), other = n / k, os = nfmt(+other.toPrecision(12)), askOther = r() < 0.6;
+        return askOther ? { q: `Fill in the missing number:<br><strong>${n} = ? × ${ks}</strong>`, type: "num", answer: +other.toPrecision(12),
+            method: `? = ${n} ÷ ${ks}${k < 1 ? ` (dividing by ${ks} is the same as multiplying by ${nfmt(1 / k)})` : ""} = <strong>${os}</strong>.<br>Check: ${os} × ${ks} = ${n}.` }
+          : { q: `Fill in the missing number:<br><strong>${n} = ${os} × ?</strong>`, type: "num", answer: k, keys: ["/", "."],
+            method: `${os} needs to be multiplied by ${ks} to make ${n}: <strong>${nfmt(k)}</strong>${ks === "1/10" ? " (or 1/10)" : ""}.<br>The same number can be written in lots of ways, e.g. ${n} = ${nfmt(n / 10)} × 10 = ${nfmt(n * 10)} × 0.1 = ${nfmt(n * 100)} × 0.01.` };
       },
     },
     {

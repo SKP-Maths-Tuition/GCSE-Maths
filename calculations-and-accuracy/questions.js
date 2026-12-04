@@ -1,7 +1,7 @@
 /* Calculations and accuracy – question makers. Tiers follow grade: Foundation 1–5, Higher 3–9. */
 (function () {
   "use strict";
-  const { ri, pick, fmt, nfmt, money, round2, mc } = window.Practice.util;
+  const { ri, pick, fmt, nfmt, money, round2, mc, shuffle } = window.Practice.util;
   const sgn = (n) => (n < 0 ? `(−${-n})` : String(n));
   const roundDp = (x, dp) => Math.round((x + Math.sign(x) * 1e-12) * 10 ** dp) / 10 ** dp;
   const roundSf = (x, sf) => { if (!x) return 0; const e = Math.floor(Math.log10(Math.abs(x))); const f = 10 ** (e - sf + 1); return Math.round(x / f) * f; };
@@ -41,6 +41,36 @@
         const names = { 3: "thousands", 2: "hundreds", 1: "tens", 0: "ones", "-1": "tenths", "-2": "hundredths", "-3": "thousandths", "-4": "ten-thousandths" };
         return { q: `What is the value of the digit <strong>${digits[pos]}</strong> in <strong>${str}</strong>?`, type: "num", answer: value, placeholder: "e.g. 0.07",
           method: `The ${digits[pos]} is in the <strong>${names[point - 1 - pos]}</strong> column, so its value is <strong>${nfmt(value)}</strong>.` };
+      },
+    },
+    {
+      id: "laws", name: "Laws of arithmetic (commutative, associative, distributive)", grade: 1,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) {
+          const a = ri(r, 3, 9), b = ri(r, 12, 89), op = pick(r, ["×", "+"]), right = `${b} ${op} ${a}`;
+          return { q: `Which calculation gives the same answer as <strong>${a} ${op} ${b}</strong>?`, ...mc(r, right, [`${b} ${op === "×" ? "÷" : "−"} ${a}`, `${a} ${op === "×" ? "+" : "×"} ${b}`, `${b} − ${a}`]),
+            method: `The <strong>commutative law</strong>: you can swap the numbers in an addition or a multiplication and get the same answer. So ${a} ${op} ${b} = <strong>${right}</strong>.<br>It doesn't work for subtraction or division: ${b} − ${a} isn't the same as ${a} − ${b}.` };
+        }
+        if (v === 1) {
+          const [x, y] = pick(r, [[25, 4], [5, 20], [50, 2], [125, 8], [4, 25]]), m = ri(r, 3, 39), ans = x * y * m, order = shuffle(r, [x, y, m]);
+          return { q: `Work out <strong>${order.join(" × ")}</strong> without a calculator. Look for an easy pair first.`, type: "num", answer: ans,
+            method: `The <strong>associative</strong> and <strong>commutative</strong> laws mean you can multiply in any order. ${x} × ${y} = ${x * y} first, then ${x * y} × ${m} = <strong>${ans}</strong>.` };
+        }
+        if (v === 2) {
+          const a = ri(r, 11, 49) / 10, b = 10 - a, c = ri(r, 11, 59) / 10, ans = +(a + b + c).toFixed(1), order = shuffle(r, [a, c, b]);
+          return { q: `Work out <strong>${order.map(nfmt).join(" + ")}</strong> without a calculator. Look for numbers that make a whole number.`, type: "num", answer: ans,
+            method: `Add in any order (associative and commutative laws): ${nfmt(a)} + ${nfmt(b)} = 10, then 10 + ${nfmt(c)} = <strong>${nfmt(ans)}</strong>.` };
+        }
+        if (v === 3) {
+          const a = ri(r, 6, 48), [m, near, diff] = pick(r, [[99, 100, -1], [101, 100, 1], [19, 20, -1], [21, 20, 1], [49, 50, -1], [51, 50, 1], [998, 1000, -2]]), ans = a * m;
+          return { q: `Work out <strong>${a} × ${m}</strong> without a calculator, using the distributive law.`, type: "num", answer: ans,
+            method: `${m} = ${near} ${diff < 0 ? "−" : "+"} ${Math.abs(diff)}, so ${a} × ${m} = ${a} × ${near} ${diff < 0 ? "−" : "+"} ${a} × ${Math.abs(diff)} = ${a * near} ${diff < 0 ? "−" : "+"} ${a * Math.abs(diff)} = <strong>${ans}</strong>.` };
+        }
+        const a = ri(r, 3, 9), b = ri(r, 2, 9), c = ri(r, 2, 9);
+        const [eq, law] = pick(r, [[`${a} × (${b * 10} + ${c}) = ${a} × ${b * 10} + ${a} × ${c}`, "Distributive law"], [`${a} × ${b} = ${b} × ${a}`, "Commutative law"], [`(${a} × ${b}) × ${c} = ${a} × (${b} × ${c})`, "Associative law"], [`${a} + ${b * 10} = ${b * 10} + ${a}`, "Commutative law"], [`(${a} + ${b}) + ${c * 10} = ${a} + (${b} + ${c * 10})`, "Associative law"]]);
+        return { q: `Which law does this show?<br><strong>${eq}</strong>`, ...mc(r, law, ["Distributive law", "Commutative law", "Associative law", "None of these"].filter((x) => x !== law).slice(0, 3)),
+          method: `<strong>Commutative</strong>: swap the order. <strong>Associative</strong>: change which pair you do first (move the brackets). <strong>Distributive</strong>: multiply each part of a bracket.<br>This is the <strong>${law.toLowerCase()}</strong>.` };
       },
     },
     {
@@ -138,6 +168,28 @@
         const t = ri(r, 10, 99) / 10, hi = +(t + 0.1).toFixed(1), lo = +(t - 0.05).toFixed(2);
         return { q: `A length <strong>L cm</strong> is truncated to 1 decimal place, giving <strong>${t.toFixed(1)} cm</strong>. Which is the error interval for L?`, ...mc(r, `${t.toFixed(1)} ≤ L < ${hi.toFixed(1)}`, [`${lo} ≤ L < ${(t + 0.05).toFixed(2)}`, `${t.toFixed(1)} < L ≤ ${hi.toFixed(1)}`, `${(t - 0.1).toFixed(1)} < L ≤ ${t.toFixed(1)}`]),
           method: `After truncating to 1 dp, L is at least ${t.toFixed(1)} and less than ${hi.toFixed(1)}: <strong>${t.toFixed(1)} ≤ L < ${hi.toFixed(1)}</strong>.<br>(${lo} ≤ L < ${(t + 0.05).toFixed(2)} would be the interval for rounding.)` };
+      },
+    },
+    {
+      id: "roundingerror", name: "Rounding errors in calculations", grade: 4,
+      gen(r) {
+        const v = ri(r, 0, 2);
+        if (v === 0) {
+          const n = pick(r, [2, 3, 5, 6, 7, 8, 10, 11]), rt = Math.round(Math.sqrt(n) * 10) / 10, sq = +(rt * rt).toFixed(2), err = +Math.abs(sq - n).toFixed(2);
+          return { q: `A square has an area of <strong>${n} cm²</strong>, so its side is √${n} cm. Ali rounds √${n} to ${rt} and then squares it to get back to the area. By how much is Ali's area wrong?`, type: "num", answer: err, suffix: "cm²",
+            method: `${rt}² = ${sq}, but the real area is ${n}. The rounding error is ${sq} − ${n} = <strong>${nfmt(Math.abs(sq - n) < 1e-9 ? 0 : err)} cm²</strong>${sq < n ? " (too small)" : " (too big)"}.<br>Keep the full value in your calculator until the end.` };
+        }
+        if (v === 1) {
+          const p = ri(r, 1201, 1999) / 1000, rp = Math.round(p * 100) / 100, n = pick(r, [1000, 2000, 5000, 10000]), err = Math.round(Math.abs(rp - p) * n * 100) / 100;
+          if (err === 0) return this.gen(r);
+          return { q: `A factory works out the cost of one part as <strong>£${p.toFixed(3)}</strong>, but rounds it to £${rp.toFixed(2)} before multiplying by <strong>${n.toLocaleString("en-GB")}</strong> parts. How far out is the total?`, type: "num", answer: err, prefix: "£", cur: "£", tol: 0.005,
+            method: `The rounding error on one part is £${rp.toFixed(2)} − £${p.toFixed(3)} = £${Math.abs(rp - p).toFixed(3)}.<br>Multiplied by ${n.toLocaleString("en-GB")}: ${Math.abs(rp - p).toFixed(3)} × ${n} = <strong>£${err.toFixed(2)}</strong>. A tiny rounding error grows when you multiply.` };
+        }
+        const [qq, ans, wrong] = pick(r, [
+          ["Why should you avoid rounding in the middle of a calculation?", "Rounding errors can grow in the later steps", ["Calculators can't use long decimals", "It always makes the answer too big", "Rounded numbers are harder to type"]],
+          ["You need to work out 3.14159² × 1000. Which way gives the most accurate answer?", "Use the full value until the end, then round", ["Round 3.14159 to 3.1 first", "Round 3.14159 to 3 first", "Round 1000 to 1 significant figure"]],
+          ["A length is rounded to 2.5 cm and then multiplied by 400. Why might the answer be wrong by up to 20 cm?", "The 0.05 cm rounding error is also multiplied by 400", ["400 is not exact", "2.5 should be written as 5/2", "Lengths can't be multiplied"]]]);
+        return { q: qq, ...mc(r, ans, wrong), method: `Each rounding adds a small error, and later steps (especially multiplying or powers) make it bigger. <strong>${ans}</strong>.` };
       },
     },
     {
