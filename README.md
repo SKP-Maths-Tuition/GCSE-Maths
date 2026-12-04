@@ -520,3 +520,7 @@ In the portal, **🔑 Temporary sign-in** next to a student makes a temporary pa
 - `tools/make-ks4-map.py` (with `tools/ks4-statements.py`) builds `tools/ks4-map.json` (the "KS4 programme map" spreadsheet); `python3 tools/make-ks4.py` turns it into `shared/ks4.js`.
 - `ks4/?route=Foundation|Higher|Resit` shows a route; `ks4/?unit=f10-au-1&mode=ready|check|idea&code=squares` runs a practice.
 - `shared/programmes.js` runs both KS3 and GCSE programmes (window.KS3, window.KS4). In the tutor portal, the **📚 Programme** card puts a student on any KS3 or GCSE unit; their page and their parent's page show it.
+
+## Maths games
+
+`shared/games.js` lists the SKP maths games (the separate Educational-games site) with the practice skills each one helps with. Topic pages show **🎮 Games on this topic**, each KS3 and GCSE unit (on the programme pages and the student's page) shows **🎮 Games for this unit**, and the home page has a **🎮 Maths games** section. Games open in a new tab on the games site; scores aren't recorded here. To add a game, add it to the list in `shared/games.js` with its folder name and skills.

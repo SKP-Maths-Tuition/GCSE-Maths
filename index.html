@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="shared/gate.js?v=20261204-6"></script>
+<script src="shared/gate.js?v=20261204-7"></script>
 <meta name="robots" content="noindex">
 <title>GCSE Maths practice · SKP Maths Tuition</title>
 <link rel="icon" href="shared/logo.png">
 <link rel="apple-touch-icon" href="shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Maths">
-<link rel="stylesheet" href="shared/style.css?v=20261204-6">
-<script src="shared/theme.js?v=20261204-6"></script>
-<script src="shared/config.js?v=20261204-6"></script>
-<script src="shared/student.js?v=20261204-6"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261204-7">
+<script src="shared/theme.js?v=20261204-7"></script>
+<script src="shared/config.js?v=20261204-7"></script>
+<script src="shared/student.js?v=20261204-7"></script>
+<script src="shared/games.js?v=20261204-7"></script>
 <style>
   main { max-width: 980px; }
   h1, .intro { text-align: center; }
@@ -54,6 +55,12 @@
     <a class="card topic" href="ks4/?route=Higher"><h3>🎓 Higher</h3><p class="muted">Grades 3–9 over Years 10 and 11</p><span class="go">Open →</span></a>
     <a class="card topic" href="ks4/?route=Resit"><h3>🎓 GCSE resit</h3><p class="muted">Grades 2–5 in one year</p><span class="go">Open →</span></a>
   </div>
+
+  <h2 class="strand">🎮 Maths games</h2>
+  <p class="muted">Games to practise a topic in a different way. They open on the SKP games site in a new tab. Each programme unit and topic page also links to the games that match it.</p>
+  <div id="gamesList"></div>
+  <p><a href="https://skp-maths-tuition.github.io/Educational-games/" target="_blank" rel="noopener">All the games, grouped by topic →</a></p>
+  <script>document.getElementById("gamesList").innerHTML = window.SKPGames ? SKPGames.strip(SKPGames.LIST) : "";</script>
 
   <h2 class="strand">Practise by tier</h2>
   <p class="muted">Mixed questions from every topic across a whole tier, split into non-calculator and calculator practice.</p>

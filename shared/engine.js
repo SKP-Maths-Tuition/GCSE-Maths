@@ -514,6 +514,7 @@
         <h1>${esc(topic.title)}</h1>
         <p class="lead">${topic.intro}</p>
         ${topic.notice ? `<div class="notice">${topic.notice}</div>` : ""}
+        ${!topic.band && window.SKPGames && SKPGames.forTopic(topic.id).length ? `<details class="card no-print"><summary><strong>🎮 Games on this topic</strong></summary>${SKPGames.strip(SKPGames.forTopic(topic.id), { about: true })}</details>` : ""}
         ${saved && saved.a && saved.a.length && !saved.et ? `
           <div class="card" id="resume">
             <h2>Carry on where you left off?</h2>

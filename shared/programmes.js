@@ -135,7 +135,8 @@ function make(DATA, C) {
         ${o.links ? `<p><a class="button" href="${go("ready")}">Do the Ready? check →</a></p>` : ""}
         <h4>🎯 ${C.ideaHead}</h4>
         <ul class="ks3-ideas">${ideas}</ul>
-        ${o.links && unitSkills(u).length ? `<h4>📝 End of unit</h4><p><a class="button primary" href="${go("check")}">Do the end-of-unit check →</a></p>` : ""}`}
+        ${o.links && unitSkills(u).length ? `<h4>📝 End of unit</h4><p><a class="button primary" href="${go("check")}">Do the end-of-unit check →</a></p>` : ""}
+        ${o.links && window.SKPGames && SKPGames.forSkills(unitSkills(u)).length ? `<h4>🎮 Games for this unit</h4>${SKPGames.strip(SKPGames.forSkills(unitSkills(u)))}` : ""}`}
       </div></details>`;
   }
   function examHtml(u, o) {
