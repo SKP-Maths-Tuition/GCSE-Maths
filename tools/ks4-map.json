@@ -1292,6 +1292,18 @@
      "ks4": []
     },
     {
+     "code": "truncate",
+     "text": "Truncating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:truncate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
      "code": "bounds",
      "text": "Upper and lower bounds",
      "grade": 4,
@@ -1311,16 +1323,6 @@
       "calculations-and-accuracy:errorint"
      ],
      "coverage": "c",
-     "ks4": [
-      "N8"
-     ]
-    },
-    {
-     "code": "N8",
-     "text": "Find limits of accuracy after truncating",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "N8"
      ]
@@ -1791,6 +1793,18 @@
      ]
     },
     {
+     "code": "pressurepay",
+     "text": "Pressure and rates of pay",
+     "grade": 4,
+     "skills": [
+      "measures:pressurepay"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
      "code": "dtgraph",
      "text": "Distance–time graphs",
      "grade": 4,
@@ -1824,16 +1838,6 @@
       "measures:avgspeed"
      ],
      "coverage": "c",
-     "ks4": [
-      "R2"
-     ]
-    },
-    {
-     "code": "R2",
-     "text": "Convert compound units including pressure and rates of pay",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "R2"
      ]
@@ -2555,6 +2559,18 @@
      "ks4": []
     },
     {
+     "code": "truncate",
+     "text": "Truncating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:truncate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
      "code": "bounds",
      "text": "Upper and lower bounds",
      "grade": 4,
@@ -2574,16 +2590,6 @@
       "calculations-and-accuracy:errorint"
      ],
      "coverage": "c",
-     "ks4": [
-      "N8"
-     ]
-    },
-    {
-     "code": "N8",
-     "text": "Find limits of accuracy after truncating",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "N8"
      ]
@@ -3216,6 +3222,18 @@
      ]
     },
     {
+     "code": "pressurepay",
+     "text": "Pressure and rates of pay",
+     "grade": 4,
+     "skills": [
+      "measures:pressurepay"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
      "code": "dtgraph",
      "text": "Distance–time graphs",
      "grade": 4,
@@ -3249,16 +3267,6 @@
       "measures:avgspeed"
      ],
      "coverage": "c",
-     "ks4": [
-      "R2"
-     ]
-    },
-    {
-     "code": "R2",
-     "text": "Convert compound units including pressure and rates of pay",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "R2"
      ]
@@ -4349,6 +4357,18 @@
      ]
     },
     {
+     "code": "setnotation",
+     "text": "Set notation for inequalities",
+     "grade": 6,
+     "skills": [
+      "inequalities:setnotation"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A16"
+     ]
+    },
+    {
      "code": "regions",
      "text": "Regions satisfying several inequalities",
      "grade": 7,
@@ -4368,16 +4388,6 @@
       "inequalities:quadineq"
      ],
      "coverage": "c",
-     "ks4": [
-      "A16"
-     ]
-    },
-    {
-     "code": "A16",
-     "text": "Write solution sets of inequalities in set notation",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "A16"
      ]
@@ -4477,15 +4487,15 @@
    ],
    "ready": [
     "Measures: Compound measures: speed and density",
+    "Measures: Pressure and rates of pay",
     "Measures: Distance–time graphs",
-    "Measures: Missing lengths in similar shapes",
-    "Measures: Average speed over a whole journey"
+    "Measures: Missing lengths in similar shapes"
    ],
    "readySkills": [
     "measures:compound",
+    "measures:pressurepay",
     "measures:dtgraph",
-    "measures:similar",
-    "measures:avgspeed"
+    "measures:similar"
    ],
    "ideas": [
     {
@@ -5100,6 +5110,18 @@
      "ks4": []
     },
     {
+     "code": "truncate",
+     "text": "Truncating",
+     "grade": 4,
+     "skills": [
+      "calculations-and-accuracy:truncate"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N8"
+     ]
+    },
+    {
      "code": "bounds",
      "text": "Upper and lower bounds",
      "grade": 4,
@@ -5119,16 +5141,6 @@
       "calculations-and-accuracy:errorint"
      ],
      "coverage": "c",
-     "ks4": [
-      "N8"
-     ]
-    },
-    {
-     "code": "N8",
-     "text": "Find limits of accuracy after truncating",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "N8"
      ]
@@ -5851,6 +5863,18 @@
      ]
     },
     {
+     "code": "pressurepay",
+     "text": "Pressure and rates of pay",
+     "grade": 4,
+     "skills": [
+      "measures:pressurepay"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R2"
+     ]
+    },
+    {
      "code": "dtgraph",
      "text": "Distance–time graphs",
      "grade": 4,
@@ -5884,16 +5908,6 @@
       "measures:avgspeed"
      ],
      "coverage": "c",
-     "ks4": [
-      "R2"
-     ]
-    },
-    {
-     "code": "R2",
-     "text": "Convert compound units including pressure and rates of pay",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
      "ks4": [
       "R2"
      ]
@@ -6676,12 +6690,13 @@
    "text": "apply and interpret limits of accuracy when rounding or truncating, {including upper and lower bounds}",
    "level": "Both",
    "skills": [
+    "calculations-and-accuracy:truncate",
     "calculations-and-accuracy:errorint",
     "calculations-and-accuracy:bounds",
     "calculations-and-accuracy:boundscalc"
    ],
-   "coverage": "Partly covered",
-   "note": "Truncating (as opposed to rounding) needs adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "A1",
@@ -6883,12 +6898,13 @@
     "inequalities:numberline",
     "inequalities:solve1",
     "inequalities:solve2",
+    "inequalities:setnotation",
     "inequalities:graphical",
     "inequalities:regions",
     "inequalities:quadineq"
    ],
-   "coverage": "Partly covered",
-   "note": "Writing answers in set notation, e.g. {x : x > 3}, needs adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "A17",
@@ -6936,10 +6952,11 @@
    "skills": [
     "measures:speed1",
     "measures:compound",
+    "measures:pressurepay",
     "measures:avgspeed"
    ],
-   "coverage": "Partly covered",
-   "note": "Pressure and rates of pay need adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "R3",

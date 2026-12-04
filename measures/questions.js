@@ -68,6 +68,41 @@
       },
     },
     {
+      id: "pressurepay", name: "Pressure and rates of pay", grade: 4,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) {
+          const A = pick(r, [0.5, 2, 4, 5, 0.25, 8, 2.5]), P = ri(r, 4, 60) * 10, F = P * A;
+          return { q: `A force of <strong>${nfmt(F)} N</strong> acts on an area of <strong>${nfmt(A)} m²</strong>. Work out the pressure.`, type: "num", answer: P, suffix: "N/m²",
+            method: `Pressure = force ÷ area = ${nfmt(F)} ÷ ${nfmt(A)} = <strong>${nfmt(P)} N/m²</strong>.` };
+        }
+        if (v === 1) {
+          const A = ri(r, 2, 30), P = ri(r, 3, 40), F = P * A, findF = r() < 0.5;
+          return findF ? { q: `A box exerts a pressure of <strong>${P} N/cm²</strong> on the floor. The area in contact with the floor is <strong>${A} cm²</strong>. Work out the force.`, type: "num", answer: F, suffix: "N",
+              method: `Force = pressure × area = ${P} × ${A} = <strong>${F} N</strong>.` }
+            : { q: `A force of <strong>${F} N</strong> gives a pressure of <strong>${P} N/cm²</strong>. Work out the area it acts on.`, type: "num", answer: A, suffix: "cm²",
+              method: `Area = force ÷ pressure = ${F} ÷ ${P} = <strong>${A} cm²</strong>.` };
+        }
+        if (v === 2) {
+          const rate = ri(r, 1050, 1890) / 100, h = pick(r, [6, 7.5, 8, 12, 15, 20, 24, 35, 37.5]), pay = round2(rate * h);
+          return { q: `Sam is paid <strong>£${rate.toFixed(2)} per hour</strong>. How much does Sam earn for <strong>${nfmt(h)} hours</strong>?`, type: "num", answer: pay, prefix: "£", cur: "£", tol: 0.005,
+            method: `Pay = rate × hours = £${rate.toFixed(2)} × ${nfmt(h)} = <strong>£${pay.toFixed(2)}</strong>.` };
+        }
+        if (v === 3) {
+          const rate = ri(r, 42, 76) / 4, h = pick(r, [8, 12, 16, 20, 25, 30, 36, 40]), pay = round2(rate * h), mins = r() < 0.5;
+          if (mins) { const m = pick(r, [15, 30, 45, 20, 40]), ans = round2((rate * m) / 60);
+            return { q: `Priya is paid <strong>£${rate.toFixed(2)} per hour</strong>. How much does she earn for <strong>${m} minutes</strong>?`, type: "num", answer: ans, prefix: "£", cur: "£", tol: 0.006,
+              method: `${m} minutes = ${m}/60 = ${nfmt(m / 60)} of an hour.<br>£${rate.toFixed(2)} × ${nfmt(m / 60)} = <strong>£${ans.toFixed(2)}</strong>.` }; }
+          return { q: `Jo earns <strong>£${pay.toFixed(2)}</strong> for working <strong>${h} hours</strong>. What is Jo's rate of pay per hour?`, type: "num", answer: rate, prefix: "£", cur: "£", tol: 0.005,
+            method: `Rate of pay = pay ÷ hours = £${pay.toFixed(2)} ÷ ${h} = <strong>£${rate.toFixed(2)} per hour</strong>.` };
+        }
+        let a, hb, pb, b; do { a = ri(r, 1100, 1600) / 100; hb = pick(r, [6, 8, 20, 25]); pb = round2(hb * ri(r, 1100, 1600) / 100); b = pb / hb; } while (Math.abs(a - b) < 0.05);
+        const right = a > b ? "Job A" : "Job B";
+        return { q: `<strong>Job A</strong> pays £${a.toFixed(2)} per hour. <strong>Job B</strong> pays £${pb.toFixed(2)} for a ${hb}-hour shift. Which job pays more per hour?`, ...mc(r, right, ["Job A", "Job B", "They pay the same"].filter((x) => x !== right)),
+          method: `Job B: £${pb.toFixed(2)} ÷ ${hb} = £${b.toFixed(2)} per hour. Job A: £${a.toFixed(2)} per hour.<br><strong>${right}</strong> pays more.` };
+      },
+    },
+    {
       id: "dtgraph", name: "Distance–time graphs", grade: 4,
       gen(r) {
         const t1 = ri(r, 1, 3), d1 = ri(r, 2, 6) * 5, rest = ri(r, 1, 2), t2 = ri(r, 1, 3);

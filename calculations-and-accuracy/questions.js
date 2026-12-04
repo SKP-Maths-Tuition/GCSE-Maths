@@ -1,7 +1,7 @@
 /* Calculations and accuracy – question makers. Tiers follow grade: Foundation 1–5, Higher 3–9. */
 (function () {
   "use strict";
-  const { ri, pick, fmt, nfmt, money, round2 } = window.Practice.util;
+  const { ri, pick, fmt, nfmt, money, round2, mc } = window.Practice.util;
   const sgn = (n) => (n < 0 ? `(−${-n})` : String(n));
   const roundDp = (x, dp) => Math.round((x + Math.sign(x) * 1e-12) * 10 ** dp) / 10 ** dp;
   const roundSf = (x, sf) => { if (!x) return 0; const e = Math.floor(Math.log10(Math.abs(x))); const f = 10 ** (e - sf + 1); return Math.round(x / f) * f; };
@@ -111,6 +111,33 @@
         const A = sf1(a), B = sf1(b), C = sf1(c), ans = +(A * B / C).toPrecision(8);
         return { q: `By rounding each number to 1 significant figure, <strong>estimate</strong><br><strong>(${nfmt(a)} × ${nfmt(b)}) ÷ ${nfmt(c)}</strong>.`, type: "num", answer: ans,
           method: `Round each number to 1 s.f.: ${nfmt(a)} ≈ ${nfmt(A)}, ${nfmt(b)} ≈ ${nfmt(B)}, ${nfmt(c)} ≈ ${nfmt(C)}.<br>${nfmt(A)} × ${nfmt(B)} = ${nfmt(A * B)}, then ÷ ${nfmt(C)} = <strong>${nfmt(ans)}</strong>.` };
+      },
+    },
+    {
+      id: "truncate", name: "Truncating", grade: 4,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        const tr = (x, dp) => Math.floor(x * 10 ** dp + 1e-9) / 10 ** dp, rd = (x, dp) => Math.round(x * 10 ** dp) / 10 ** dp;
+        if (v === 0) {
+          const dp = pick(r, [0, 1, 2]), x = +(ri(r, 1000, 99999) / 1000).toFixed(3), t = tr(x, dp), what = dp ? `${dp} decimal place${dp > 1 ? "s" : ""}` : "a whole number";
+          return { q: `Truncate <strong>${nfmt(x)}</strong> to ${what}.`, type: "num", answer: t,
+            method: `Truncating means chopping off the digits after ${dp ? `the ${dp === 1 ? "1st" : "2nd"} decimal place` : "the decimal point"}, with no rounding up.<br>${nfmt(x)} → <strong>${dp ? t.toFixed(dp) : t}</strong>.` };
+        }
+        if (v === 1) {
+          let x, dp; do { dp = pick(r, [0, 1]); x = +(ri(r, 1000, 99999) / 1000).toFixed(3); } while (tr(x, dp) === rd(x, dp));
+          const t = tr(x, dp), rr = rd(x, dp), f = (y) => (dp ? y.toFixed(dp) : String(y)), what = dp ? "1 decimal place" : "a whole number";
+          const ans = `Truncated: ${f(t)}, rounded: ${f(rr)}`;
+          return { q: `<strong>${nfmt(x)}</strong> is truncated to ${what}, and also rounded to ${what}. Which is right?`, ...mc(r, ans, [`Truncated: ${f(rr)}, rounded: ${f(t)}`, `Truncated: ${f(t)}, rounded: ${f(t)}`, `Truncated: ${f(rr)}, rounded: ${f(rr)}`]),
+            method: `Truncating chops the extra digits off: ${f(t)}. Rounding looks at the next digit, which is 5 or more, so it rounds up: ${f(rr)}.<br>Answer: <strong>${ans}</strong>.` };
+        }
+        if (v === 2) {
+          const n = ri(r, 3, 60), vn = pick(r, ["x", "y", "m"]);
+          return { q: `A number <strong>${vn}</strong> is truncated to a whole number. The result is <strong>${n}</strong>.<br>Write down the error interval for ${vn}.`, type: "ineq", ineq: `${n} ≤ ${vn} < ${n + 1}`, keys: ["≤", "<"], placeholder: `e.g. 4 ≤ ${vn} < 5`,
+            method: `Truncating only ever chops digits off, so ${vn} could be ${n} itself or anything up to (but not including) ${n + 1}.<br>Answer: <strong>${n} ≤ ${vn} < ${n + 1}</strong>.<br>Compare rounding: then it would be ${n - 0.5} ≤ ${vn} < ${n + 0.5}.` };
+        }
+        const t = ri(r, 10, 99) / 10, hi = +(t + 0.1).toFixed(1), lo = +(t - 0.05).toFixed(2);
+        return { q: `A length <strong>L cm</strong> is truncated to 1 decimal place, giving <strong>${t.toFixed(1)} cm</strong>. Which is the error interval for L?`, ...mc(r, `${t.toFixed(1)} ≤ L < ${hi.toFixed(1)}`, [`${lo} ≤ L < ${(t + 0.05).toFixed(2)}`, `${t.toFixed(1)} < L ≤ ${hi.toFixed(1)}`, `${(t - 0.1).toFixed(1)} < L ≤ ${t.toFixed(1)}`]),
+          method: `After truncating to 1 dp, L is at least ${t.toFixed(1)} and less than ${hi.toFixed(1)}: <strong>${t.toFixed(1)} ≤ L < ${hi.toFixed(1)}</strong>.<br>(${lo} ≤ L < ${(t + 0.05).toFixed(2)} would be the interval for rounding.)` };
       },
     },
     {

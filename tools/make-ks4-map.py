@@ -13,8 +13,8 @@ RES=[('Autumn',[('Number',[IPR,CA]),('Fractions, decimals and percentages',[FDP]
 FALLBACK={PT:[f'{IPR}:squares',f'{AP}:shapes'],VS:[f'{AP}:rectangle',f'{AP}:shapes'],IN:[f'{CA}:directed',f'{FS}:solve1'],SS:[f'{FS}:machines',f'{CA}:bidmas'],TR:[f'{SFG}:coords'],AP:[f'{CA}:fourops'],SI:[f'{CA}:fourops'],LAS:[f'{CA}:fourops']}
 GAPS={  # (route, year, topic) -> gap statement codes to show in that unit
  ('Higher',11,PR):['N1'],
- ('Foundation',11,CA):['N8'],('Higher',10,CA):['N8'],('Foundation',11,FS):['A12'],('Higher',10,FS):['A12'],
- ('Higher',11,IN):['A16'],('Higher',11,SFG):['A7','R5'],('Foundation',11,ME):['R2'],('Higher',10,ME):['R2']}
+ ('Foundation',11,FS):['A12'],('Higher',10,FS):['A12'],
+ ('Higher',11,SFG):['A7','R5'],}
 GAPTEXT={'N1':'Use the product rule for counting (e.g. how many 4-digit codes there are)','N2':'Estimate powers and roots of any positive number','G5':'Draw and interpret plans and elevations of 3D shapes','G6':'Interpret and use bearings','N4':'Give exact answers in terms of π','N8':'Find limits of accuracy after truncating','A12':'Find approximate solutions to quadratic equations from a graph','A16':'Write solution sets of inequalities in set notation','A7':'Recognise and sketch exponential graphs and trigonometric graphs for any angle','R5':'Find average rates of change from chords and instantaneous rates from tangents','R2':'Convert compound units including pressure and rates of pay'}
 SN={r[0]:r for r in S}
 def skills(topics, lo, hi): return [f"{t}:{k['id']}" for t in topics for k in T[t]['skills'] if lo<=k['grade']<=hi]

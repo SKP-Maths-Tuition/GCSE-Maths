@@ -204,7 +204,8 @@
 
   // Inequalities: "x > 3", "3 < x", "-2 < x ≤ 5", "x < -1 or x > 4".
   function parseIneq(raw) {
-    const s = norm(raw).replace(/>=|=>/g, "≥").replace(/<=|=</g, "≤").replace(/\s+/g, "");
+    // Set notation, e.g. {x : x > 3} or {x | x > 3}, is read as the inequality inside.
+    const s = norm(raw).replace(/>=|=>/g, "≥").replace(/<=|=</g, "≤").replace(/\s+/g, "").replace(/^\{[a-z][:|]/i, "").replace(/\}$/, "");
     const parts = s.split(/or|,/i).filter(Boolean);
     const out = [];
     for (const part of parts) {
@@ -312,7 +313,9 @@
     if (q.type === "ineq") {
       const v = parseIneq(raw);
       if (!v) return { valid: false, message: "Type an inequality, for example x > 3 or -2 < x ≤ 5" };
-      return { valid: true, ok: sameIneq(v, parseIneq(q.ineq)) };
+      const ok = sameIneq(v, parseIneq(q.ineq));
+      if (ok && q.setNotation && !/^\s*\{/.test(raw)) return { valid: true, ok: false, message: "Right inequality, but write it in set notation, like {x : x > 3}" };
+      return { valid: true, ok };
     }
     if (q.type === "list") {
       const v = parseList(raw);

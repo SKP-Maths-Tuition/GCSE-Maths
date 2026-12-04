@@ -88,6 +88,34 @@
       },
     },
     {
+      id: "setnotation", name: "Set notation for inequalities", grade: 6,
+      gen(r) {
+        const v = ri(r, 0, 3), ops = ["<", ">", "≤", "≥"];
+        if (v === 0) {
+          const a = ri(r, 2, 7), b = nz(r, -10, 10), x = nz(r, -5, 8), op = pick(r, ops), c = a * x + b;
+          return { q: `Solve <strong>${poly([a, b])} ${op} ${c}</strong>. Give your answer in <strong>set notation</strong>.`, type: "ineq", ineq: `x ${op} ${x}`, setNotation: true, show: `{x : x ${op} ${x}}`,
+            keys: ["{", "}", ":", "<", ">", "≤", "≥", "−"], placeholder: "e.g. {x : x > 3}",
+            method: `${b < 0 ? "Add" : "Subtract"} ${Math.abs(b)}: ${a}x ${op} ${c - b}. Divide by ${a}: x ${op} ${x}.<br>In set notation: <strong>{x : x ${op} ${x}}</strong>, read as "the set of x such that x ${op} ${x}".` };
+        }
+        if (v === 1) {
+          const lo = ri(r, -5, 3), hi = lo + ri(r, 2, 5), li = r() < 0.5, hiI = r() < 0.5, ints = [];
+          for (let k = li ? lo : lo + 1; k <= (hiI ? hi : hi - 1); k++) ints.push(k);
+          return { q: `List the integers in the set <strong>{x : ${lo} ${li ? "≤" : "<"} x ${hiI ? "≤" : "<"} ${hi}}</strong>.`, type: "list", answer: ints, placeholder: "e.g. 1, 2, 3",
+            method: `The integers x with ${lo} ${li ? "≤" : "<"} x ${hiI ? "≤" : "<"} ${hi}: ${li ? `${lo} is included` : `${lo} is not included`}, and ${hiI ? `${hi} is included` : `${hi} is not included`}.<br>Answer: <strong>${ints.join(", ")}</strong>.` };
+        }
+        if (v === 2) {
+          const n = nz(r, -6, 9), op = pick(r, ops), words = { "<": "less than", ">": "greater than", "≤": "less than or equal to", "≥": "greater than or equal to" };
+          const right = `All numbers ${words[op]} ${n}`;
+          return { q: `What does <strong>{x : x ${op} ${n}}</strong> mean?`, ...mc(r, right, [`The number ${n} only`, ...ops.filter((o) => o !== op).map((o) => `All numbers ${words[o]} ${n}`)].slice(0, 4)),
+            method: `{x : …} means "the set of all x such that …". So {x : x ${op} ${n}} is <strong>${right.toLowerCase()}</strong>.` };
+        }
+        const lo = ri(r, -6, 2), hi = lo + ri(r, 3, 7), li = r() < 0.5, hiI = r() < 0.5, ineq = `${lo} ${li ? "≤" : "<"} x ${hiI ? "≤" : "<"} ${hi}`;
+        return { q: `Write the inequality shown on this number line in <strong>set notation</strong>.${D.numberLine({ lo, hi, loIn: li, hiIn: hiI, min: lo - 2, max: hi + 2 })}`, type: "ineq", ineq, setNotation: true, show: `{x : ${ineq}}`,
+          keys: ["{", "}", ":", "<", "≤", "−"], placeholder: "e.g. {x : −1 < x ≤ 4}",
+          method: `A filled circle means the number is included (≤); an open circle means it isn't (<). So it's ${ineq}, which in set notation is <strong>{x : ${ineq}}</strong>.` };
+      },
+    },
+    {
       id: "regions", name: "Regions satisfying several inequalities", grade: 7,
       gen(r) {
         const a = ri(r, 0, 2), b = ri(r, -1, 1), s = ri(r, 4, 7), ax = r() < 0.5, by = r() < 0.5, sx = r() < 0.5;
