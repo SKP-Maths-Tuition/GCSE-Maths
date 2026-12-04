@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-16">
-<script src="../shared/theme.js?v=20261202-16"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-17">
+<script src="../shared/theme.js?v=20261202-17"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,16 +52,18 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-16"></script>
-<script src="../shared/student.js?v=20261202-16"></script>
-<script src="../shared/sets.js?v=20261202-16"></script>
-<script src="../shared/notes.js?v=20261202-16"></script>
+<script src="../shared/config.js?v=20261202-17"></script>
+<script src="../shared/student.js?v=20261202-17"></script>
+<script src="../shared/sets.js?v=20261202-17"></script>
+<script src="../shared/notes.js?v=20261202-17"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
 const CONFIG = window.SKP_CONFIG || {};
 const SETS = window.SKP_SETS || [];
 const sid = new URLSearchParams(location.search).get("s") || "";
+// Where to go after signing in (a practice page the student tried to open). Only pages on this site.
+const next = (() => { const n = new URLSearchParams(location.search).get("next") || ""; return /^\/(?!\/)/.test(n) && !/[\\<>]/.test(n) ? n : ""; })();
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const day = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const header = `<a class="home-link" href="../">← All practice</a>`;
@@ -75,8 +77,8 @@ async function start() {
   if (!CONFIG.RESULTS_URL) return message("Not available yet", "Your tutor hasn't switched on student pages yet.");
   if (!sid) {
     const s = Student.get();
-    if (s) { location.replace(Student.pageUrl(s)); return; }
-    return signInName();
+    if (s) { location.replace(next || Student.pageUrl(s)); return; }
+    return signInName(next ? "Sign in to use the maths practice." : "");
   }
   const saved = Student.get();
   if (saved && saved.sid === sid) return load(saved);
@@ -148,8 +150,9 @@ function signIn(name, msg) {
 /* ---------- the sign-in page: name + password + PIN ---------- */
 function signInName(msg) {
   document.title = "Sign in · SKP Maths Tuition";
-  app.innerHTML = `${header}
+  app.innerHTML = `<div class="brand" style="text-align:center"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="200" style="max-width:50%;height:auto"></div>
     <h1>🔑 Student sign in</h1>
+    <p class="lead">Sign in to practise, see your tasks and track your progress.</p>
     <form class="card" id="f" autocomplete="on">
       <label class="field">First name <input type="text" id="n" autocomplete="username" autocapitalize="words" maxlength="40"></label>
       <label class="field">Password <input type="password" id="pw" autocomplete="current-password" maxlength="100"></label>
@@ -159,6 +162,7 @@ function signInName(msg) {
       <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg || "")}</p>
       <button class="primary">Sign in</button>
       <p class="note" style="margin-top:12px">First time? Open the personal link your tutor sent you to set up your password and PIN.<br>Forgotten your password or PIN? Ask your tutor to reset them.</p>
+      <p class="note"><a href="../privacy/">Privacy</a> · <a href="../tutor/">Tutor portal</a></p>
     </form>`;
   app.querySelectorAll("#n").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; });
   styleInputs();
@@ -170,7 +174,7 @@ function signInName(msg) {
     const btn = app.querySelector("#f button"); btn.disabled = true;
     let res; try { res = await Student.api("loginName", { name, password, pin, remember }); } catch (err) { res = { error: "offline" }; }
     btn.disabled = false;
-    if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name }; Student.set(s, remember); location.replace(Student.pageUrl(s)); return; }
+    if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name }; Student.set(s, remember); location.replace(next || Student.pageUrl(s)); return; }
     w.hidden = false;
     w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.`
       : res.error === "offline" ? "Can't connect. Check your internet and try again."

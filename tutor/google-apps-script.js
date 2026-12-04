@@ -131,6 +131,7 @@ function doPost(e) {
     if (a === "me") return json_(me_(d));
     if (a === "logout") return json_(logout_(d));
     if (a === "loginName") return json_(loginName_(d));
+    if (a === "check") return json_(checkToken_(d.studentId, d.token) ? { ok: true } : { ok: false, error: "signed-out" });
     if (a === "setPassword") return json_(setPassword_(d));
     if (a === "getNote") return json_(getNote_(d));
     if (a === "saveProgress") return json_(saveProgress_(d));
