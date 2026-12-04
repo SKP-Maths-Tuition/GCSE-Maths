@@ -147,12 +147,30 @@ function signIn(name, msg) {
     app.querySelector("#p").value = "";
   };
 }
+/* ---------- tip: add the site to the Home Screen on a phone or tablet ---------- */
+function homeTip() {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const installed = navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  let hidden = false; try { hidden = localStorage.getItem("skp-hide-home-tip") === "1"; } catch (e) {}
+  if (!(ios || android) || installed || hidden) return "";
+  const how = ios
+    ? `Tap <strong>Share</strong> <span aria-hidden="true">(the square with an arrow ⬆︎)</span>, then <strong>Add to Home Screen</strong>, then <strong>Add</strong>.`
+    : `Tap the <strong>⋮</strong> menu at the top of the browser, then <strong>Add to Home screen</strong> (or <strong>Install app</strong>).`;
+  return `<div class="notice" id="homeTip" style="position:relative;padding-right:48px">
+    <strong>📱 Using a phone or tablet?</strong> Add this page to your Home Screen and it opens like an app, with the SKP logo. ${how}
+    <button type="button" aria-label="Hide this tip" onclick="try{localStorage.setItem('skp-hide-home-tip','1')}catch(e){};this.parentNode.remove()" style="position:absolute;top:6px;right:6px;min-width:34px;padding:2px 8px">✕</button>
+  </div>`;
+}
+
 /* ---------- the sign-in page: name + password + PIN ---------- */
 function signInName(msg) {
   document.title = "Sign in · SKP Maths Tuition";
   app.innerHTML = `<div class="brand" style="text-align:center"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="200" style="max-width:50%;height:auto"></div>
     <h1>🔑 Student sign in</h1>
     <p class="lead">Sign in to practise, see your tasks and track your progress.</p>
+    ${homeTip()}
     <form class="card" id="f" autocomplete="on">
       <label class="field">First name <input type="text" id="n" autocomplete="username" autocapitalize="words" maxlength="40"></label>
       <label class="field">Password <input type="password" id="pw" autocomplete="current-password" maxlength="100"></label>
