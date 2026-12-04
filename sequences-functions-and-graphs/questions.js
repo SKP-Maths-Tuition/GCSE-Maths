@@ -144,6 +144,72 @@
       },
     },
     {
+      id: "exptrig", name: "Exponential and trigonometric graphs", grade: 7,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) {
+          const k = pick(r, [2, 3, 0.5]), decay = k < 1, x = decay ? ri(r, -3, -1) : ri(r, 1, 3), y = k ** x;
+          return { q: `This is the graph of <strong>y = ${decay ? "(½)" : k}<sup>x</sup></strong>. Work out the value of y when x = ${x}.${D.grid({ xmin: -3, xmax: 3, ymin: 0, ymax: 9, unit: 22, curves: [{ f: (t) => k ** t }] })}`, type: "num", answer: y,
+            method: `Substitute x = ${x}: y = ${decay ? "(½)" : k}<sup>${x}</sup> = <strong>${nfmt(y)}</strong>.${decay ? `<br>(½)<sup>${x}</sup> = 2<sup>${-x}</sup>.` : ""}` };
+        }
+        if (v === 1) {
+          const k = ri(r, 2, 5), x = ri(r, 2, 3), y = k ** x, ask0 = r() < 0.4;
+          return ask0 ? { q: `The graph of <strong>y = k<sup>x</sup></strong> (k > 0) is drawn. Where does it cross the y-axis? Give the y-coordinate.`, type: "num", answer: 1,
+              method: `At the y-axis x = 0, and k<sup>0</sup> = 1 for any k. So every graph y = k<sup>x</sup> crosses at <strong>(0, 1)</strong>.` }
+            : { q: `The curve <strong>y = k<sup>x</sup></strong> passes through the point <strong>(${x}, ${y})</strong>. Work out k.`, type: "num", answer: k,
+              method: `k<sup>${x}</sup> = ${y}, so k = ${x === 2 ? "√" : "∛"}${y} = <strong>${k}</strong>.` };
+        }
+        if (v === 2) {
+          const [name, f] = pick(r, [["y = 2<sup>x</sup>", (t) => 2 ** t], ["y = (½)<sup>x</sup>", (t) => 0.5 ** t], ["y = x²", (t) => t * t], ["y = x³", (t) => t ** 3], ["y = 1/x", (t) => 1 / t]]);
+          const all = ["y = 2<sup>x</sup>", "y = (½)<sup>x</sup>", "y = x²", "y = x³", "y = 1/x"];
+          return { q: `Which equation could this be the graph of?${D.grid({ xmin: -3, xmax: 3, ymin: -4, ymax: 8, unit: 20, curves: [{ f }] })}`, ...mc(r, name, all.filter((x) => x !== name).slice(0, 3)),
+            method: `y = 2<sup>x</sup> rises ever more steeply and stays above the x-axis; y = (½)<sup>x</sup> is its mirror image and falls. y = x² is a U shape, y = x³ an S shape, and y = 1/x has two separate branches.<br>This one is <strong>${name}</strong>.` };
+        }
+        if (v === 3) {
+          const fn = pick(r, ["sin", "cos", "tan"]);
+          const [a, val] = fn === "tan" ? pick(r, [[45, "1"], [60, "√3"], [30, "1/√3"]]) : pick(r, [[30, fn === "sin" ? "0.5" : "√3/2"], [60, fn === "sin" ? "√3/2" : "0.5"], [45, "1/√2"]]);
+          const other = fn === "sin" ? 180 - a : fn === "cos" ? 360 - a : 180 + a, rule = fn === "sin" ? `symmetrical about x = 90°, so the other angle is 180° − ${a}°` : fn === "cos" ? `symmetrical about x = 180°, so the other angle is 360° − ${a}°` : `repeats every 180°, so the other angle is 180° + ${a}°`;
+          return { q: `${fn} ${a}° = ${val}. Use the graph of y = ${fn} x to find the <strong>other</strong> value of x between 0° and 360° where ${fn} x = ${val}.${D.trig(fn, { mark: [{ x: a, label: a + "°" }] })}`, type: "num", answer: other, suffix: "°",
+            method: `The graph of y = ${fn} x is ${rule} = <strong>${other}°</strong>.` };
+        }
+        const [qq, ans, how, fn] = pick(r, [
+          ["For 0° ≤ x ≤ 360°, at what value of x does y = sin x reach its <strong>maximum</strong>?", 90, "sin x reaches its maximum of 1 at x = 90°.", "sin"],
+          ["For 0° ≤ x ≤ 360°, at what value of x does y = sin x reach its <strong>minimum</strong>?", 270, "sin x reaches its minimum of −1 at x = 270°.", "sin"],
+          ["For 0° ≤ x ≤ 360°, at what value of x does y = cos x reach its <strong>minimum</strong>?", 180, "cos x reaches its minimum of −1 at x = 180°.", "cos"],
+          ["What is the <strong>maximum value</strong> of y = cos x?", 1, "cos x is never more than 1 (at 0° and 360°).", "cos"],
+          ["How many degrees does the graph of y = tan x take to repeat itself?", 180, "tan x repeats every 180°; sin x and cos x repeat every 360°.", "tan"],
+          ["For 0° < x < 360°, at what value of x is y = tan x not defined (the first asymptote)?", 90, "tan x has asymptotes at 90° and 270°, where cos x = 0.", "tan"]]);
+        return { q: `${qq}${D.trig(fn)}`, type: "num", answer: ans, suffix: ans === 1 ? "" : "°", method: `${how}<br>Answer: <strong>${ans}${ans === 1 ? "" : "°"}</strong>.` };
+      },
+    },
+    {
+      id: "rateofchange", name: "Average and instantaneous rates of change", grade: 8,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 0) {
+          const a = pick(r, [1, 0.5]), c = ri(r, -2, 2), x1 = ri(r, -2, 1), x2 = x1 + ri(r, 2, 3), f = (x) => a * x * x + c, g = (f(x2) - f(x1)) / (x2 - x1);
+          if (f(x1) > 9 || f(x2) > 9) return this.gen(r);
+          return { q: `Here is the graph of <strong>y = ${a === 1 ? "" : "½"}x² ${c < 0 ? `${MINUS} ${-c}` : c ? `+ ${c}` : ""}</strong>. Work out the <strong>average rate of change</strong> of y between x = ${x1} and x = ${x2}.${D.grid({ xmin: -4, xmax: 4, ymin: -3, ymax: 10, unit: 20, curves: [{ f }], lines: [{ x1, y1: f(x1), x2, y2: f(x2) }], points: [{ x: x1, y: f(x1) }, { x: x2, y: f(x2) }] })}`, type: "num", answer: g,
+            method: `The average rate of change is the gradient of the chord (the straight line joining the two points).<br>At x = ${x1}, y = ${nfmt(f(x1))}; at x = ${x2}, y = ${nfmt(f(x2))}.<br>Gradient = (${nfmt(f(x2))} − ${par(f(x1))}) ÷ (${x2} − ${par(x1)}) = <strong>${nfmt(g)}</strong>.` };
+        }
+        if (v === 1) {
+          const k = ri(r, 2, 5), t1 = ri(r, 0, 3), t2 = t1 + ri(r, 1, 4), s = (k * (t2 * t2 - t1 * t1)) / (t2 - t1);
+          return { q: `An object moves so that its distance is <strong>d = ${k}t²</strong> metres after t seconds. Work out its <strong>average speed</strong> between t = ${t1} and t = ${t2}.`, type: "num", answer: s, suffix: "m/s",
+            method: `Distance at t = ${t1}: ${k} × ${t1}² = ${k * t1 * t1} m. At t = ${t2}: ${k} × ${t2}² = ${k * t2 * t2} m.<br>Average speed = change in distance ÷ change in time = ${k * (t2 * t2 - t1 * t1)} ÷ ${t2 - t1} = <strong>${nfmt(s)} m/s</strong>.` };
+        }
+        if (v === 2) {
+          const x0 = ri(r, 1, 2) * pick(r, [1, -1]), m = 2 * x0, f = (x) => x * x, tl = (x) => m * (x - x0) + x0 * x0;
+          return { q: `The line drawn is the <strong>tangent</strong> to y = x² at the point where x = ${x0}. Use it to estimate the <strong>rate of change</strong> of y at x = ${x0}.${D.grid({ xmin: -4, xmax: 4, ymin: -6, ymax: 10, unit: 18, curves: [{ f }], lines: [{ x1: -4, y1: tl(-4), x2: 4, y2: tl(4) }], points: [{ x: x0, y: x0 * x0 }] })}`, type: "num", answer: m, tol: 0.5,
+            method: `The rate of change at a point is the gradient of the tangent there. Pick two points on the tangent, e.g. (${x0}, ${x0 * x0}) and (${x0 + 1}, ${tl(x0 + 1)}).<br>Gradient = (${tl(x0 + 1)} − ${par(x0 * x0)}) ÷ 1 = <strong>${m}</strong>.` };
+        }
+        const [qq, ans, wrong] = pick(r, [
+          ["On a distance–time graph, what does the gradient of a <strong>tangent</strong> at a point tell you?", "The speed at that moment", ["The average speed over the journey", "The distance travelled", "The acceleration"]],
+          ["On a distance–time graph, what does the gradient of a <strong>chord</strong> between two points tell you?", "The average speed between those times", ["The speed at one moment", "The total distance", "The acceleration"]],
+          ["On a velocity–time graph, what does the gradient of a <strong>tangent</strong> at a point tell you?", "The acceleration at that moment", ["The distance travelled", "The average speed", "The time taken"]]]);
+        return { q: qq, ...mc(r, ans, wrong), method: `A chord's gradient gives the <strong>average</strong> rate of change between two points; a tangent's gradient gives the <strong>instantaneous</strong> rate of change at one point.<br>Answer: <strong>${ans.toLowerCase()}</strong>.` };
+      },
+    },
+    {
       id: "turningpt", name: "Turning points of quadratics", grade: 7,
       gen(r) {
         let a, b; do { a = ri(r, -6, 6); b = ri(r, -6, 6); } while (a === b || (a + b) % 2);

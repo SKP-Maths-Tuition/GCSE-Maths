@@ -253,5 +253,24 @@
     return svg(W, H, b, "View on squared paper");
   }
 
-  window.Diagrams = { bearing, cubes, squares, grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
+  /* Graph of y = sin x, cos x or tan x for 0° ≤ x ≤ 360°. o: { line: k (draws y = k, dashed), mark: [{x, label}] } */
+  function trig(fn, o = {}) {
+    const W = 380, H = fn === "tan" ? 260 : 200, L = 40, R = 16, T = 16, B = 26, ymax = fn === "tan" ? 4 : 1.2;
+    const X = (d) => L + (d / 360) * (W - L - R), Y = (y) => T + ((ymax - y) / (2 * ymax)) * (H - T - B);
+    const f = { sin: (d) => Math.sin((d * Math.PI) / 180), cos: (d) => Math.cos((d * Math.PI) / 180), tan: (d) => Math.tan((d * Math.PI) / 180) }[fn];
+    let b = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+    const ys = fn === "tan" ? [-4, -3, -2, -1, 1, 2, 3, 4] : [-1, -0.5, 0.5, 1];
+    for (const y of ys) b += `<line x1="${L}" y1="${f1(Y(y))}" x2="${W - R}" y2="${f1(Y(y))}" stroke="#e3e6ef"/>` + txt(L - 6, Y(y), String(y).replace("-", "−"), { size: 10, fill: MUTED, anchor: "end" });
+    for (let d = 90; d <= 360; d += 90) b += `<line x1="${f1(X(d))}" y1="${T}" x2="${f1(X(d))}" y2="${H - B}" stroke="#e3e6ef"/>` + txt(X(d), Y(0) + 12, d + "°", { size: 10, fill: MUTED });
+    b += `<line x1="${L}" y1="${f1(Y(0))}" x2="${W - R + 6}" y2="${f1(Y(0))}" stroke="${INK}" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="${INK}" stroke-width="1.5"/>` + txt(W - 6, Y(0) - 8, "x", { italic: true }) + txt(L, T - 6, "y", { italic: true });
+    if (fn === "tan") for (const a of [90, 270]) b += `<line x1="${f1(X(a))}" y1="${T}" x2="${f1(X(a))}" y2="${H - B}" stroke="${MUTED}" stroke-dasharray="4 4"/>`;
+    let d = "", pen = false;
+    for (let x = 0; x <= 360.001; x += 1) { const y = f(x); if (Math.abs(y) <= ymax) { d += `${pen ? "L" : "M"}${f1(X(x))},${f1(Y(y))} `; pen = true; } else pen = false; }
+    b += `<path d="${d}" fill="none" stroke="${ORANGE}" stroke-width="2.5"/>`;
+    if (o.line != null) b += `<line x1="${L}" y1="${f1(Y(o.line))}" x2="${W - R}" y2="${f1(Y(o.line))}" stroke="${GREEN}" stroke-width="2" stroke-dasharray="6 4"/>` + txt(W - R - 2, Y(o.line) - 9, `y = ${String(o.line).replace("-", "−")}`, { size: 11, fill: GREEN, anchor: "end" });
+    for (const m of o.mark || []) b += `<circle cx="${f1(X(m.x))}" cy="${f1(Y(f(m.x)))}" r="4" fill="${BLUE}"/>` + (m.label ? txt(X(m.x), Y(f(m.x)) - 12, m.label, { size: 11, bold: true, fill: BLUE }) : "");
+    return svg(W, H, b, `Graph of y = ${fn} x`);
+  }
+
+  window.Diagrams = { trig, bearing, cubes, squares, grid, triangle, polygon, circle, parallel, bars, axes, pie, numberLine, svg, txt };
 })();

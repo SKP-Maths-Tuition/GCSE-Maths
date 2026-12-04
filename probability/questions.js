@@ -127,6 +127,35 @@
       },
     },
     {
+      id: "productrule", name: "The product rule for counting", grade: 6,
+      gen(r) {
+        const v = ri(r, 0, 4);
+        if (v === 0) {
+          const [s, m, d] = [ri(r, 3, 6), ri(r, 4, 8), ri(r, 2, 5)], n = s * m * d;
+          return { q: `A menu has <strong>${s} starters</strong>, <strong>${m} mains</strong> and <strong>${d} desserts</strong>. How many different three-course meals are there?`, type: "num", answer: n,
+            method: `Product rule: multiply the number of choices at each stage. ${s} × ${m} × ${d} = <strong>${n}</strong>.` };
+        }
+        if (v === 1) {
+          const len = ri(r, 3, 5), rep = r() < 0.5, n = rep ? 10 ** len : [...Array(len)].reduce((a, _, i) => a * (10 - i), 1);
+          return { q: `A code has <strong>${len} digits</strong>, each from 0 to 9. ${rep ? "Digits can be repeated." : "<strong>No digit can be used more than once.</strong>"} How many different codes are there?`, type: "num", answer: n,
+            method: rep ? `Each of the ${len} places has 10 choices: 10${["", "", "²", "³", "⁴", "⁵"][len]} = <strong>${n.toLocaleString("en-GB")}</strong>.` : `The choices go down by one each time: ${[...Array(len)].map((_, i) => 10 - i).join(" × ")} = <strong>${n.toLocaleString("en-GB")}</strong>.` };
+        }
+        if (v === 2) {
+          const L = ri(r, 1, 2), Dg = ri(r, 2, 3), n = 26 ** L * 10 ** Dg;
+          return { q: `A password is <strong>${L} letter${L > 1 ? "s" : ""}</strong> (A to Z) followed by <strong>${Dg} digits</strong> (0 to 9). Letters and digits can be repeated. How many different passwords are there?`, type: "num", answer: n,
+            method: `${Array(L).fill(26).concat(Array(Dg).fill(10)).join(" × ")} = <strong>${n.toLocaleString("en-GB")}</strong>.` };
+        }
+        if (v === 3) {
+          const n = ri(r, 3, 6), f = [...Array(n)].reduce((a, _, i) => a * (n - i), 1), what = pick(r, ["books on a shelf", "people in a queue", "different coloured beads in a row"]);
+          return { q: `In how many different orders can <strong>${n} ${what}</strong> be arranged?`, type: "num", answer: f,
+            method: `${n} choices for the first place, ${n - 1} for the next, and so on: ${[...Array(n)].map((_, i) => n - i).join(" × ")} = <strong>${f}</strong>.` };
+        }
+        const odd = r() < 0.5, n = 9 * 10 * (odd ? 5 : 5);
+        return { q: `How many <strong>3-digit ${odd ? "odd" : "even"} numbers</strong> are there (from 100 to 999)?`, type: "num", answer: n,
+          method: `First digit: 1 to 9 (9 choices). Middle digit: 0 to 9 (10 choices). Last digit: ${odd ? "1, 3, 5, 7 or 9" : "0, 2, 4, 6 or 8"} (5 choices).<br>9 × 10 × 5 = <strong>${n}</strong>.` };
+      },
+    },
+    {
       id: "conditional", name: "Conditional probability", grade: 7,
       gen(r) {
         const oA = ri(r, 2, 15), both = ri(r, 1, 10), oB = ri(r, 2, 15), nei = ri(r, 1, 10), T = oA + both + oB + nei;

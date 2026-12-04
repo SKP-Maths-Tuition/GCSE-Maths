@@ -1526,6 +1526,18 @@
      ]
     },
     {
+     "code": "quadgraph",
+     "text": "Solving quadratics using a graph",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:quadgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
      "code": "simultaneous",
      "text": "Simultaneous equations",
      "grade": 5,
@@ -1547,16 +1559,6 @@
      ],
      "coverage": "c",
      "ks4": []
-    },
-    {
-     "code": "A12",
-     "text": "Find approximate solutions to quadratic equations from a graph",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "A12"
-     ]
     }
    ]
   },
@@ -2873,6 +2875,18 @@
      ]
     },
     {
+     "code": "quadgraph",
+     "text": "Solving quadratics using a graph",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:quadgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
      "code": "simultaneous",
      "text": "Simultaneous equations",
      "grade": 5,
@@ -2894,16 +2908,6 @@
      ],
      "coverage": "c",
      "ks4": []
-    },
-    {
-     "code": "A12",
-     "text": "Find approximate solutions to quadratic equations from a graph",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "A12"
-     ]
     }
    ]
   },
@@ -4134,13 +4138,13 @@
     "Forming and solving equations: Equations with brackets on both sides",
     "Forming and solving equations: Rearranging formulae",
     "Forming and solving equations: Solving quadratics by factorising",
-    "Forming and solving equations: Simultaneous equations"
+    "Forming and solving equations: Solving quadratics using a graph"
    ],
    "readySkills": [
     "forming-and-solving-equations:bothbrackets",
     "forming-and-solving-equations:rearrange1",
     "forming-and-solving-equations:solvequad",
-    "forming-and-solving-equations:simultaneous"
+    "forming-and-solving-equations:quadgraph"
    ],
    "ideas": [
     {
@@ -4265,6 +4269,30 @@
      ]
     },
     {
+     "code": "exptrig",
+     "text": "Exponential and trigonometric graphs",
+     "grade": 7,
+     "skills": [
+      "sequences-functions-and-graphs:exptrig"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A7"
+     ]
+    },
+    {
+     "code": "rateofchange",
+     "text": "Average and instantaneous rates of change",
+     "grade": 8,
+     "skills": [
+      "sequences-functions-and-graphs:rateofchange"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "R5"
+     ]
+    },
+    {
      "code": "turningpt",
      "text": "Turning points of quadratics",
      "grade": 7,
@@ -4300,26 +4328,6 @@
      "ks4": [
       "A10",
       "A11",
-      "R5"
-     ]
-    },
-    {
-     "code": "A7",
-     "text": "Recognise and sketch exponential graphs and trigonometric graphs for any angle",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "A7"
-     ]
-    },
-    {
-     "code": "R5",
-     "text": "Find average rates of change from chords and instantaneous rates from tangents",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
       "R5"
      ]
     }
@@ -4792,6 +4800,18 @@
      ]
     },
     {
+     "code": "productrule",
+     "text": "The product rule for counting",
+     "grade": 6,
+     "skills": [
+      "probability:productrule"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "N1"
+     ]
+    },
+    {
      "code": "conditional",
      "text": "Conditional probability",
      "grade": 7,
@@ -4801,16 +4821,6 @@
      "coverage": "c",
      "ks4": [
       "P4"
-     ]
-    },
-    {
-     "code": "N1",
-     "text": "Use the product rule for counting (e.g. how many 4-digit codes there are)",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "N1"
      ]
     }
    ]
@@ -5472,6 +5482,18 @@
      ]
     },
     {
+     "code": "quadgraph",
+     "text": "Solving quadratics using a graph",
+     "grade": 5,
+     "skills": [
+      "forming-and-solving-equations:quadgraph"
+     ],
+     "coverage": "c",
+     "ks4": [
+      "A12"
+     ]
+    },
+    {
      "code": "simultaneous",
      "text": "Simultaneous equations",
      "grade": 5,
@@ -5493,16 +5515,6 @@
      ],
      "coverage": "c",
      "ks4": []
-    },
-    {
-     "code": "A12",
-     "text": "Find approximate solutions to quadratic equations from a graph",
-     "grade": null,
-     "skills": [],
-     "coverage": "n",
-     "ks4": [
-      "A12"
-     ]
     }
    ]
   },
@@ -6603,10 +6615,11 @@
    "text": "apply systematic listing strategies, {including use of the product rule for counting}",
    "level": "Both",
    "skills": [
-    "probability:listing"
+    "probability:listing",
+    "probability:productrule"
    ],
-   "coverage": "Partly covered",
-   "note": "Product rule for counting (e.g. how many 4-digit codes) needs building (Higher)."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "N2",
@@ -6784,10 +6797,11 @@
    "skills": [
     "sequences-functions-and-graphs:graphshapes",
     "sequences-functions-and-graphs:tablevalues",
+    "sequences-functions-and-graphs:exptrig",
     "pythagoras-and-trigonometry:choose"
    ],
-   "coverage": "Partly covered",
-   "note": "Trig graphs for angles of any size, and exponential graphs, only partly covered."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "A8",
@@ -6845,12 +6859,13 @@
    "level": "Both",
    "skills": [
     "forming-and-solving-equations:solvequad",
+    "forming-and-solving-equations:quadgraph",
     "forming-and-solving-equations:quadformula",
     "forming-and-solving-equations:completesq",
     "forming-and-solving-equations:fraceq"
    ],
-   "coverage": "Partly covered",
-   "note": "Approximate solutions from a graph need adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "A13",
@@ -6990,10 +7005,11 @@
    "text": "{interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of instantaneous and average rate of change (gradients of tangents and chords) in numerical, algebraic and graphical contexts}",
    "level": "Higher",
    "skills": [
+    "sequences-functions-and-graphs:rateofchange",
     "sequences-functions-and-graphs:tangent"
    ],
-   "coverage": "Partly covered",
-   "note": "Average rate of change from a chord needs adding."
+   "coverage": "Covered",
+   "note": ""
   },
   {
    "code": "R6",

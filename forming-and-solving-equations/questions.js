@@ -4,6 +4,7 @@
   const { ri, pick, gcd, fmt, nfmt, poly, terms, nz, mc, MINUS, round2 } = window.Practice.util;
   const sg = (n) => (n < 0 ? `${MINUS} ${-n}` : `+ ${n}`);
   const par = (n) => (n < 0 ? `(${MINUS}${-n})` : String(n));
+  const D = window.Diagrams;
   const fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(Math.abs(n), d) || 1; return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; };
 
   const skills = [
@@ -82,6 +83,31 @@
         let a, b; do { a = nz(r, -9, 9); b = nz(r, -9, 9); } while (a === b);
         return { q: `Solve <strong>${poly([1, -(a + b), a * b])} = 0</strong>.`, type: "list", answer: [a, b], placeholder: "e.g. x = 2 or x = −5", keys: ["−"],
           method: `Factorise: (${poly([1, -a])})(${poly([1, -b])}) = 0.<br>One bracket must be 0: <strong>x = ${a} or x = ${b}</strong>.` };
+      },
+    },
+    {
+      id: "quadgraph", name: "Solving quadratics using a graph", grade: 5,
+      gen(r) {
+        const v = ri(r, 0, 3);
+        if (v === 3) {
+          const c = pick(r, [2, 3, 5, 6, 7, 8, 10]), s = Math.sqrt(c), ans = Math.round(s * 10) / 10;
+          return { q: `Here is the graph of <strong>y = x² ${MINUS} ${c}</strong>. Use it to find approximate solutions to <strong>x² ${MINUS} ${c} = 0</strong>, to 1 decimal place.${D.grid({ xmin: -4, xmax: 4, ymin: -c - 1, ymax: 6, unit: 30, curves: [{ f: (x) => x * x - c }] })}`, type: "list", answer: [-ans, ans], tol: 0.2, placeholder: "e.g. -1.4, 1.4",
+            method: `Read off where the curve crosses the x-axis (y = 0): x ≈ ${MINUS}${ans} and x ≈ ${ans}.<br>(Exactly, x = ±√${c} = ±${s.toFixed(3)}…) Answer: <strong>x ≈ ${MINUS}${ans}, ${ans}</strong>.` };
+        }
+        let p, q; do { p = ri(r, -4, 3); q = p + ri(r, 2, 5); } while (q > 5);
+        const b = -(p + q), c = p * q, f = (x) => x * x + b * x + c, vx = (p + q) / 2, vy = f(vx), eq = poly([1, b, c]);
+        const g = (o) => D.grid({ xmin: Math.min(-2, p - 1), xmax: Math.max(2, q + 1), ymin: Math.floor(vy) - 1, ymax: 8, unit: 20, curves: [{ f }], ...o });
+        if (v === 0) return { q: `Here is the graph of <strong>y = ${eq}</strong>. Use the graph to solve <strong>${eq} = 0</strong>.${g({})}`, type: "list", answer: [p, q], placeholder: "e.g. -1, 3",
+          method: `The solutions are where the curve crosses the x-axis (where y = 0): <strong>x = ${p}</strong> and <strong>x = ${q}</strong>.` };
+        if (v === 1) {
+          const x1 = ri(r, p - 1, Math.floor(vx) - (Number.isInteger(vx) ? 1 : 0)), x2 = p + q - x1, k = f(x1);
+          if (k > 8 || k === 0) return this.gen(r);
+          return { q: `Here is the graph of <strong>y = ${eq}</strong>. Use the graph to solve <strong>${eq} = ${k}</strong>.${g({ lines: [{ x1: -8, y1: k, x2: 8, y2: k, dashed: true }] })}`, type: "list", answer: [x1, x2], placeholder: "e.g. -1, 3",
+            method: `Draw the line y = ${k} (dashed). The solutions are the x-values where it crosses the curve: <strong>x = ${x1}</strong> and <strong>x = ${x2}</strong>.` };
+        }
+        const k = pick(r, [Math.floor(vy) - 1, vy, Math.ceil(vy) + 2]), n = k < vy ? 0 : k === vy ? 1 : 2;
+        return { q: `Here is the graph of <strong>y = ${eq}</strong>. How many solutions does <strong>${eq} = ${nfmt(k)}</strong> have?${g({})}`, ...mc(r, String(n), ["0", "1", "2"].filter((x) => x !== String(n))),
+          method: `Imagine the line y = ${nfmt(k)}. The lowest point of the curve is at y = ${nfmt(vy)}. ${n === 0 ? "The line is below it, so it never meets the curve" : n === 1 ? "The line just touches the turning point" : "The line crosses the curve twice"}: <strong>${n} solution${n === 1 ? "" : "s"}</strong>.` };
       },
     },
     {
