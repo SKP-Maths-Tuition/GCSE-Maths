@@ -16,6 +16,8 @@
   }
   var s = student();
   if (!s && !tutor) return toSignIn();
+  // Signed in with a temporary password or PIN: choose your own first.
+  if (s && s.mustChange && !tutor) { document.documentElement.style.display = "none"; location.replace(ROOT + "me/?s=" + encodeURIComponent(s.sid)); return; }
   // Every so often, check the sign-in is still valid (e.g. the tutor reset the PIN or removed the student).
   if (s && !tutor) window.addEventListener("load", function () {
     var cfg = window.SKP_CONFIG || {}; if (!cfg.RESULTS_URL) return;

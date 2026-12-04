@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-17">
-<script src="../shared/theme.js?v=20261202-17"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-18">
+<script src="../shared/theme.js?v=20261202-18"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,10 +52,10 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-17"></script>
-<script src="../shared/student.js?v=20261202-17"></script>
-<script src="../shared/sets.js?v=20261202-17"></script>
-<script src="../shared/notes.js?v=20261202-17"></script>
+<script src="../shared/config.js?v=20261202-18"></script>
+<script src="../shared/student.js?v=20261202-18"></script>
+<script src="../shared/sets.js?v=20261202-18"></script>
+<script src="../shared/notes.js?v=20261202-18"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -141,7 +141,7 @@ function signIn(name, msg) {
     const pin = app.querySelector("#p").value.trim(), w = app.querySelector("#w"), remember = app.querySelector("#rem").checked;
     if (!pin) return;
     let res; try { res = await Student.api("login", { studentId: sid, pin, remember }); } catch (err) { w.textContent = "Can't connect. Try again."; w.hidden = false; return; }
-    if (res.ok) { const s = { sid, token: res.token, name: res.name }; Student.set(s, remember); return load(s); }
+    if (res.ok) { const s = { sid, token: res.token, name: res.name, mustChange: res.mustChange || "" }; Student.set(s, remember); return load(s); }
     w.hidden = false;
     w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.` : res.error === "wrong-pin" ? `That PIN isn't right. ${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock.` : res.error === "no-pin" ? "You need to choose a PIN first." : "Something went wrong. Try again.";
     app.querySelector("#p").value = "";
@@ -174,12 +174,43 @@ function signInName(msg) {
     const btn = app.querySelector("#f button"); btn.disabled = true;
     let res; try { res = await Student.api("loginName", { name, password, pin, remember }); } catch (err) { res = { error: "offline" }; }
     btn.disabled = false;
-    if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name }; Student.set(s, remember); location.replace(next || Student.pageUrl(s)); return; }
+    if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name, mustChange: res.mustChange || "" }; Student.set(s, remember); location.replace(s.mustChange || !next ? Student.pageUrl(s) : next); return; }
     w.hidden = false;
     w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.`
       : res.error === "offline" ? "Can't connect. Check your internet and try again."
+      : res.error === "temp-expired" ? "Your temporary password has run out. Ask your tutor for a new one."
       : `Those details don't match.${res.triesLeft ? ` Check your name, password and PIN (${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock).` : ""}`;
     app.querySelector("#p").value = ""; app.querySelector("#pw").value = "";
+  };
+}
+/* ---------- after a temporary password (and PIN) from the tutor: choose your own ---------- */
+function mustChange(s, d) {
+  const pw = d.mustChange === "password" || d.mustChange === "both", pin = d.mustChange === "pin" || d.mustChange === "both";
+  app.innerHTML = `<h1>Hi ${esc(d.name)} 👋</h1>
+    <form class="card" id="f">
+      <h2>🔑 Choose your own ${pw && pin ? "password and PIN" : pw ? "password" : "PIN"}</h2>
+      <p>You signed in with a temporary ${pw && pin ? "password and PIN" : pw ? "password" : "PIN"} from your tutor. Before you start, choose your own. Only you will know ${pw && pin ? "them" : "it"}.</p>
+      ${pw ? `<label class="field">New password (at least 6 letters or numbers) <input type="password" autocomplete="new-password" maxlength="100" id="pw1"></label>
+      <label class="field">Type your new password again <input type="password" autocomplete="new-password" maxlength="100" id="pw2"></label>` : ""}
+      ${pin ? `<label class="field">New PIN (4 to 6 numbers) <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p1"></label>
+      <label class="field">Type your new PIN again <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p2"></label>` : ""}
+      <p class="warn" id="w" hidden></p>
+      <button class="primary">Save and go to my page</button>
+    </form>`;
+  styleInputs();
+  const f = app.querySelector("#f"), w = app.querySelector("#w"), say = (t) => { w.textContent = t; w.hidden = false; };
+  let pwSaved = false;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const p1 = pw && f.querySelector("#pw1").value, n1 = pin && f.querySelector("#p1").value.trim();
+    if (pw) { if (p1.length < 6) return say("Your password needs at least 6 letters or numbers."); if (p1 !== f.querySelector("#pw2").value) return say("The two passwords don't match."); }
+    if (pin) { if (!/^\d{4,6}$/.test(n1)) return say("Your PIN must be 4 to 6 numbers."); if (n1 !== f.querySelector("#p2").value.trim()) return say("The two PINs don't match."); }
+    const btn = f.querySelector("button"); btn.disabled = true;
+    try {
+      if (pw && !pwSaved) { const r = await Student.api("setPassword", { studentId: s.sid, token: s.token, password: p1 }); if (!r.ok) { btn.disabled = false; return say(r.error === "same-password" ? "Choose a different password from the temporary one." : "Couldn't save it. Try again."); } pwSaved = true; }
+      if (pin) { const r = await Student.api("changePin", { studentId: s.sid, token: s.token, pin: n1 }); if (!r.ok) { btn.disabled = false; return say(r.error === "same-pin" ? "Choose a different PIN from the temporary one." : "Couldn't save it. Try again."); } }
+    } catch (err) { btn.disabled = false; return say("Can't connect. Try again."); }
+    load(s);
   };
 }
 function styleInputs() { app.querySelectorAll("input[type=password]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
@@ -190,6 +221,8 @@ async function load(s) {
   let d;
   try { d = await Student.api("me", { studentId: s.sid, token: s.token }); } catch (e) { return message("Can't connect", "Check your internet connection and try again."); }
   if (!d.ok) { Student.clear(); return start(); }
+  if (d.mustChange) return mustChange(s, d);
+  if (s.mustChange) { s.mustChange = ""; Student.set(s, !!localStorage.getItem("skp-student")); }
   render(s, d);
 }
 

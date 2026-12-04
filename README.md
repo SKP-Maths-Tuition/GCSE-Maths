@@ -494,3 +494,7 @@ Plans are saved in the **Plans** tab of the Google Sheet. `shared/catalogue.js` 
 Every practice page (home, topics, grade and tier sets, lessons and reports) loads `shared/gate.js` first. If nobody is signed in on that device, it sends them to the sign-in page (`me/?next=…`) and back to the page afterwards. Every 10 minutes it also checks the sign-in is still valid, so a removed student or reset PIN signs them out. The tutor's own device (signed in to the portal) can always open the pages. The privacy page, sign-in page, tutor portal and whiteboard aren't locked.
 
 This is a lock on the website, not on the files: GitHub Pages hosts them publicly, so someone technical could still read the question code. Keeping the files themselves private needs different hosting.
+
+### Temporary sign-in
+
+In the portal, **🔑 Temporary sign-in** next to a student makes a temporary password (like `tiger-cloud-82`), plus a temporary PIN if they haven't set one up (or if you tick the box). Copy the message and send it. The student signs in on the sign-in page and has to choose their own password (and PIN) before they can do anything else. They can't reuse the temporary ones, and the temporary sign-in stops working after 14 days. Nothing they've already done is lost.

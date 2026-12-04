@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-17">
-<script src="../shared/theme.js?v=20261202-17"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-18">
+<script src="../shared/theme.js?v=20261202-18"></script>
 <style>
   main { max-width: 900px; }
   .btn-wb { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
@@ -54,12 +54,12 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-17"></script>
-<script src="../shared/notes.js?v=20261202-17"></script>
-<script src="../shared/student.js?v=20261202-17"></script>
-<script src="../shared/sets.js?v=20261202-17"></script>
-<script src="../shared/catalogue.js?v=20261202-17"></script>
-<script src="planner.js?v=20261202-17"></script>
+<script src="../shared/config.js?v=20261202-18"></script>
+<script src="../shared/notes.js?v=20261202-18"></script>
+<script src="../shared/student.js?v=20261202-18"></script>
+<script src="../shared/sets.js?v=20261202-18"></script>
+<script src="../shared/catalogue.js?v=20261202-18"></script>
+<script src="planner.js?v=20261202-18"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -236,9 +236,9 @@ function manageCard() {
     <p class="note">Students set up their password and PIN with their personal link. After that, they can use the link, or sign in at <a href="../signin/" target="_blank" rel="noopener">${esc(new URL("../signin/", location.href).href)}</a> with their name, password and PIN.</p>
     <h3 style="margin-top:20px">Your students</h3>
     ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>Set up</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
-      <td><strong>${esc(p.name)}</strong></td><td>${p.hasPin ? (p.hasPassword ? "✓ PIN and password" : "✓ PIN <span class=\"muted\">(no password yet)</span>") : `<span class="muted">Not yet</span>`}</td>
+      <td><strong>${esc(p.name)}</strong></td><td>${p.temp ? "🔑 Temporary sign-in given" : p.hasPin ? (p.hasPassword ? "✓ PIN and password" : "✓ PIN <span class=\"muted\">(no password yet)</span>") : `<span class="muted">Not yet</span>`}</td>
       <td><button class="copy-link" data-id="${esc(p.id)}">📋 Copy link</button></td>
-      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
+      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="temp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     <p id="manageMsg" class="note"></p>
@@ -277,6 +277,36 @@ function wireManage() {
     app.querySelector(".pick").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   app.querySelectorAll(".copy-link").forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(studentLink(b.dataset.id)); b.textContent = "✓ Copied"; } catch (e) { say(`Link: <code>${esc(studentLink(b.dataset.id))}</code>`); } }));
+  // Temporary sign-in: a password (and PIN if needed) the student must change straight away.
+  const WORDS = ["apple", "brick", "cloud", "daisy", "eagle", "flame", "grape", "honey", "igloo", "jelly", "koala", "lemon", "mango", "ninja", "otter", "panda", "quilt", "robin", "sunny", "tiger", "umbra", "violet", "whale", "zebra", "comet", "maple", "pixel", "river", "storm", "tulip"];
+  const rnd = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const makePw = () => `${WORDS[rnd(WORDS.length)]}-${WORDS[rnd(WORDS.length)]}-${10 + rnd(90)}`;
+  const makePin = () => String(1000 + rnd(9000));
+  app.querySelectorAll(".temp").forEach((b) => (b.onclick = () => {
+    if (DEMO) return say("Not available with example data.");
+    const name = b.dataset.name, hasPin = !!b.dataset.haspin, pw = makePw(), pin = makePin();
+    const box = app.querySelector("#manageMsg");
+    box.innerHTML = `<div class="notice" style="margin-top:12px"><strong>🔑 Temporary sign-in for ${esc(name)}</strong>
+      <p>Password: <code>${esc(pw)}</code>${hasPin ? "" : `<br>PIN: <code>${pin}</code>`}</p>
+      ${hasPin ? `<label class="row" style="gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="tmpPin"> Also give a temporary PIN (<code>${pin}</code>), if they've forgotten theirs</label>` : ""}
+      <p class="muted">They sign in on the sign-in page and must choose their own straight away. It works for 14 days. Anything they've already done is kept.</p>
+      <div class="row" style="gap:8px"><button class="primary" id="tmpGo">Set it</button><button id="tmpNo">Cancel</button></div></div>`;
+    box.querySelector("#tmpNo").onclick = () => (box.innerHTML = "");
+    box.querySelector("#tmpGo").onclick = async (ev) => {
+      ev.target.disabled = true;
+      const newPin = !hasPin || (box.querySelector("#tmpPin") && box.querySelector("#tmpPin").checked);
+      const res = await tutorPost("setTemp", { studentId: b.dataset.id, password: pw, pin: newPin ? pin : "", newPin });
+      if (!res.ok) { ev.target.disabled = false; box.insertAdjacentHTML("beforeend", `<p class="warn">Couldn't set it. If you haven't yet, update the Google script.</p>`); return; }
+      const signin = new URL("../signin/", location.href).href;
+      const text = `Hi ${name}! Sign in to your maths page here: ${signin}\nName: ${name}\nPassword: ${pw}\nPIN: ${newPin ? pin : "your usual PIN"}\nYou'll be asked to choose your own password${newPin ? " and PIN" : ""} straight away. This sign-in works for 14 days.`;
+      await load(getKey()); render(); keepOpen();
+      const m = app.querySelector("#manageMsg");
+      m.innerHTML = `<div class="notice" style="margin-top:12px">✓ Temporary sign-in set for <strong>${esc(name)}</strong>. Send them this (you won't be able to see the password again):
+        <pre style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:10px;margin:8px 0">${esc(text)}</pre>
+        <button class="primary" id="tmpCopy">📋 Copy message</button></div>`;
+      m.querySelector("#tmpCopy").onclick = async (e2) => { try { await navigator.clipboard.writeText(text); e2.target.textContent = "✓ Copied"; } catch (x) { e2.target.textContent = "Select and copy the message above"; } };
+    };
+  }));
   // Two-tap confirm for reset and remove.
   const confirmBtn = (b, label, act) => (b.onclick = async () => {
     if (DEMO) return say("Not available with example data.");

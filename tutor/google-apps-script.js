@@ -23,7 +23,7 @@
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
-const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)"];
+const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
 const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
@@ -108,7 +108,7 @@ function allTasks_() {
   });
 }
 function allStudents_() {
-  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], created: r[4], pinSet: r[5] }; });
+  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10], created: r[4], pinSet: r[5] }; });
 }
 
 /* ---------- web app ---------- */
@@ -133,6 +133,7 @@ function doPost(e) {
     if (a === "loginName") return json_(loginName_(d));
     if (a === "check") return json_(checkToken_(d.studentId, d.token) ? { ok: true } : { ok: false, error: "signed-out" });
     if (a === "setPassword") return json_(setPassword_(d));
+    if (a === "changePin") return json_(changePin_(d));
     if (a === "getNote") return json_(getNote_(d));
     if (a === "saveProgress") return json_(saveProgress_(d));
     if (a === "getProgress") return json_(getProgress_(d));
@@ -147,6 +148,7 @@ function doPost(e) {
     if (a === "deleteTask") return json_(deleteTask_(d));
     if (a === "saveNote") return json_(saveNote_(d));
     if (a === "savePlan") return json_(savePlan_(d));
+    if (a === "setTemp") return json_(setTemp_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
@@ -198,7 +200,7 @@ function setPin_(d) {
   if (pw.length < PASSWORD_MIN || pw.length > 100) return { ok: false, error: "bad-password" };
   const salt = randomId_(16);
   st.sh.getRange(st.row, 3, 1, 4).setValues([[hash_(salt + pin), salt, st.r[4] || new Date(), new Date()]]);
-  st.sh.getRange(st.row, 10).setValue(pwHash_(salt, pw));
+  st.sh.getRange(st.row, 10, 1, 2).setValues([[pwHash_(salt, pw), ""]]);
   st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
   st.r[8] = "[]";
   return { ok: true, name: clean_(st.r[1]), token: newSession_(st, !!d.remember) };
@@ -215,15 +217,47 @@ function login_(d) {
     return { ok: false, error: "wrong-pin", triesLeft: MAX_TRIES - tries };
   }
   st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
-  return { ok: true, name: clean_(st.r[1]), token: newSession_(st, !!d.remember) };
+  return { ok: true, name: clean_(st.r[1]), token: newSession_(st, !!d.remember), mustChange: mustChange_(st.r) };
 }
 // Students who set up a PIN before passwords existed choose one once they're signed in.
 function setPassword_(d) {
   const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
   const pw = String(d.password || "");
   if (pw.length < PASSWORD_MIN || pw.length > 100) return { ok: false, error: "bad-password" };
+  if (pwHash_(String(st.r[3]), pw) === String(st.r[9])) return { ok: false, error: "same-password" };
   st.sh.getRange(st.row, 10).setValue(pwHash_(String(st.r[3]), pw));
+  const t = temp_(st.r);
+  if (t && t.pin) { st.sh.getRange(st.row, 11).setValue(JSON.stringify({ pin: true, exp: t.exp, pwDone: true })); return { ok: true, mustChange: "pin" }; }
+  st.sh.getRange(st.row, 11).setValue("");
   return { ok: true };
+}
+// After a temporary PIN: the student chooses their own (needs a valid sign-in).
+function changePin_(d) {
+  const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
+  const pin = String(d.pin || "");
+  if (!/^\d{4,6}$/.test(pin)) return { ok: false, error: "bad-pin" };
+  if (hash_(String(st.r[3]) + pin) === String(st.r[2])) return { ok: false, error: "same-pin" };
+  st.sh.getRange(st.row, 3).setValue(hash_(String(st.r[3]) + pin));
+  const t = temp_(st.r);
+  st.sh.getRange(st.row, 11).setValue(t && !t.pwDone ? JSON.stringify({ pin: false, exp: t.exp }) : "");
+  return { ok: true, mustChange: t && !t.pwDone ? "password" : "" };
+}
+function temp_(r) { try { return r[10] ? JSON.parse(r[10]) : null; } catch (e) { return null; } }
+// What the student must change before using the site: "", "password", "pin" or "both".
+function mustChange_(r) { const t = temp_(r); if (!t) return ""; if (t.pwDone) return "pin"; return t.pin ? "both" : "password"; }
+// Tutor: give a student a temporary password (and a temporary PIN if they haven't got one, or if asked).
+// They sign in on the sign-in page with it, and must choose their own straight away. Lasts 14 days.
+function setTemp_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  const pw = String(d.password || ""); if (pw.length < PASSWORD_MIN) return { ok: false, error: "bad-password" };
+  const newPin = !st.r[2] || d.newPin;
+  const pin = String(d.pin || "");
+  if (newPin && !/^\d{4,6}$/.test(pin)) return { ok: false, error: "bad-pin" };
+  const salt = st.r[3] ? String(st.r[3]) : randomId_(16);
+  if (newPin) st.sh.getRange(st.row, 3, 1, 4).setValues([[hash_(salt + pin), salt, st.r[4] || new Date(), new Date()]]);
+  st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
+  st.sh.getRange(st.row, 10, 1, 2).setValues([[pwHash_(salt, pw), JSON.stringify({ pin: !!newPin, exp: Date.now() + 14 * 864e5 })]]);
+  return { ok: true, newPin: !!newPin };
 }
 // The sign-in page: name + password + PIN (no personal link needed).
 function loginName_(d) {
@@ -238,8 +272,10 @@ function loginName_(d) {
   for (let i = 0; i < open.length; i++) {
     const st = open[i], salt = String(st.r[3]);
     if (hash_(salt + pin) === String(st.r[2]) && pwHash_(salt, pw) === String(st.r[9])) {
+      const t = temp_(st.r);
+      if (t && t.exp < now) return { ok: false, error: "temp-expired" };
       st.sh.getRange(st.row, 7, 1, 2).setValues([[0, ""]]);
-      return { ok: true, studentId: clean_(st.r[0]), name: clean_(st.r[1]), token: newSession_(st, !!d.remember) };
+      return { ok: true, studentId: clean_(st.r[0]), name: clean_(st.r[1]), token: newSession_(st, !!d.remember), mustChange: mustChange_(st.r) };
     }
   }
   let left = MAX_TRIES, locked = false;
@@ -260,7 +296,7 @@ function logout_(d) {
 function me_(d) {
   const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
   const sid = String(d.studentId);
-  return { ok: true, name: clean_(st.r[1]), hasPassword: !!st.r[9],
+  return { ok: true, name: clean_(st.r[1]), hasPassword: !!st.r[9], mustChange: mustChange_(st.r),
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
     notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
@@ -273,12 +309,12 @@ function addStudent_(d) {
   // Names must be different, because students sign in with their name.
   if (rows_(students_()).some(function (r) { return clean_(r[1]).trim().toLowerCase() === name.toLowerCase(); })) return { ok: false, error: "same-name" };
   const id = randomId_(12);
-  students_().appendRow([id, safe_(name, 40), "", "", new Date(), "", 0, "", "[]", ""]);
+  students_().appendRow([id, safe_(name, 40), "", "", new Date(), "", 0, "", "[]", "", ""]);
   return { ok: true, id: id, name: name };
 }
 function resetPin_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
-  st.sh.getRange(st.row, 3, 1, 8).setValues([["", "", st.r[4], "", 0, "", "[]", ""]]);
+  st.sh.getRange(st.row, 3, 1, 9).setValues([["", "", st.r[4], "", 0, "", "[]", "", ""]]);
   return { ok: true };
 }
 function removeStudent_(d) {
