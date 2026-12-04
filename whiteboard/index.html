@@ -7,6 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+  // The whiteboard is for the tutor: open it after signing in to the tutor portal on this device.
+  (function () { var ok = false; try { ok = !!localStorage.getItem("skp-tutor-password"); } catch (e) {}
+    if (!ok) { document.documentElement.style.display = "none"; location.replace("../tutor/"); } })();
+</script>
 <title>Whiteboard · SKP Maths Tuition</title>
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
