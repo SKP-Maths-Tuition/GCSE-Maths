@@ -15,6 +15,7 @@
 //   Students' working out from the ✏️ pad is kept in the same folder.
 //   Plans    – your lesson planner: each tutoring session, and the skills you plan to teach
 //   Parents  – parents' sign-ins, and which children each can see (read-only)
+//   Messages – messages between you and parents (you get an email when a parent writes)
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -123,7 +124,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_() });
 }
 
 function doPost(e) {
@@ -150,6 +151,7 @@ function doPost(e) {
     if (a === "parentChangePin") return json_(asParent_(function () { return changePin_({ studentId: d.parentId, token: d.token, pin: d.pin }); }));
     if (a === "parentLogout") return json_(asParent_(function () { return logout_({ studentId: d.parentId, token: d.token }); }));
     if (a === "parentNote") return json_(parentNote_(d));
+    if (a === "parentSend") return json_(parentSend_(d));
     if (a === "saveProgress") return json_(saveProgress_(d));
     if (a === "getProgress") return json_(getProgress_(d));
     if (a === "clearProgress") return json_(clearProgress_(d));
@@ -169,6 +171,8 @@ function doPost(e) {
     if (a === "setParentChildren") return json_(setParentChildren_(d));
     if (a === "setParentTemp") return json_(asParent_(function () { return setTemp_({ studentId: d.parentId, password: d.password, pin: d.pin, newPin: d.newPin }); }));
     if (a === "removeParent") return json_(removeParent_(d));
+    if (a === "sendMessage") return json_(tutorSend_(d));
+    if (a === "readMessages") return json_(tutorRead_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
@@ -546,6 +550,7 @@ function setParentChildren_(d) {
 }
 function removeParent_(d) {
   const p = findParent_(d.parentId); if (!p) return { ok: false, error: "no-parent" };
+  deleteMessages_(String(d.parentId));
   p.sh.deleteRow(p.row);
   return { ok: true };
 }
@@ -561,10 +566,63 @@ function parentMe_(d) {
       tasks: tasks.filter(function (t) { return t.studentId === sid; }),
       notes: notes.filter(function (n) { return n.studentId === sid; }) };
   }).filter(Boolean);
-  return { ok: true, name: clean_(p.r[1]), mustChange: mustChange_(p.r), children: children };
+  return { ok: true, name: clean_(p.r[1]), mustChange: mustChange_(p.r), children: children, messages: parentThread_(clean_(p.r[0])) };
 }
 function parentNote_(d) {
   const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
   const n = findNote_(d.noteId); if (!n || children_(p.r).indexOf(clean_(n.r[1])) < 0) return { ok: false, error: "no-note" };
   return getNote_({ key: TUTOR_PASSWORD, noteId: d.noteId });
+}
+
+/* ---------- messages between the tutor and parents ---------- */
+// Email alerts for new messages from parents go here (leave "" to use the Google account that runs this script).
+const ALERT_EMAIL = "simon@skpmaths.com";
+const MESSAGE_HEADERS = ["Message ID", "Parent ID", "From", "Message", "Sent", "Read by tutor", "Read by parent"];
+const messages_ = () => sheet_("Messages", MESSAGE_HEADERS);
+function msgRow_(r) { return { id: clean_(r[0]), parentId: clean_(r[1]), from: clean_(r[2]), text: clean_(r[3]), sent: r[4], readByTutor: !!r[5], readByParent: !!r[6] }; }
+function allMessages_() { return rows_(messages_()).map(msgRow_).slice(-1000); }
+function cleanText_(t) { return String(t || "").replace(/\r/g, "").trim().slice(0, 2000); }
+// The parent's conversation; showing it marks your messages as read by them.
+function parentThread_(pid) {
+  const sh = messages_(), rows = rows_(sh), out = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (clean_(rows[i][1]) !== pid) continue;
+    const m = msgRow_(rows[i]); out.push(m);
+    if (m.from === "tutor" && !m.readByParent) sh.getRange(i + 2, 7).setValue(new Date());
+  }
+  return out.slice(-200);
+}
+function parentSend_(d) {
+  const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
+  const text = cleanText_(d.text); if (!text) return { ok: false, error: "empty" };
+  const pid = clean_(p.r[0]), name = clean_(p.r[1]);
+  // One email per conversation until you've read it (no flood of emails).
+  const waiting = rows_(messages_()).some(function (r) { return clean_(r[1]) === pid && clean_(r[2]) === "parent" && !r[5]; });
+  messages_().appendRow([randomId_(12), pid, "parent", safe_(text, 2000), new Date(), "", ""]);
+  if (!waiting) {
+    try {
+      const to = ALERT_EMAIL || Session.getEffectiveUser().getEmail();
+      const kids = children_(p.r).map(function (sid) { const st = findStudent_(sid); return st ? clean_(st.r[1]) : ""; }).filter(String).join(", ");
+      MailApp.sendEmail(to, "New message from " + name + (kids ? " (" + kids + ")" : ""),
+        name + " has sent you a message on SKP Maths Tuition:\n\n" + text.slice(0, 300) + (text.length > 300 ? "…" : "") +
+        "\n\nRead and reply in the tutor portal (💬 Messages).\n\nYou won't get another email from " + name + " until you've read this.");
+    } catch (e) {}
+  }
+  return { ok: true, messages: parentThread_(pid) };
+}
+function tutorSend_(d) {
+  if (!findParent_(d.parentId)) return { ok: false, error: "no-parent" };
+  const text = cleanText_(d.text); if (!text) return { ok: false, error: "empty" };
+  messages_().appendRow([randomId_(12), String(d.parentId), "tutor", safe_(text, 2000), new Date(), new Date(), ""]);
+  tutorRead_(d);
+  return { ok: true };
+}
+function tutorRead_(d) {
+  const sh = messages_(), rows = rows_(sh);
+  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][1]) === String(d.parentId) && clean_(rows[i][2]) === "parent" && !rows[i][5]) sh.getRange(i + 2, 6).setValue(new Date());
+  return { ok: true };
+}
+function deleteMessages_(pid) {
+  const sh = messages_(), rows = rows_(sh);
+  for (let i = rows.length - 1; i >= 0; i--) if (clean_(rows[i][1]) === pid) sh.deleteRow(i + 2);
 }

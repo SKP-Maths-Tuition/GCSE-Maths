@@ -8,14 +8,20 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-21">
-<script src="../shared/theme.js?v=20261202-21"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-23">
+<script src="../shared/theme.js?v=20261202-23"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
-  .tabs button[data-tab] { border-radius: 999px; padding: 9px 16px; }
+  .tabs button { border-radius: 999px; padding: 8px 13px; font-size: .95rem; }
   .tabs button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
   .tabs-end { margin-left: auto; display: flex; gap: 6px; }
+  .msg-layout { display: grid; grid-template-columns: 240px 1fr; gap: 14px; }
+  .msg-list { display: flex; flex-direction: column; gap: 6px; }
+  .msg-who { text-align: left; display: block; padding: 10px 12px; border-radius: 12px; font-weight: 400; }
+  .msg-who .meta { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .msg-who.on { border-color: var(--blue); background: var(--bg); }
+  @media (max-width: 700px) { .msg-layout { grid-template-columns: 1fr; } }
   .brand-mini { margin-bottom: 8px; }
   [data-theme="dark"] .btn-wb { background: var(--blue); color: #fff; }
   .brand-mini img { display: block; height: auto; }
@@ -61,14 +67,15 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-21"></script>
-<script src="../shared/notes.js?v=20261202-21"></script>
-<script src="../shared/student.js?v=20261202-21"></script>
-<script src="../shared/sets.js?v=20261202-21"></script>
-<script src="../shared/catalogue.js?v=20261202-21"></script>
-<script src="planner.js?v=20261202-21"></script>
-<script src="../shared/ks3.js?v=20261202-21"></script>
-<script src="../shared/ks3-view.js?v=20261202-21"></script>
+<script src="../shared/config.js?v=20261202-23"></script>
+<script src="../shared/notes.js?v=20261202-23"></script>
+<script src="../shared/student.js?v=20261202-23"></script>
+<script src="../shared/sets.js?v=20261202-23"></script>
+<script src="../shared/catalogue.js?v=20261202-23"></script>
+<script src="planner.js?v=20261202-23"></script>
+<script src="../shared/messages.js?v=20261202-23"></script>
+<script src="../shared/ks3.js?v=20261202-23"></script>
+<script src="../shared/ks3-view.js?v=20261202-23"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -83,7 +90,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [], plans = [], parents = [];
+let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -102,7 +109,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || [];
   return true;
 }
 
@@ -177,12 +184,61 @@ function trend(s) {
   return `<span class="trend same">same</span>`;
 }
 
+/* ---------- messages with parents ---------- */
+let MSG_WITH = "";
+function messagesPanel() {
+  Messages.style();
+  if (!parents.length) return `<h2>💬 Messages</h2><p class="muted">Add a parent on the 👪 Parents tab first. Once they've signed in, you can message each other here, and you'll get an email when they write.</p>`;
+  const nameOfKid = (id) => (people.find((p) => p.id === id) || {}).name || "";
+  const threads = parents.map((p) => {
+    const list = messages.filter((m) => m.parentId === p.id), last = list[list.length - 1];
+    return { p, list, last, unread: list.filter((m) => m.from === "parent" && !m.readByTutor).length };
+  }).sort((a, b) => (b.unread - a.unread) || (new Date(b.last ? b.last.sent : 0) - new Date(a.last ? a.last.sent : 0)));
+  if (!MSG_WITH || !parents.some((p) => p.id === MSG_WITH)) MSG_WITH = (threads[0] || {}).p ? threads[0].p.id : "";
+  const cur = threads.find((t) => t.p.id === MSG_WITH);
+  return `<h2>💬 Messages</h2>
+    <div class="msg-layout">
+      <div class="msg-list">${threads.map((t) => `<button type="button" class="msg-who ${t.p.id === MSG_WITH ? "on" : ""}" data-pid="${esc(t.p.id)}">
+        <strong>${esc(t.p.name)}</strong>${t.unread ? `<span class="unread-dot">${t.unread}</span>` : ""}
+        <span class="meta">${esc(t.p.children.map(nameOfKid).filter(Boolean).join(", "))}${t.last ? ` · ${esc(t.last.text.slice(0, 40))}${t.last.text.length > 40 ? "…" : ""}` : ""}</span></button>`).join("")}</div>
+      <div class="msg-thread">${cur ? `<h3 style="margin:0 0 6px">${esc(cur.p.name)}</h3>
+        ${Messages.thread(cur.list, "tutor", cur.p.hasPassword ? "No messages yet." : "No messages yet. They'll be able to message you once they've signed in for the first time.")}
+        ${DEMO ? "" : Messages.form(`Write to ${cur.p.name}…`)}` : ""}</div>
+    </div>`;
+}
+function wireMessages() {
+  const box = app.querySelector("#msgPanel"); if (!box) return;
+  box.querySelectorAll(".msg-who").forEach((b) => (b.onclick = () => { MSG_WITH = b.dataset.pid; refreshMessages(); markRead(); }));
+  Messages.wire(box, async (text) => {
+    const r = await tutorPost("sendMessage", { parentId: MSG_WITH, text });
+    if (!r.ok) return false;
+    messages.push({ id: "local" + Date.now(), parentId: MSG_WITH, from: "tutor", text, sent: new Date().toISOString(), readByTutor: true, readByParent: false });
+    messages.forEach((m) => { if (m.parentId === MSG_WITH && m.from === "parent") m.readByTutor = true; });
+    refreshMessages(); return true;
+  });
+}
+function refreshMessages() {
+  const box = app.querySelector("#msgPanel"); if (!box) return;
+  box.innerHTML = messagesPanel(); wireMessages();
+  const unread = messages.filter((m) => m.from === "parent" && !m.readByTutor).length, tab = app.querySelector('[data-tab="messages"]');
+  if (tab) tab.innerHTML = `💬 Messages${unread ? `<span class="unread-dot">${unread}</span>` : ""}`;
+}
+// Opening a conversation marks the parent's messages as read (after a moment, so you see which were new).
+async function markRead() {
+  const pid = MSG_WITH;
+  if (DEMO || !messages.some((m) => m.parentId === pid && m.from === "parent" && !m.readByTutor)) return;
+  const r = await tutorPost("readMessages", { parentId: pid }).catch(() => ({}));
+  if (!r.ok) return;
+  setTimeout(() => { messages.forEach((m) => { if (m.parentId === pid && m.from === "parent") m.readByTutor = true; }); if (TAB === "messages" && MSG_WITH === pid) refreshMessages(); }, 4000);
+}
+
 /* ---------- tabs ---------- */
 let TAB = (() => { try { return sessionStorage.getItem("skp-portal-tab") || "results"; } catch (e) { return "results"; } })();
 function showTab(t) {
   TAB = t; try { sessionStorage.setItem("skp-portal-tab", t); } catch (e) {}
   app.querySelectorAll(".tabs [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
   app.querySelectorAll(".panel").forEach((p) => (p.hidden = p.dataset.panel !== t));
+  if (t === "messages") { const b = app.querySelector("#msgPanel .msgs"); if (b) b.scrollTop = b.scrollHeight; markRead(); }
   window.scrollTo(0, 0);
 }
 
@@ -190,7 +246,8 @@ function showTab(t) {
 function render() {
   const list = students();
   const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  const tabs = [["results", "📊 Results"], ["students", "👥 Students"], ["parents", "👪 Parents"], ["tasks", "📌 Tasks"]];
+  const unread = messages.filter((m) => m.from === "parent" && !m.readByTutor).length;
+  const tabs = [["results", "📊 Results"], ["students", "👥 Students"], ["parents", "👪 Parents"], ["messages", `💬 Messages${unread ? `<span class="unread-dot">${unread}</span>` : ""}`], ["tasks", "📌 Tasks"]];
   app.innerHTML = `${header}
     ${DEMO ? `<div class="demo-banner">Example data only. These aren't real students.</div>` : ""}
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${TAB === k}" class="${TAB === k ? "on" : ""}">${l}</button>`).join("")}
@@ -206,7 +263,10 @@ function render() {
     ${list.length ? "" : `<div class="card"><p>No results yet. They'll appear here as soon as a student finishes a practice.</p></div>`}
     <div id="view"></div>
     </section>
-    ${manageCard()}`;
+    ${manageCard()}
+    <section class="panel" data-panel="messages" ${TAB === "messages" ? "" : "hidden"}><div class="card" id="msgPanel">${messagesPanel()}</div></section>`;
+  wireMessages();
+  if (TAB === "messages") markRead();
   app.querySelectorAll(".tabs [data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   wireManage();
   const sel = app.querySelector("#who");

@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Parents">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-21">
-<script src="../shared/theme.js?v=20261202-21"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-23">
+<script src="../shared/theme.js?v=20261202-23"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -34,10 +34,11 @@
 <body>
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#parents">Privacy</a></p>
-<script src="../shared/config.js?v=20261202-21"></script>
-<script src="../shared/notes.js?v=20261202-21"></script>
-<script src="../shared/ks3.js?v=20261202-21"></script>
-<script src="../shared/ks3-view.js?v=20261202-21"></script>
+<script src="../shared/config.js?v=20261202-23"></script>
+<script src="../shared/notes.js?v=20261202-23"></script>
+<script src="../shared/messages.js?v=20261202-23"></script>
+<script src="../shared/ks3.js?v=20261202-23"></script>
+<script src="../shared/ks3-view.js?v=20261202-23"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -159,6 +160,10 @@ function render(s, d) {
   const notes = (c.notes || []).slice().sort((a, b) => new Date(b.created) - new Date(a.created));
   app.innerHTML = `
     <div class="head-row no-print"><h1>Hello ${esc(d.name)} 👋</h1><div class="row"><button type="button" id="print">📄 Print or save as PDF</button><button type="button" class="linkish" id="out">Sign out</button></div></div>
+    <div class="card no-print" id="msgCard"><h2>💬 Messages${(d.messages || []).some((m) => m.from === "tutor" && !m.readByParent) ? `<span class="unread-dot">New</span>` : ""}</h2>
+      ${Messages.thread(d.messages || [], "parent", "No messages yet. You can send a message to the tutor here.")}
+      ${Messages.form("Write a message to the tutor…")}
+      <p class="note">Your tutor gets an email to say you've written, and will reply here.</p></div>
     ${kids.length > 1 ? `<div class="kids no-print">${kids.map((k, i) => `<button type="button" data-i="${i}" class="${i === shown ? "on" : ""}">${esc(k.name)}</button>`).join("")}</div>` : ""}
     <div class="card"><h2>${esc(c.name)}'s maths</h2>
       <div class="stats">
@@ -184,6 +189,11 @@ function render(s, d) {
     ${notes.length ? `<div class="card no-print"><h2>📝 Notes from lessons</h2>${notes.map((n) => `<div class="row-item"><div><strong>${esc(n.title)}</strong><div class="meta">${day(n.created)} · ${n.pages} page${n.pages === 1 ? "" : "s"}</div></div><button type="button" class="open-note" data-id="${esc(n.id)}">Open</button></div>`).join("")}</div>` : ""}
     <p class="note readonly">This page is read-only. Any questions? Email <a href="mailto:${esc(CONFIG.TUTOR_EMAIL || "")}">${esc(CONFIG.TUTOR_EMAIL || "your tutor")}</a>.</p>`;
   app.querySelectorAll(".kids button").forEach((b) => (b.onclick = () => { shown = +b.dataset.i; render(s, d); }));
+  Messages.wire(app.querySelector("#msgCard"), async (text) => {
+    const r = await api("parentSend", { parentId: s.pid, token: s.token, text });
+    if (!r.ok) return false;
+    d.messages = r.messages; render(s, d); return true;
+  });
   app.querySelector("#out").onclick = async () => { Session.clear(); try { await api("parentLogout", { parentId: s.pid, token: s.token }); } catch (e) {} signIn(); };
   app.querySelector("#print").onclick = () => { app.querySelectorAll("details").forEach((x) => (x.open = true)); window.print(); };
   app.querySelectorAll(".open-note").forEach((b) => (b.onclick = () => {

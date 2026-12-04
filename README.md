@@ -511,3 +511,7 @@ In the portal, **🔑 Temporary sign-in** next to a student makes a temporary pa
 ## Parent accounts
 
 `parent/` is a read-only page for parents. In the tutor portal (**👥 Students, links and tasks → 👪 Parents**), add a parent with the name they'll sign in with and tick their child(ren). That gives a temporary password and PIN (14 days) in a message to copy and send. At `parent/` they sign in with name, password and PIN, choose their own password and PIN, then see for each child: a summary (practices, last 30 days, average score, tasks to do), the KS3 programme (current unit and key ideas), tasks, skills to work on, recent practice and lesson notes. They can't change anything, see working out, or see any other child. Parents are kept in the **Parents** tab (same sign-in columns as students, plus the children's IDs). **Children…** changes which children a parent sees; **Remove** stops their sign-in.
+
+## Messages with parents
+
+Parents have **💬 Messages** at the top of their page; the tutor portal has a **💬 Messages** tab (with an unread count) with one conversation per parent. When a parent writes, the tutor gets an email (to `ALERT_EMAIL` in the Google script, simon@skpmaths.com) with who it's from and the start of the message, and no more emails from that parent until it's read. Parents see "New" on replies when they next sign in (no email addresses are stored). Messages are in the **Messages** tab of the sheet and are deleted when the parent is removed. Sending email needs Google's permission once, when the script is deployed.
