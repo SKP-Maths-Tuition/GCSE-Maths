@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parent sign in · SKP Maths Tuition</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SKP Parents">
+<link rel="stylesheet" href="../shared/style.css?v=20261202-20">
+<script src="../shared/theme.js?v=20261202-20"></script>
+<style>
+  .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
+  .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
+  .tick input { width: 20px; height: 20px; accent-color: var(--blue); }
+  .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 44px; }
+  .kids { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .kids button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 130px; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+  .stat strong { display: block; font-size: 1.5rem; color: var(--navy); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+  .row-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .row-item:first-of-type { border-top: 0; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  table.recent { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  table.recent td, table.recent th { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .done { color: var(--good); font-weight: 700; }
+  .readonly { font-size: .9rem; }
+  @media print { .no-print, .theme-toggle { display: none !important; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#parents">Privacy</a></p>
+<script src="../shared/config.js?v=20261202-20"></script>
+<script src="../shared/notes.js?v=20261202-20"></script>
+<script src="../shared/ks3.js?v=20261202-20"></script>
+<script src="../shared/ks3-view.js?v=20261202-20"></script>
+<script>
+"use strict";
+const app = document.getElementById("app");
+const CONFIG = window.SKP_CONFIG || {};
+const KEY = "skp-parent";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (d) => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
+const read = (st) => { try { return JSON.parse(st.getItem(KEY) || "null"); } catch (e) { return null; } };
+const Session = {
+  get: () => read(localStorage) || read(sessionStorage),
+  set: (s, remember) => { try { (remember ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(s)); (remember ? sessionStorage : localStorage).removeItem(KEY); } catch (e) {} },
+  clear: () => { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} },
+};
+async function api(action, data) {
+  const res = await fetch(CONFIG.RESULTS_URL, { method: "POST", body: JSON.stringify({ action, ...data }) });
+  return res.json();
+}
+const logo = `<div style="text-align:center"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="200" style="max-width:50%;height:auto"></div>`;
+function inputs() { app.querySelectorAll("input[type=password], input[type=text]").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; }); }
+
+/* ---------- sign in ---------- */
+function signIn(msg) {
+  app.innerHTML = `${logo}<h1>👪 Parent sign in</h1>
+    <p class="lead">See how your child is getting on with their maths: their programme, tasks and recent practice.</p>
+    <form class="card" id="f">
+      <label class="field">Your name (as your tutor set it up) <input type="text" id="n" autocomplete="username" maxlength="60"></label>
+      <label class="field">Password <input type="password" id="pw" autocomplete="current-password" maxlength="100"></label>
+      <label class="field">PIN <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p"></label>
+      <label class="tick"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+      <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg || "")}</p>
+      <button class="primary">Sign in</button>
+      <p class="note" style="margin-top:12px">Your tutor gives you a temporary password and PIN to sign in the first time. Forgotten them? Ask your tutor for new ones.</p>
+    </form>
+    <p class="note" style="text-align:center"><a href="../me/">Student sign in</a></p>`;
+  inputs(); app.querySelector(".pin").style.width = "auto";
+  if (!CONFIG.RESULTS_URL) return;
+  app.querySelector("#n").focus();
+  app.querySelector("#f").onsubmit = async (e) => {
+    e.preventDefault();
+    const name = app.querySelector("#n").value.trim(), password = app.querySelector("#pw").value, pin = app.querySelector("#p").value.trim(), remember = app.querySelector("#rem").checked, w = app.querySelector("#w");
+    if (!name || !password || !pin) { w.textContent = "Fill in your name, password and PIN."; w.hidden = false; return; }
+    const btn = app.querySelector("#f button"); btn.disabled = true;
+    let r; try { r = await api("parentLogin", { name, password, pin, remember }); } catch (err) { r = { error: "offline" }; }
+    btn.disabled = false;
+    if (r.ok) { const s = { pid: r.parentId, token: r.token, name: r.name }; Session.set(s, remember); return load(s); }
+    w.hidden = false;
+    w.textContent = r.error === "locked" ? `Too many wrong tries. Please wait ${r.minutes || 15} minutes and try again.`
+      : r.error === "offline" ? "Can't connect. Check your internet and try again."
+      : r.error === "temp-expired" ? "Your temporary password has run out. Ask your tutor for a new one."
+      : `Those details don't match.${r.triesLeft ? ` (${r.triesLeft} ${r.triesLeft === 1 ? "try" : "tries"} left before a short lock.)` : ""}`;
+    app.querySelector("#p").value = ""; app.querySelector("#pw").value = "";
+  };
+}
+
+/* ---------- first time: choose your own password and PIN ---------- */
+function mustChange(s, d) {
+  const pw = d.mustChange === "password" || d.mustChange === "both", pin = d.mustChange === "pin" || d.mustChange === "both";
+  const what = pw && pin ? "password and PIN" : pw ? "password" : "PIN";
+  app.innerHTML = `${logo}<h1>Hello ${esc(d.name)} 👋</h1>
+    <form class="card" id="f"><h2>🔑 Choose your own ${what}</h2>
+      <p>You signed in with a temporary ${what} from your tutor. Please choose your own before you carry on.</p>
+      ${pw ? `<label class="field">New password (at least 6 characters) <input type="password" autocomplete="new-password" maxlength="100" id="pw1"></label>
+      <label class="field">Type it again <input type="password" autocomplete="new-password" maxlength="100" id="pw2"></label>` : ""}
+      ${pin ? `<label class="field">New PIN (4 to 6 numbers) <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p1"></label>
+      <label class="field">Type it again <input type="password" inputmode="numeric" autocomplete="off" maxlength="6" class="pin" id="p2"></label>` : ""}
+      <p class="warn" id="w" hidden></p><button class="primary">Save and continue</button></form>`;
+  inputs(); app.querySelectorAll(".pin").forEach((i) => (i.style.width = "auto"));
+  const f = app.querySelector("#f"), w = app.querySelector("#w"), say = (t) => { w.textContent = t; w.hidden = false; };
+  let pwSaved = false;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const p1 = pw && f.querySelector("#pw1").value, n1 = pin && f.querySelector("#p1").value.trim();
+    if (pw) { if (p1.length < 6) return say("Your password needs at least 6 characters."); if (p1 !== f.querySelector("#pw2").value) return say("The two passwords don't match."); }
+    if (pin) { if (!/^\d{4,6}$/.test(n1)) return say("Your PIN must be 4 to 6 numbers."); if (n1 !== f.querySelector("#p2").value.trim()) return say("The two PINs don't match."); }
+    try {
+      if (pw && !pwSaved) { const r = await api("parentSetPassword", { parentId: s.pid, token: s.token, password: p1 }); if (!r.ok) return say(r.error === "same-password" ? "Choose a different password from the temporary one." : "Couldn't save it. Try again."); pwSaved = true; }
+      if (pin) { const r = await api("parentChangePin", { parentId: s.pid, token: s.token, pin: n1 }); if (!r.ok) return say(r.error === "same-pin" ? "Choose a different PIN from the temporary one." : "Couldn't save it. Try again."); }
+    } catch (err) { return say("Can't connect. Try again."); }
+    load(s);
+  };
+}
+
+/* ---------- the parent's page ---------- */
+let shown = 0;
+async function load(s) {
+  app.innerHTML = `${logo}<div class="card"><p>Loading…</p></div>`;
+  let d; try { d = await api("parentMe", { parentId: s.pid, token: s.token }); } catch (e) { return signIn("Can't connect. Check your internet and try again."); }
+  if (!d.ok) { Session.clear(); return signIn(); }
+  if (d.mustChange) return mustChange(s, d);
+  render(s, d);
+}
+function weakSkills(results) {
+  const map = new Map();
+  results.slice().sort((a, b) => new Date(a.finished) - new Date(b.finished)).forEach((r) => (r.skills || []).forEach((k) => {
+    const key = String(k.id).includes(":") ? k.id : `${r.topic}:${k.id}`;
+    map.set(key, { name: String(k.name).replace(/ \([^)]*\)$/, ""), grade: k.grade, right: k.right, total: k.total, topic: r.topicTitle });
+  }));
+  return [...map.values()].filter((k) => k.right < k.total).sort((a, b) => a.grade - b.grade || a.right / a.total - b.right / b.total).slice(0, 6);
+}
+function render(s, d) {
+  const kids = d.children;
+  if (!kids.length) { app.innerHTML = `${logo}<h1>Hello ${esc(d.name)} 👋</h1><div class="card"><p>No children are linked to your account yet. Please ask your tutor.</p></div>`; return; }
+  shown = Math.min(shown, kids.length - 1);
+  const c = kids[shown], res = c.results.slice().sort((a, b) => new Date(b.finished) - new Date(a.finished));
+  const doneBy = (t) => res.find((r) => r.taskId === t.id);
+  const open = c.tasks.filter((t) => !doneBy(t)), done = c.tasks.filter((t) => doneBy(t));
+  const last30 = res.filter((r) => Date.now() - new Date(r.finished) < 30 * 864e5);
+  const avg = res.length ? Math.round((100 * res.reduce((a, r) => a + r.right / r.total, 0)) / res.length) : 0;
+  const weak = weakSkills(c.results);
+  let ks3 = "";
+  const p = c.programme, cur = p && p.course === "ks3" && window.KS3 && KS3.byId(p.unit);
+  if (cur) {
+    const pic = KS3.picture(c.results), pr = KS3.unitProgress(cur, pic), next = KS3.nextUnit(cur.id);
+    ks3 = `<div class="card"><h2>📚 KS3 programme</h2>
+      <p>${esc(c.name)} is working on <strong>${esc(cur.title)}</strong> (Year ${cur.year}, ${esc(cur.term)} term)${pr.total ? `, with <strong>${pr.secure} of ${pr.total}</strong> key ideas secure so far` : ""}.${next ? ` Next: ${esc(next.title)}.` : ""}</p>
+      ${KS3.keyHtml()}${KS3.unitHtml(cur, { root: "../", pic, current: cur.id, open: cur.id, links: false })}
+      <details style="margin-top:8px"><summary><strong>All of Year ${cur.year}</strong></summary>${KS3.programmeHtml({ root: "../", pic, current: cur.id, links: false, years: [cur.year] }).replace(KS3.keyHtml(), "")}</details></div>`;
+  }
+  const notes = (c.notes || []).slice().sort((a, b) => new Date(b.created) - new Date(a.created));
+  app.innerHTML = `
+    <div class="head-row no-print"><h1>Hello ${esc(d.name)} 👋</h1><div class="row"><button type="button" id="print">📄 Print or save as PDF</button><button type="button" class="linkish" id="out">Sign out</button></div></div>
+    ${kids.length > 1 ? `<div class="kids no-print">${kids.map((k, i) => `<button type="button" data-i="${i}" class="${i === shown ? "on" : ""}">${esc(k.name)}</button>`).join("")}</div>` : ""}
+    <div class="card"><h2>${esc(c.name)}'s maths</h2>
+      <div class="stats">
+        <div class="stat"><strong>${res.length}</strong><span>practice${res.length === 1 ? "" : "s"} completed</span></div>
+        <div class="stat"><strong>${last30.length}</strong><span>in the last 30 days</span></div>
+        <div class="stat"><strong>${res.length ? avg + "%" : "–"}</strong><span>average score</span></div>
+        <div class="stat"><strong>${open.length}</strong><span>task${open.length === 1 ? "" : "s"} to do</span></div>
+      </div>
+      ${res.length ? `<p class="meta" style="margin-top:10px">Last practised ${day(res[0].finished)}.</p>` : `<p class="meta" style="margin-top:10px">No practice yet.</p>`}
+    </div>
+    ${ks3}
+    <div class="card"><h2>📌 Tasks from the tutor</h2>
+      ${open.length ? open.map((t) => `<div class="row-item"><div><strong>${esc(t.title || t.setTitle || t.set)}</strong><div class="meta">${t.due ? `Due ${day(t.due)}` : "No due date"}${t.note ? ` · “${esc(t.note)}”` : ""}</div></div><span class="meta">Not done yet</span></div>`).join("") : `<p class="muted">No tasks to do right now.</p>`}
+      ${done.length ? `<details style="margin-top:8px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map((t) => { const r = doneBy(t); return `<div class="row-item"><div><strong>${esc(t.title || t.setTitle || t.set)}</strong><div class="meta">Done ${day(r.finished)}</div></div><span class="done">${r.right}/${r.total}</span></div>`; }).join("")}</details>` : ""}
+    </div>
+    <div class="card"><h2>🎯 Skills to work on</h2>
+      ${weak.length ? `<p class="meta">Skills ${esc(c.name)} hasn't got fully right yet in their latest practice, starting with the lowest grade.</p><ol>${weak.map((k) => `<li><strong>${esc(k.name)}</strong> <span class="meta">(${esc(k.topic)}, grade ${k.grade}, last score ${k.right}/${k.total})</span></li>`).join("")}</ol>`
+        : res.length ? `<p>🌟 Everything practised so far is secure.</p>` : `<p class="muted">This will fill in once ${esc(c.name)} has done some practice.</p>`}
+    </div>
+    <div class="card"><h2>📈 Recent practice</h2>
+      ${res.length ? `<table class="recent"><thead><tr><th>Date</th><th>Practice</th><th>Score</th></tr></thead><tbody>${res.slice(0, 12).map((r) => `<tr><td>${day(r.finished)}</td><td>${esc(r.topicTitle || r.topic)}</td><td>${r.right}/${r.total}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">No practice yet.</p>`}
+    </div>
+    ${notes.length ? `<div class="card no-print"><h2>📝 Notes from lessons</h2>${notes.map((n) => `<div class="row-item"><div><strong>${esc(n.title)}</strong><div class="meta">${day(n.created)} · ${n.pages} page${n.pages === 1 ? "" : "s"}</div></div><button type="button" class="open-note" data-id="${esc(n.id)}">Open</button></div>`).join("")}</div>` : ""}
+    <p class="note readonly">This page is read-only. Any questions? Email <a href="mailto:${esc(CONFIG.TUTOR_EMAIL || "")}">${esc(CONFIG.TUTOR_EMAIL || "your tutor")}</a>.</p>`;
+  app.querySelectorAll(".kids button").forEach((b) => (b.onclick = () => { shown = +b.dataset.i; render(s, d); }));
+  app.querySelector("#out").onclick = async () => { Session.clear(); try { await api("parentLogout", { parentId: s.pid, token: s.token }); } catch (e) {} signIn(); };
+  app.querySelector("#print").onclick = () => { app.querySelectorAll("details").forEach((x) => (x.open = true)); window.print(); };
+  app.querySelectorAll(".open-note").forEach((b) => (b.onclick = () => {
+    const n = notes.find((x) => x.id === b.dataset.id);
+    NoteViewer.open(n.title, n.created, () => api("parentNote", { parentId: s.pid, token: s.token, noteId: n.id }));
+  }));
+}
+
+if (!CONFIG.RESULTS_URL) signIn("Parent pages aren't switched on yet.");
+else { const s = Session.get(); s ? load(s) : signIn(); }
+</script>
+</body>
+</html>

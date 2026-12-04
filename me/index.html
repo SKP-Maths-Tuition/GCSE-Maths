@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-19">
-<script src="../shared/theme.js?v=20261202-19"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-20">
+<script src="../shared/theme.js?v=20261202-20"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -52,12 +52,12 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261202-19"></script>
-<script src="../shared/student.js?v=20261202-19"></script>
-<script src="../shared/sets.js?v=20261202-19"></script>
-<script src="../shared/notes.js?v=20261202-19"></script>
-<script src="../shared/ks3.js?v=20261202-19"></script>
-<script src="../shared/ks3-view.js?v=20261202-19"></script>
+<script src="../shared/config.js?v=20261202-20"></script>
+<script src="../shared/student.js?v=20261202-20"></script>
+<script src="../shared/sets.js?v=20261202-20"></script>
+<script src="../shared/notes.js?v=20261202-20"></script>
+<script src="../shared/ks3.js?v=20261202-20"></script>
+<script src="../shared/ks3-view.js?v=20261202-20"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -182,7 +182,7 @@ function signInName(msg) {
       <p class="warn" id="w" ${msg ? "" : "hidden"}>${esc(msg || "")}</p>
       <button class="primary">Sign in</button>
       <p class="note" style="margin-top:12px">First time? Open the personal link your tutor sent you to set up your password and PIN.<br>Forgotten your password or PIN? Ask your tutor to reset them.</p>
-      <p class="note"><a href="../privacy/">Privacy</a> · <a href="../tutor/">Tutor portal</a></p>
+      <p class="note"><a href="../parent/">Parent sign in</a> · <a href="../privacy/">Privacy</a> · <a href="../tutor/">Tutor portal</a></p>
     </form>`;
   app.querySelectorAll("#n").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; });
   styleInputs();

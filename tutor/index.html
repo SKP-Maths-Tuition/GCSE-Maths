@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261202-19">
-<script src="../shared/theme.js?v=20261202-19"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261202-20">
+<script src="../shared/theme.js?v=20261202-20"></script>
 <style>
   main { max-width: 900px; }
   .brand-mini { margin-bottom: 8px; }
@@ -56,14 +56,14 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261202-19"></script>
-<script src="../shared/notes.js?v=20261202-19"></script>
-<script src="../shared/student.js?v=20261202-19"></script>
-<script src="../shared/sets.js?v=20261202-19"></script>
-<script src="../shared/catalogue.js?v=20261202-19"></script>
-<script src="planner.js?v=20261202-19"></script>
-<script src="../shared/ks3.js?v=20261202-19"></script>
-<script src="../shared/ks3-view.js?v=20261202-19"></script>
+<script src="../shared/config.js?v=20261202-20"></script>
+<script src="../shared/notes.js?v=20261202-20"></script>
+<script src="../shared/student.js?v=20261202-20"></script>
+<script src="../shared/sets.js?v=20261202-20"></script>
+<script src="../shared/catalogue.js?v=20261202-20"></script>
+<script src="planner.js?v=20261202-20"></script>
+<script src="../shared/ks3.js?v=20261202-20"></script>
+<script src="../shared/ks3-view.js?v=20261202-20"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -78,7 +78,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [], plans = [];
+let results = [], people = [], tasks = [], notes = [], plans = [], parents = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -97,7 +97,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || [];
   return true;
 }
 
@@ -233,6 +233,78 @@ function taskLine(t, withName) {
   return `<tr><td>${who}${esc(t.title || setTitle(t.set))}<br><span class="meta">${[t.title && t.title !== setTitle(t.set) ? esc(setTitle(t.set)) : "", t.tier ? esc(t.tier[0].toUpperCase() + t.tier.slice(1)) : "", t.length ? esc(LENGTH_NAMES[t.length] || t.length) : "", t.due ? "due " + day(t.due) : "", t.note ? `“${esc(t.note)}”` : ""].filter(Boolean).join(" · ")}</span></td><td>${taskStatus(t)}</td><td><button class="del-task" data-id="${esc(t.id)}">Delete</button></td></tr>`;
 }
 
+/* ---------- parents: read-only accounts that see their children's progress ---------- */
+function parentsSection() {
+  const nameOf = (id) => (people.find((p) => p.id === id) || {}).name || "(removed)";
+  const status = (p) => (p.temp ? "🔑 Temporary sign-in given" : p.hasPassword ? "✓ Signed up" : `<span class="muted">Not yet</span>`);
+  return `<h3 style="margin-top:24px">👪 Parents</h3>
+    <p class="note">Parents sign in at <a href="../parent/" target="_blank" rel="noopener">${esc(new URL("../parent/", location.href).href)}</a> with their name, password and PIN to see their child's programme, tasks, practice and lesson notes. They can't change anything.</p>
+    <form id="parentForm" class="pl-form" style="align-items:flex-start">
+      <label style="flex:1;min-width:200px">Parent's name (as they'll type it) <input type="text" id="parentName" placeholder="e.g. Mrs Jones" maxlength="60" style="margin:4px 0 0"></label>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.9rem">Their child(ren)</legend>
+        <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px">${people.map((p) => `<label style="font-weight:400;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" name="kid" value="${esc(p.id)}"> ${esc(p.name)}</label>`).join("")}</div></fieldset>
+      <button class="primary" ${DEMO ? "disabled" : ""}>Add parent</button>
+    </form>
+    ${parents.length ? `<table class="skills"><thead><tr><th>Parent</th><th>Child(ren)</th><th>Set up</th><th></th></tr></thead><tbody>${parents.map((p) => `<tr>
+      <td><strong>${esc(p.name)}</strong></td><td>${p.children.map((c) => esc(nameOf(c))).join(", ")}</td><td>${status(p)}</td>
+      <td class="row"><button class="ptemp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="pkids" data-id="${esc(p.id)}">Children…</button><button class="premove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button></td></tr>
+      <tr class="pkids-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="row" style="gap:10px;flex-wrap:wrap">${people.map((k) => `<label style="font-weight:400;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(k.id)}" ${p.children.includes(k.id) ? "checked" : ""}> ${esc(k.name)}</label>`).join("")}<button class="primary psave" data-id="${esc(p.id)}">Save</button></div></td></tr>`).join("")}</tbody></table>` : ""}
+    <div id="parentMsg"></div>`;
+}
+function wireParents(keepOpen) {
+  const box = app.querySelector("#parentMsg"); if (!box) return;
+  const say = (t) => (box.innerHTML = t);
+  const WORDS = ["apple", "brick", "cloud", "daisy", "eagle", "flame", "grape", "honey", "igloo", "jelly", "koala", "lemon", "mango", "otter", "panda", "quilt", "robin", "sunny", "tiger", "violet", "whale", "zebra", "comet", "maple", "pixel", "river", "storm", "tulip"];
+  const rnd = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  // Make and show a temporary sign-in message for a parent.
+  const giveTemp = async (id, name, hasPin, newPinWanted) => {
+    const pw = `${WORDS[rnd(WORDS.length)]}-${WORDS[rnd(WORDS.length)]}-${10 + rnd(90)}`, pin = String(1000 + rnd(9000)), newPin = !hasPin || newPinWanted;
+    const res = await tutorPost("setParentTemp", { parentId: id, password: pw, pin: newPin ? pin : "", newPin });
+    if (!res.ok) return say(`<p class="warn">Couldn't set it. If you haven't yet, update the Google script.</p>`);
+    const url = new URL("../parent/", location.href).href;
+    const text = `Hello! You can now see your child's maths progress with SKP Maths Tuition here: ${url}\nName: ${name}\nPassword: ${pw}\nPIN: ${newPin ? pin : "your usual PIN"}\nYou'll be asked to choose your own password${newPin ? " and PIN" : ""} straight away. This sign-in works for 14 days.`;
+    await load(getKey()); render(); keepOpen();
+    const m = app.querySelector("#parentMsg");
+    m.innerHTML = `<div class="notice" style="margin-top:12px">✓ Temporary sign-in set for <strong>${esc(name)}</strong>. Send them this (you won't be able to see the password again):
+      <pre style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:10px;margin:8px 0">${esc(text)}</pre><button class="primary" id="pCopy">📋 Copy message</button></div>`;
+    m.querySelector("#pCopy").onclick = async (e) => { try { await navigator.clipboard.writeText(text); e.target.textContent = "✓ Copied"; } catch (x) { e.target.textContent = "Select and copy the message above"; } };
+    m.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const form = app.querySelector("#parentForm");
+  if (form) form.onsubmit = async (e) => {
+    e.preventDefault();
+    const name = app.querySelector("#parentName").value.trim(), kids = [...form.querySelectorAll("input[name=kid]:checked")].map((x) => x.value);
+    if (!name) return say(`<p class="warn">Type the parent's name.</p>`);
+    if (!kids.length) return say(`<p class="warn">Tick their child (or children).</p>`);
+    const res = await tutorPost("addParent", { name, studentIds: kids });
+    if (!res.ok) return say(`<p class="warn">${res.error === "same-name" ? `There's already a parent called ${esc(name)}. Use a different name, e.g. add a surname.` : "Couldn't add the parent. If you haven't yet, update the Google script."}</p>`);
+    await giveTemp(res.id, res.name, false);
+  };
+  app.querySelectorAll(".ptemp").forEach((b) => (b.onclick = () => {
+    if (DEMO) return say("Not available with example data.");
+    if (!b.dataset.haspin) return giveTemp(b.dataset.id, b.dataset.name, false);
+    say(`<div class="notice" style="margin-top:12px"><strong>🔑 Temporary sign-in for ${esc(b.dataset.name)}</strong><p>They'll get a temporary password and must choose their own.</p>
+      <label class="row" style="gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="pNewPin"> Also give a temporary PIN, if they've forgotten theirs</label>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="primary" id="pGo">Set it</button><button id="pNo">Cancel</button></div></div>`);
+    box.querySelector("#pNo").onclick = () => say("");
+    box.querySelector("#pGo").onclick = () => giveTemp(b.dataset.id, b.dataset.name, true, box.querySelector("#pNewPin").checked);
+  }));
+  app.querySelectorAll(".pkids").forEach((b) => (b.onclick = () => { const r = app.querySelector(`.pkids-row[data-for="${b.dataset.id}"]`); r.hidden = !r.hidden; }));
+  app.querySelectorAll(".psave").forEach((b) => (b.onclick = async () => {
+    const ids = [...b.closest("td").querySelectorAll("input:checked")].map((x) => x.value);
+    if (!ids.length) return say(`<p class="warn">Tick at least one child.</p>`);
+    const res = await tutorPost("setParentChildren", { parentId: b.dataset.id, studentIds: ids });
+    await load(getKey()); render(); keepOpen();
+    const m = app.querySelector("#parentMsg"); if (m) m.innerHTML = res.ok ? `<p>✓ Saved.</p>` : `<p class="warn">Couldn't save.</p>`;
+  }));
+  app.querySelectorAll(".premove").forEach((b) => (b.onclick = async () => {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove"; b.classList.add("orange"); return; }
+    const res = await tutorPost("removeParent", { parentId: b.dataset.id });
+    await load(getKey()); render(); keepOpen();
+    const m = app.querySelector("#parentMsg"); if (m) m.innerHTML = res.ok ? `<p>✓ ${esc(b.dataset.name)} has been removed. Their sign-in no longer works.</p>` : `<p class="warn">Couldn't remove.</p>`;
+  }));
+}
+
 /* ---------- managing students and tasks ---------- */
 function manageCard() {
   const opts = SETS.map((x, i) => `${i === 0 || SETS[i - 1].group !== x.group ? `${i ? "</optgroup>" : ""}<optgroup label="${esc(x.group)}">` : ""}<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("") + "</optgroup>";
@@ -249,6 +321,7 @@ function manageCard() {
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     <p id="manageMsg" class="note"></p>
+    ${people.length ? parentsSection() : ""}
     ${people.length ? `<h3 style="margin-top:20px">Set a task</h3>
     <form id="taskForm">
       <label class="field">Student <select id="tStudent">${people.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></label>
@@ -267,6 +340,7 @@ function manageCard() {
 function wireManage() {
   const msg = app.querySelector("#manageMsg"), say = (t) => { if (msg) msg.innerHTML = t; };
   const keepOpen = () => { app.querySelector("#manage").open = true; };
+  wireParents(keepOpen);
   const addForm = app.querySelector("#addForm");
   if (addForm) addForm.onsubmit = async (e) => {
     e.preventDefault();

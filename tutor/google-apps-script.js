@@ -14,6 +14,7 @@
 //              privately in a "SKP whiteboard notes" folder in your Google Drive)
 //   Students' working out from the ✏️ pad is kept in the same folder.
 //   Plans    – your lesson planner: each tutoring session, and the skills you plan to teach
+//   Parents  – parents' sign-ins, and which children each can see (read-only)
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -25,6 +26,8 @@ const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Programme"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
+// Parents use the same sign-in columns as students (so the same code signs them in), then the children they can see.
+const PARENT_HEADERS = ["Parent ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Children (student IDs)"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
 const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
@@ -54,6 +57,11 @@ const tasks_ = () => sheet_("Tasks", TASK_HEADERS);
 const notes_ = () => sheet_("Notes", NOTE_HEADERS);
 const progress_ = () => sheet_("Progress", PROGRESS_HEADERS);
 const plans_ = () => sheet_("Plans", PLAN_HEADERS);
+const parents_ = () => sheet_("Parents", PARENT_HEADERS);
+// Which accounts the sign-in code works on: students, unless a parent action switches it for one call.
+let ACCOUNTS_ = null;
+const accounts_ = () => (ACCOUNTS_ ? ACCOUNTS_() : students_());
+function asParent_(fn) { ACCOUNTS_ = parents_; try { return fn(); } finally { ACCOUNTS_ = null; } }
 
 function rows_(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
 function safe_(v, max) { const s = String(v == null ? "" : v).slice(0, max || 200); return /^[=+\-@]/.test(s) ? "'" + s : s; }
@@ -75,7 +83,7 @@ function randomId_(len) {
 
 /* ---------- students ---------- */
 function findStudent_(sid) {
-  const sh = students_(), rows = rows_(sh);
+  const sh = accounts_(), rows = rows_(sh);
   for (let i = 0; i < rows.length; i++) if (String(rows[i][0]) === String(sid)) return { sh: sh, row: i + 2, r: rows[i] };
   return null;
 }
@@ -115,7 +123,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_() });
 }
 
 function doPost(e) {
@@ -135,6 +143,13 @@ function doPost(e) {
     if (a === "setPassword") return json_(setPassword_(d));
     if (a === "changePin") return json_(changePin_(d));
     if (a === "getNote") return json_(getNote_(d));
+    // Parents (signed in with their own name, password and PIN).
+    if (a === "parentLogin") return json_(asParent_(function () { const r = loginName_(d); if (r.ok) { r.parentId = r.studentId; delete r.studentId; } return r; }));
+    if (a === "parentMe") return json_(parentMe_(d));
+    if (a === "parentSetPassword") return json_(asParent_(function () { return setPassword_({ studentId: d.parentId, token: d.token, password: d.password }); }));
+    if (a === "parentChangePin") return json_(asParent_(function () { return changePin_({ studentId: d.parentId, token: d.token, pin: d.pin }); }));
+    if (a === "parentLogout") return json_(asParent_(function () { return logout_({ studentId: d.parentId, token: d.token }); }));
+    if (a === "parentNote") return json_(parentNote_(d));
     if (a === "saveProgress") return json_(saveProgress_(d));
     if (a === "getProgress") return json_(getProgress_(d));
     if (a === "clearProgress") return json_(clearProgress_(d));
@@ -150,6 +165,10 @@ function doPost(e) {
     if (a === "savePlan") return json_(savePlan_(d));
     if (a === "setTemp") return json_(setTemp_(d));
     if (a === "setProgramme") return json_(setProgramme_(d));
+    if (a === "addParent") return json_(addParent_(d));
+    if (a === "setParentChildren") return json_(setParentChildren_(d));
+    if (a === "setParentTemp") return json_(asParent_(function () { return setTemp_({ studentId: d.parentId, password: d.password, pin: d.pin, newPin: d.newPin }); }));
+    if (a === "removeParent") return json_(removeParent_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
@@ -264,7 +283,7 @@ function setTemp_(d) {
 function loginName_(d) {
   const name = String(d.name || "").trim().toLowerCase(), pw = String(d.password || ""), pin = String(d.pin || "");
   if (!name || !pw || !pin) return { ok: false, error: "no-match" };
-  const sh = students_(), rows = rows_(sh), now = Date.now();
+  const sh = accounts_(), rows = rows_(sh), now = Date.now();
   const cands = [];
   for (let i = 0; i < rows.length; i++) if (clean_(rows[i][1]).trim().toLowerCase() === name && rows[i][2] && rows[i][9]) cands.push({ sh: sh, row: i + 2, r: rows[i] });
   if (!cands.length) return { ok: false, error: "no-match" };
@@ -499,4 +518,53 @@ function setProgramme_(d) {
   if ([7, 8, 9].indexOf(year) < 0 || !/^y[789]-(au|sp|su)-\d+$/.test(unit)) return { ok: false, error: "bad-programme" };
   st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks3", year: year, unit: unit, since: new Date().toISOString().slice(0, 10) }));
   return { ok: true };
+}
+
+/* ---------- parents: read-only view of their children's progress ---------- */
+function children_(r) { try { return JSON.parse(r[11] || "[]") || []; } catch (e) { return []; } }
+function allParents_() {
+  return rows_(parents_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), children: children_(r), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10] }; });
+}
+function cleanChildren_(ids) {
+  const known = allStudents_().map(function (x) { return x.id; });
+  return (ids || []).map(String).filter(function (id, i, a) { return known.indexOf(id) >= 0 && a.indexOf(id) === i; }).slice(0, 10);
+}
+function addParent_(d) {
+  const name = String(d.name || "").trim(); if (!name) return { ok: false, error: "no-name" };
+  if (rows_(parents_()).some(function (r) { return clean_(r[1]).trim().toLowerCase() === name.toLowerCase(); })) return { ok: false, error: "same-name" };
+  const kids = cleanChildren_(d.studentIds); if (!kids.length) return { ok: false, error: "no-children" };
+  const id = "P" + randomId_(11);
+  parents_().appendRow([id, safe_(name, 60), "", "", new Date(), "", 0, "", "[]", "", "", JSON.stringify(kids)]);
+  return { ok: true, id: id, name: name };
+}
+function findParent_(id) { return asParent_(function () { return findStudent_(id); }); }
+function setParentChildren_(d) {
+  const p = findParent_(d.parentId); if (!p) return { ok: false, error: "no-parent" };
+  const kids = cleanChildren_(d.studentIds); if (!kids.length) return { ok: false, error: "no-children" };
+  p.sh.getRange(p.row, 12).setValue(JSON.stringify(kids));
+  return { ok: true };
+}
+function removeParent_(d) {
+  const p = findParent_(d.parentId); if (!p) return { ok: false, error: "no-parent" };
+  p.sh.deleteRow(p.row);
+  return { ok: true };
+}
+function parentMe_(d) {
+  const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
+  const kids = children_(p.r), results = allResults_(), tasks = allTasks_(), notes = allNotes_();
+  const children = kids.map(function (sid) {
+    const st = findStudent_(sid); if (!st) return null;
+    return { id: sid, name: clean_(st.r[1]), programme: programme_(st.r),
+      results: results.filter(function (r) { return r.studentId === sid; }).map(function (r) {
+        return { topic: r.topic, topicTitle: r.topicTitle, tier: r.tier, right: r.right, total: r.total, skills: r.skills, finished: r.finished, taskId: r.taskId };
+      }),
+      tasks: tasks.filter(function (t) { return t.studentId === sid; }),
+      notes: notes.filter(function (n) { return n.studentId === sid; }) };
+  }).filter(Boolean);
+  return { ok: true, name: clean_(p.r[1]), mustChange: mustChange_(p.r), children: children };
+}
+function parentNote_(d) {
+  const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
+  const n = findNote_(d.noteId); if (!n || children_(p.r).indexOf(clean_(n.r[1])) < 0) return { ok: false, error: "no-note" };
+  return getNote_({ key: TUTOR_PASSWORD, noteId: d.noteId });
 }
