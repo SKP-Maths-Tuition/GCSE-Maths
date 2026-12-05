@@ -196,7 +196,7 @@
 
   <div class="tutor">
     <p class="note" style="text-align:center"><a href="privacy/">Privacy</a> · <a href="tutor/">Tutor portal</a></p>
-    <details class="card no-print">
+    <details class="card no-print" id="linkMaker" hidden>
       <summary><strong>For tutors: make a link for a student</strong></summary>
       <p class="note">The link fills in the student&#39;s name and locks the tier, so they can start straight away. (The tier setting is ignored for the tier and grade sets.)</p>
       <label class="field">Topic
@@ -210,6 +210,7 @@
       <p id="linkOut"></p>
       <div class="row"><button class="primary" id="copyLink">📋 Copy link</button><span id="copied" class="copied"></span></div>
     </details>
+    <script>/* Only on the tutor's own device (signed in to the tutor portal). */ try { if (localStorage.getItem("skp-tutor-password")) document.getElementById("linkMaker").hidden = false; } catch (e) {}</script>
   </div>
 </main>
 <script>
