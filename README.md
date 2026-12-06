@@ -524,3 +524,7 @@ In the portal, **🔑 Temporary sign-in** next to a student makes a temporary pa
 ## Maths games
 
 `shared/games.js` lists the SKP maths games (the separate Educational-games site) with the practice skills each one helps with. Topic pages show **🎮 Games on this topic**, each KS3 and GCSE unit (on the programme pages and the student's page) shows **🎮 Games for this unit**, and the home page has a **🎮 Maths games** section. Games open in a new tab on the games site; scores aren't recorded here. To add a game, add it to the list in `shared/games.js` with its folder name and skills.
+
+## Work in progress
+
+Signed-in students' unfinished practice is saved after every answer (the Progress sheet). The tutor portal shows it as **⏳ In progress** on tasks (Tasks tab and the student's tasks) and in a **⏳ Started but not finished** card on the student's results, with **See answers so far**: a report link showing just the questions answered so far. The student's page has a **🔄 Refresh** button (it also refreshes itself when they come back to it after 2 minutes away), and open tasks show how far they've got.

@@ -29,7 +29,7 @@ const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Creat
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 // Parents use the same sign-in columns as students (so the same code signs them in), then the children they can see.
 const PARENT_HEADERS = ["Parent ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Children (student IDs)"];
-const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID"];
+const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID", "Right so far", "Task ID", "Answers so far (link)"];
 const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const PASSWORD_MIN = 6;
@@ -124,7 +124,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_() });
 }
 
 function doPost(e) {
@@ -324,7 +324,7 @@ function me_(d) {
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
     notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
-    progress: rows_(progress_()).filter(function (r) { return clean_(r[0]) === sid; }).map(function (r) { return { key: clean_(r[1]), title: clean_(r[2]), answered: Number(r[3]) || 0, total: Number(r[4]) || 0, updated: r[5] }; }) };
+    progress: allProgress_().filter(function (x) { return x.studentId === sid; }) };
 }
 
 /* ---------- tutor actions ---------- */
@@ -458,6 +458,12 @@ function findProgress_(sid, key) {
   for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === sid && clean_(rows[i][1]) === key) return { sh: sh, row: i + 2, r: rows[i] };
   return null;
 }
+// Unfinished practice (one row per student and practice), for the student's page and the tutor portal.
+function allProgress_() {
+  return rows_(progress_()).map(function (r) {
+    return { studentId: clean_(r[0]), key: clean_(r[1]), title: clean_(r[2]), answered: Number(r[3]) || 0, total: Number(r[4]) || 0, updated: r[5], right: Number(r[7]) || 0, taskId: clean_(r[8]), report: clean_(r[9]) };
+  });
+}
 function saveProgress_(d) {
   if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
   const sid = String(d.studentId), key = String(d.key || "").slice(0, 80), data = String(d.data || "");
@@ -467,7 +473,7 @@ function saveProgress_(d) {
   let fileId = p ? clean_(p.r[6]) : "";
   try { if (fileId) DriveApp.getFileById(fileId).setContent(data); else throw 0; }
   catch (e) { fileId = notesFolder_().createFile("progress-" + sid + "-" + key + ".json", data, "application/json").getId(); }
-  const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId];
+  const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId, Number(d.right) || 0, safe_(d.taskId, 40), safe_(d.report, 4000)];
   if (p) p.sh.getRange(p.row, 1, 1, row.length).setValues([row]); else progress_().appendRow(row);
   return { ok: true };
 }

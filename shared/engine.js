@@ -485,7 +485,11 @@
     const syncNow = () => {
       const me = me$(); if (!me || !state || state.sent) return;
       let working = null; try { working = localStorage.getItem(WKEY); } catch (e) {}
-      Student.api("saveProgress", { studentId: me.sid, token: me.token, key: KEY, title: topic.title, answered: state.a.length, total: quiz.length, data: JSON.stringify({ state, working }) }).catch(() => {});
+      // A report link for the answers so far, so the tutor can see the work before it's finished.
+      let report = "";
+      if (state.a.length) { try { report = new URL("report.html", location.href).href.split("?")[0] + "#" + encode({ v: 1, t: topic.id, n: state.n, tr: state.tr, p: state.p, s: state.s, a: state.a, k: state.k, st: state.st, u: Date.now(), ip: 1 }); } catch (e) {} }
+      Student.api("saveProgress", { studentId: me.sid, token: me.token, key: KEY, title: topic.title, answered: state.a.length, total: quiz.length,
+        right: (state.k.match(/1/g) || []).length, taskId: state.task || "", report, data: JSON.stringify({ state, working }) }).catch(() => {});
     };
     const sync = () => { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); };
     const dropOnline = () => { const me = me$(); clearTimeout(syncTimer); if (me) Student.api("clearProgress", { studentId: me.sid, token: me.token, key: KEY }).catch(() => {}); };
@@ -766,8 +770,10 @@
       app.innerHTML = `<a class="home-link" href="../">← All topics</a><div class="card"><h1>Report not found</h1><p>This link doesn't contain a ${esc(topic.title)} report. Check that the whole link was copied.</p></div>`;
       return;
     }
-    const quiz = buildQuiz(topic, data.tr, data.p, data.s);
+    const full = buildQuiz(topic, data.tr, data.p, data.s);
     const ok = data.k.split("").map((c) => c === "1");
+    // An unfinished set (ip): only the questions answered so far.
+    const unfinished = !!data.ip || ok.length < full.length, quiz = unfinished ? full.slice(0, ok.length) : full;
     const rows = summarise(quiz, ok);
     const right = ok.filter(Boolean).length;
     const focus = rows.filter((r) => r.status === "focus");
@@ -776,14 +782,15 @@
       <a class="home-link no-print" href="../">← All topics</a>
       <h1>${esc(data.n)}: ${esc(topic.title)}</h1>
       <div class="card">
-        <p class="score">${right} / ${ok.length} <span class="muted" style="font-size:1.1rem">(${Math.round((100 * right) / ok.length)}%)</span></p>
-        <p>${data.tr === "G" ? "Mixed topics" : `${TIERS[data.tr].name} (${TIERS[data.tr].grades})`} · ${LENGTHS[data.p] || ""}<br>
-        Finished ${dateText(data.et)} · took ${minutes(data.et - data.st)}</p>
+        ${unfinished ? `<div class="notice">⏳ <strong>Not finished yet:</strong> ${ok.length} of ${full.length} questions answered so far.</div>` : ""}
+        <p class="score">${right} / ${ok.length} <span class="muted" style="font-size:1.1rem">(${ok.length ? Math.round((100 * right) / ok.length) : 0}%)</span></p>
+        <p>${data.tr === "G" ? "Mixed topics" : `${TIERS[data.tr] ? `${TIERS[data.tr].name} (${TIERS[data.tr].grades})` : ""}`} · ${LENGTHS[data.p] || ""}<br>
+        ${unfinished ? `Started ${dateText(data.st)}${data.u ? ` · last worked on ${dateText(data.u)}` : ""}` : `Finished ${dateText(data.et)} · took ${minutes(data.et - data.st)}`}</p>
         ${focus.length ? `<p><strong>Focus next:</strong> ${focus.map((r) => `${r.skill.name} (grade ${r.skill.grade})`).join(", ")}</p>` : `<p><strong>No skills scored zero.</strong></p>`}
         <button class="no-print" onclick="window.print()">🖨️ Print or save as PDF</button>
       </div>
       <div class="card"><h2>Skills</h2>${skillTable(rows, topic, data.n, location.href)}</div>
-      <div class="card"><h2>Every question</h2>
+      <div class="card"><h2>${unfinished ? "Questions answered so far" : "Every question"}</h2>
         ${quiz.map((q, i) => `
           <div class="qreport">
             <div class="head"><span>Q${i + 1} · ${q.skill.name} (grade ${q.skill.grade})</span>

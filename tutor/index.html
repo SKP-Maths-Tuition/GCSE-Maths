@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261204-7">
-<script src="../shared/theme.js?v=20261204-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261206-1">
+<script src="../shared/theme.js?v=20261206-1"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -67,16 +67,16 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261204-7"></script>
-<script src="../shared/notes.js?v=20261204-7"></script>
-<script src="../shared/student.js?v=20261204-7"></script>
-<script src="../shared/sets.js?v=20261204-7"></script>
-<script src="../shared/catalogue.js?v=20261204-7"></script>
-<script src="planner.js?v=20261204-7"></script>
-<script src="../shared/messages.js?v=20261204-7"></script>
-<script src="../shared/ks3.js?v=20261204-7"></script>
-<script src="../shared/ks4.js?v=20261204-7"></script>
-<script src="../shared/programmes.js?v=20261204-7"></script>
+<script src="../shared/config.js?v=20261206-1"></script>
+<script src="../shared/notes.js?v=20261206-1"></script>
+<script src="../shared/student.js?v=20261206-1"></script>
+<script src="../shared/sets.js?v=20261206-1"></script>
+<script src="../shared/catalogue.js?v=20261206-1"></script>
+<script src="planner.js?v=20261206-1"></script>
+<script src="../shared/messages.js?v=20261206-1"></script>
+<script src="../shared/ks3.js?v=20261206-1"></script>
+<script src="../shared/ks4.js?v=20261206-1"></script>
+<script src="../shared/programmes.js?v=20261206-1"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -91,7 +91,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [];
+let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -110,7 +110,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || [];
   return true;
 }
 
@@ -305,7 +305,21 @@ function render() {
 
 function taskStatus(t) {
   const r = results.filter((x) => x.taskId === t.id).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
-  return r ? `<span style="color:var(--good);font-weight:700">✓ Done ${day(r.finished)}: ${r.right}/${r.total}</span>` : `<span class="muted">Not done yet</span>`;
+  if (r) return `<span style="color:var(--good);font-weight:700">✓ Done ${day(r.finished)}: ${r.right}/${r.total}</span>`;
+  const ip = progress.find((x) => x.taskId === t.id && x.studentId === t.studentId);
+  return ip ? progressText(ip) : `<span class="muted">Not started</span>`;
+}
+// Work on a practice that isn't finished yet (saved after every answer by signed-in students).
+function progressText(x) {
+  return `<span style="color:var(--orange);font-weight:700">⏳ In progress: ${x.answered} of ${x.total} answered${x.answered ? `, ${x.right} right` : ""}</span>
+    <br><span class="meta">Last worked on ${day(x.updated)}${x.report ? ` · <a href="${esc(x.report)}" target="_blank" rel="noopener">See answers so far</a>` : ""}</span>`;
+}
+function progressCard(s) {
+  const mine = progress.filter((x) => x.studentId === s.sid).sort((a, b) => new Date(b.updated) - new Date(a.updated));
+  if (!s.sid || !mine.length) return "";
+  return `<div class="card"><h2>⏳ Started but not finished</h2>
+    <p class="note">Saved after every answer, so you can see how it's going before ${esc(s.name)} finishes. Working out from the ✏️ pad comes with the finished results.</p>
+    <table class="skills"><tbody>${mine.map((x) => `<tr><td><strong>${esc(x.title)}</strong>${x.taskId && tasks.some((t) => t.id === x.taskId) ? ` <span class="meta">(task)</span>` : ""}</td><td>${progressText(x)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 const setTitle = (id) => (SETS.find((x) => x.id === id) || {}).title || id;
 function taskLine(t, withName) {
@@ -534,6 +548,7 @@ function studentView(s) {
       ${s.attempts.length && !DEMO ? `<p style="margin:10px 0 0"><button class="del-results" data-id="${esc(s.sid || "")}" data-name="${esc(s.name)}">🗑 Delete all ${esc(s.name)}'s results</button></p>` : ""}
     </div>
     ${s.sid && tasks.some((t) => t.studentId === s.sid) ? `<div class="card"><h2>📌 Tasks</h2><table class="skills"><tbody>${tasks.filter((t) => t.studentId === s.sid).slice().reverse().map((t) => taskLine(t, false)).join("")}</tbody></table></div>` : ""}
+    ${progressCard(s)}
     ${ks3Card(s)}
     ${Planner.card(s)}
     ${noteCard(s)}
