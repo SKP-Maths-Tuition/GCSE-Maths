@@ -30,7 +30,7 @@ const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tie
 // Parents use the same sign-in columns as students (so the same code signs them in), then the children they can see.
 const PARENT_HEADERS = ["Parent ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Children (student IDs)"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID", "Right so far", "Task ID", "Answers so far (link)"];
-const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus"];
+const PLAN_HEADERS = ["Session ID", "Student ID", "Date", "Time", "Skills", "Notes", "Taught", "Updated", "Lesson focus", "Student name", "Length (mins)", "Place", "Lesson plan", "How it went", "Repeat series"];
 const NOTE_HEADERS = ["Note ID", "Student ID", "Title", "Pages", "Files (Drive IDs)", "Created"];
 const PASSWORD_MIN = 6;
 const MAX_TRIES = 5, LOCK_MINUTES = 15, SESSION_DAYS_REMEMBER = 180, SESSION_HOURS_SHORT = 12;
@@ -498,17 +498,29 @@ function clearProgress_(d) {
 /* ---------- lesson planner ---------- */
 function allPlans_() {
   return rows_(plans_()).map(function (r) {
-    let skills = []; try { skills = JSON.parse(r[4] || "[]"); } catch (e) {}
-    return { id: clean_(r[0]), studentId: clean_(r[1]), date: clean_(r[2]), time: clean_(r[3]), skills: skills, notes: clean_(r[5]), done: r[6] === true || r[6] === "TRUE" || r[6] === "yes", focus: clean_(r[8]) };
+    let skills = [], plan = {}; try { skills = JSON.parse(r[4] || "[]"); } catch (e) {} try { plan = JSON.parse(r[12] || "{}"); } catch (e) {}
+    return { id: clean_(r[0]), studentId: clean_(r[1]), date: clean_(r[2]), time: clean_(r[3]), skills: skills, notes: clean_(r[5]), done: r[6] === true || r[6] === "TRUE" || r[6] === "yes", focus: clean_(r[8]),
+      name: clean_(r[9]), length: Number(r[10]) || 0, place: clean_(r[11]), plan: plan, reflection: clean_(r[13]), series: clean_(r[14]) };
   });
 }
+// A lesson: for a student with an account (studentId), or anyone else by name (e.g. a student who doesn't use the practice site).
+// The tutor portal's planner and the SKP Planner app both save here; fields a caller leaves out keep their saved values.
 function savePlan_(d) {
-  if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
+  const sid = String(d.studentId || "");
+  if (sid ? !findStudent_(sid) : !String(d.name || "").trim()) return { ok: false, error: "no-student" };
   const id = String(d.id || "") || randomId_(10);
-  const skills = (d.skills || []).slice(0, 20).map(function (k) { return String(k).slice(0, 100); });
-  const row = [id, String(d.studentId), "'" + String(d.date || "").slice(0, 10), "'" + String(d.time || "").slice(0, 5), JSON.stringify(skills), safe_(d.notes, 2000), d.done ? "yes" : "", new Date(), safe_(d.focus, 200)];
   const sh = plans_(), rows = rows_(sh);
-  for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === id) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return { ok: true, id: id }; }
+  let at = -1; for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === id) { at = i; break; }
+  const old = at >= 0 ? rows[at] : [];
+  const keep = (v, i, make) => (v === undefined ? (old[i] === undefined ? "" : old[i]) : make(v));
+  const plan = d.plan === undefined ? undefined : JSON.stringify(Object.keys(d.plan || {}).slice(0, 12).reduce(function (o, k) { o[String(k).slice(0, 30)] = String(d.plan[k] == null ? "" : d.plan[k]).slice(0, 4000); return o; }, {}));
+  const row = [id, sid, "'" + String(d.date || "").slice(0, 10), "'" + String(d.time || "").slice(0, 5),
+    keep(d.skills, 4, function (v) { return JSON.stringify((v || []).slice(0, 20).map(function (k) { return String(k).slice(0, 100); })); }),
+    keep(d.notes, 5, function (v) { return safe_(v, 2000); }), d.done ? "yes" : "", new Date(),
+    keep(d.focus, 8, function (v) { return safe_(v, 200); }), sid ? "" : safe_(d.name, 60),
+    keep(d.length, 10, function (v) { return Math.max(0, Math.min(600, Number(v) || 0)) || ""; }), keep(d.place, 11, function (v) { return safe_(v, 60); }),
+    plan === undefined ? (old[12] === undefined ? "" : old[12]) : plan, keep(d.reflection, 13, function (v) { return safe_(v, 2000); }), keep(d.series, 14, function (v) { return safe_(v, 20); })];
+  if (at >= 0) { sh.getRange(at + 2, 1, 1, row.length).setValues([row]); return { ok: true, id: id }; }
   sh.appendRow(row);
   return { ok: true, id: id };
 }

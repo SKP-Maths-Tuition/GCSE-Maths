@@ -8,8 +8,8 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261206-1">
-<script src="../shared/theme.js?v=20261206-1"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261208-1">
+<script src="../shared/theme.js?v=20261208-1"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -67,16 +67,16 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261206-1"></script>
-<script src="../shared/notes.js?v=20261206-1"></script>
-<script src="../shared/student.js?v=20261206-1"></script>
-<script src="../shared/sets.js?v=20261206-1"></script>
-<script src="../shared/catalogue.js?v=20261206-1"></script>
-<script src="planner.js?v=20261206-1"></script>
-<script src="../shared/messages.js?v=20261206-1"></script>
-<script src="../shared/ks3.js?v=20261206-1"></script>
-<script src="../shared/ks4.js?v=20261206-1"></script>
-<script src="../shared/programmes.js?v=20261206-1"></script>
+<script src="../shared/config.js?v=20261208-1"></script>
+<script src="../shared/notes.js?v=20261208-1"></script>
+<script src="../shared/student.js?v=20261208-1"></script>
+<script src="../shared/sets.js?v=20261208-1"></script>
+<script src="../shared/catalogue.js?v=20261208-1"></script>
+<script src="planner.js?v=20261208-1"></script>
+<script src="../shared/messages.js?v=20261208-1"></script>
+<script src="../shared/ks3.js?v=20261208-1"></script>
+<script src="../shared/ks4.js?v=20261208-1"></script>
+<script src="../shared/programmes.js?v=20261208-1"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -90,7 +90,7 @@ const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", mon
 const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
-const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a></div><h1>Tutor portal</h1>`;
+const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a><a class="btn-wb" href="../plan/">📅 Planner</a></div><h1>Tutor portal</h1>`;
 let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };

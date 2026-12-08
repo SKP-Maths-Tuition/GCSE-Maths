@@ -528,3 +528,13 @@ In the portal, **🔑 Temporary sign-in** next to a student makes a temporary pa
 ## Work in progress
 
 Signed-in students' unfinished practice is saved after every answer (the Progress sheet). The tutor portal shows it as **⏳ In progress** on tasks (Tasks tab and the student's tasks) and in a **⏳ Started but not finished** card on the student's results, with **See answers so far**: a report link showing just the questions answered so far. The student's page has a **🔄 Refresh** button (it also refreshes itself when they come back to it after 2 minutes away), and open tasks show how far they've got.
+
+## SKP Planner (plan/)
+
+A separate tutor-only app for planning lessons: `plan/` (add it to the Home Screen as "SKP Planner"). It uses the tutor password like the portal.
+
+- **Calendar:** week, month and list views. **+ Add lesson** for a student with an account, or anyone else by name, with date, time, length, where, and **repeat weekly** for up to 20 weeks.
+- **Planning for each lesson:** focus, skills to teach (search all practice skills; **✨ Suggest from results** picks their weakest skills not taught in the last 4 weeks; **📚 From their unit** adds their KS3/GCSE unit's skills), starter, main teaching, plenary, resources, homework and notes. It shows their current unit and how the last lesson went.
+- **After the lesson:** tick Taught and note how it went. **⧉ Copy to next week**, **🖨 Print** a lesson plan, and **📅 Export** upcoming lessons as a calendar file for Apple, Google or Outlook.
+- Lessons for unplanned dates in the coming week get an orange dot.
+- Lessons are saved in the Plans sheet (extra columns: Student name, Length, Place, Lesson plan, How it went, Repeat series), so lessons for students with accounts also show in the portal's lesson planner. Saving from either keeps the other's fields.
