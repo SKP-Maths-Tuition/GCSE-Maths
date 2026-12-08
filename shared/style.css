@@ -178,6 +178,14 @@ table.skills td.num { white-space: nowrap; font-weight: 700; }
 [data-theme="dark"] ol.steps li.step { background: #141c38; }
 [data-theme="dark"] ol.steps li .work { background: #0f1630; }
 [data-theme="dark"] .keys .key { background: #222c52; }
+/* number pad */
+.numpad-wrap { margin: -6px 0 12px; }
+.pad-toggle { font-size: .92rem; padding: 4px 0; }
+.numpad { display: grid; grid-template-columns: repeat(3, 64px) 72px; grid-auto-rows: 52px; gap: 6px; margin-top: 6px; width: max-content; }
+.numpad .pk { min-width: 0; padding: 0; font-size: 1.35rem; font-weight: 700; border-color: var(--line); background: #f7f3ea; border-radius: 12px; touch-action: manipulation; }
+.numpad .pad-side { grid-column: 4; grid-row: 1 / span 4; display: grid; grid-auto-rows: 52px; gap: 6px; }
+.numpad .back { background: #fde3d6; }
+[data-theme="dark"] .numpad .pk { background: #222c52; } [data-theme="dark"] .numpad .back { background: #5a2a12; }
 [data-theme="dark"] .question th, [data-theme="dark"] #linkOut { background: #222c52; }
 [data-theme="dark"] .question td, [data-theme="dark"] .question th { border-color: #3b4a7a; }
 [data-theme="dark"] a { color: var(--navy); }

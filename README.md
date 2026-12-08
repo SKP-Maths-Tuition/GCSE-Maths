@@ -542,3 +542,7 @@ A separate tutor-only app for planning lessons: `plan/` (add it to the Home Scre
 ## Updates
 
 Every page loads `shared/update.js`, which compares the page's version (the `?v=` on the script) with `version.json`. When a newer version is published, open pages and Home Screen apps show **✨ A new update is ready · Update now**, so nobody needs a new link. To publish an update: `sh tools/bump-version.sh` (bumps `?v=` on every page and `version.json` together), then commit and push.
+
+## Number pad
+
+Questions answered with a number, fraction, ratio, list or coordinates have a **🔢 number pad** (digits, −, ., ⌫ and the separators the answer needs: / and space for fractions, : for ratios, commas for lists, brackets for coordinates). It shows by default on touch screens (and keeps the device's own keyboard out of the way), starts hidden with a mouse, and **Show/Hide number pad** is remembered on each device.

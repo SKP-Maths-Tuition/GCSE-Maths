@@ -357,6 +357,11 @@
   }
   const PLACEHOLDER = { expr: "e.g. 3x + 2", ineq: "e.g. x > 3", list: "e.g. 2, -5", coord: "e.g. (3, -2)", frac: "e.g. 3/8" };
   const KEYS = { expr: ["²", "³", "(", ")", "√", "−"], ineq: ["<", ">", "≤", "≥", "−"], list: ["−"], coord: ["(", ")", "−"], vals: ["−"], num: ["−"] };
+  // On-screen number pad for answers made of numbers. PAD_EXTRA: the separators each type needs.
+  const PAD_TYPES = ["num", "frac", "ratio", "list", "coord"];
+  const PAD_EXTRA = { num: [], frac: ["/", "space"], ratio: [":"], list: [","], coord: ["(", ",", ")"] };
+  const PAD_STORE = "skp-keypad";
+  const padOn = () => { try { const v = localStorage.getItem(PAD_STORE); if (v) return v === "on"; } catch (e) {} return !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); };
 
   /* ---------- quizzes ---------- */
   // Foundation covers grades 1–5 and Higher grades 3–9.
@@ -613,7 +618,15 @@
                placeholder="${q.placeholder || (q.type === "ratio" ? (q.answer.length === 3 ? "e.g. 2 : 3 : 5" : "e.g. 2 : 3") : q.type === "vals" ? Object.keys(q.answer).map((n, i) => `${n} = ${i + 2}`).join(", ") : q.form === "std" ? "e.g. 3.2 × 10^5" : PLACEHOLDER[q.type] || "")}"
                aria-label="Your answer">
              ${q.suffix ? `<span class="unit">${q.suffix}</span>` : ""}</div>
-           ${(q.keys || (q.form === "std" ? ["×", "10^", "−"] : KEYS[q.type]) || []).length ? `<div class="keys no-print">${(q.keys || (q.form === "std" ? ["×", "10^", "−"] : KEYS[q.type])).map((k) => `<button type="button" class="key" data-k="${k === "−" ? "-" : k}">${k}</button>`).join("")}</div>` : ""}
+           ${(() => {
+             // Symbol keys (−, /, ≤, …), and for number answers a number pad that can be shown or hidden.
+             const pad = PAD_TYPES.includes(q.type), sym = (q.keys || (q.form === "std" ? ["×", "10^", "−"] : KEYS[q.type]) || []).filter((k) => !(pad && (k === "−" || k === "." || PAD_EXTRA[q.type].includes(k))));
+             const key = (k, cls = "key") => `<button type="button" class="${cls}" data-k="${k === "−" ? "-" : k === "space" ? " " : k}" aria-label="${k === "space" ? "space" : k === "−" ? "minus" : k}">${k === "space" ? "␣" : k}</button>`;
+             return `${sym.length ? `<div class="keys no-print">${sym.map((k) => key(k)).join("")}</div>` : ""}
+               ${pad ? `<div class="numpad-wrap no-print"><button type="button" class="linkish pad-toggle" aria-expanded="false">🔢 Show number pad</button>
+                 <div class="numpad" hidden>${["7", "8", "9", "4", "5", "6", "1", "2", "3", "−", "0", "."].map((k) => key(k, "key pk")).join("")}
+                 <div class="pad-side">${`<button type="button" class="key pk back" data-back="1" aria-label="Delete">⌫</button>`}${PAD_EXTRA[q.type].map((k) => key(k, "key pk")).join("")}</div></div></div>` : ""}`;
+           })()}
            ${q.hint ? `<p class="hint">${q.hint}</p>` : ""}`;
       app.innerHTML = `
         <a class="home-link" href="../">← All topics</a>
@@ -631,13 +644,29 @@
       const input = app.querySelector("#ans");
       const warn = app.querySelector("#warn");
       if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), String(i), `Question ${i + 1}: ${plain(q.q)}`, RESULTS_URL ? (window.Student && window.Student.get() ? `Your working out is sent to ${TUTOR_NAME} with your results.` : `Your working out stays on this device. Sign in on your own page to send it to ${TUTOR_NAME}.`) : "");
-      if (input) { input.focus(); input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } }); }
+      if (input) input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } });
       app.querySelectorAll(".key").forEach((b) => (b.onclick = () => {
         if (input.disabled) return;
-        const k = b.dataset.k, st = input.selectionStart ?? input.value.length, en = input.selectionEnd ?? st;
+        const st = input.selectionStart ?? input.value.length, en = input.selectionEnd ?? st;
+        if (b.dataset.back) {
+          const from = st === en ? Math.max(0, st - 1) : st;
+          input.value = input.value.slice(0, from) + input.value.slice(en);
+          input.focus(); input.setSelectionRange(from, from); return;
+        }
+        const k = b.dataset.k;
         input.value = input.value.slice(0, st) + k + input.value.slice(en);
         input.focus(); input.setSelectionRange(st + k.length, st + k.length);
       }));
+      // Number pad: remembered on this device. While it's showing, the device's own keyboard stays hidden.
+      const padBox = app.querySelector(".numpad"), padBtn = app.querySelector(".pad-toggle");
+      const setPad = (onNow, remember) => {
+        if (!padBox) return;
+        padBox.hidden = !onNow; padBtn.textContent = onNow ? "🔢 Hide number pad" : "🔢 Show number pad"; padBtn.setAttribute("aria-expanded", String(onNow));
+        input.setAttribute("inputmode", onNow ? "none" : q.type === "num" && q.form !== "std" ? "decimal" : "text");
+        if (remember) try { localStorage.setItem(PAD_STORE, onNow ? "on" : "off"); } catch (e) {}
+      };
+      if (padBox) { setPad(padOn(), false); padBtn.onclick = () => { setPad(padBox.hidden, true); input.focus(); }; }
+      if (input) input.focus();
       app.querySelectorAll(".mc button").forEach((b) => (b.onclick = () => {
         app.querySelectorAll(".mc button").forEach((x) => x.classList.remove("selected"));
         b.classList.add("selected"); choice = b.dataset.j;
