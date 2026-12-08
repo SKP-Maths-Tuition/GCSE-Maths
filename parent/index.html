@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Parents">
-<link rel="stylesheet" href="../shared/style.css?v=20261208-3">
-<script src="../shared/theme.js?v=20261208-3"></script>
-<script src="../shared/update.js?v=20261208-3"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261208-4">
+<script src="../shared/theme.js?v=20261208-4"></script>
+<script src="../shared/update.js?v=20261208-4"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -35,12 +35,12 @@
 <body>
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#parents">Privacy</a></p>
-<script src="../shared/config.js?v=20261208-3"></script>
-<script src="../shared/notes.js?v=20261208-3"></script>
-<script src="../shared/messages.js?v=20261208-3"></script>
-<script src="../shared/ks3.js?v=20261208-3"></script>
-<script src="../shared/ks4.js?v=20261208-3"></script>
-<script src="../shared/programmes.js?v=20261208-3"></script>
+<script src="../shared/config.js?v=20261208-4"></script>
+<script src="../shared/notes.js?v=20261208-4"></script>
+<script src="../shared/messages.js?v=20261208-4"></script>
+<script src="../shared/ks3.js?v=20261208-4"></script>
+<script src="../shared/ks4.js?v=20261208-4"></script>
+<script src="../shared/programmes.js?v=20261208-4"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -145,7 +145,7 @@ function render(s, d) {
   if (!kids.length) { app.innerHTML = `${logo}<h1>Hello ${esc(d.name)} 👋</h1><div class="card"><p>No children are linked to your account yet. Please ask your tutor.</p></div>`; return; }
   shown = Math.min(shown, kids.length - 1);
   const c = kids[shown], res = c.results.slice().sort((a, b) => new Date(b.finished) - new Date(a.finished));
-  const doneBy = (t) => res.find((r) => r.taskId === t.id);
+  const doneBy = (t) => res.find((r) => (r.taskId === t.id || (!r.taskId && r.topic === t.set && (!r.studentId || !t.studentId || r.studentId === t.studentId) && t.created && new Date(r.finished) >= new Date(t.created))));
   const open = c.tasks.filter((t) => !doneBy(t)), done = c.tasks.filter((t) => doneBy(t));
   const last30 = res.filter((r) => Date.now() - new Date(r.finished) < 30 * 864e5);
   const avg = res.length ? Math.round((100 * res.reduce((a, r) => a + r.right / r.total, 0)) / res.length) : 0;

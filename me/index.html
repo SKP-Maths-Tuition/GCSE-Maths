@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261208-3">
-<script src="../shared/theme.js?v=20261208-3"></script>
-<script src="../shared/update.js?v=20261208-3"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261208-4">
+<script src="../shared/theme.js?v=20261208-4"></script>
+<script src="../shared/update.js?v=20261208-4"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -53,14 +53,14 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261208-3"></script>
-<script src="../shared/student.js?v=20261208-3"></script>
-<script src="../shared/sets.js?v=20261208-3"></script>
-<script src="../shared/notes.js?v=20261208-3"></script>
-<script src="../shared/ks3.js?v=20261208-3"></script>
-<script src="../shared/ks4.js?v=20261208-3"></script>
-<script src="../shared/games.js?v=20261208-3"></script>
-<script src="../shared/programmes.js?v=20261208-3"></script>
+<script src="../shared/config.js?v=20261208-4"></script>
+<script src="../shared/student.js?v=20261208-4"></script>
+<script src="../shared/sets.js?v=20261208-4"></script>
+<script src="../shared/notes.js?v=20261208-4"></script>
+<script src="../shared/ks3.js?v=20261208-4"></script>
+<script src="../shared/ks4.js?v=20261208-4"></script>
+<script src="../shared/games.js?v=20261208-4"></script>
+<script src="../shared/programmes.js?v=20261208-4"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -308,7 +308,8 @@ function skillPicture(results) {
 function render(s, d) {
   const results = d.results || [], tasks = d.tasks || [];
   const notes = (d.notes || []).slice().sort((a, b) => new Date(b.created) - new Date(a.created));
-  const doneBy = (t) => results.filter((r) => r.taskId === t.id).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
+  // Done if started from the task, or if they did the same practice (another way) after the task was set.
+  const doneBy = (t) => results.filter((r) => (r.taskId === t.id || (!r.taskId && r.topic === t.set && (!r.studentId || !t.studentId || r.studentId === t.studentId) && t.created && new Date(r.finished) >= new Date(t.created)))).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
   const open = tasks.filter((t) => !doneBy(t)), done = tasks.filter((t) => doneBy(t));
   const weak = skillPicture(results).filter((k) => k.right < k.total).sort((a, b) => a.grade - b.grade || a.right / a.total - b.right / b.total).slice(0, 6);
   const byTopic = new Map();
