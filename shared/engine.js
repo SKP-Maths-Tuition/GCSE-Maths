@@ -766,9 +766,15 @@
             const w = Scratchpad.images(40);
             if (w.length) payload.working = w.map((x) => ({ q: Number(x.key) + 1, label: x.label, image: x.image }));
           }
-          fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-            .then(() => { state.sent = 1; save(); dropOnline(); sent(); })
-            .catch(failed);
+          // Checks the sheet really has them; if not, they're kept on this device and sent automatically later.
+          const go = window.Student && window.Student.sendResult ? window.Student.sendResult(payload)
+            : fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(() => true);
+          go.then((ok) => {
+            if (ok) { state.sent = 1; save(); dropOnline(); sent(); return; }
+            state.sent = 1; save();
+            msg.innerHTML = `<span class="warn">Your results couldn't be sent just now (no internet, or a problem at ${TUTOR_NAME}'s end). They're saved on this device and will be sent automatically next time you open the site.</span> You can also use the email button below.`;
+            app.querySelector("#manualSend").hidden = false;
+          }).catch(failed);
         }
       }
     }

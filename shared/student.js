@@ -3,7 +3,8 @@
  */
 (function () {
   "use strict";
-  const KEY = "skp-student";
+  const KEY = "skp-student", UNSENT = "skp-unsent-results";
+  let flushing = false;
   const CONFIG = window.SKP_CONFIG || {};
   const ROOT = new URL("../", document.currentScript ? document.currentScript.src : location.href).href; // site root
   const read = (store) => { try { return JSON.parse(store.getItem(KEY) || "null"); } catch (e) { return null; } };
@@ -18,9 +19,53 @@
       const res = await fetch(CONFIG.RESULTS_URL, { method: "POST", body: JSON.stringify({ action, ...data }) });
       return res.json();
     },
+    // Send finished results. If they can't be sent (no internet, or the script had a problem), they're kept on this
+    // device and sent automatically next time the site opens. Resolves true when the sheet has them.
+    async sendResult(payload) {
+      if (!CONFIG.RESULTS_URL) return false;
+      try {
+        const res = await fetch(CONFIG.RESULTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const d = await res.json();
+        if (d && d.ok) return true;
+        Student.queue(payload, (d && d.error) || "not saved");
+      } catch (e) { Student.queue(payload, String(e && e.message || e)); }
+      return false;
+    },
+    queue(payload, why) {
+      const list = Student.unsent();
+      if (list.some((x) => x.p.report === payload.report && x.p.finished === payload.finished)) return;
+      list.push({ p: payload, why: String(why).slice(0, 200), at: Date.now() });
+      // Keep the results even if the working-out pictures don't fit in the device's storage.
+      for (const keep of [list, list.map((x) => ({ ...x, p: { ...x.p, working: undefined } }))]) {
+        try { localStorage.setItem(UNSENT, JSON.stringify(keep.slice(-20))); return; } catch (e) {}
+      }
+    },
+    unsent() { try { return JSON.parse(localStorage.getItem(UNSENT) || "[]"); } catch (e) { return []; } },
+    // Try again to send any results kept on this device.
+    async flush() {
+      const list = Student.unsent();
+      if (!list.length || !CONFIG.RESULTS_URL || flushing) return 0;
+      flushing = true; let sent = 0; const left = [];
+      for (const x of list) {
+        try {
+          const res = await fetch(CONFIG.RESULTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(x.p) });
+          const d = await res.json();
+          if (d && d.ok) { sent++; continue; }
+          x.why = (d && d.error) || "not saved";
+        } catch (e) { x.why = String(e && e.message || e); }
+        left.push(x);
+      }
+      try { left.length ? localStorage.setItem(UNSENT, JSON.stringify(left)) : localStorage.removeItem(UNSENT); } catch (e) {}
+      flushing = false;
+      if (sent) document.dispatchEvent(new CustomEvent("skp-results-sent", { detail: { sent, left: left.length } }));
+      return sent;
+    },
     async signOut() { const s = Student.get(); Student.clear(); if (s) { try { await Student.api("logout", { studentId: s.sid, token: s.token }); } catch (e) {} } },
   };
   window.Student = Student;
+  // Results kept on this device go off when the site next opens, or when the internet comes back.
+  setTimeout(() => Student.flush(), 2500);
+  window.addEventListener("online", () => Student.flush());
 
   // A small "signed in" bar on every page except the student's own page.
   document.addEventListener("DOMContentLoaded", () => {

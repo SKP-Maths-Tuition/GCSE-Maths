@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261208-4">
-<script src="../shared/theme.js?v=20261208-4"></script>
-<script src="../shared/update.js?v=20261208-4"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261208-5">
+<script src="../shared/theme.js?v=20261208-5"></script>
+<script src="../shared/update.js?v=20261208-5"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -53,14 +53,14 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261208-4"></script>
-<script src="../shared/student.js?v=20261208-4"></script>
-<script src="../shared/sets.js?v=20261208-4"></script>
-<script src="../shared/notes.js?v=20261208-4"></script>
-<script src="../shared/ks3.js?v=20261208-4"></script>
-<script src="../shared/ks4.js?v=20261208-4"></script>
-<script src="../shared/games.js?v=20261208-4"></script>
-<script src="../shared/programmes.js?v=20261208-4"></script>
+<script src="../shared/config.js?v=20261208-5"></script>
+<script src="../shared/student.js?v=20261208-5"></script>
+<script src="../shared/sets.js?v=20261208-5"></script>
+<script src="../shared/notes.js?v=20261208-5"></script>
+<script src="../shared/ks3.js?v=20261208-5"></script>
+<script src="../shared/ks4.js?v=20261208-5"></script>
+<script src="../shared/games.js?v=20261208-5"></script>
+<script src="../shared/programmes.js?v=20261208-5"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -257,6 +257,7 @@ function ks3Card(d) {
 /* ---------- the student's page ---------- */
 // Coming back to the page after 2+ minutes away (another tab or app) refreshes it, so new tasks show up.
 let hiddenAt = 0, lastMe = null;
+document.addEventListener("skp-results-sent", () => { if (lastMe && document.getElementById("refresh")) load(lastMe); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
   if (lastMe && hiddenAt && Date.now() - hiddenAt > 120000 && document.getElementById("refresh")) load(lastMe);
@@ -330,6 +331,7 @@ function render(s, d) {
     <div class="print-only print-head"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="120"><div><h1>${esc(d.name)}'s maths progress</h1>
       <p>Report made ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · ${total} practice${total === 1 ? "" : "s"} completed · ${tasks.length ? `${done.length} of ${tasks.length} tasks done` : "no tasks set"}</p></div></div>
     <div class="head-row no-print"><h1>Hi ${esc(d.name)} 👋</h1><div class="row"><button type="button" id="refresh" title="Check for new tasks, notes and results">🔄 Refresh</button><button type="button" id="pdf">📄 Download my progress (PDF)</button><button type="button" class="linkish" id="out">Sign out</button></div></div>
+    ${window.Student && Student.unsent().length ? `<div class="notice no-print" id="unsent">⏳ ${Student.unsent().length === 1 ? "1 finished practice is" : `${Student.unsent().length} finished practices are`} saved on this device, waiting to be sent to your tutor. They'll go automatically when you're online. <button type="button" id="sendNow">Send now</button></div>` : ""}
     ${d.hasPassword === false ? `<form class="card no-print" id="pwForm"><h2>🔑 Choose a password</h2>
       <p>You can now sign in on the <a href="./">sign-in page</a> with your name, a password and your PIN, so you don't need your link. Choose a password (at least 6 letters or numbers).</p>
       <label class="field">Password <input type="password" autocomplete="new-password" maxlength="100" id="npw1"></label>
@@ -380,6 +382,8 @@ function render(s, d) {
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
   app.querySelector("#refresh").onclick = () => load(s);
+  const sn = app.querySelector("#sendNow");
+  if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = "Sending…"; const n = await Student.flush(); if (n) load(s); else { sn.disabled = false; sn.textContent = "Try again"; } };
   const pf = app.querySelector("#pwForm");
   if (pf) { pf.querySelectorAll("input").forEach((i) => { i.style.font = "inherit"; i.style.padding = "10px 12px"; i.style.borderRadius = "10px"; i.style.border = "2px solid #c9c0aa"; i.style.width = "100%"; i.style.marginTop = "6px"; });
     pf.onsubmit = async (e) => {

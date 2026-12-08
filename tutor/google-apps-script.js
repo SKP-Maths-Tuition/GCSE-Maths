@@ -128,12 +128,17 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  let d = {}, a = "";
+  try { d = JSON.parse(e.postData.contents); a = d.action || "result"; }
+  catch (err) { problem_("?", "", "Couldn't read the request: " + err); return json_({ ok: false, error: "bad-request" }); }
+  // Saving results and work in progress only lock the sheet for the quick writes, so Drive (working out) can't hold up everyone else.
+  if (a === "result" || a === "saveProgress") {
+    try { return json_(a === "result" ? saveResult_(d) : saveProgress_(d)); }
+    catch (err) { problem_(a, d.student || d.studentId, err); return json_({ ok: false, error: String(err) }); }
+  }
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
   try {
-    const d = JSON.parse(e.postData.contents);
-    const a = d.action || "result";
-    if (a === "result") return json_(saveResult_(d));
+    lock.waitLock(30000);
     if (a === "status") return json_(status_(d));
     if (a === "setPin") return json_(setPin_(d));
     if (a === "login") return json_(login_(d));
@@ -178,10 +183,33 @@ function doPost(e) {
     if (a === "deleteNote") return json_(deleteNote_(d));
     return json_({ ok: false, error: "unknown-action" });
   } catch (err) {
+    problem_(a, d.student || d.studentId || "", err);
     return json_({ ok: false, error: String(err) });
   } finally {
-    lock.releaseLock();
+    try { lock.releaseLock(); } catch (e2) {}
   }
+}
+// Something went wrong: note it on the "Problems" tab so it can be looked into. Never stops the reply.
+function problem_(action, who, err) {
+  try {
+    sheet_("Problems", ["When", "Action", "Student", "What went wrong"]).appendRow([new Date(), String(action).slice(0, 40), safe_(who, 60), String(err && err.stack ? err.message || err : err).slice(0, 500)]);
+  } catch (e) {}
+}
+// Run once from the script editor (choose checkSetup, then ▶ Run) to give the script the Google permissions it needs.
+// It checks the spreadsheet, the Drive folder for working out and notes, and email for parent-message alerts.
+function checkSetup() {
+  const out = [];
+  out.push("Spreadsheet: " + SpreadsheetApp.getActive().getName() + " ✓");
+  out.push("Drive folder: " + notesFolder_().getName() + " ✓");
+  out.push("Email alerts left today: " + MailApp.getRemainingDailyQuota() + " ✓");
+  Logger.log(out.join("\n"));
+  return out.join("\n");
+}
+// Run fn while holding the script lock (for the quick sheet writes).
+function withLock_(fn) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try { return fn(); } finally { lock.releaseLock(); }
 }
 
 /* ---------- student actions ---------- */
@@ -193,21 +221,35 @@ function saveResult_(d) {
   const st = checkToken_(d.studentId, d.token);
   const name = st ? clean_(st.r[1]) : d.student;
   const rid = randomId_(12);
-  let working = [];
+  // 1. The results row, every time.
+  const row = withLock_(function () {
+    const sh = results_();
+    sh.appendRow([
+      new Date(), safe_(name, 60), safe_(d.topicTitle, 80), safe_(d.topic, 60), safe_(d.tier, 30), safe_(d.length, 20),
+      Number(d.right) || 0, Number(d.total) || 0, d.total ? Math.round((100 * d.right) / d.total) + "%" : "",
+      JSON.stringify(skills), safe_(d.report, 4000), new Date(Number(d.started) || Date.now()), new Date(Number(d.finished) || Date.now()),
+      st ? String(d.studentId) : "", st ? safe_(d.taskId, 40) : "", "", rid,
+    ]);
+    return sh.getLastRow();
+  });
+  // 2. Working out from the ✏️ pad (signed-in students): saved to Drive, then linked to the row. A problem here never loses the results.
   if (st && d.working && d.working.length) {
-    const folder = notesFolder_();
-    d.working.slice(0, 40).forEach(function (w) {
-      const m = /^data:image\/(jpeg|png);base64,(.+)$/.exec(String(w.image || "")); if (!m) return;
-      const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], "working-" + rid + "-q" + (Number(w.q) || 0) + (m[1] === "png" ? ".png" : ".jpg")));
-      working.push({ q: Number(w.q) || 0, label: safe_(w.label, 140), id: f.getId() });
+    const working = [];
+    try {
+      const folder = notesFolder_();
+      d.working.slice(0, 40).forEach(function (w) {
+        const m = /^data:image\/(jpeg|png);base64,(.+)$/.exec(String(w.image || "")); if (!m) return;
+        const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], "working-" + rid + "-q" + (Number(w.q) || 0) + (m[1] === "png" ? ".png" : ".jpg")));
+        working.push({ q: Number(w.q) || 0, label: safe_(w.label, 140), id: f.getId() });
+      });
+    } catch (err) { problem_("result (working out)", name, err); }
+    if (working.length) withLock_(function () {
+      const sh = results_();
+      // The row may have moved if another result arrived: find it by its result ID.
+      let r = row; if (clean_(sh.getRange(r, 17).getValue()) !== rid) { const ids = sh.getRange(2, 17, Math.max(1, sh.getLastRow() - 1), 1).getValues(); r = 0; for (let i = ids.length - 1; i >= 0; i--) if (clean_(ids[i][0]) === rid) { r = i + 2; break; } }
+      if (r) sh.getRange(r, 16).setValue(JSON.stringify(working));
     });
   }
-  results_().appendRow([
-    new Date(), safe_(name, 60), safe_(d.topicTitle, 80), safe_(d.topic, 60), safe_(d.tier, 30), safe_(d.length, 20),
-    Number(d.right) || 0, Number(d.total) || 0, d.total ? Math.round((100 * d.right) / d.total) + "%" : "",
-    JSON.stringify(skills), safe_(d.report, 4000), new Date(Number(d.started) || Date.now()), new Date(Number(d.finished) || Date.now()),
-    st ? String(d.studentId) : "", st ? safe_(d.taskId, 40) : "", working.length ? JSON.stringify(working) : "", rid,
-  ]);
   return { ok: true, linked: !!st };
 }
 function status_(d) {
@@ -469,12 +511,16 @@ function saveProgress_(d) {
   const sid = String(d.studentId), key = String(d.key || "").slice(0, 80), data = String(d.data || "");
   if (!key || !data) return { ok: false, error: "nothing" };
   if (data.length > 3000000) return { ok: false, error: "too-big" };
-  const p = findProgress_(sid, key);
-  let fileId = p ? clean_(p.r[6]) : "";
+  const p0 = findProgress_(sid, key);
+  let fileId = p0 ? clean_(p0.r[6]) : "";
+  // The saved answers go in a Drive file (so another device can carry on). If Drive fails, the progress row is still saved.
   try { if (fileId) DriveApp.getFileById(fileId).setContent(data); else throw 0; }
-  catch (e) { fileId = notesFolder_().createFile("progress-" + sid + "-" + key + ".json", data, "application/json").getId(); }
-  const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId, Number(d.right) || 0, safe_(d.taskId, 40), safe_(d.report, 4000)];
-  if (p) p.sh.getRange(p.row, 1, 1, row.length).setValues([row]); else progress_().appendRow(row);
+  catch (e) { try { fileId = notesFolder_().createFile("progress-" + sid + "-" + key + ".json", data, "application/json").getId(); } catch (err) { problem_("saveProgress (Drive)", sid, err); } }
+  withLock_(function () {
+    const p = findProgress_(sid, key);
+    const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId, Number(d.right) || 0, safe_(d.taskId, 40), safe_(d.report, 4000)];
+    if (p) p.sh.getRange(p.row, 1, 1, row.length).setValues([row]); else progress_().appendRow(row);
+  });
   return { ok: true };
 }
 function getProgress_(d) {

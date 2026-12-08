@@ -546,3 +546,10 @@ Every page loads `shared/update.js`, which compares the page's version (the `?v=
 ## Number pad
 
 Questions answered with a number, fraction, ratio, list or coordinates have a **🔢 number pad** (digits, −, ., ⌫ and the separators the answer needs: / and space for fractions, : for ratios, commas for lists, brackets for coordinates). It shows by default on touch screens (and keeps the device's own keyboard out of the way), starts hidden with a mouse, and **Show/Hide number pad** is remembered on each device.
+
+## When results don't arrive
+
+- The script saves the **results row first, every time**; working-out pictures and in-progress files go to Drive afterwards, so a Drive problem can't lose results. Results and progress only lock the sheet for the quick writes.
+- Anything that goes wrong is noted on a **Problems** tab in the sheet (time, action, student, error).
+- **checkSetup**: run it once from the script editor (choose `checkSetup`, press ▶ Run, and allow the permissions) after updating the script, or if results stop arriving.
+- On the student's device, results are checked as received. If not (no internet, or a problem with the script), they're **kept on the device and sent automatically** the next time the site opens (or when the internet comes back); the student's page shows them as waiting, with **Send now**.
