@@ -538,3 +538,7 @@ A separate tutor-only app for planning lessons: `plan/` (add it to the Home Scre
 - **After the lesson:** tick Taught and note how it went. **⧉ Copy to next week**, **🖨 Print** a lesson plan, and **📅 Export** upcoming lessons as a calendar file for Apple, Google or Outlook.
 - Lessons for unplanned dates in the coming week get an orange dot.
 - Lessons are saved in the Plans sheet (extra columns: Student name, Length, Place, Lesson plan, How it went, Repeat series), so lessons for students with accounts also show in the portal's lesson planner. Saving from either keeps the other's fields.
+
+## Updates
+
+Every page loads `shared/update.js`, which compares the page's version (the `?v=` on the script) with `version.json`. When a newer version is published, open pages and Home Screen apps show **✨ A new update is ready · Update now**, so nobody needs a new link. To publish an update: `sh tools/bump-version.sh` (bumps `?v=` on every page and `version.json` together), then commit and push.
