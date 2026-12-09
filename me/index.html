@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-5">
-<script src="../shared/theme.js?v=20261209-5"></script>
-<script src="../shared/update.js?v=20261209-5"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261209-6">
+<script src="../shared/theme.js?v=20261209-6"></script>
+<script src="../shared/update.js?v=20261209-6"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -48,19 +48,24 @@
     .muted, .meta { color: #555 !important; }
   }
   .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ask-item { border-top: 1px solid var(--line, #e4ddcc); padding: 10px 0; }
+.ask-item:first-of-type { border-top: 0; }
+.ask-q { margin: 4px 0; }
+.ask-reply { background: var(--good-bg, #e8f5e3); border-left: 5px solid var(--good, #449731); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+.new-badge { display: inline-block; background: #ef6014; color: #fff; border-radius: 999px; padding: 1px 9px; font-size: .8rem; font-weight: 700; vertical-align: middle; }
 </style>
 </head>
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261209-5"></script>
-<script src="../shared/student.js?v=20261209-5"></script>
-<script src="../shared/sets.js?v=20261209-5"></script>
-<script src="../shared/notes.js?v=20261209-5"></script>
-<script src="../shared/ks3.js?v=20261209-5"></script>
-<script src="../shared/ks4.js?v=20261209-5"></script>
-<script src="../shared/games.js?v=20261209-5"></script>
-<script src="../shared/programmes.js?v=20261209-5"></script>
+<script src="../shared/config.js?v=20261209-6"></script>
+<script src="../shared/student.js?v=20261209-6"></script>
+<script src="../shared/sets.js?v=20261209-6"></script>
+<script src="../shared/notes.js?v=20261209-6"></script>
+<script src="../shared/ks3.js?v=20261209-6"></script>
+<script src="../shared/ks4.js?v=20261209-6"></script>
+<script src="../shared/games.js?v=20261209-6"></script>
+<script src="../shared/programmes.js?v=20261209-6"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -306,6 +311,24 @@ function skillPicture(results) {
   return [...map.values()];
 }
 
+// Questions they've asked (🙋 on a practice question), newest first; a reply they haven't seen yet is marked New.
+function askCard(d) {
+  const qs = (d.questions || []).slice().sort((a, b) => new Date(b.asked) - new Date(a.asked));
+  if (!qs.length) return "";
+  const fresh = qs.filter((q) => (q.reply || q.done) && !q.seen).length;
+  const row = (q) => `<div class="ask-item">
+    <div class="meta">${esc(q.topic)}${q.skill ? ` · ${esc(q.skill)}` : ""} · ${day(q.asked)}</div>
+    <div class="ask-q">${esc(q.question)}</div>
+    ${q.text ? `<div class="meta">You asked: “${esc(q.text)}”</div>` : ""}
+    ${q.reply ? `<div class="ask-reply">${!q.seen ? `<span class="new-badge">New</span> ` : ""}<strong>Reply:</strong> ${esc(q.reply).replace(/\n/g, "<br>")}</div>`
+      : q.done ? `<div class="ask-reply">${!q.seen ? `<span class="new-badge">New</span> ` : ""}Your tutor has seen this and will go through it with you.</div>`
+      : `<div class="meta">⏳ Waiting for a reply</div>`}</div>`;
+  return `<div class="card no-print"><h2>🙋 My questions${fresh ? ` <span class="new-badge">${fresh} new repl${fresh === 1 ? "y" : "ies"}</span>` : ""}</h2>
+    <p class="muted">Questions you've asked your tutor from a practice question.</p>
+    ${qs.slice(0, 3).map(row).join("")}
+    ${qs.length > 3 ? `<details><summary class="muted">Older questions (${qs.length - 3})</summary>${qs.slice(3).map(row).join("")}</details>` : ""}</div>`;
+}
+
 function render(s, d) {
   const results = d.results || [], tasks = d.tasks || [];
   const notes = (d.notes || []).slice().sort((a, b) => new Date(b.created) - new Date(a.created));
@@ -343,6 +366,8 @@ function render(s, d) {
       ${open.length ? open.map(taskRow).join("") : `<p class="muted"><span class="no-print">No tasks right now. Choose your own practice below!</span><span class="print-only">No open tasks.</span></p>`}
       ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
     </div>
+
+    ${askCard(d)}
 
     ${ks3Card(d)}
 

@@ -562,6 +562,10 @@ On a student's results, tap a section heading (or its ▾) to close or open it; 
 
 In a lesson in SKP Planner, **📊 PowerPoint** downloads a slide deck made from the plan (`plan/deck.js`, using PptxGenJS from `plan/vendor/`, MIT licence): title; "Today we will…" (the skills); Starter (the plan's starter plus 4 recap questions on the student's last lesson's skills); for each skill a worked example (question, then the method) and three "Your turn" questions with diagrams; Activities and Resources (from the plan); exit questions; Homework; and Answers. Speaker notes hold each answer and method. Questions come from the practice site's question makers, so every deck is new. SKP logo and colours, Arial, large text.
 
+## Ask my tutor
+
+Every practice question has **🙋 Ask your tutor about this question**. A signed-in student can add a short message; it goes to the "Student questions" tab of the sheet (action `ask`), the tutor gets an email (one per student until replied to), and it appears on the portal's **🙋 Questions** tab with their answer so far and a link to the question (the topic's report page with `ask`, showing the question, diagram, answer and method). The tutor replies or ticks "Dealt with"; the reply shows in **🙋 My questions** on the student's page, marked New until seen. Removing a student removes their questions.
+
 ## Lesson worksheets (SKP Planner)
 
 In a lesson in SKP Planner, **📝 Worksheet** opens a printable worksheet in a new tab (`plan/worksheet.js`, reusing the question code in `plan/deck.js`): name, date and score box; a green warm-up on the student's last lesson's skills; a section of questions on each skill (3–10 each, diagrams kept), with working space and an answer line; and an answers page with short methods for the tutor. Buttons at the top change the number of questions, turn the answers page on or off, get new questions, and print or save as PDF (A4).

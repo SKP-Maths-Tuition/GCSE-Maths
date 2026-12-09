@@ -641,8 +641,11 @@
           <div class="check-row"><button class="primary" id="checkBtn">Check answer</button>
             <button type="button" class="linkish skip-btn" id="skipBtn">Skip this question →</button></div>
           <div id="fb"></div>
+          <div class="ask no-print"><button type="button" class="linkish" id="askBtn">🙋 Ask ${TUTOR_NAME} about this question</button>
+            <div id="askBox" hidden></div></div>
         </div>`;
       const input = app.querySelector("#ans");
+      wireAsk(q, i, () => (q.type === "mc" ? (choice === null ? "" : studentText(q, choice)) : input ? input.value : ""));
       const warn = app.querySelector("#warn");
       if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), String(i), `Question ${i + 1}: ${plain(q.q)}`, RESULTS_URL ? (window.Student && window.Student.get() ? `Your working out is sent to ${TUTOR_NAME} with your results.` : `Your working out stays on this device. Sign in on your own page to send it to ${TUTOR_NAME}.`) : "");
       if (input) input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } });
@@ -712,6 +715,39 @@
         nb.focus();
         nb.onclick = () => { window.scrollTo(0, 0); questionScreen(); };
       }
+    }
+
+    // 🙋 Ask the tutor about this question: goes to the tutor portal (🙋 Questions) with a link that shows the question;
+    // the reply appears on the student's own page.
+    function wireAsk(q, i, current) {
+      const btn = app.querySelector("#askBtn"), box = app.querySelector("#askBox");
+      btn.onclick = () => {
+        if (!box.hidden) { box.hidden = true; return; }
+        box.hidden = false;
+        const me = me$();
+        if (!RESULTS_URL || !me) {
+          const body = `I'm stuck on this question (${topic.title}, ${q.skill.name}):\n\n${plain(q.q)}`;
+          box.innerHTML = `<p class="note">To ask from here, sign in on your own page first (My page). Or <a href="mailto:${TUTOR_EMAIL}?subject=${encodeURIComponent("Question about " + topic.title)}&body=${encodeURIComponent(body)}">email ${TUTOR_NAME}</a>.</p>`;
+          return;
+        }
+        box.innerHTML = `<label for="askText" class="muted">What are you stuck on? (You can leave this empty.)</label>
+          <textarea id="askText" rows="3" maxlength="1000" placeholder="e.g. I don't know where to start, or I don't get step 2"></textarea>
+          <div class="ask-foot"><button type="button" class="primary" id="askSend">Send to ${TUTOR_NAME}</button><span id="askMsg" class="muted"></span></div>`;
+        const send = box.querySelector("#askSend"), msg = box.querySelector("#askMsg");
+        box.querySelector("#askText").focus();
+        send.onclick = async () => {
+          send.disabled = true; msg.textContent = "Sending…";
+          let link = "";
+          try { link = new URL("report.html", location.href).href.split("?")[0] + "#" + encode({ v: 1, t: topic.id, n: state.n, tr: state.tr, p: state.p, s: state.s, a: state.a.slice(0, i), k: state.k.slice(0, i), st: state.st, u: Date.now(), ip: 1, ask: i, aa: String(current() || "").slice(0, 200) }); } catch (e) {}
+          try {
+            const r = await Student.api("ask", { studentId: me.sid, token: me.token, topic: topic.title, skill: `${q.skill.name} (grade ${q.skill.grade})`,
+              question: plain(q.q).slice(0, 1500), answer: String(current() || "").slice(0, 200), text: box.querySelector("#askText").value, link });
+            if (!r.ok) throw new Error(r.error || "");
+            box.innerHTML = `<p class="ask-done">✓ Sent to ${TUTOR_NAME}. Their reply will be on <a href="${Student.pageUrl(me)}" target="_blank">your page</a>. You can keep going: answer this question, or skip it.</p>`;
+            btn.textContent = "🙋 Ask another question about this";
+          } catch (e) { send.disabled = false; msg.textContent = /signed-out/.test(e.message) ? "You've been signed out. Sign in on your page, then try again." : "Couldn't send. Check your internet and try again."; }
+        };
+      };
     }
 
     function endScreen() {
@@ -840,6 +876,11 @@
         ${focus.length ? `<p><strong>Focus next:</strong> ${focus.map((r) => `${r.skill.name} (grade ${r.skill.grade})`).join(", ")}</p>` : `<p><strong>No skills scored zero.</strong></p>`}
         <button class="no-print" onclick="window.print()">🖨️ Print or save as PDF</button>
       </div>
+      ${typeof data.ask === "number" && full[data.ask] ? (() => { const q = full[data.ask]; return `<div class="card ask-card"><h2>🙋 ${esc(data.n)} asked about question ${data.ask + 1}</h2>
+        <div class="qreport"><div class="head"><span>${q.skill.name} (grade ${q.skill.grade})</span></div><div class="question">${q.q}</div>
+        ${q.type === "mc" ? `<ol type="A">${q.options.map((o) => `<li>${o}</li>`).join("")}</ol>` : ""}
+        <p class="ans">Their answer when they asked: <strong>${esc(data.aa || "(nothing yet)")}</strong> · Correct answer: <strong>${esc(answerText(q))}</strong></p>
+        <details class="method" open><summary>Method</summary><div>${q.method}</div></details></div></div>`; })() : ""}
       <div class="card"><h2>Skills</h2>${skillTable(rows, topic, data.n, location.href)}</div>
       <div class="card"><h2>${unfinished ? "Questions answered so far" : "Every question"}</h2>
         ${quiz.map((q, i) => `

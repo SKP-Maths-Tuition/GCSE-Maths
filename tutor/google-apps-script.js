@@ -16,6 +16,7 @@
 //   Plans    – your lesson planner: each tutoring session, and the skills you plan to teach
 //   Parents  – parents' sign-ins, and which children each can see (read-only)
 //   Messages – messages between you and parents (you get an email when a parent writes)
+//   Student questions – questions students ask you from a practice question (🙋 Ask my tutor)
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -124,7 +125,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_() });
 }
 
 function doPost(e) {
@@ -157,6 +158,7 @@ function doPost(e) {
     if (a === "parentLogout") return json_(asParent_(function () { return logout_({ studentId: d.parentId, token: d.token }); }));
     if (a === "parentNote") return json_(parentNote_(d));
     if (a === "parentSend") return json_(parentSend_(d));
+    if (a === "ask") return json_(studentAsk_(d));
     if (a === "saveProgress") return json_(saveProgress_(d));
     if (a === "getProgress") return json_(getProgress_(d));
     if (a === "clearProgress") return json_(clearProgress_(d));
@@ -178,6 +180,8 @@ function doPost(e) {
     if (a === "removeParent") return json_(removeParent_(d));
     if (a === "sendMessage") return json_(tutorSend_(d));
     if (a === "readMessages") return json_(tutorRead_(d));
+    if (a === "replyAsk") return json_(replyAsk_(d));
+    if (a === "deleteAsk") return json_(deleteAsk_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
     if (a === "deleteNote") return json_(deleteNote_(d));
@@ -366,6 +370,7 @@ function me_(d) {
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
     notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
+    questions: studentAsks_(sid),
     progress: allProgress_().filter(function (x) { return x.studentId === sid; }) };
 }
 
@@ -391,7 +396,8 @@ function removeStudent_(d) {
     removed = deleteResults_({ studentId: d.studentId, name: name }).removed;
     allNotes_().forEach(function (n) { if (n.studentId === String(d.studentId)) deleteNote_({ noteId: n.id }); });
   }
-  // Their tasks, lesson plans and unfinished practice go too.
+  // Their tasks, lesson plans, questions and unfinished practice go too.
+  allAsks_().forEach(function (q) { if (q.studentId === String(d.studentId)) deleteAsk_({ id: q.id }); });
   allPlans_().forEach(function (p) { if (p.studentId === String(d.studentId)) deletePlan_({ id: p.id }); });
   rows_(progress_()).forEach(function (r) { if (clean_(r[0]) === String(d.studentId)) clearProgressRow_(String(d.studentId), clean_(r[1])); });
   const tsh = tasks_(), trows = rows_(tsh);
@@ -645,6 +651,52 @@ function parentNote_(d) {
   const n = findNote_(d.noteId); if (!n || children_(p.r).indexOf(clean_(n.r[1])) < 0) return { ok: false, error: "no-note" };
   return getNote_({ key: TUTOR_PASSWORD, noteId: d.noteId });
 }
+
+/* ---------- questions from students ("Ask my tutor" on a practice question) ---------- */
+const ASK_HEADERS = ["Question ID", "Student ID", "Student", "Topic", "Skill", "The question", "Their answer so far", "Their message", "Asked", "Your reply", "Replied", "Reply seen", "Question link", "Dealt with"];
+const asks_ = () => sheet_("Student questions", ASK_HEADERS);
+function askRow_(r) {
+  return { id: clean_(r[0]), studentId: clean_(r[1]), student: clean_(r[2]), topic: clean_(r[3]), skill: clean_(r[4]), question: clean_(r[5]), answer: clean_(r[6]),
+    text: clean_(r[7]), asked: r[8], reply: clean_(r[9]), replied: r[10] || "", seen: !!r[11], link: clean_(r[12]), done: !!r[13] };
+}
+function allAsks_() { return rows_(asks_()).map(askRow_).slice(-500); }
+// A student's questions. Showing them marks your replies as seen (the list returned still says which were new).
+function studentAsks_(sid) {
+  const sh = asks_(), rows = rows_(sh), out = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (clean_(rows[i][1]) !== sid) continue;
+    const q = askRow_(rows[i]); delete q.link; out.push(q);
+    if ((q.reply || q.done) && !q.seen) sh.getRange(i + 2, 12).setValue(new Date());
+  }
+  return out.slice(-30);
+}
+function studentAsk_(d) {
+  const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
+  const sid = clean_(st.r[0]), name = clean_(st.r[1]);
+  const link = /^https?:\/\/\S+$/.test(String(d.link || "")) && String(d.link).length < 6000 ? String(d.link) : "";
+  // One email per student until you've dealt with their questions (no flood of emails).
+  const waiting = rows_(asks_()).some(function (r) { return clean_(r[1]) === sid && !r[9] && !r[13]; });
+  asks_().appendRow([randomId_(12), sid, safe_(name, 40), safe_(d.topic, 120), safe_(d.skill, 120), safe_(d.question, 1500), safe_(d.answer, 200), safe_(cleanText_(d.text), 1000), new Date(), "", "", "", link, ""]);
+  if (!waiting) {
+    try {
+      MailApp.sendEmail(ALERT_EMAIL || Session.getEffectiveUser().getEmail(), name + " is stuck on a question",
+        name + " asked for help with a question on " + String(d.topic || "practice") + (d.skill ? " (" + d.skill + ")" : "") + ":\n\n" + String(d.question || "").slice(0, 300) +
+        (d.text ? "\n\nTheir message: " + cleanText_(d.text).slice(0, 300) : "") +
+        "\n\nReply in the tutor portal (🙋 Questions).\n\nYou won't get another email from " + name + " until you've replied.");
+    } catch (e) {}
+  }
+  return { ok: true };
+}
+function findAsk_(id) { const sh = asks_(), rows = rows_(sh); for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === String(id)) return { sh: sh, row: i + 2, r: rows[i] }; return null; }
+// Your reply (can be empty, e.g. "we'll go through it in the lesson" is just ticking Dealt with).
+function replyAsk_(d) {
+  const q = findAsk_(d.id); if (!q) return { ok: false, error: "no-question" };
+  const text = cleanText_(d.text);
+  if (text) q.sh.getRange(q.row, 10, 1, 3).setValues([[safe_(text, 2000), new Date(), ""]]);
+  q.sh.getRange(q.row, 14).setValue(d.done === false ? "" : new Date());
+  return { ok: true };
+}
+function deleteAsk_(d) { const q = findAsk_(d.id); if (q) q.sh.deleteRow(q.row); return { ok: true }; }
 
 /* ---------- messages between the tutor and parents ---------- */
 // Email alerts for new messages from parents go here (leave "" to use the Google account that runs this script).

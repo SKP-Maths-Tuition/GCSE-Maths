@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-5">
-<script src="../shared/theme.js?v=20261209-5"></script>
-<script src="../shared/update.js?v=20261209-5"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261209-6">
+<script src="../shared/theme.js?v=20261209-6"></script>
+<script src="../shared/update.js?v=20261209-6"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -77,20 +77,26 @@
   .card.folded h2 { margin-bottom: 0 !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media print { .card.folded > *:not(:first-child) { display: revert !important; } .fold-btn { display: none; } }
+#askPanel .ask-item { border-top: 1px solid var(--line, #e4ddcc); padding: 12px 0; display: grid; gap: 6px; }
+#askPanel .ask-q { background: var(--pale, #f4f7fb); border-radius: 8px; padding: 8px 12px; }
+#askPanel .ask-msg { font-style: italic; }
+#askPanel textarea { width: 100%; font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid #c9c0aa; }
+#askPanel .ask-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#askPanel .ask-sent { background: var(--good-bg, #e8f5e3); border-left: 5px solid var(--good, #449731); border-radius: 8px; padding: 6px 12px; }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261209-5"></script>
-<script src="../shared/notes.js?v=20261209-5"></script>
-<script src="../shared/student.js?v=20261209-5"></script>
-<script src="../shared/sets.js?v=20261209-5"></script>
-<script src="../shared/catalogue.js?v=20261209-5"></script>
-<script src="planner.js?v=20261209-5"></script>
-<script src="../shared/messages.js?v=20261209-5"></script>
-<script src="../shared/ks3.js?v=20261209-5"></script>
-<script src="../shared/ks4.js?v=20261209-5"></script>
-<script src="../shared/programmes.js?v=20261209-5"></script>
+<script src="../shared/config.js?v=20261209-6"></script>
+<script src="../shared/notes.js?v=20261209-6"></script>
+<script src="../shared/student.js?v=20261209-6"></script>
+<script src="../shared/sets.js?v=20261209-6"></script>
+<script src="../shared/catalogue.js?v=20261209-6"></script>
+<script src="planner.js?v=20261209-6"></script>
+<script src="../shared/messages.js?v=20261209-6"></script>
+<script src="../shared/ks3.js?v=20261209-6"></script>
+<script src="../shared/ks4.js?v=20261209-6"></script>
+<script src="../shared/programmes.js?v=20261209-6"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -105,7 +111,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a><a class="btn-wb" href="../plan/">📅 Planner</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [];
+let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [], asks = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -124,7 +130,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || []; asks = data.asks || [];
   return true;
 }
 
@@ -247,6 +253,58 @@ async function markRead() {
   setTimeout(() => { messages.forEach((m) => { if (m.parentId === pid && m.from === "parent") m.readByTutor = true; }); if (TAB === "messages" && MSG_WITH === pid) refreshMessages(); }, 4000);
 }
 
+/* ---------- questions from students (🙋 Ask my tutor) ---------- */
+const askOpen = () => asks.filter((q) => !q.reply && !q.done);
+function askTabLabel() { const n = askOpen().length; return `🙋 Questions${n ? `<span class="unread-dot">${n}</span>` : ""}`; }
+function asksPanel() {
+  const open = askOpen().sort((a, b) => new Date(a.asked) - new Date(b.asked)), dealt = asks.filter((q) => q.reply || q.done).sort((a, b) => new Date(b.asked) - new Date(a.asked));
+  const item = (q, isOpen) => `<div class="ask-item" data-id="${esc(q.id)}">
+    <div class="ask-head"><strong>${esc(q.student)}</strong> <span class="muted">· ${esc(q.topic)}${q.skill ? ` · ${esc(q.skill)}` : ""} · ${day(q.asked)} ${new Date(q.asked).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span></div>
+    <div class="ask-q">${esc(q.question)}</div>
+    ${q.answer ? `<div class="muted">Their answer so far: <strong>${esc(q.answer)}</strong></div>` : ""}
+    ${q.text ? `<div class="ask-msg">“${esc(q.text)}”</div>` : ""}
+    ${q.link ? `<a href="${esc(q.link)}" target="_blank" rel="noopener">🔎 See the question with its diagram, answer and method</a>` : ""}
+    ${isOpen ? `<textarea rows="3" class="ask-reply-box" placeholder="Write a reply. ${esc(q.student)} sees it on their page."></textarea>
+      <div class="ask-actions"><button type="button" class="primary ask-send">Send reply</button>
+        <button type="button" class="ask-done-btn" title="No reply: e.g. you'll go through it in the next lesson">✓ Dealt with (no reply)</button>
+        <span class="ask-msg-out muted"></span></div>`
+      : `${q.reply ? `<div class="ask-sent"><strong>Your reply:</strong> ${esc(q.reply).replace(/\n/g, "<br>")}</div>` : `<div class="muted">✓ Marked as dealt with.</div>`}
+         <div class="muted" style="font-size:.85rem">${q.seen ? "✓ Seen by the student" : "Not seen yet"} · <button type="button" class="linkish ask-del">Delete</button></div>`}
+  </div>`;
+  return `<h2>🙋 Questions from students</h2>
+    <p class="muted">When a student presses 🙋 Ask on a practice question, it comes here and you get an email. Your reply shows on their page.</p>
+    ${open.length ? open.map((q) => item(q, true)).join("") : `<p>No questions waiting. 🎉</p>`}
+    ${dealt.length ? `<details style="margin-top:12px"><summary class="muted">Answered (${dealt.length})</summary>${dealt.map((q) => item(q, false)).join("")}</details>` : ""}`;
+}
+function refreshAsks() {
+  const box = app.querySelector("#askPanel"); if (!box) return;
+  box.innerHTML = asksPanel(); wireAsks();
+  const tab = app.querySelector('[data-tab="questions"]'); if (tab) tab.innerHTML = askTabLabel();
+}
+function wireAsks() {
+  const box = app.querySelector("#askPanel"); if (!box) return;
+  box.querySelectorAll(".ask-item").forEach((el) => {
+    const q = asks.find((x) => x.id === el.dataset.id); if (!q) return;
+    const out = el.querySelector(".ask-msg-out");
+    const reply = async (done) => {
+      const text = done ? "" : el.querySelector(".ask-reply-box").value.trim();
+      if (!done && !text) { out.textContent = "Write a reply first, or press Dealt with."; return; }
+      el.querySelectorAll("button").forEach((b) => (b.disabled = true)); out.textContent = "Saving…";
+      try {
+        if (!DEMO) { const r = await tutorPost("replyAsk", { id: q.id, text, done: true }); if (!r.ok) throw 0; }
+        if (text) { q.reply = text; q.replied = new Date().toISOString(); } q.done = true; q.seen = false; refreshAsks();
+      } catch (e) { el.querySelectorAll("button").forEach((b) => (b.disabled = false)); out.textContent = "Couldn't save. Check your connection and try again."; }
+    };
+    const send = el.querySelector(".ask-send"); if (send) send.onclick = () => reply(false);
+    const dn = el.querySelector(".ask-done-btn"); if (dn) dn.onclick = () => reply(true);
+    const del = el.querySelector(".ask-del");
+    if (del) del.onclick = async () => {
+      if (!confirm("Delete this question?")) return;
+      try { if (!DEMO) await tutorPost("deleteAsk", { id: q.id }); asks = asks.filter((x) => x !== q); refreshAsks(); } catch (e) {}
+    };
+  });
+}
+
 /* ---------- tabs ---------- */
 let TAB = (() => { try { return sessionStorage.getItem("skp-portal-tab") || "results"; } catch (e) { return "results"; } })();
 function showTab(t) {
@@ -262,7 +320,7 @@ function render() {
   const list = students();
   const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   const unread = messages.filter((m) => m.from === "parent" && !m.readByTutor).length;
-  const tabs = [["results", "📊 Results"], ["students", "👥 Students"], ["parents", "👪 Parents"], ["messages", `💬 Messages${unread ? `<span class="unread-dot">${unread}</span>` : ""}`], ["tasks", "📌 Tasks"]];
+  const tabs = [["results", "📊 Results"], ["students", "👥 Students"], ["questions", askTabLabel()], ["parents", "👪 Parents"], ["messages", `💬 Messages${unread ? `<span class="unread-dot">${unread}</span>` : ""}`], ["tasks", "📌 Tasks"]];
   app.innerHTML = `${header}
     ${DEMO ? `<div class="demo-banner">Example data only. These aren't real students.</div>` : ""}
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${TAB === k}" class="${TAB === k ? "on" : ""}">${l}</button>`).join("")}
@@ -279,8 +337,9 @@ function render() {
     <div id="view"></div>
     </section>
     ${manageCard()}
-    <section class="panel" data-panel="messages" ${TAB === "messages" ? "" : "hidden"}><div class="card" id="msgPanel">${messagesPanel()}</div></section>`;
-  wireMessages();
+    <section class="panel" data-panel="messages" ${TAB === "messages" ? "" : "hidden"}><div class="card" id="msgPanel">${messagesPanel()}</div></section>
+    <section class="panel" data-panel="questions" ${TAB === "questions" ? "" : "hidden"}><div class="card" id="askPanel">${asksPanel()}</div></section>`;
+  wireMessages(); wireAsks();
   if (TAB === "messages") markRead();
   app.querySelectorAll(".tabs [data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   wireManage();
