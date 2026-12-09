@@ -557,3 +557,7 @@ Questions answered with a number, fraction, ratio, list or coordinates have a **
 ## Folding sections (tutor portal)
 
 On a student's results, tap a section heading (or its ▾) to close or open it; **Close all sections / Open all** sit under the student's name. Closed sections are remembered on the device by name (so a closed Lesson planner stays closed for every student). Everything prints open.
+
+## Lesson PowerPoints (SKP Planner)
+
+In a lesson in SKP Planner, **📊 PowerPoint** downloads a slide deck made from the plan (`plan/deck.js`, using PptxGenJS from `plan/vendor/`, MIT licence): title; "Today we will…" (the skills); Starter (the plan's starter plus 4 recap questions on the student's last lesson's skills); for each skill a worked example (question, then the method) and three "Your turn" questions with diagrams; Activities and Resources (from the plan); exit questions; Homework; and Answers. Speaker notes hold each answer and method. Questions come from the practice site's question makers, so every deck is new. SKP logo and colours, Arial, large text.

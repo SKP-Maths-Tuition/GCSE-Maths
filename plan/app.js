@@ -212,6 +212,7 @@
         </div>
         <div class="dlg-foot">
           <button type="submit" class="primary" id="save">Save</button>
+          <button type="button" id="deck" title="Slides from this plan, with worked examples and questions on each skill">📊 PowerPoint</button>
           ${isNew ? "" : `<button type="button" id="copy" title="A new lesson a week later with the same plan">⧉ Copy to next week</button><button type="button" id="print">🖨 Print</button>`}
           <span class="grow"></span>
           ${isNew ? "" : `<button type="button" class="linkish danger" id="del">Delete</button>`}
@@ -284,6 +285,20 @@
         const one = { ...x, id: "", date: addDays(x.date, 7), done: false, reflection: "", series: "" };
         try { const r = await post("savePlan", one); if (!r.ok) throw 0; one.id = r.id; lessons.push(one); flash = `Copied to ${fmt(one.date)}.`; cursor = one.date; dlg.close(); render(); }
         catch (e) { dlg.querySelector("#err").textContent = "Couldn't copy. Check your connection and try again."; }
+      };
+      const dk = f.querySelector("#deck");
+      dk.onclick = async () => {
+        grab();
+        const err = dlg.querySelector("#err");
+        if (!x.skills.length && !x.focus) { err.textContent = "Add a lesson focus or some skills first: the slides are made from them."; return; }
+        dk.disabled = true; dk.textContent = "Making slides…"; err.textContent = "";
+        // The starter recaps the skills from this student's last lesson, if there was one.
+        const prevL = lessons.filter((o) => o.id !== x.id && (x.studentId ? o.studentId === x.studentId : x.name && o.name === x.name) && o.date < x.date && (o.skills || []).length).sort(byTime).pop();
+        try {
+          const r = await window.LessonDeck.make({ who: who(x), date: x.date, time: x.time, focus: x.focus, skills: x.skills, plan: x.plan }, { recap: prevL ? prevL.skills : [] });
+          dk.textContent = "✓ Downloaded"; setTimeout(() => { dk.disabled = false; dk.textContent = "📊 PowerPoint"; }, 2500);
+          err.innerHTML = `<span style="color:var(--good)">✓ ${esc(r.fileName)} is in your downloads. Each time you press PowerPoint you get new questions.</span>`;
+        } catch (e) { dk.disabled = false; dk.textContent = "📊 PowerPoint"; err.textContent = "Couldn't make the slides: " + (e && e.message || e); }
       };
       const pr = f.querySelector("#print");
       if (pr) pr.onclick = () => { grab(); printLesson(x); };
