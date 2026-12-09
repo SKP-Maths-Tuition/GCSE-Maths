@@ -553,3 +553,7 @@ Questions answered with a number, fraction, ratio, list or coordinates have a **
 - Anything that goes wrong is noted on a **Problems** tab in the sheet (time, action, student, error).
 - **checkSetup**: run it once from the script editor (choose `checkSetup`, press ▶ Run, and allow the permissions) after updating the script, or if results stop arriving.
 - On the student's device, results are checked as received. If not (no internet, or a problem with the script), they're **kept on the device and sent automatically** the next time the site opens (or when the internet comes back); the student's page shows them as waiting, with **Send now**.
+
+## Folding sections (tutor portal)
+
+On a student's results, tap a section heading (or its ▾) to close or open it; **Close all sections / Open all** sit under the student's name. Closed sections are remembered on the device by name (so a closed Lesson planner stays closed for every student). Everything prints open.

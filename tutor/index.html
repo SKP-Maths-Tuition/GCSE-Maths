@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261208-5">
-<script src="../shared/theme.js?v=20261208-5"></script>
-<script src="../shared/update.js?v=20261208-5"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261209-1">
+<script src="../shared/theme.js?v=20261209-1"></script>
+<script src="../shared/update.js?v=20261209-1"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -64,20 +64,33 @@
   #manage summary { cursor: pointer; font-size: 1.1rem; color: var(--navy); }
   .demo-banner { background: #fff3e2; border: 1px solid #f3c27a; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-weight: 700; color: #8a4b00; }
   @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
+  /* folding sections */
+  .fold-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: -4px 0 12px; }
+  .fold-bar button { padding: 6px 12px; font-size: .9rem; border-radius: 999px; }
+  .fold-h { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .fold-btn { border: 0; background: transparent; padding: 0 4px; font-size: 1.1rem; line-height: 1; color: var(--muted); min-width: 0; box-shadow: none; }
+  .fold-btn span[aria-hidden] { display: inline-block; transition: transform .15s; }
+  .card.folded .fold-btn span[aria-hidden] { transform: rotate(-90deg); }
+  .card.folded { padding-bottom: 10px; }
+  .card.folded > *:not(:first-child) { display: none !important; }
+  .card.folded > .topic-title > *:not(h2), .card.folded > .row-between > *:not(h2) { display: none !important; }
+  .card.folded h2 { margin-bottom: 0 !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media print { .card.folded > *:not(:first-child) { display: revert !important; } .fold-btn { display: none; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261208-5"></script>
-<script src="../shared/notes.js?v=20261208-5"></script>
-<script src="../shared/student.js?v=20261208-5"></script>
-<script src="../shared/sets.js?v=20261208-5"></script>
-<script src="../shared/catalogue.js?v=20261208-5"></script>
-<script src="planner.js?v=20261208-5"></script>
-<script src="../shared/messages.js?v=20261208-5"></script>
-<script src="../shared/ks3.js?v=20261208-5"></script>
-<script src="../shared/ks4.js?v=20261208-5"></script>
-<script src="../shared/programmes.js?v=20261208-5"></script>
+<script src="../shared/config.js?v=20261209-1"></script>
+<script src="../shared/notes.js?v=20261209-1"></script>
+<script src="../shared/student.js?v=20261209-1"></script>
+<script src="../shared/sets.js?v=20261209-1"></script>
+<script src="../shared/catalogue.js?v=20261209-1"></script>
+<script src="planner.js?v=20261209-1"></script>
+<script src="../shared/messages.js?v=20261209-1"></script>
+<script src="../shared/ks3.js?v=20261209-1"></script>
+<script src="../shared/ks4.js?v=20261209-1"></script>
+<script src="../shared/programmes.js?v=20261209-1"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -276,6 +289,7 @@ function render() {
     const s = list.find((x) => x.key === sel.value);
     history.replaceState(null, "", location.search + (s ? "#" + encodeURIComponent(s.key) : ""));
     app.querySelector("#view").innerHTML = s ? studentView(s) : "";
+    if (s) foldCards(app.querySelector("#view"));
     wireTaskDeletes(app.querySelector("#view"));
     wireNotes(app.querySelector("#view"));
     if (s) Planner.wire(app.querySelector("#view"), s, show);
@@ -556,6 +570,43 @@ function studentView(s) {
     ${noteCard(s)}
     ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
 }
+/* ---------- folding sections on a student's results ----------
+   Tap a section's heading (or its ▾) to close or open it. Which sections are closed is remembered on this device
+   (by section name, so "Lesson planner" stays closed for every student; topics by their name). */
+const FOLD_STORE = "skp-portal-folded";
+const folded = () => { try { return new Set(JSON.parse(localStorage.getItem(FOLD_STORE) || "[]")); } catch (e) { return new Set(); } };
+const saveFolded = (set) => { try { localStorage.setItem(FOLD_STORE, JSON.stringify([...set].slice(-300))); } catch (e) {} };
+function foldCards(view) {
+  const cards = [...view.querySelectorAll(":scope > .card")].slice(1), closed = folded();
+  const sectionKey = (h) => h.textContent.replace(/[^\p{L}\p{N} ]/gu, "").replace(/\d+/g, "").trim().toLowerCase();
+  const setOne = (card, shut) => {
+    card.classList.toggle("folded", shut);
+    const b = card.querySelector(".fold-btn"); b.setAttribute("aria-expanded", String(!shut)); b.title = shut ? "Open this section" : "Close this section";
+  };
+  cards.forEach((card) => {
+    const h = card.querySelector("h2"); if (!h) return;
+    const key = sectionKey(h); card.dataset.fold = key;
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fold-btn"; btn.innerHTML = `<span aria-hidden="true">▾</span><span class="sr-only">${esc(h.textContent)}</span>`;
+    h.prepend(btn); h.classList.add("fold-h");
+    const toggle = () => { const set = folded(), shut = !card.classList.contains("folded"); shut ? set.add(key) : set.delete(key); saveFolded(set); setOne(card, shut); };
+    btn.onclick = (e) => { e.stopPropagation(); toggle(); };
+    h.onclick = (e) => { if (!e.target.closest("a, button:not(.fold-btn), input, select, textarea")) toggle(); };
+    setOne(card, closed.has(key));
+  });
+  if (cards.length > 1) {
+    const bar = document.createElement("div");
+    bar.className = "fold-bar no-print";
+    bar.innerHTML = `<button type="button" data-all="close">▸ Close all sections</button><button type="button" data-all="open">▾ Open all</button>`;
+    bar.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+      const shut = b.dataset.all === "close", set = folded();
+      cards.forEach((c) => { if (!c.dataset.fold) return; shut ? set.add(c.dataset.fold) : set.delete(c.dataset.fold); setOne(c, shut); });
+      saveFolded(set);
+    }));
+    view.querySelector(":scope > .card").after(bar);
+  }
+}
+
 /* ---------- KS3 / GCSE programme: set the student's unit, see their progress ---------- */
 function ks3Card(s) {
   if (!s.sid || !window.KS3) return "";
