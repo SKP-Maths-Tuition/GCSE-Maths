@@ -22,7 +22,6 @@
       if (!window.Practice) await loadScript(`${ROOT}shared/engine.js?v=${v}`);
       if (!window.Diagrams) await loadScript(`${ROOT}shared/diagrams.js?v=${v}`);
       for (const id of TOPIC_IDS) { await loadScript(`${ROOT}${id}/questions.js?v=${v}`); if (window.TOPIC) TOPICS.push(window.TOPIC); }
-      if (!window.PptxGenJS) await loadScript(`${ROOT}plan/vendor/pptxgen.bundle.js`);
     })();
     ready.catch(() => { ready = null; TOPICS = []; });
     return ready;
@@ -78,6 +77,7 @@
   // o.recap: skill keys for the starter's recap questions (e.g. last lesson's). o.perSkill: "Your turn" questions per skill (default 3).
   async function make(lesson, o = {}) {
     await load();
+    if (!window.PptxGenJS) await loadScript(`${ROOT}plan/vendor/pptxgen.bundle.js`);
     const pptx = new window.PptxGenJS();
     pptx.layout = "LAYOUT_WIDE"; // 13.33 × 7.5 in
     pptx.author = "SKP Maths Tuition"; pptx.company = "SKP Maths Tuition"; pptx.title = `${lesson.focus || "Maths lesson"}: ${lesson.who}`;
@@ -175,5 +175,5 @@
     return { fileName, slides: pptx.slides ? pptx.slides.length : undefined };
   }
 
-  window.LessonDeck = { make, load };
+  window.LessonDeck = { make, load, question, answer, text, skillOf, ROOT };
 })();

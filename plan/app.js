@@ -213,6 +213,7 @@
         <div class="dlg-foot">
           <button type="submit" class="primary" id="save">Save</button>
           <button type="button" id="deck" title="Slides from this plan, with worked examples and questions on each skill">📊 PowerPoint</button>
+          <button type="button" id="ws" title="A printable worksheet on this lesson's skills, with an answers page">📝 Worksheet</button>
           ${isNew ? "" : `<button type="button" id="copy" title="A new lesson a week later with the same plan">⧉ Copy to next week</button><button type="button" id="print">🖨 Print</button>`}
           <span class="grow"></span>
           ${isNew ? "" : `<button type="button" class="linkish danger" id="del">Delete</button>`}
@@ -299,6 +300,19 @@
           dk.textContent = "✓ Downloaded"; setTimeout(() => { dk.disabled = false; dk.textContent = "📊 PowerPoint"; }, 2500);
           err.innerHTML = `<span style="color:var(--good)">✓ ${esc(r.fileName)} is in your downloads. Each time you press PowerPoint you get new questions.</span>`;
         } catch (e) { dk.disabled = false; dk.textContent = "📊 PowerPoint"; err.textContent = "Couldn't make the slides: " + (e && e.message || e); }
+      };
+      const ws = f.querySelector("#ws");
+      ws.onclick = async () => {
+        grab();
+        const err = dlg.querySelector("#err");
+        if (!x.skills.length) { err.textContent = "Add some skills first: the worksheet's questions are on them."; return; }
+        err.textContent = ""; ws.disabled = true;
+        const prevL = lessons.filter((o) => o.id !== x.id && (x.studentId ? o.studentId === x.studentId : x.name && o.name === x.name) && o.date < x.date && (o.skills || []).length).sort(byTime).pop();
+        try {
+          const r = await window.LessonWorksheet.make({ who: who(x), date: x.date, focus: x.focus, skills: x.skills }, { recap: prevL ? prevL.skills : [] });
+          err.innerHTML = `<span style="color:var(--good)">✓ The worksheet (${r.questions} questions) opened in a new tab. Print it or save it as a PDF from there.</span>`;
+        } catch (e) { err.textContent = "Couldn't make the worksheet: " + (e && e.message || e); }
+        ws.disabled = false;
       };
       const pr = f.querySelector("#print");
       if (pr) pr.onclick = () => { grab(); printLesson(x); };
