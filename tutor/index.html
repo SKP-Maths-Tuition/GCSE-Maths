@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-1">
-<script src="../shared/theme.js?v=20261209-1"></script>
-<script src="../shared/update.js?v=20261209-1"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261209-2">
+<script src="../shared/theme.js?v=20261209-2"></script>
+<script src="../shared/update.js?v=20261209-2"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -81,16 +81,16 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261209-1"></script>
-<script src="../shared/notes.js?v=20261209-1"></script>
-<script src="../shared/student.js?v=20261209-1"></script>
-<script src="../shared/sets.js?v=20261209-1"></script>
-<script src="../shared/catalogue.js?v=20261209-1"></script>
-<script src="planner.js?v=20261209-1"></script>
-<script src="../shared/messages.js?v=20261209-1"></script>
-<script src="../shared/ks3.js?v=20261209-1"></script>
-<script src="../shared/ks4.js?v=20261209-1"></script>
-<script src="../shared/programmes.js?v=20261209-1"></script>
+<script src="../shared/config.js?v=20261209-2"></script>
+<script src="../shared/notes.js?v=20261209-2"></script>
+<script src="../shared/student.js?v=20261209-2"></script>
+<script src="../shared/sets.js?v=20261209-2"></script>
+<script src="../shared/catalogue.js?v=20261209-2"></script>
+<script src="planner.js?v=20261209-2"></script>
+<script src="../shared/messages.js?v=20261209-2"></script>
+<script src="../shared/ks3.js?v=20261209-2"></script>
+<script src="../shared/ks4.js?v=20261209-2"></script>
+<script src="../shared/programmes.js?v=20261209-2"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -587,7 +587,7 @@ function foldCards(view) {
     const h = card.querySelector("h2"); if (!h) return;
     const key = sectionKey(h); card.dataset.fold = key;
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "fold-btn"; btn.innerHTML = `<span aria-hidden="true">▾</span><span class="sr-only">${esc(h.textContent)}</span>`;
+    btn.type = "button"; btn.className = "fold-btn"; btn.innerHTML = `<span aria-hidden="true">▾</span>`; btn.setAttribute("aria-label", "Show or hide this section");
     h.prepend(btn); h.classList.add("fold-h");
     const toggle = () => { const set = folded(), shut = !card.classList.contains("folded"); shut ? set.add(key) : set.delete(key); saveFolded(set); setOne(card, shut); };
     btn.onclick = (e) => { e.stopPropagation(); toggle(); };
