@@ -351,7 +351,7 @@
     return nfmt(q.answer) + (q.suffix ? (q.suffix === "°" || q.suffix === "%" ? "" : " ") + q.suffix : "");
   }
   function studentText(q, raw) {
-    if (raw === undefined || raw === null || raw === "") return "(no answer)";
+    if (raw === undefined || raw === null || raw === "") return "(skipped)";
     if (q.type === "mc") return q.options[Number(raw)] ?? "(no answer)";
     return String(raw);
   }
@@ -638,7 +638,8 @@
           <div id="woSlot"></div>
           ${inputHtml}
           <p id="warn" class="warn" hidden></p>
-          <button class="primary" id="checkBtn">Check answer</button>
+          <div class="check-row"><button class="primary" id="checkBtn">Check answer</button>
+            <button type="button" class="linkish skip-btn" id="skipBtn">Skip this question →</button></div>
           <div id="fb"></div>
         </div>`;
       const input = app.querySelector("#ans");
@@ -671,12 +672,27 @@
         app.querySelectorAll(".mc button").forEach((x) => x.classList.remove("selected"));
         b.classList.add("selected"); choice = b.dataset.j;
       }));
-      app.querySelector("#checkBtn").onclick = doCheck;
+      app.querySelector("#checkBtn").onclick = () => doCheck();
+      app.querySelector("#skipBtn").onclick = () => doCheck({ skip: true });
 
-      function doCheck() {
-        const raw = q.type === "mc" ? choice : input.value;
-        const res = check(q, raw);
-        if (!res.valid) { warn.textContent = res.message; warn.hidden = false; return; }
+      // An answer the checker can't read gets a hint first; the student can still send it as it is (it's marked wrong).
+      // Skip moves on: it counts as not answered, and shows the answer and method.
+      function doCheck(o = {}) {
+        let raw = o.skip ? "" : q.type === "mc" ? choice : input.value;
+        let res;
+        if (o.skip) res = { valid: true, ok: false, skipped: true };
+        else {
+          try { res = check(q, raw); } catch (e) { res = { valid: false, message: "That answer can't be read." }; }
+          if (!res.valid && (o.anyway || raw === null || raw === undefined || String(raw).trim() === "")) {
+            if (!o.anyway) { warn.innerHTML = `${esc(res.message)} <span class="muted" style="font-weight:400">Or press <b>Skip this question</b> to move on.</span>`; warn.hidden = false; return; }
+            res = { valid: true, ok: false, message: "That answer couldn't be read, so it's been marked as wrong." };
+          } else if (!res.valid) {
+            warn.innerHTML = `${esc(res.message)}<br><button type="button" class="linkish" id="anywayBtn">Send my answer as it is</button>`;
+            warn.hidden = false;
+            warn.querySelector("#anywayBtn").onclick = () => doCheck({ anyway: true });
+            return;
+          }
+        }
         warn.hidden = true;
         state.a.push(raw === null ? "" : String(raw));
         state.k += res.ok ? "1" : "0";
@@ -684,10 +700,10 @@
         if (input) input.disabled = true;
         app.querySelectorAll(".mc button").forEach((b) => (b.disabled = true));
         const last = state.a.length >= quiz.length;
-        app.querySelector("#checkBtn").remove();
+        app.querySelector(".check-row").remove();
         app.querySelector("#fb").innerHTML = `
           <div class="feedback ${res.ok ? "good" : "bad"}">
-            <strong class="verdict">${res.ok ? "✓ Correct, well done!" : "✗ Not quite."}</strong>
+            <strong class="verdict">${res.ok ? "✓ Correct, well done!" : res.skipped ? "⏭ Skipped" : "✗ Not quite."}</strong>
             ${res.ok ? "" : `${res.message ? `<p>${res.message}</p>` : ""}<p>The answer is <strong>${esc(answerText(q))}</strong>.</p>`}
             <details class="method" ${res.ok ? "" : "open"}><summary>How to work it out</summary><div>${q.method}</div></details>
           </div>
