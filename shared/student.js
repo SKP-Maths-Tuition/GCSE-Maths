@@ -79,3 +79,63 @@
     document.body.insertBefore(bar, document.body.firstChild);
   });
 })();
+
+/* SKP explainer videos: the tutor's video link for a skill ("topic:skill"), from the Google Sheet's Videos tab.
+   SKPVideos.get() → Promise<Map key → url> (kept on the device for 20 minutes); SKPVideos.open(key, title) plays it in a window.
+   YouTube and Google Drive links play on the page; any other link opens in a new tab. */
+(function () {
+  "use strict";
+  const CONFIG = window.SKP_CONFIG || {}, KEY = "skp-videos", AGE = 20 * 60 * 1000;
+  let pending = null;
+  const cached = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+  function get(force) {
+    const c = cached();
+    if (!force && c && Date.now() - c.at < AGE) return Promise.resolve(new Map(c.list.map((v) => [v.key, v.url])));
+    if (!CONFIG.RESULTS_URL) return Promise.resolve(new Map());
+    if (!pending) pending = fetch(CONFIG.RESULTS_URL + (CONFIG.RESULTS_URL.includes("?") ? "&" : "?") + "videos=1").then((r) => r.json()).then((d) => {
+      const list = (d && d.videos) || []; try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list })); } catch (e) {}
+      return new Map(list.map((v) => [v.key, v.url]));
+    }).catch(() => new Map(c ? c.list.map((v) => [v.key, v.url]) : [])).finally(() => { pending = null; });
+    return pending;
+  }
+  // A link the page can play: YouTube (any form) or Google Drive; otherwise null.
+  function embedUrl(url) {
+    try {
+      const u = new URL(url), h = u.hostname.replace(/^www\.|^m\./, "");
+      let id = "";
+      if (h === "youtu.be") id = u.pathname.slice(1);
+      else if (/(^|\.)youtube(-nocookie)?\.com$/.test(h)) id = u.searchParams.get("v") || (/^\/(?:shorts|embed|live)\/([\w-]+)/.exec(u.pathname) || [])[1] || "";
+      if (/^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`;
+      const drive = h === "drive.google.com" && /\/file\/d\/([\w-]+)/.exec(u.pathname);
+      if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+    } catch (e) {}
+    return null;
+  }
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  async function open(key, title) {
+    const url = (await get()).get(key); if (!url) return false;
+    const src = embedUrl(url);
+    if (!src) { window.open(url, "_blank", "noopener"); return true; }
+    const wrap = document.createElement("div");
+    wrap.className = "skp-video no-print"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Explainer video");
+    wrap.innerHTML = `<div class="skp-video-box"><div class="skp-video-head"><strong>🎬 ${esc(title || "Explainer video")}</strong><button type="button" aria-label="Close the video">✕ Close</button></div>
+      <div class="skp-video-frame"><iframe src="${esc(src)}" title="${esc(title || "Explainer video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>`;
+    const shut = () => { wrap.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") shut(); };
+    wrap.querySelector("button").onclick = shut; wrap.onclick = (e) => { if (e.target === wrap) shut(); };
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(wrap);
+    return true;
+  }
+  if (!document.getElementById("skp-video-css")) {
+    const st = document.createElement("style"); st.id = "skp-video-css";
+    st.textContent = `.skp-video { position: fixed; inset: 0; z-index: 50; background: rgba(10,20,45,.75); display: flex; align-items: center; justify-content: center; padding: 14px; }
+      .skp-video-box { width: min(960px, 100%); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+      .skp-video-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #014d9d; color: #fff; }
+      .skp-video-head button { font: inherit; font-weight: 700; background: #fff; color: #014d9d; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+      .skp-video-frame { position: relative; padding-top: 56.25%; background: #000; } .skp-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .video-btn { font-weight: 700; }`;
+    document.head.appendChild(st);
+  }
+  window.SKPVideos = { get, open, embedUrl };
+})();

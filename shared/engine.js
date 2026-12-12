@@ -510,6 +510,8 @@
       return topic.band ? topic.skills.length : topic.skills.filter((s) => inTier(s, tier)).length;
     }
 
+    // "topic:skill" for a skill in this practice (mixed sets' skills already have it).
+    const skillKey = (s) => (String(s.id).includes(":") ? String(s.id) : `${topic.id}:${s.id}`);
     function startScreen() {
       const saved = load();
       const presetTier = (params.get("tier") || "").toUpperCase().startsWith("H") ? "H" : (params.get("tier") || "").toUpperCase().startsWith("F") ? "F" : "";
@@ -523,6 +525,7 @@
         <h1>${esc(topic.title)}</h1>
         <p class="lead">${topic.intro}</p>
         ${topic.notice ? `<div class="notice">${topic.notice}</div>` : ""}
+        <div id="topicVideos" class="card no-print" hidden></div>
         ${!topic.band && window.SKPGames && SKPGames.forTopic(topic.id).length ? `<details class="card no-print"><summary><strong>🎮 Games on this topic</strong></summary>${SKPGames.strip(SKPGames.forTopic(topic.id), { about: true })}</details>` : ""}
         ${saved && saved.a && saved.a.length && !saved.et ? `
           <div class="card" id="resume">
@@ -558,6 +561,16 @@
           <button class="primary" type="submit">Start</button>
         </form>
         <p class="note">You'll find out after each question whether you were right, with the method. ${RESULTS_URL ? `Once you have finished, your results will be sent to ${TUTOR_NAME}.` : `At the end you can send your results to ${TUTOR_NAME}.`} ${me ? "You can stop and carry on later, on this device or any other where you're signed in." : "You can stop and come back later on this device."}</p>`;
+      // Explainer videos for skills in this practice.
+      if (window.SKPVideos) SKPVideos.get().then((m) => {
+        const box = app.querySelector("#topicVideos"); if (!box) return;
+        const vids = topic.skills.map((s) => ({ key: skillKey(s), name: String(s.name).replace(/ \([^)]*\)$/, "") })).filter((x) => m.has(x.key));
+        if (!vids.length) return;
+        box.innerHTML = `<h2>🎬 Explainer video${vids.length === 1 ? "" : "s"}</h2><p class="muted">Watch ${TUTOR_NAME} talk you through ${vids.length === 1 ? "it" : "these skills"} before you start (or any time during the practice).</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">${vids.map((x) => `<button type="button" class="video-btn" data-key="${esc(x.key)}" data-name="${esc(x.name)}">▶ ${esc(x.name)}</button>`).join("")}</div>`;
+        box.hidden = false;
+        box.querySelectorAll("button").forEach((b) => (b.onclick = () => SKPVideos.open(b.dataset.key, b.dataset.name)));
+      });
 
       const updateInfo = () => {
         if (topic.band) return;
@@ -641,10 +654,13 @@
           <div class="check-row"><button class="primary" id="checkBtn">Check answer</button>
             <button type="button" class="linkish skip-btn" id="skipBtn">Skip this question →</button></div>
           <div id="fb"></div>
-          <div class="ask no-print"><button type="button" class="linkish" id="askBtn">🙋 Ask ${TUTOR_NAME} about this question</button>
+          <div class="ask no-print"><button type="button" class="linkish video-btn" id="vidBtn" hidden>🎬 Watch the explainer video for this skill</button>
+            <button type="button" class="linkish" id="askBtn">🙋 Ask ${TUTOR_NAME} about this question</button>
             <div id="askBox" hidden></div></div>
         </div>`;
       const input = app.querySelector("#ans");
+      if (window.SKPVideos) { const vb = app.querySelector("#vidBtn"), vk = skillKey(q.skill);
+        SKPVideos.get().then((m) => { if (m.has(vk) && vb.isConnected) { vb.hidden = false; vb.onclick = () => SKPVideos.open(vk, String(q.skill.name).replace(/ \([^)]*\)$/, "")); } }); }
       wireAsk(q, i, () => (q.type === "mc" ? (choice === null ? "" : studentText(q, choice)) : input ? input.value : ""));
       const warn = app.querySelector("#warn");
       if (window.Scratchpad) Scratchpad.mount(app.querySelector("#woSlot"), String(i), `Question ${i + 1}: ${plain(q.q)}`, RESULTS_URL ? (window.Student && window.Student.get() ? `Your working out is sent to ${TUTOR_NAME} with your results.` : `Your working out stays on this device. Sign in on your own page to send it to ${TUTOR_NAME}.`) : "");

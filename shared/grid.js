@@ -51,12 +51,12 @@
         : `<a class="rag ${x.c}" href="${skillUrl(root, x.key)}" title="${tip}. Tap to practise this skill">${x.c === "none" ? "Try" : lab} →</a>`;
     };
     const table = (t) => `<div class="grid-wrap"><table class="grid"><thead><tr><th class="sk">Skill</th>${grades.map((g) => `<th>${g}</th>`).join("")}</tr></thead><tbody>
-      ${t.shown.map((x) => `<tr><td class="sk">${esc(x.s.name)}</td>${grades.map((g) => `<td>${g === x.s.grade ? cell(x) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      ${t.shown.map((x) => `<tr><td class="sk">${esc(x.s.name)}${o.videos && o.videos.has(x.key) ? ` <button type="button" class="vid-mini" data-key="${esc(x.key)}" data-name="${esc(x.s.name)}" title="Watch the explainer video" aria-label="Watch the explainer video for ${esc(x.s.name)}">🎬</button>` : ""}</td>${grades.map((g) => `<td>${g === x.s.grade ? cell(x) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const dots = (rows) => ["red", "amber", "green"].map((c) => [c, rows.filter((x) => x.c === c).length]).map(([c, n]) => (n ? `<span class="dot ${c}">${n}</span>` : "")).join("");
     const tried = counts.red + counts.amber + counts.green, who = tutor ? esc(o.name || "They") : "you";
     const reds = work.filter((x) => x.c === "red" && !(o.pending || []).includes(x.key)).sort((a, b) => a.s.grade - b.s.grade).slice(0, 5);
     return `<div class="card skills-grid" id="${o.id || "gridCard"}"><h2>🟩 ${tutor ? "Skills grid" : "My skills grid"}</h2>
-      <p class="muted">Every skill, by grade, coloured from ${tutor ? "their" : "your"} <strong>latest</strong> score on each one.${tutor ? " Tap a box to set that skill as a task (6 questions) or make a video board for it. 📌 means it's already set." : ` <span class="no-print">Tap a red, amber or grey box to practise just that skill (6 questions).</span>`}</p>
+      <p class="muted">Every skill, by grade, coloured from ${tutor ? "their" : "your"} <strong>latest</strong> score on each one.${tutor ? " Tap a box to set that skill as a task (6 questions) or make a video board for it. 📌 means it's already set." : ` <span class="no-print">Tap a red, amber or grey box to practise just that skill (6 questions).${o.videos && o.videos.size ? " 🎬 plays the explainer video." : ""}</span>`}</p>
       <div class="grid-key"><span class="rag green">✓ All right</span><span class="rag amber">Half or more</span><span class="rag red">Less than half</span><span class="rag none">Not tried</span></div>
       <p><strong>${tried}</strong> of ${tried + counts.none} skills tried: <span class="dot green">${counts.green}</span> secure, <span class="dot amber">${counts.amber}</span> amber, <span class="dot red">${counts.red}</span> red.</p>
       <div class="row no-print grid-opts">
@@ -79,6 +79,7 @@
     box.querySelector(".grid-show").onchange = (e) => { savePrefs(o.mode, { show: e.target.value }); redraw(); };
     const op = box.querySelector(".grid-open");
     op.onclick = () => { const all = [...box.querySelectorAll("details.grid-topic")], open = !all.every((x) => x.open); all.forEach((x) => (x.open = open)); op.textContent = open ? "Close all" : "Open all"; };
+    box.querySelectorAll(".vid-mini").forEach((b) => (b.onclick = () => window.SKPVideos && SKPVideos.open(b.dataset.key, b.dataset.name)));
     if (o.mode !== "tutor" || !o.onTask) return;
     // Setting tasks: one skill (tap a box), or the lowest-grade red skills.
     const tb = box.querySelector(".grid-task-box");
@@ -122,6 +123,7 @@
   .rag.none { background: transparent; color: var(--muted, #6b7088); border-color: var(--line, #d6d0c0); }
   a.rag:hover, button.rag:hover:not(:disabled) { filter: brightness(.95); text-decoration: underline; }
   button.rag:disabled { cursor: default; opacity: 1; }
+  .vid-mini { font: inherit; font-size: .85rem; border: 2px solid var(--line, #d6d0c0); background: transparent; border-radius: 999px; padding: 0 6px; cursor: pointer; margin-left: 4px; }
   .dot { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 99px; font-size: .78rem; font-weight: 700; text-align: center; }
   .dot.green { background: #d9f0d2; color: #2c6b1f; } .dot.amber { background: #fde7bf; color: #8a5200; } .dot.red { background: #fbd3cf; color: #a12a1b; }
   [data-theme="dark"] .rag.green, [data-theme="dark"] .dot.green { background: #1f4a1a; color: #c9f0bd; }

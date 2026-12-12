@@ -17,6 +17,7 @@
 //   Parents  – parents' sign-ins, and which children each can see (read-only)
 //   Messages – messages between you and parents (you get an email when a parent writes)
 //   Student questions – questions students ask you from a practice question (🙋 Ask my tutor)
+//   Videos – your explainer video links, one per skill (🎬 Videos tab in the portal)
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -124,9 +125,11 @@ function allStudents_() {
 /* ---------- web app ---------- */
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
+  // The explainer video links (no personal data), for the practice pages.
+  if (e.parameter && e.parameter.videos) return json_({ videos: allVideos_().map(function (v) { return { key: v.key, url: v.url }; }) });
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
   try { cleanFinishedProgress_(); } catch (err) {}
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_(), videos: allVideos_() });
 }
 
 function doPost(e) {
@@ -182,6 +185,8 @@ function doPost(e) {
     if (a === "sendMessage") return json_(tutorSend_(d));
     if (a === "readMessages") return json_(tutorRead_(d));
     if (a === "replyAsk") return json_(replyAsk_(d));
+    if (a === "saveVideo") return json_(saveVideo_(d));
+    if (a === "deleteVideo") return json_(deleteVideo_(d));
     if (a === "deleteAsk") return json_(deleteAsk_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
     if (a === "getWorking") return json_(getWorking_(d));
@@ -685,6 +690,26 @@ function parentNote_(d) {
   const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
   const n = findNote_(d.noteId); if (!n || children_(p.r).indexOf(clean_(n.r[1])) < 0) return { ok: false, error: "no-note" };
   return getNote_({ key: TUTOR_PASSWORD, noteId: d.noteId });
+}
+
+/* ---------- explainer videos: a video link for a skill ("topic:skill"), shown to students on that skill ---------- */
+const VIDEO_HEADERS = ["Skill", "Skill name", "Video link", "Added"];
+const videos_ = () => sheet_("Videos", VIDEO_HEADERS);
+function allVideos_() { return rows_(videos_()).map(function (r) { return { key: clean_(r[0]), name: clean_(r[1]), url: clean_(r[2]), added: r[3] }; }).filter(function (v) { return v.key && v.url; }); }
+function saveVideo_(d) {
+  const key = String(d.skill || ""), url = String(d.url || "").trim();
+  if (!/^[a-z0-9-]+:[a-z0-9]+$/.test(key)) return { ok: false, error: "bad-skill" };
+  if (!/^https:\/\/[^\s<>"']+$/.test(url) || url.length > 500) return { ok: false, error: "bad-link" };
+  return withLock_(function () {
+    const sh = videos_(), rows = rows_(sh), row = [key, safe_(d.name, 120), url, new Date()];
+    for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === key) { sh.getRange(i + 2, 1, 1, 4).setValues([row]); return { ok: true }; }
+    sh.appendRow(row); return { ok: true };
+  });
+}
+function deleteVideo_(d) {
+  const sh = videos_(), rows = rows_(sh);
+  for (let i = rows.length - 1; i >= 0; i--) if (clean_(rows[i][0]) === String(d.skill)) sh.deleteRow(i + 2);
+  return { ok: true };
 }
 
 /* ---------- questions from students ("Ask my tutor" on a practice question) ---------- */

@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261212-12">
-<script src="../shared/theme.js?v=20261212-12"></script>
-<script src="../shared/update.js?v=20261212-12"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261212-13">
+<script src="../shared/theme.js?v=20261212-13"></script>
+<script src="../shared/update.js?v=20261212-13"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -87,26 +87,29 @@
 #vidPanel .vid-names { font-size: .85rem; }
 #vidPanel .vid-acts { white-space: nowrap; text-align: right; }
 #vidPanel .vid-acts .button { margin: 0 0 6px; }
-#vidPanel .vid-tick { display: flex; gap: 6px; align-items: center; justify-content: flex-end; font-size: .9rem; }
-#vidPanel .vid-tick input { width: auto; margin: 0; }
+#vidPanel .vid-acts > * { margin-left: 6px; }
+#vidPanel .vid-done { color: var(--good, #449731); font-weight: 700; }
+#vidPanel .vid-link { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; white-space: normal; }
+#vidPanel .vid-link input { flex: 1; min-width: 220px; margin: 0; }
+#vidPanel .vid-all { margin-top: 14px; }
 #vidPanel tr.vid-made { opacity: .55; }
-@media (max-width: 700px) { #vidPanel .vid-table thead { display: none; } #vidPanel .vid-table td { display: block; border: 0; padding: 2px 0; text-align: left; } #vidPanel .vid-table tr { display: block; border-bottom: 1px solid var(--line, #e4ddcc); padding: 8px 0; } #vidPanel .vid-acts { text-align: left; } #vidPanel .vid-tick { justify-content: flex-start; } }
+@media (max-width: 700px) { #vidPanel .vid-table thead { display: none; } #vidPanel .vid-table td { display: block; border: 0; padding: 2px 0; text-align: left; } #vidPanel .vid-table tr { display: block; border-bottom: 1px solid var(--line, #e4ddcc); padding: 8px 0; } #vidPanel .vid-acts { text-align: left; white-space: normal; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261212-12"></script>
-<script src="../shared/notes.js?v=20261212-12"></script>
-<script src="../shared/student.js?v=20261212-12"></script>
-<script src="../shared/sets.js?v=20261212-12"></script>
-<script src="../shared/catalogue.js?v=20261212-12"></script>
-<script src="planner.js?v=20261212-12"></script>
-<script src="../shared/messages.js?v=20261212-12"></script>
-<script src="../shared/ks3.js?v=20261212-12"></script>
-<script src="../shared/ks4.js?v=20261212-12"></script>
-<script src="../shared/arith.js?v=20261212-12"></script>
-<script src="../shared/grid.js?v=20261212-12"></script>
-<script src="../shared/programmes.js?v=20261212-12"></script>
+<script src="../shared/config.js?v=20261212-13"></script>
+<script src="../shared/notes.js?v=20261212-13"></script>
+<script src="../shared/student.js?v=20261212-13"></script>
+<script src="../shared/sets.js?v=20261212-13"></script>
+<script src="../shared/catalogue.js?v=20261212-13"></script>
+<script src="planner.js?v=20261212-13"></script>
+<script src="../shared/messages.js?v=20261212-13"></script>
+<script src="../shared/ks3.js?v=20261212-13"></script>
+<script src="../shared/ks4.js?v=20261212-13"></script>
+<script src="../shared/arith.js?v=20261212-13"></script>
+<script src="../shared/grid.js?v=20261212-13"></script>
+<script src="../shared/programmes.js?v=20261212-13"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -121,7 +124,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a><a class="btn-wb" href="../plan/">📅 Planner</a><a class="btn-wb" href="../whiteboard/?video=pick" title="A whiteboard with a skill's title and two example questions, ready to record an explainer video">🎬 Video board</a></div><h1>Tutor portal</h1>`;
-let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [], asks = [];
+let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [], asks = [], videos = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
 async function tutorPost(action, data) {
@@ -140,7 +143,7 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
-  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || []; asks = data.asks || [];
+  results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || []; asks = data.asks || []; videos = data.videos || [];
   return true;
 }
 
@@ -336,29 +339,49 @@ function videoNeeds() {
   return [...need.values()].sort((a, b) => (2 * b.red.length + b.amber.length) - (2 * a.red.length + a.amber.length) || a.grade - b.grade || a.name.localeCompare(b.name));
 }
 function videosPanel() {
-  const pr = vidPrefs(), made = new Set(pr.made || []), range = SKPGrid && SKPGrid.RANGES[pr.range] ? pr.range : "all", [lo, hi] = SKPGrid ? SKPGrid.RANGES[range] : [1, 9];
-  const all = videoNeeds().filter((x) => x.grade >= lo && x.grade <= hi), list = all.filter((x) => pr.showMade || !made.has(x.key));
+  const pr = vidPrefs(), has = new Map(videos.map((v) => [v.key, v])), range = window.SKPGrid && SKPGrid.RANGES[pr.range] ? pr.range : "all", [lo, hi] = window.SKPGrid ? SKPGrid.RANGES[range] : [1, 9];
+  const all = videoNeeds().filter((x) => x.grade >= lo && x.grade <= hi), list = all.filter((x) => pr.showMade || !has.has(x.key));
   const who = (arr, c) => arr.length ? `<span class="dot ${c}" title="${esc(arr.map((x) => `${x.name} (${x.score})`).join(", "))}">${arr.length}</span> <span class="muted vid-names">${arr.map((x) => esc(x.name)).join(", ")}</span>` : "";
+  const linkForm = (key, name, url) => `<div class="vid-link" data-key="${esc(key)}" data-name="${esc(name)}" hidden><input type="url" placeholder="Paste the video link (YouTube or Google Drive)" value="${esc(url || "")}">
+    <button type="button" class="primary vid-save">Save link</button><span class="note vid-msg"></span></div>`;
+  const acts = (x) => { const v = has.get(x.key); return v
+    ? `<span class="vid-done">✓ Video added</span><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button>${linkForm(x.key, x.name, v.url)}`
+    : `<a class="button" href="../whiteboard/?video=${encodeURIComponent(x.key)}">🎬 Video board</a><button type="button" class="primary vid-edit">🔗 Made it: add the link</button>${linkForm(x.key, x.name, "")}`; };
+  const CAT = window.SKP_CATALOGUE || [], nameOf = (key) => { const [a, b] = key.split(":"), T = CAT.find((x) => x.id === a), k = T && T.skills.find((x) => x.id === b); return k ? { name: k.name, topic: T.title, grade: k.grade } : { name: key, topic: "", grade: "" }; };
   return `<h2>🎬 Skills that need a video</h2>
-    <p class="muted">Every skill where at least one student's latest score is red (less than half right) or amber (half or more, but not all). The skills most students are struggling with come first. Make a video board for one, record it, then tick it off.</p>
+    <p class="muted">Every skill where at least one student's latest score is red (less than half right) or amber (half or more, but not all). The skills most students are struggling with come first. Make a video board, record it, upload it (YouTube “Unlisted” works best), then add the link: students then see a <strong>🎬 Watch the explainer video</strong> button on that skill.</p>
     <div class="row grid-opts" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-      <label>Grades <select id="vidRange">${Object.entries(SKPGrid ? SKPGrid.RANGES : {}).map(([k, v]) => `<option value="${k}" ${k === range ? "selected" : ""}>${v[2]}</option>`).join("")}</select></label>
-      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="vidShowMade" ${pr.showMade ? "checked" : ""} style="width:auto;margin:0"> Show ones I've made (${all.filter((x) => made.has(x.key)).length})</label></div>
+      <label>Grades <select id="vidRange">${Object.entries(window.SKPGrid ? SKPGrid.RANGES : {}).map(([k, v]) => `<option value="${k}" ${k === range ? "selected" : ""}>${v[2]}</option>`).join("")}</select></label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="vidShowMade" ${pr.showMade ? "checked" : ""} style="width:auto;margin:0"> Show ones with a video (${all.filter((x) => has.has(x.key)).length})</label></div>
     ${list.length ? `<table class="skills vid-table"><thead><tr><th>Skill</th><th>Grade</th><th>🟥 Red</th><th>🟧 Amber</th><th></th></tr></thead><tbody>
-      ${list.map((x) => `<tr class="${made.has(x.key) ? "vid-made" : ""}"><td><strong>${esc(x.name)}</strong><div class="meta">${esc(x.topic)}</div></td><td>${x.grade}</td>
-        <td>${who(x.red, "red")}</td><td>${who(x.amber, "amber")}</td>
-        <td class="vid-acts"><a class="button primary" href="../whiteboard/?video=${encodeURIComponent(x.key)}">🎬 Video board</a>
-          <label class="vid-tick"><input type="checkbox" data-key="${esc(x.key)}" ${made.has(x.key) ? "checked" : ""}> Made</label></td></tr>`).join("")}</tbody></table>`
-      : `<p>${all.length ? "You've made videos for all of these. 🎉" : "No red or amber skills yet. They'll appear here as students practise."}</p>`}
-    <p class="note">The “Made” ticks are kept on this device.</p>`;
+      ${list.map((x) => `<tr class="${has.has(x.key) ? "vid-made" : ""}"><td><strong>${esc(x.name)}</strong><div class="meta">${esc(x.topic)}</div></td><td>${x.grade}</td>
+        <td>${who(x.red, "red")}</td><td>${who(x.amber, "amber")}</td><td class="vid-acts">${acts(x)}</td></tr>`).join("")}</tbody></table>`
+      : `<p>${all.length ? "Every skill here has a video. 🎉" : "No red or amber skills yet. They'll appear here as students practise."}</p>`}
+    ${videos.length ? `<details class="vid-all"><summary><strong>All your videos (${videos.length})</strong></summary><table class="skills vid-table"><tbody>
+      ${videos.slice().sort((a, b) => nameOf(a.key).name.localeCompare(nameOf(b.key).name)).map((v) => { const n = nameOf(v.key); return `<tr><td><strong>${esc(n.name)}</strong><div class="meta">${esc(n.topic)}${n.grade ? ` · grade ${n.grade}` : ""} · added ${day(v.added)}</div></td>
+        <td class="vid-acts"><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button><button type="button" class="linkish vid-del" data-key="${esc(v.key)}">Remove</button>${linkForm(v.key, n.name, v.url)}</td></tr>`; }).join("")}</tbody></table></details>` : ""}`;
 }
 function wireVideos() {
   const box = app.querySelector("#vidPanel"); if (!box) return;
-  const redraw = () => { box.innerHTML = videosPanel(); wireVideos(); };
+  const redraw = () => { const open = box.querySelector(".vid-all") && box.querySelector(".vid-all").open; box.innerHTML = videosPanel(); wireVideos(); if (open && box.querySelector(".vid-all")) box.querySelector(".vid-all").open = true; };
   const r = box.querySelector("#vidRange"); if (r) r.onchange = () => { saveVid({ range: r.value }); redraw(); };
   const sm = box.querySelector("#vidShowMade"); if (sm) sm.onchange = () => { saveVid({ showMade: sm.checked }); redraw(); };
-  box.querySelectorAll(".vid-tick input").forEach((c) => (c.onchange = () => {
-    const made = new Set(vidPrefs().made || []); c.checked ? made.add(c.dataset.key) : made.delete(c.dataset.key); saveVid({ made: [...made] }); redraw();
+  box.querySelectorAll(".vid-edit").forEach((b) => (b.onclick = () => { const f = b.parentElement.querySelector(".vid-link"); f.hidden = !f.hidden; if (!f.hidden) f.querySelector("input").focus(); }));
+  box.querySelectorAll(".vid-watch").forEach((b) => (b.onclick = () => window.open(b.dataset.url, "_blank", "noopener")));
+  box.querySelectorAll(".vid-link").forEach((f) => (f.querySelector(".vid-save").onclick = async () => {
+    const url = f.querySelector("input").value.trim(), msg = f.querySelector(".vid-msg");
+    if (!/^https:\/\/\S+$/.test(url)) { msg.textContent = "Paste the full link, starting https://"; return; }
+    if (window.SKPVideos && !SKPVideos.embedUrl(url)) msg.textContent = "That isn't a YouTube or Google Drive link, so it will open in a new tab rather than on the page.";
+    if (DEMO) { msg.textContent = "Not available with example data."; return; }
+    f.querySelector(".vid-save").disabled = true;
+    const res = await tutorPost("saveVideo", { skill: f.dataset.key, name: f.dataset.name, url });
+    if (!res.ok) { f.querySelector(".vid-save").disabled = false; msg.textContent = res.error === "bad-link" ? "That link can't be used. Paste the full link, starting https://" : "Couldn't save. If you haven't yet, update the Google script."; return; }
+    const v = videos.find((x) => x.key === f.dataset.key); if (v) { v.url = url; v.added = new Date().toISOString(); } else videos.push({ key: f.dataset.key, name: f.dataset.name, url, added: new Date().toISOString() });
+    redraw();
+  }));
+  box.querySelectorAll(".vid-del").forEach((b) => (b.onclick = async () => {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove"; return; }
+    const res = await tutorPost("deleteVideo", { skill: b.dataset.key }); if (res.ok) { videos = videos.filter((x) => x.key !== b.dataset.key); redraw(); }
   }));
 }
 
@@ -775,7 +798,7 @@ function wireKs3(root, s, rerender) {
 // Skills with a one-skill task that isn't done yet (no result for it since it was set).
 const pendingSkills = (s) => tasks.filter((t) => t.studentId === s.sid && /^sk-/.test(t.set) && !s.attempts.some((r) => r.topic === t.set && new Date(r.finished) >= new Date(t.created)))
   .map((t) => { const m = /^sk-([a-z0-9-]+)-([a-z0-9]+)$/.exec(t.set); return m ? `${m[1]}:${m[2]}` : ""; }).filter(Boolean);
-const gridOpts = (s) => ({ id: "gridT", mode: "tutor", name: s.name, root: "../", programme: (people.find((p) => p.id === s.sid) || {}).programme, pending: s.sid ? pendingSkills(s) : [] });
+const gridOpts = (s) => ({ id: "gridT", mode: "tutor", name: s.name, root: "../", videos: new Map(videos.map((v) => [v.key, v.url])), programme: (people.find((p) => p.id === s.sid) || {}).programme, pending: s.sid ? pendingSkills(s) : [] });
 function gridCardT(s) { return window.SKPGrid && s.attempts.length ? SKPGrid.html(s.attempts, gridOpts(s)) : ""; }
 function wireGridT(root, s) {
   if (!window.SKPGrid) return;
