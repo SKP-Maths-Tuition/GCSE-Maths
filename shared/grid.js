@@ -56,7 +56,7 @@
     const tried = counts.red + counts.amber + counts.green, who = tutor ? esc(o.name || "They") : "you";
     const reds = work.filter((x) => x.c === "red" && !(o.pending || []).includes(x.key)).sort((a, b) => a.s.grade - b.s.grade).slice(0, 5);
     return `<div class="card skills-grid" id="${o.id || "gridCard"}"><h2>🟩 ${tutor ? "Skills grid" : "My skills grid"}</h2>
-      <p class="muted">Every skill, by grade, coloured from ${tutor ? "their" : "your"} <strong>latest</strong> score on each one.${tutor ? " Tap a box to set that skill as a task (6 questions). 📌 means it's already set." : ` <span class="no-print">Tap a red, amber or grey box to practise just that skill (6 questions).</span>`}</p>
+      <p class="muted">Every skill, by grade, coloured from ${tutor ? "their" : "your"} <strong>latest</strong> score on each one.${tutor ? " Tap a box to set that skill as a task (6 questions) or make a video board for it. 📌 means it's already set." : ` <span class="no-print">Tap a red, amber or grey box to practise just that skill (6 questions).</span>`}</p>
       <div class="grid-key"><span class="rag green">✓ All right</span><span class="rag amber">Half or more</span><span class="rag red">Less than half</span><span class="rag none">Not tried</span></div>
       <p><strong>${tried}</strong> of ${tried + counts.none} skills tried: <span class="dot green">${counts.green}</span> secure, <span class="dot amber">${counts.amber}</span> amber, <span class="dot red">${counts.red}</span> red.</p>
       <div class="row no-print grid-opts">
@@ -87,7 +87,7 @@
       tb.innerHTML = `<p><strong>Set as ${items.length === 1 ? "a task" : `${items.length} tasks`}:</strong> ${items.map((x) => esc(x.name)).join(", ")} <span class="muted">(6 questions each)</span></p>
         <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>Due <input type="date" class="gt-due" style="width:auto;margin:0 0 0 4px"></label>
         <input class="gt-note" maxlength="300" placeholder="Note for the student (optional)" style="flex:1;min-width:180px;margin:0">
-        <button type="button" class="primary gt-go">📌 Set ${items.length === 1 ? "task" : "tasks"}</button><button type="button" class="linkish gt-cancel">Cancel</button></div><p class="note gt-msg"></p>`;
+        <button type="button" class="primary gt-go">📌 Set ${items.length === 1 ? "task" : "tasks"}</button>${items.length === 1 ? `<a class="button" href="${o.root || "../"}whiteboard/?video=${encodeURIComponent(items[0].key)}">🎬 Make a video board</a>` : ""}<button type="button" class="linkish gt-cancel">Cancel</button></div><p class="note gt-msg"></p>`;
       if (anchor && tb.scrollIntoView) tb.scrollIntoView({ block: "nearest", behavior: "smooth" });
       tb.querySelector(".gt-cancel").onclick = () => { tb.hidden = true; };
       tb.querySelector(".gt-go").onclick = async (e) => {

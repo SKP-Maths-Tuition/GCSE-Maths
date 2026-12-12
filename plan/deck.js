@@ -58,7 +58,15 @@
   async function picture(html) {
     const m = /<svg[\s\S]*?<\/svg>/i.exec(String(html || "")); if (!m) return null;
     let svg = m[0]; if (!/xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    const w = Number((/width="([\d.]+)"/.exec(svg) || [])[1]) || 300, h = Number((/height="([\d.]+)"/.exec(svg) || [])[1]) || 200;
+    let w = Number((/width="([\d.]+)"/.exec(svg) || [])[1]) || 300, h = Number((/height="([\d.]+)"/.exec(svg) || [])[1]) || 200;
+    // A little room round the edge, so labels that touch it aren't cut off.
+    const vb = /viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)"/.exec(svg);
+    if (vb) {
+      const [x, y, vw, vh] = vb.slice(1).map(Number), m = Math.max(vw, vh) * 0.06, k = w / vw;
+      svg = svg.replace(vb[0], `viewBox="${x - m} ${y - m} ${vw + 2 * m} ${vh + 2 * m}"`);
+      w = Math.round(w + 2 * m * k); h = Math.round(h + 2 * m * k);
+      svg = svg.replace(/(<svg[^>]*?)\swidth="[\d.]+"/, `$1 width="${w}"`).replace(/(<svg[^>]*?)\sheight="[\d.]+"/, `$1 height="${h}"`);
+    }
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     try {
       const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
@@ -175,5 +183,5 @@
     return { fileName, slides: pptx.slides ? pptx.slides.length : undefined };
   }
 
-  window.LessonDeck = { make, load, question, answer, text, skillOf, ROOT };
+  window.LessonDeck = { make, load, question, answer, text, skillOf, picture, ROOT };
 })();
