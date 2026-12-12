@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261212-1">
-<script src="../shared/theme.js?v=20261212-1"></script>
-<script src="../shared/update.js?v=20261212-1"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261212-3">
+<script src="../shared/theme.js?v=20261212-3"></script>
+<script src="../shared/update.js?v=20261212-3"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -87,16 +87,17 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261212-1"></script>
-<script src="../shared/notes.js?v=20261212-1"></script>
-<script src="../shared/student.js?v=20261212-1"></script>
-<script src="../shared/sets.js?v=20261212-1"></script>
-<script src="../shared/catalogue.js?v=20261212-1"></script>
-<script src="planner.js?v=20261212-1"></script>
-<script src="../shared/messages.js?v=20261212-1"></script>
-<script src="../shared/ks3.js?v=20261212-1"></script>
-<script src="../shared/ks4.js?v=20261212-1"></script>
-<script src="../shared/programmes.js?v=20261212-1"></script>
+<script src="../shared/config.js?v=20261212-3"></script>
+<script src="../shared/notes.js?v=20261212-3"></script>
+<script src="../shared/student.js?v=20261212-3"></script>
+<script src="../shared/sets.js?v=20261212-3"></script>
+<script src="../shared/catalogue.js?v=20261212-3"></script>
+<script src="planner.js?v=20261212-3"></script>
+<script src="../shared/messages.js?v=20261212-3"></script>
+<script src="../shared/ks3.js?v=20261212-3"></script>
+<script src="../shared/ks4.js?v=20261212-3"></script>
+<script src="../shared/arith.js?v=20261212-3"></script>
+<script src="../shared/programmes.js?v=20261212-3"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -666,39 +667,46 @@ function foldCards(view) {
   }
 }
 
-/* ---------- KS3 / GCSE programme: set the student's unit, see their progress ---------- */
-function ks3Card(s) {
+/* ---------- KS3 / GCSE programme (and Arithmetic alongside it): set the student's unit, see their progress ---------- */
+function ks3Card(s) { return progCard(s, "main") + progCard(s, "ar"); }
+// which: "main" (KS3 or GCSE) or "ar" (Arithmetic, which can run alongside the main programme).
+function progCard(s, which) {
   if (!s.sid || !window.KS3) return "";
+  const ar = which === "ar"; if (ar && !window.AR) return "";
   const person = people.find((p) => p.id === s.sid) || {}, prog = person.programme;
-  const f = window.SKPProgramme && SKPProgramme.find(prog), cur = f && f.unit, P = f && f.P, pic = P && P.picture(s.attempts);
+  const f = window.SKPProgramme && (ar ? SKPProgramme.findAr(prog) : SKPProgramme.find(prog)), cur = f && f.unit, P = f && f.P, pic = P && P.picture(s.attempts);
+  const since = ar ? f && f.since : prog && prog.since;
   const sel = (Q, u) => (cur && P === Q && cur.id === u.id ? "selected" : "");
-  const opts = [window.KS3, window.KS4].filter(Boolean).map((Q) => Q.GROUPS.map((g) => `<optgroup label="${Q.short} · ${esc(g)}">${Q.UNITS.filter((u) => u.group === g).map((u) => `<option value="${Q.course}:${u.id}" ${sel(Q, u)}>${esc(g)} ${u.term}: ${esc(u.title)}${u.grades ? ` (gr ${u.grades})` : ""}</option>`).join("")}</optgroup>`).join("")).join("");
+  const opts = (ar ? [window.AR] : [window.KS3, window.KS4]).filter(Boolean).map((Q) => Q.GROUPS.map((g) => `<optgroup label="${Q.short} · ${esc(g)}">${Q.UNITS.filter((u) => u.group === g).map((u) => `<option value="${Q.course}:${u.id}" ${sel(Q, u)}>${esc(g)} ${u.term}: ${esc(u.title)}${u.grades ? ` (gr ${u.grades})` : ""}</option>`).join("")}</optgroup>`).join("")).join("");
   const next = cur && P.nextUnit(cur.id);
-  return `<div class="card" id="ks3card"><h2>📚 Programme</h2>
-    ${cur ? `<p>${esc(s.name)} is on <strong>${esc(cur.title)}</strong> (${P.short}: ${esc(cur.when)})${prog.since ? ` since ${day(prog.since)}` : ""}. It shows on their page with the Ready? check, ${P.ideaWord} and end-of-unit check.</p>`
+  return `<div class="card prog-card" data-which="${which}"><h2>${ar ? "🧮 Arithmetic programme" : "📚 Programme"}</h2>
+    ${cur ? `<p>${esc(s.name)} is on <strong>${esc(cur.title)}</strong> (${P.short}: ${esc(cur.when)})${since ? ` since ${day(since)}` : ""}. It shows on their page with the Ready? check, ${P.ideaWord} and end-of-unit check.</p>`
+      : ar ? `<p class="muted">Not on the Arithmetic programme. It runs alongside KS3 or GCSE: choose a unit to put it on ${esc(s.name)}'s page too.</p>`
       : `<p class="muted">Not on a programme yet. Choose a KS3 or GCSE unit to put it on ${esc(s.name)}'s page.</p>`}
-    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><select id="ks3Unit" style="flex:1;min-width:240px;margin:0">${cur ? "" : `<option value="">Choose a unit…</option>`}${opts}</select>
-      <button class="primary" id="ks3Save">${cur ? "Change unit" : "Start the programme"}</button>
-      ${next ? `<button id="ks3Next">Move on to ${esc(next.title)} →</button>` : ""}
-      ${cur ? `<button id="ks3Off" class="linkish">Take off the programme</button>` : ""}</div>
-    <p class="note" id="ks3Msg"></p>
+    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><select class="prog-unit" aria-label="${ar ? "Arithmetic unit" : "Programme unit"}" style="flex:1;min-width:240px;margin:0">${cur ? "" : `<option value="">Choose a unit…</option>`}${opts}</select>
+      <button class="primary prog-save">${cur ? "Change unit" : ar ? "Start Arithmetic" : "Start the programme"}</button>
+      ${next ? `<button class="prog-next">Move on to ${esc(next.title)} →</button>` : ""}
+      ${cur ? `<button class="linkish prog-off">Take off ${ar ? "Arithmetic" : "the programme"}</button>` : ""}</div>
+    <p class="note prog-msg"></p>
     ${cur ? `<details style="margin-top:8px"><summary><strong>${esc(cur.group)} progress</strong></summary>${P.programmeHtml({ root: "../", pic, current: cur.id, links: false, groups: [cur.group] })}</details>` : ""}
   </div>`;
 }
 function wireKs3(root, s, rerender) {
-  const box = root.querySelector("#ks3card"); if (!box) return;
-  const msg = (t) => (box.querySelector("#ks3Msg").innerHTML = t);
-  const set = async (value) => {
-    if (DEMO) return msg("Not available with example data.");
-    const [course, id] = String(value || "").split(":"), P = course === "ks4" ? window.KS4 : window.KS3, u = id && P && P.byId(id);
-    const res = await tutorPost("setProgramme", { studentId: s.sid, programme: u ? { course: P.course, year: u.year, route: u.route || "", unit: u.id } : null });
-    if (!res.ok) return msg(`<span class="warn">Couldn't save. If you haven't yet, update the Google script.</span>`);
-    await load(getKey()); render();
-  };
-  box.querySelector("#ks3Save").onclick = () => { const v = box.querySelector("#ks3Unit").value; if (v) set(v); };
-  const nx = box.querySelector("#ks3Next");
-  if (nx) nx.onclick = () => { const f = SKPProgramme.find((people.find((p) => p.id === s.sid) || {}).programme); if (f) set(`${f.P.course}:${f.P.nextUnit(f.unit.id).id}`); };
-  const off = box.querySelector("#ks3Off"); if (off) off.onclick = () => { if (!off.dataset.sure) { off.dataset.sure = 1; off.textContent = "Tap again to take off"; return; } set(""); };
+  root.querySelectorAll(".prog-card").forEach((box) => {
+    const ar = box.dataset.which === "ar";
+    const msg = (t) => (box.querySelector(".prog-msg").innerHTML = t);
+    const set = async (value) => {
+      if (DEMO) return msg("Not available with example data.");
+      const [course, id] = String(value || "").split(":"), P = course === "ar" ? window.AR : course === "ks4" ? window.KS4 : window.KS3, u = id && P && P.byId(id);
+      const res = await tutorPost("setProgramme", { studentId: s.sid, which: ar ? "ar" : "main", programme: u ? { course: P.course, year: u.year, route: u.route || "", unit: u.id } : null });
+      if (!res.ok) return msg(`<span class="warn">Couldn't save. If you haven't yet, update the Google script.</span>`);
+      await load(getKey()); render();
+    };
+    box.querySelector(".prog-save").onclick = () => { const v = box.querySelector(".prog-unit").value; if (v) set(v); };
+    const nx = box.querySelector(".prog-next");
+    if (nx) nx.onclick = () => { const prog = (people.find((p) => p.id === s.sid) || {}).programme, f = ar ? SKPProgramme.findAr(prog) : SKPProgramme.find(prog); if (f) set(`${f.P.course}:${f.P.nextUnit(f.unit.id).id}`); };
+    const off = box.querySelector(".prog-off"); if (off) off.onclick = () => { if (!off.dataset.sure) { off.dataset.sure = 1; off.textContent = "Tap again to take off"; return; } set(""); };
+  });
 }
 function noteCard(s) {
   const ids = new Set([s.sid, ...s.attempts.map((a) => a.studentId)].filter(Boolean));

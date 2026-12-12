@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Parents">
-<link rel="stylesheet" href="../shared/style.css?v=20261212-1">
-<script src="../shared/theme.js?v=20261212-1"></script>
-<script src="../shared/update.js?v=20261212-1"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261212-3">
+<script src="../shared/theme.js?v=20261212-3"></script>
+<script src="../shared/update.js?v=20261212-3"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -35,12 +35,13 @@
 <body>
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#parents">Privacy</a></p>
-<script src="../shared/config.js?v=20261212-1"></script>
-<script src="../shared/notes.js?v=20261212-1"></script>
-<script src="../shared/messages.js?v=20261212-1"></script>
-<script src="../shared/ks3.js?v=20261212-1"></script>
-<script src="../shared/ks4.js?v=20261212-1"></script>
-<script src="../shared/programmes.js?v=20261212-1"></script>
+<script src="../shared/config.js?v=20261212-3"></script>
+<script src="../shared/notes.js?v=20261212-3"></script>
+<script src="../shared/messages.js?v=20261212-3"></script>
+<script src="../shared/ks3.js?v=20261212-3"></script>
+<script src="../shared/ks4.js?v=20261212-3"></script>
+<script src="../shared/arith.js?v=20261212-3"></script>
+<script src="../shared/programmes.js?v=20261212-3"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -151,10 +152,9 @@ function render(s, d) {
   const avg = res.length ? Math.round((100 * res.reduce((a, r) => a + r.right / r.total, 0)) / res.length) : 0;
   const weak = weakSkills(c.results);
   let ks3 = "";
-  const f = window.SKPProgramme && SKPProgramme.find(c.programme);
-  if (f) {
+  for (const f of window.SKPProgramme ? SKPProgramme.all(c.programme) : []) {
     const P = f.P, cur = f.unit, pic = P.picture(c.results), pr = P.unitProgress(cur, pic), next = P.nextUnit(cur.id);
-    ks3 = `<div class="card"><h2>${P.course === "ks4" ? "🎓 GCSE programme" : "📚 KS3 programme"}</h2>
+    ks3 += `<div class="card"><h2>${P.course === "ar" ? "🧮 Arithmetic programme" : P.course === "ks4" ? "🎓 GCSE programme" : "📚 KS3 programme"}</h2>
       <p>${esc(c.name)} is working on <strong>${esc(cur.title)}</strong> (${esc(cur.when)})${pr.total ? `, with <strong>${pr.secure} of ${pr.total}</strong> ${P.ideaWord} secure so far` : ""}.${next ? ` Next: ${esc(next.title)}.` : ""}</p>
       ${P.keyHtml()}${P.unitHtml(cur, { root: "../", pic, current: cur.id, open: cur.id, links: false })}
       <details style="margin-top:8px"><summary><strong>All of ${esc(cur.group)}</strong></summary>${P.programmeHtml({ root: "../", pic, current: cur.id, links: false, groups: [cur.group] }).replace(P.keyHtml(), "")}</details></div>`;

@@ -608,24 +608,33 @@ function deletePlan_(d) {
   return { ok: false, error: "no-plan" };
 }
 
-/* ---------- KS3 or GCSE (KS4) programme: which unit a student is on ---------- */
+/* ---------- KS3 or GCSE (KS4) programme, plus the Arithmetic programme alongside it: which unit a student is on ---------- */
 function programme_(r) { try { return r[11] ? JSON.parse(r[11]) : null; } catch (e) { return null; } }
 function setProgramme_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
-  const p = d.programme;
-  if (!p) { st.sh.getRange(st.row, 12).setValue(""); return { ok: true }; }
-  const course = p.course === "ks4" ? "ks4" : "ks3", unit = String(p.unit || ""), since = new Date().toISOString().slice(0, 10);
+  const p = d.programme, old = programme_(st.r) || {}, since = new Date().toISOString().slice(0, 10);
+  // The Arithmetic programme sits alongside the main one (KS3 or GCSE) as "ar"; each can be set or taken off on its own.
+  const keepAr = old.ar ? { ar: old.ar } : {};
+  const save = function (obj) { st.sh.getRange(st.row, 12).setValue(Object.keys(obj).length ? JSON.stringify(obj) : ""); return { ok: true }; };
+  const main = old.course ? (function () { const m = {}; Object.keys(old).forEach(function (k) { if (k !== "ar") m[k] = old[k]; }); return m; })() : {};
+  if (d.which === "ar") {
+    if (!p) return save(main);
+    const u = String(p.unit || "");
+    if (!/^(int|dec|frac|mix)-\d+$/.test(u)) return { ok: false, error: "bad-programme" };
+    main.ar = { unit: u, since: old.ar && old.ar.unit === u ? old.ar.since : since };
+    return save(main);
+  }
+  if (!p) return save(keepAr);
+  const course = p.course === "ks4" ? "ks4" : "ks3", unit = String(p.unit || "");
   if (course === "ks3") {
     const year = Number(p.year);
     if ([7, 8, 9].indexOf(year) < 0 || !/^y[789]-(au|sp|su)-\d+$/.test(unit)) return { ok: false, error: "bad-programme" };
-    st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks3", year: year, unit: unit, since: since }));
-  } else {
-    const m = /^(?:([fh])(1[01])|r)-(au|sp|su)-\d+$/.exec(unit);
-    if (!m) return { ok: false, error: "bad-programme" };
-    const route = m[1] === "f" ? "Foundation" : m[1] === "h" ? "Higher" : "Resit";
-    st.sh.getRange(st.row, 12).setValue(JSON.stringify({ course: "ks4", route: route, year: m[2] ? Number(m[2]) : "Resit", unit: unit, since: since }));
+    return save(Object.assign({ course: "ks3", year: year, unit: unit, since: since }, keepAr));
   }
-  return { ok: true };
+  const m = /^(?:([fh])(1[01])|r)-(au|sp|su)-\d+$/.exec(unit);
+  if (!m) return { ok: false, error: "bad-programme" };
+  const route = m[1] === "f" ? "Foundation" : m[1] === "h" ? "Higher" : "Resit";
+  return save(Object.assign({ course: "ks4", route: route, year: m[2] ? Number(m[2]) : "Resit", unit: unit, since: since }, keepAr));
 }
 
 /* ---------- parents: read-only view of their children's progress ---------- */

@@ -131,6 +131,17 @@ window.SKP_SETS = [
   ]
  },
  {
+  "id": "arithmetic",
+  "title": "Arithmetic",
+  "group": "Number",
+  "kind": "topic",
+  "icon": "✏️",
+  "lengths": [
+   "quick",
+   "full"
+  ]
+ },
+ {
   "id": "integers-powers-and-roots",
   "title": "Integers, powers and roots",
   "group": "Number",

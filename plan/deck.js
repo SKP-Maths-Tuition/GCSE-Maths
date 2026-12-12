@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const ROOT = new URL("../", document.currentScript.src).href, VER = new URL(document.currentScript.src).searchParams.get("v") || String(Date.now());
-  const TOPIC_IDS = ["integers-powers-and-roots", "calculations-and-accuracy", "fractions-decimals-and-percentages", "simplifying-and-substituting", "forming-and-solving-equations", "inequalities",
+  const TOPIC_IDS = ["arithmetic", "integers-powers-and-roots", "calculations-and-accuracy", "fractions-decimals-and-percentages", "simplifying-and-substituting", "forming-and-solving-equations", "inequalities",
     "sequences-functions-and-graphs", "ratio-and-proportion", "measures", "area-and-perimeter", "volume-and-surface-area", "lines-angles-and-shapes", "transformations", "pythagoras-and-trigonometry",
     "probability", "statistical-inquiry", "data-and-interpreting-results"];
   const C = { navy: "014D9D", blue: "1183C4", orange: "EF6014", green: "449731", amber: "F39A12", ink: "1D2445", muted: "6B7088", pale: "F4F7FB" };

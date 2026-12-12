@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../shared/gate.js?v=20261212-1"></script>
+<meta name="robots" content="noindex">
+<title>Arithmetic programme · SKP Maths Tuition</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SKP Maths">
+<link rel="stylesheet" href="../shared/style.css?v=20261212-1">
+<script src="../shared/theme.js?v=20261212-1"></script>
+<script src="../shared/update.js?v=20261212-1"></script>
+</head>
+<body>
+<main id="app"></main>
+<script src="../shared/config.js?v=20261212-1"></script>
+<script src="../shared/student.js?v=20261212-1"></script>
+<script src="../shared/scratchpad.js?v=20261212-1"></script>
+<script src="../shared/games.js?v=20261212-1"></script>
+<script src="../shared/engine.js?v=20261212-1"></script>
+<script src="../shared/diagrams.js?v=20261212-1"></script>
+<script src="../shared/arith.js?v=20261212-1"></script>
+<script src="../shared/programmes.js?v=20261212-1"></script>
+<script>var ALL = [];</script>
+<script src="../arithmetic/questions.js?v=20261212-1"></script><script>ALL.push(TOPIC);</script>
+<script src="../calculations-and-accuracy/questions.js?v=20261212-1"></script><script>ALL.push(TOPIC);</script>
+<script src="../fractions-decimals-and-percentages/questions.js?v=20261212-1"></script><script>ALL.push(TOPIC);</script>
+<script>
+(function () {
+  // With ?unit=…&mode=ready|check|idea(&code=…): run that practice. Without: show the whole Arithmetic programme.
+  const q = new URLSearchParams(location.search), unit = q.get("unit"), mode = q.get("mode");
+  if (unit && mode) {
+    const t = AR.makeTopic(ALL, unit, mode, q.get("code"));
+    if (t) { window.TOPIC = t; Practice.runTopic(t); return; }
+  }
+  const app = document.getElementById("app");
+  app.innerHTML = `<a class="home-link" href="../">← All practice</a>
+    <h1>🧮 Arithmetic programme</h1>
+    <p class="lead">The four operations (add, subtract, multiply and divide) with whole numbers, negative numbers, decimals and fractions, using written methods. No calculator! Start each unit with the <strong>Ready?</strong> check, practise each “I can” statement, then do the <strong>end-of-unit check</strong>. Your progress shows on <a href="../me/">your page</a>.</p>
+    ${AR.programmeHtml({ root: "../", links: true, back: location.href })}`;
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Programmes of study (KS3 and GCSE/KS4): practice sets for each unit, and the programme view used on the programme pages,
    the student's page, the parent's page and the tutor portal.
-   Needs shared/ks3.js (window.SKP_KS3) and/or shared/ks4.js (window.SKP_KS4), loaded before this file. Makes window.KS3 and window.KS4. */
+   Needs shared/ks3.js (window.SKP_KS3), shared/ks4.js (window.SKP_KS4) and/or shared/arith.js (window.SKP_AR), loaded before this file. Makes window.KS3, window.KS4 and window.AR. */
 (function () {
   "use strict";
   const CONFIG = window.SKP_CONFIG || {};
@@ -163,6 +163,11 @@ function make(DATA, C) {
     notice: "Part of the KS3 programme, based on the Department for Education's Key Stage 3 guidance (2021)." });
   if (window.SKP_KS4) window.KS4 = make(window.SKP_KS4, { course: "ks4", name: "GCSE programme", short: "GCSE", unitRe: "(?:[fh]1[01]|r)-(?:au|sp|su)-\\d+", ideaWord: "“I can” statements", ideaHead: "I can…",
     notice: "Part of the SKP GCSE programme, following the SKP medium-term plans and the KS4 national curriculum." });
-  // The programme a student is on ({ course, unit }) → { P (KS3 or KS4), unit }.
-  window.SKPProgramme = { find: (p) => { const P = p && (p.course === "ks4" ? window.KS4 : p.course === "ks3" ? window.KS3 : null); const u = P && P.byId(p.unit); return u ? { P, unit: u } : null; } };
+  if (window.SKP_AR) window.AR = make(window.SKP_AR, { course: "ar", name: "Arithmetic programme", short: "Arithmetic", unitRe: "(?:int|dec|frac|mix)-\\d+", ideaWord: "“I can” statements", ideaHead: "I can…",
+    notice: "Part of the SKP Arithmetic programme: written methods for the four operations with whole numbers, decimals and fractions. No calculator!" });
+  // The programme a student is on ({ course, unit }) → { P (KS3, KS4 or AR), unit }.
+  window.SKPProgramme = { find: (p) => { const P = p && (p.course === "ks4" ? window.KS4 : p.course === "ks3" ? window.KS3 : p.course === "ar" ? window.AR : null); const u = P && P.byId(p.unit); return u ? { P, unit: u } : null; },
+    // Arithmetic runs alongside the main programme: stored as programme.ar = { unit, since }.
+    findAr: (p) => { const u = p && p.ar && window.AR && window.AR.byId(p.ar.unit); return u ? { P: window.AR, unit: u, since: p.ar.since } : null; },
+    all: (p) => [window.SKPProgramme.find(p), window.SKPProgramme.findAr(p)].filter(Boolean) };
 })();

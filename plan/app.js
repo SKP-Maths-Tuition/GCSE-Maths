@@ -165,7 +165,7 @@
     let skillQuery = "", repeat = 1;
     const draw = () => {
       const p = x.studentId ? person(x.studentId) : null, pic = x.studentId ? picture(x.studentId) : new Map();
-      const prog = p && window.SKPProgramme ? SKPProgramme.find(p.programme) : null;
+      const prog = p && window.SKPProgramme ? SKPProgramme.find(p.programme) : null, progAr = p && window.SKPProgramme && SKPProgramme.findAr ? SKPProgramme.findAr(p.programme) : null;
       const prevLessons = lessons.filter((o) => o.id !== x.id && (x.studentId ? o.studentId === x.studentId : x.name && o.name === x.name) && o.date < x.date).sort(byTime);
       const prev = prevLessons[prevLessons.length - 1];
       const found = skillQuery.trim().length > 1 ? [...SKILL.values()].filter((k) => !x.skills.includes(k.key) && `${k.name} ${k.topicTitle}`.toLowerCase().includes(skillQuery.toLowerCase())).slice(0, 25) : [];
@@ -194,6 +194,7 @@
                 <input id="sq" value="${esc(skillQuery)}" placeholder="Search skills, e.g. ratio, bearings, nth term" style="flex:1;min-width:220px;margin:0" autocomplete="off">
                 ${p && pic.size ? `<button type="button" id="sugg">✨ Suggest from results</button>` : ""}
                 ${prog ? `<button type="button" id="unit">📚 From their unit</button>` : ""}
+                ${progAr ? `<button type="button" id="unitAr">🧮 From their Arithmetic unit</button>` : ""}
               </div>
               ${found.length ? `<div class="found">${found.map((k) => { const r = pic.get(k.key); return `<button type="button" data-addskill="${esc(k.key)}">${esc(k.name)} <span class="meta">· ${esc(k.topicTitle)} · grade ${k.grade}</span>${r ? ` <span class="badge ${r.status}">${STATUS[r.status]}</span>` : ""}</button>`; }).join("")}</div>` : skillQuery.trim().length > 1 ? `<p class="meta">No skills match "${esc(skillQuery)}".</p>` : ""}
             </div>
@@ -251,15 +252,17 @@
         draw();
         if (!cands.length) dlg.querySelector("#err").textContent = "Nothing new to suggest: their weaker skills are secure or already in recent lessons.";
       };
-      const unit = f.querySelector("#unit");
-      if (unit) unit.onclick = () => {
+      const fromUnit = (pr) => {
         grab();
-        const pr = SKPProgramme.find(person(x.studentId).programme), pic = picture(x.studentId);
+        const pic = picture(x.studentId);
         const keys = [...new Set(pr.unit.ideas.flatMap((i) => i.skills))].filter((k) => !x.skills.includes(k) && (!pic.get(k) || pic.get(k).status !== "secure"));
         keys.slice(0, Math.max(0, 6 - x.skills.length)).forEach((k) => x.skills.push(k));
         if (!x.focus) x.focus = pr.unit.title;
         draw();
       };
+      const unit = f.querySelector("#unit"), unitAr = f.querySelector("#unitAr");
+      if (unit) unit.onclick = () => fromUnit(SKPProgramme.find(person(x.studentId).programme));
+      if (unitAr) unitAr.onclick = () => fromUnit(SKPProgramme.findAr(person(x.studentId).programme));
       f.onsubmit = async (e) => {
         e.preventDefault(); grab();
         if (!x.studentId && !x.name) { dlg.querySelector("#err").textContent = "Choose a student or type their name."; return; }
