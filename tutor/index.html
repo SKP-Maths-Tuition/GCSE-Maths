@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261212-5">
-<script src="../shared/theme.js?v=20261212-5"></script>
-<script src="../shared/update.js?v=20261212-5"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261212-8">
+<script src="../shared/theme.js?v=20261212-8"></script>
+<script src="../shared/update.js?v=20261212-8"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -87,17 +87,18 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261212-5"></script>
-<script src="../shared/notes.js?v=20261212-5"></script>
-<script src="../shared/student.js?v=20261212-5"></script>
-<script src="../shared/sets.js?v=20261212-5"></script>
-<script src="../shared/catalogue.js?v=20261212-5"></script>
-<script src="planner.js?v=20261212-5"></script>
-<script src="../shared/messages.js?v=20261212-5"></script>
-<script src="../shared/ks3.js?v=20261212-5"></script>
-<script src="../shared/ks4.js?v=20261212-5"></script>
-<script src="../shared/arith.js?v=20261212-5"></script>
-<script src="../shared/programmes.js?v=20261212-5"></script>
+<script src="../shared/config.js?v=20261212-8"></script>
+<script src="../shared/notes.js?v=20261212-8"></script>
+<script src="../shared/student.js?v=20261212-8"></script>
+<script src="../shared/sets.js?v=20261212-8"></script>
+<script src="../shared/catalogue.js?v=20261212-8"></script>
+<script src="planner.js?v=20261212-8"></script>
+<script src="../shared/messages.js?v=20261212-8"></script>
+<script src="../shared/ks3.js?v=20261212-8"></script>
+<script src="../shared/ks4.js?v=20261212-8"></script>
+<script src="../shared/arith.js?v=20261212-8"></script>
+<script src="../shared/grid.js?v=20261212-8"></script>
+<script src="../shared/programmes.js?v=20261212-8"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -354,6 +355,7 @@ function render() {
     wireNotes(app.querySelector("#view"));
     if (s) Planner.wire(app.querySelector("#view"), s, show);
     if (s) wireKs3(app.querySelector("#view"), s, show);
+    if (s) wireGridT(app.querySelector("#view"), s);
     const dr = app.querySelector(".del-results");
     if (dr) dr.onclick = async () => {
       if (!dr.dataset.sure) { dr.dataset.sure = "1"; dr.textContent = `Tap again to permanently delete ${s.attempts.length} result${s.attempts.length === 1 ? "" : "s"}`; dr.classList.add("orange"); return; }
@@ -397,7 +399,11 @@ function progressCard(s) {
     <p class="note">Saved after every answer, so you can see how it's going before ${esc(s.name)} finishes. Working out from the ✏️ pad comes with the finished results.</p>
     <table class="skills"><tbody>${mine.map((x) => `<tr><td><strong>${esc(x.title)}</strong>${x.taskId && tasks.some((t) => t.id === x.taskId) ? ` <span class="meta">(task)</span>` : ""}</td><td>${progressText(x)}</td></tr>`).join("")}</tbody></table></div>`;
 }
-const setTitle = (id) => (SETS.find((x) => x.id === id) || {}).title || id;
+const setTitle = (id) => {
+  const set = SETS.find((x) => x.id === id); if (set) return set.title;
+  const m = /^sk-([a-z0-9-]+)-([a-z0-9]+)$/.exec(id), T = m && (window.SKP_CATALOGUE || []).find((t) => t.id === m[1]), k = T && T.skills.find((x) => x.id === m[2]);
+  return k ? `${k.name} (one skill)` : id;
+};
 function taskLine(t, withName) {
   const who = withName ? `<strong>${esc((people.find((p) => p.id === t.studentId) || {}).name || "?")}</strong> · ` : "";
   return `<tr><td>${who}${esc(t.title || setTitle(t.set))}<br><span class="meta">${[t.title && t.title !== setTitle(t.set) ? esc(setTitle(t.set)) : "", t.tier ? esc(t.tier[0].toUpperCase() + t.tier.slice(1)) : "", t.length ? esc(LENGTH_NAMES[t.length] || t.length) : "", t.due ? "due " + day(t.due) : "", t.note ? `“${esc(t.note)}”` : ""].filter(Boolean).join(" · ")}</span></td><td>${taskStatus(t)}</td><td><button class="del-task" data-id="${esc(t.id)}">Delete</button></td></tr>`;
@@ -626,6 +632,7 @@ function studentView(s) {
     ${s.sid && tasks.some((t) => t.studentId === s.sid) ? `<div class="card"><h2>📌 Tasks</h2><table class="skills"><tbody>${tasks.filter((t) => t.studentId === s.sid).slice().reverse().map((t) => taskLine(t, false)).join("")}</tbody></table></div>` : ""}
     ${progressCard(s)}
     ${ks3Card(s)}
+    ${gridCardT(s)}
     ${Planner.card(s)}
     ${noteCard(s)}
     ${ordered.map(([id, t], i) => topicView(s, id, t, i)).join("")}`;
@@ -707,6 +714,27 @@ function wireKs3(root, s, rerender) {
     if (nx) nx.onclick = () => { const prog = (people.find((p) => p.id === s.sid) || {}).programme, f = ar ? SKPProgramme.findAr(prog) : SKPProgramme.find(prog); if (f) set(`${f.P.course}:${f.P.nextUnit(f.unit.id).id}`); };
     const off = box.querySelector(".prog-off"); if (off) off.onclick = () => { if (!off.dataset.sure) { off.dataset.sure = 1; off.textContent = "Tap again to take off"; return; } set(""); };
   });
+}
+/* ---------- skills grid (shared/grid.js): tap a box to set that skill as a task ---------- */
+// Skills with a one-skill task that isn't done yet (no result for it since it was set).
+const pendingSkills = (s) => tasks.filter((t) => t.studentId === s.sid && /^sk-/.test(t.set) && !s.attempts.some((r) => r.topic === t.set && new Date(r.finished) >= new Date(t.created)))
+  .map((t) => { const m = /^sk-([a-z0-9-]+)-([a-z0-9]+)$/.exec(t.set); return m ? `${m[1]}:${m[2]}` : ""; }).filter(Boolean);
+const gridOpts = (s) => ({ id: "gridT", mode: "tutor", name: s.name, root: "../", programme: (people.find((p) => p.id === s.sid) || {}).programme, pending: s.sid ? pendingSkills(s) : [] });
+function gridCardT(s) { return window.SKPGrid && s.attempts.length ? SKPGrid.html(s.attempts, gridOpts(s)) : ""; }
+function wireGridT(root, s) {
+  if (!window.SKPGrid) return;
+  SKPGrid.wire(root, s.attempts, { ...gridOpts(s), onTask: s.sid ? async (items, o) => {
+    if (DEMO) throw new Error("demo");
+    const already = new Set(pendingSkills(s));
+    for (const x of items.filter((x) => !already.has(x.key))) {
+      const res = await tutorPost("setTask", { studentId: s.sid, set: x.set, setTitle: x.name, title: `Practise: ${x.name}`, tier: "", length: "", due: o.due, note: o.note });
+      if (!res.ok) throw new Error("not set");
+    }
+    await load(getKey()); render();
+    const msg = document.createElement("p"); msg.className = "notice"; msg.textContent = `✓ ${items.length === 1 ? "Task" : `${items.length} tasks`} set. ${s.name} will see ${items.length === 1 ? "it" : "them"} on their page.`;
+    const g = app.querySelector("#gridT"); if (g) g.querySelector("h2").after(msg);
+  } : null });
+  if (!s.sid) app.querySelectorAll("#gridT .grid-task").forEach((b) => (b.disabled = true));
 }
 function noteCard(s) {
   const ids = new Set([s.sid, ...s.attempts.map((a) => a.studentId)].filter(Boolean));
