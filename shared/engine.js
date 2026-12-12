@@ -488,13 +488,13 @@
     // Signed-in students: unfinished practice is also kept online, so they can carry on from another device.
     let syncTimer = null;
     const syncNow = () => {
-      const me = me$(); if (!me || !state || state.sent) return;
+      const me = me$(); if (!me || !state || state.sent || state.et) return; // finished: the results replace it
       let working = null; try { working = localStorage.getItem(WKEY); } catch (e) {}
       // A report link for the answers so far, so the tutor can see the work before it's finished.
       let report = "";
       if (state.a.length) { try { report = new URL("report.html", location.href).href.split("?")[0] + "#" + encode({ v: 1, t: topic.id, n: state.n, tr: state.tr, p: state.p, s: state.s, a: state.a, k: state.k, st: state.st, u: Date.now(), ip: 1 }); } catch (e) {} }
       Student.api("saveProgress", { studentId: me.sid, token: me.token, key: KEY, title: topic.title, answered: state.a.length, total: quiz.length,
-        right: (state.k.match(/1/g) || []).length, taskId: state.task || "", report, data: JSON.stringify({ state, working }) }).catch(() => {});
+        right: (state.k.match(/1/g) || []).length, taskId: state.task || "", report, started: state.st, data: JSON.stringify({ state, working }) }).catch(() => {});
     };
     const sync = () => { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); };
     const dropOnline = () => { const me = me$(); clearTimeout(syncTimer); if (me) Student.api("clearProgress", { studentId: me.sid, token: me.token, key: KEY }).catch(() => {}); };
@@ -810,7 +810,7 @@
             student: state.n, topic: topic.id, topicTitle: topic.title, tier: TIERS[state.tr].name,
             length: LENGTHS[state.p] || "", right, total: quiz.length,
             skills: rows.map((r) => ({ id: r.skill.id, name: r.skill.name, grade: r.skill.grade, right: r.right, total: r.total })),
-            report: link, started: state.st, finished: state.et,
+            report: link, started: state.st, finished: state.et, progressKey: KEY,
             ...(window.Student && window.Student.get() ? { studentId: window.Student.get().sid, token: window.Student.get().token, taskId: state.task || "" } : {}),
           };
           // Working out from the ✏️ pad goes to the tutor too (signed-in students only).

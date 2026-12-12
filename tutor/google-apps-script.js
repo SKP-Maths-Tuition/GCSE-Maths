@@ -125,6 +125,7 @@ function allStudents_() {
 // Tutor portal reads everything here (password needed).
 function doGet(e) {
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
+  try { cleanFinishedProgress_(); } catch (err) {}
   return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_() });
 }
 
@@ -236,6 +237,11 @@ function saveResult_(d) {
     ]);
     return sh.getLastRow();
   });
+  // The practice is finished, so it's no longer "in progress" (and a late in-progress save for this attempt is ignored).
+  if (st && d.progressKey) {
+    try { CacheService.getScriptCache().put(doneKey_(d.studentId, d.progressKey), String(Number(d.started) || ""), 21600); } catch (err) {}
+    try { withLock_(function () { clearProgressRow_(String(d.studentId), String(d.progressKey).slice(0, 80)); }); } catch (err) { problem_("result (clear progress)", d.studentId, err); }
+  }
   // 2. Working out from the ✏️ pad (signed-in students): saved to Drive, then linked to the row. A problem here never loses the results.
   if (st && d.working && d.working.length) {
     const working = [];
@@ -366,6 +372,7 @@ function logout_(d) {
 function me_(d) {
   const st = checkToken_(d.studentId, d.token); if (!st) return { ok: false, error: "signed-out" };
   const sid = String(d.studentId);
+  try { cleanFinishedProgress_(sid); } catch (err) {}
   return { ok: true, name: clean_(st.r[1]), hasPassword: !!st.r[9], mustChange: mustChange_(st.r), programme: programme_(st.r),
     results: allResults_().filter(function (r) { return r.studentId === sid; }),
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
@@ -512,10 +519,28 @@ function allProgress_() {
     return { studentId: clean_(r[0]), key: clean_(r[1]), title: clean_(r[2]), answered: Number(r[3]) || 0, total: Number(r[4]) || 0, updated: r[5], right: Number(r[7]) || 0, taskId: clean_(r[8]), report: clean_(r[9]) };
   });
 }
+const doneKey_ = (sid, key) => ("done:" + sid + ":" + String(key).slice(0, 80)).slice(0, 240);
+// True if this attempt (same start time) has already been finished and its results saved.
+function finishedAttempt_(sid, key, started) {
+  try { const v = CacheService.getScriptCache().get(doneKey_(sid, key)); return !!v && v === String(Number(started) || ""); } catch (e) { return false; }
+}
+// Tidy up: practice that was answered to the end and has a finished result after it isn't "in progress" any more.
+function cleanFinishedProgress_(onlySid) {
+  const ps = progress_(), prow = rows_(ps);
+  const full = []; prow.forEach(function (r, i) { const t = Number(r[4]) || 0; if (t && Number(r[3]) >= t && (!onlySid || clean_(r[0]) === onlySid)) full.push(i); });
+  if (!full.length) return;
+  const res = rows_(results_());
+  for (let j = full.length - 1; j >= 0; j--) {
+    const r = prow[full[j]], sid = clean_(r[0]), title = clean_(r[2]), upd = new Date(r[5]).getTime() || 0;
+    const done = res.some(function (x) { return clean_(x[13]) === sid && clean_(x[2]) === title && (new Date(x[12]).getTime() || new Date(x[0]).getTime() || 0) >= upd - 30 * 60000; });
+    if (done) withLock_(function () { clearProgressRow_(sid, clean_(r[1])); });
+  }
+}
 function saveProgress_(d) {
   if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
   const sid = String(d.studentId), key = String(d.key || "").slice(0, 80), data = String(d.data || "");
   if (!key || !data) return { ok: false, error: "nothing" };
+  if (d.started && finishedAttempt_(sid, key, d.started)) return { ok: true, finished: true };
   if (data.length > 3000000) return { ok: false, error: "too-big" };
   const p0 = findProgress_(sid, key);
   let fileId = p0 ? clean_(p0.r[6]) : "";
@@ -523,6 +548,7 @@ function saveProgress_(d) {
   try { if (fileId) DriveApp.getFileById(fileId).setContent(data); else throw 0; }
   catch (e) { try { fileId = notesFolder_().createFile("progress-" + sid + "-" + key + ".json", data, "application/json").getId(); } catch (err) { problem_("saveProgress (Drive)", sid, err); } }
   withLock_(function () {
+    if (d.started && finishedAttempt_(sid, key, d.started)) return; // finished while this was saving
     const p = findProgress_(sid, key);
     const row = [sid, safe_(key, 80), safe_(d.title, 80), Number(d.answered) || 0, Number(d.total) || 0, new Date(), fileId, Number(d.right) || 0, safe_(d.taskId, 40), safe_(d.report, 4000)];
     if (p) p.sh.getRange(p.row, 1, 1, row.length).setValues([row]); else progress_().appendRow(row);
