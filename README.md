@@ -562,7 +562,10 @@ On a student's results, tap a section heading (or its ▾) to close or open it; 
 
 In a lesson in SKP Planner, **📊 PowerPoint** downloads a slide deck made from the plan (`plan/deck.js`, using PptxGenJS from `plan/vendor/`, MIT licence): title; "Today we will…" (the skills); Starter (the plan's starter plus 4 recap questions on the student's last lesson's skills); for each skill a worked example (question, then the method) and three "Your turn" questions with diagrams; Activities and Resources (from the plan); exit questions; Homework; and Answers. Speaker notes hold each answer and method. Questions come from the practice site's question makers, so every deck is new. SKP logo and colours, Arial, large text.
 
-## Arithmetic programme
+## Skills grid and one-skill practice
+
+The student's page has **🟩 My skills grid**: every skill in `shared/catalogue.js` as a row, grades as columns (Foundation 1–5, Higher 3–9 or all; chosen from their programme, then remembered), coloured from the latest score on that skill (green all right, amber half or more, red less than half, grey not tried). Red, amber and grey boxes link to `skills/?s=<topic>:<skill>`, six questions on that one skill (set id `sk-<topic>-<skill>`, report at `skills/report.html`). Filters: just red and amber, or skills tried.
+
 
 `ar/` is the Arithmetic programme (data in `shared/arith.js`, made by `make()` in `shared/programmes.js` as `window.AR`): 18 units in four groups (Whole numbers, Decimals, Fractions, Putting it together), each with a Ready? check, “I can” statements and an end-of-unit check. Its skills are in the **Arithmetic** topic (`arithmetic/questions.js`: 28 non-calculator skills, from column addition to dividing mixed numbers), plus a few from Calculations and accuracy and Fractions, decimals and percentages. It runs **alongside** a student's KS3 or GCSE programme: the student's programme is stored as `{ course, unit, …, ar: { unit, since } }`, set in the portal's 🧮 Arithmetic programme card (`setProgramme` with `which: "ar"`). It shows on the student's and parent's pages, and the planner has 🧮 From their Arithmetic unit.
 

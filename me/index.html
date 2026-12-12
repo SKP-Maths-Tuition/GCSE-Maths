@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261212-3">
-<script src="../shared/theme.js?v=20261212-3"></script>
-<script src="../shared/update.js?v=20261212-3"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261212-5">
+<script src="../shared/theme.js?v=20261212-5"></script>
+<script src="../shared/update.js?v=20261212-5"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -53,20 +53,47 @@
 .ask-q { margin: 4px 0; }
 .ask-reply { background: var(--good-bg, #e8f5e3); border-left: 5px solid var(--good, #449731); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
 .new-badge { display: inline-block; background: #ef6014; color: #fff; border-radius: 999px; padding: 1px 9px; font-size: .8rem; font-weight: 700; vertical-align: middle; }
+.grid-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; font-size: .85rem; }
+.grid-opts { gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.grid-opts select { margin: 0 0 0 4px; width: auto; }
+.grid-topic { border: 1px solid var(--line, #e4ddcc); border-radius: 12px; margin: 8px 0; padding: 0 10px; }
+.grid-topic > summary { cursor: pointer; padding: 10px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grid-topic table.grid { margin-bottom: 10px; }
+.grid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) { .grid-wrap table.grid { min-width: 520px; } }
+table.grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.grid th, table.grid td { border-bottom: 1px solid var(--line, #e4ddcc); padding: 5px 3px; text-align: center; }
+table.grid th { font-size: .8rem; color: var(--muted, #6b7088); }
+table.grid .sk { text-align: left; width: 42%; }
+table.grid td:not(.sk) { width: calc(58% / 9); }
+.rag { display: inline-block; min-width: 52px; padding: 4px 6px; border-radius: 8px; font-weight: 700; font-size: .8rem; text-decoration: none; white-space: nowrap; border: 2px solid transparent; }
+.rag.green { background: #d9f0d2; color: #2c6b1f; }
+.rag.amber { background: #fde7bf; color: #8a5200; border-color: #f39a12; }
+.rag.red { background: #fbd3cf; color: #a12a1b; border-color: #d9472f; }
+.rag.none { background: transparent; color: var(--muted, #6b7088); border-color: var(--line, #d6d0c0); }
+a.rag:hover { filter: brightness(.95); text-decoration: underline; }
+.dot { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 99px; font-size: .78rem; font-weight: 700; text-align: center; }
+.dot.green { background: #d9f0d2; color: #2c6b1f; } .dot.amber { background: #fde7bf; color: #8a5200; } .dot.red { background: #fbd3cf; color: #a12a1b; }
+[data-theme="dark"] .rag.green, [data-theme="dark"] .dot.green { background: #1f4a1a; color: #c9f0bd; }
+[data-theme="dark"] .rag.amber, [data-theme="dark"] .dot.amber { background: #4d3608; color: #ffd98f; }
+[data-theme="dark"] .rag.red, [data-theme="dark"] .dot.red { background: #5a1f17; color: #ffc2b8; }
+@media (max-width: 600px) { table.grid { font-size: .8rem; } .rag { min-width: 40px; padding: 3px 4px; } table.grid .sk { width: 38%; } }
+@media print { .grid-topic { break-inside: avoid; } .grid-topic:not([open]) { display: none; } }
 </style>
 </head>
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261212-3"></script>
-<script src="../shared/student.js?v=20261212-3"></script>
-<script src="../shared/sets.js?v=20261212-3"></script>
-<script src="../shared/notes.js?v=20261212-3"></script>
-<script src="../shared/ks3.js?v=20261212-3"></script>
-<script src="../shared/ks4.js?v=20261212-3"></script>
-<script src="../shared/arith.js?v=20261212-3"></script>
-<script src="../shared/games.js?v=20261212-3"></script>
-<script src="../shared/programmes.js?v=20261212-3"></script>
+<script src="../shared/config.js?v=20261212-5"></script>
+<script src="../shared/student.js?v=20261212-5"></script>
+<script src="../shared/catalogue.js?v=20261212-5"></script>
+<script src="../shared/sets.js?v=20261212-5"></script>
+<script src="../shared/notes.js?v=20261212-5"></script>
+<script src="../shared/ks3.js?v=20261212-5"></script>
+<script src="../shared/ks4.js?v=20261212-5"></script>
+<script src="../shared/arith.js?v=20261212-5"></script>
+<script src="../shared/games.js?v=20261212-5"></script>
+<script src="../shared/programmes.js?v=20261212-5"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -260,6 +287,63 @@ function progCard(d, f) {
   </div>`;
 }
 
+/* ---------- skills grid: every skill (rows) by grade (columns), red / amber / green from their latest score ---------- */
+const GRID_KEY = "skp-skills-grid";
+const gridPrefs = () => { try { return JSON.parse(localStorage.getItem(GRID_KEY) || "{}"); } catch (e) { return {}; } };
+const saveGridPrefs = (p) => { try { localStorage.setItem(GRID_KEY, JSON.stringify({ ...gridPrefs(), ...p })); } catch (e) {} };
+// Green: all right last time. Amber: at least half right. Red: less than half. Grey: not tried yet.
+const rag = (k) => (!k ? "none" : k.right === k.total ? "green" : k.right / k.total >= 0.5 ? "amber" : "red");
+const RANGES = { f: [1, 5, "Foundation (grades 1–5)"], h: [3, 9, "Higher (grades 3–9)"], all: [1, 9, "All grades"] };
+function defaultRange(d) {
+  const f = window.SKPProgramme && SKPProgramme.find(d.programme);
+  if (f && f.P.course === "ks4") return f.unit.route === "Higher" ? "h" : "f";
+  return (d.results || []).some((r) => (r.skills || []).some((k) => k.grade > 5)) ? "all" : "f";
+}
+let gridData = null;
+function gridCard(d) {
+  const CAT = window.SKP_CATALOGUE || []; if (!CAT.length) return "";
+  gridData = d;
+  const pic = new Map(skillPicture(d.results || []).map((k) => [`${k.topic}:${k.id}`, k]));
+  const pr = gridPrefs(), range = RANGES[pr.range] ? pr.range : defaultRange(d), show = pr.show || "all";
+  const [lo, hi] = RANGES[range], grades = []; for (let g = lo; g <= hi; g++) grades.push(g);
+  const counts = { red: 0, amber: 0, green: 0, none: 0 };
+  const topics = CAT.map((T) => {
+    const rows = T.skills.filter((s) => s.grade >= lo && s.grade <= hi).map((s) => ({ T, s, k: pic.get(`${T.id}:${s.id}`) })).map((x) => ({ ...x, c: rag(x.k) }));
+    rows.forEach((x) => counts[x.c]++);
+    const shown = rows.filter((x) => show === "all" || (show === "work" ? x.c === "red" || x.c === "amber" : x.c !== "none"));
+    return { T, rows, shown };
+  }).filter((x) => x.shown.length);
+  const cell = (x) => {
+    const lab = x.k ? `${x.k.right}/${x.k.total}` : "–", tip = x.k ? `Last time ${x.k.right} out of ${x.k.total}` : "Not tried yet";
+    const href = `../skills/?s=${encodeURIComponent(`${x.T.id}:${x.s.id}`)}`;
+    return x.c === "green" ? `<span class="rag green" title="${tip}: secure">✓ ${lab}</span>`
+      : `<a class="rag ${x.c}" href="${href}" title="${tip}. Tap to practise this skill">${x.c === "none" ? "Try" : lab} →</a>`;
+  };
+  const table = (t) => `<div class="grid-wrap"><table class="grid"><thead><tr><th class="sk">Skill</th>${grades.map((g) => `<th>${g}</th>`).join("")}</tr></thead><tbody>
+    ${t.shown.map((x) => `<tr class="${x.c}"><td class="sk">${esc(x.s.name)}</td>${grades.map((g) => `<td>${g === x.s.grade ? cell(x) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const sum = (rows) => ["red", "amber", "green"].map((c) => rows.filter((x) => x.c === c).length).map((n, i) => n ? `<span class="dot ${["red", "amber", "green"][i]}">${n}</span>` : "").join("");
+  const tried = counts.red + counts.amber + counts.green;
+  return `<div class="card" id="gridCard"><h2>🟩 My skills grid</h2>
+    <p class="muted">Every skill, by grade. Colours come from your <strong>latest</strong> score on each skill. <span class="no-print">Tap a red, amber or grey box to practise just that skill (6 questions).</span></p>
+    <div class="grid-key"><span class="rag green">✓ Secure: all right</span><span class="rag amber">Half or more right</span><span class="rag red">Less than half right</span><span class="rag none">Not tried yet</span></div>
+    <p><strong>${tried}</strong> of ${tried + counts.none} skills tried: <span class="dot green">${counts.green}</span> secure, <span class="dot amber">${counts.amber}</span> amber, <span class="dot red">${counts.red}</span> red.</p>
+    <div class="row no-print grid-opts">
+      <label>Grades <select id="gridRange">${Object.entries(RANGES).map(([k, v]) => `<option value="${k}" ${k === range ? "selected" : ""}>${v[2]}</option>`).join("")}</select></label>
+      <label>Show <select id="gridShow"><option value="all" ${show === "all" ? "selected" : ""}>All skills</option><option value="work" ${show === "work" ? "selected" : ""}>Just red and amber</option><option value="tried" ${show === "tried" ? "selected" : ""}>Skills I've tried</option></select></label>
+      <button type="button" id="gridOpen">Open all</button></div>
+    ${topics.length ? topics.map((t) => `<details class="grid-topic" ${t.shown.some((x) => x.c === "red" || x.c === "amber") ? "open" : ""}><summary><strong>${esc(t.T.title)}</strong> ${sum(t.rows)}</summary>${table(t)}</details>`).join("")
+      : `<p>${show === "work" ? "No red or amber skills here. 🎉" : "Nothing to show yet."}</p>`}
+  </div>`;
+}
+function wireGrid() {
+  const box = document.getElementById("gridCard"); if (!box) return;
+  const redraw = () => { const html = gridCard(gridData); box.outerHTML = html; wireGrid(); };
+  box.querySelector("#gridRange").onchange = (e) => { saveGridPrefs({ range: e.target.value }); redraw(); };
+  box.querySelector("#gridShow").onchange = (e) => { saveGridPrefs({ show: e.target.value }); redraw(); };
+  const op = box.querySelector("#gridOpen");
+  op.onclick = () => { const all = [...box.querySelectorAll("details.grid-topic")], open = !all.every((x) => x.open); all.forEach((x) => (x.open = open)); op.textContent = open ? "Close all" : "Open all"; };
+}
+
 /* ---------- the student's page ---------- */
 // Coming back to the page after 2+ minutes away (another tab or app) refreshes it, so new tasks show up.
 let hiddenAt = 0, lastMe = null;
@@ -288,6 +372,7 @@ function practiceLink(setId, tier, length, taskId) {
 }
 // Where a practice set lives: topic and tier/grade sets have their own folder; KS3 and GCSE programme sets run from ks3/ or ks4/.
 function setUrl(id) {
+  const one = /^sk-([a-z0-9-]+)-([a-z0-9]+)$/.exec(id); if (one) return `../skills/?s=${encodeURIComponent(`${one[1]}:${one[2]}`)}`;
   for (const P of [window.KS3, window.KS4, window.AR]) {
     const x = P && P.parseSetId(id);
     if (x) return `../${P.course}/?unit=${encodeURIComponent(x.unit)}&mode=${x.mode}${x.code ? `&code=${encodeURIComponent(x.code)}` : ""}`;
@@ -372,6 +457,8 @@ function render(s, d) {
 
     ${ks3Card(d)}
 
+    ${gridCard(d)}
+
     ${(d.progress || []).length ? `<div class="card no-print"><h2>⏸ Not finished yet</h2>
       <p class="muted">Practice you've started. Carry on here or on any device where you're signed in.</p>
       ${d.progress.slice().sort((a, b) => new Date(b.updated) - new Date(a.updated)).map((x) => `<div class="task"><div><strong>${esc(x.title)}</strong><div class="meta">${x.answered} of ${x.total} answered · ${day(x.updated)}</div></div>
@@ -408,6 +495,7 @@ function render(s, d) {
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
   app.querySelector("#refresh").onclick = () => load(s);
+  wireGrid();
   const sn = app.querySelector("#sendNow");
   if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = "Sending…"; const n = await Student.flush(); if (n) load(s); else { sn.disabled = false; sn.textContent = "Try again"; } };
   const pf = app.querySelector("#pwForm");
