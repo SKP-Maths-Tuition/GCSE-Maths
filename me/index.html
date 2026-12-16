@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-7">
-<script src="../shared/theme.js?v=20261216-7"></script>
-<script src="../shared/update.js?v=20261216-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261216-8">
+<script src="../shared/theme.js?v=20261216-8"></script>
+<script src="../shared/update.js?v=20261216-8"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -58,17 +58,17 @@
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261216-7"></script>
-<script src="../shared/student.js?v=20261216-7"></script>
-<script src="../shared/catalogue.js?v=20261216-7"></script>
-<script src="../shared/sets.js?v=20261216-7"></script>
-<script src="../shared/notes.js?v=20261216-7"></script>
-<script src="../shared/ks3.js?v=20261216-7"></script>
-<script src="../shared/ks4.js?v=20261216-7"></script>
-<script src="../shared/arith.js?v=20261216-7"></script>
-<script src="../shared/games.js?v=20261216-7"></script>
-<script src="../shared/grid.js?v=20261216-7"></script>
-<script src="../shared/programmes.js?v=20261216-7"></script>
+<script src="../shared/config.js?v=20261216-8"></script>
+<script src="../shared/student.js?v=20261216-8"></script>
+<script src="../shared/catalogue.js?v=20261216-8"></script>
+<script src="../shared/sets.js?v=20261216-8"></script>
+<script src="../shared/notes.js?v=20261216-8"></script>
+<script src="../shared/ks3.js?v=20261216-8"></script>
+<script src="../shared/ks4.js?v=20261216-8"></script>
+<script src="../shared/arith.js?v=20261216-8"></script>
+<script src="../shared/games.js?v=20261216-8"></script>
+<script src="../shared/grid.js?v=20261216-8"></script>
+<script src="../shared/programmes.js?v=20261216-8"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -156,7 +156,7 @@ function signIn(name, msg) {
     let res; try { res = await Student.api("login", { studentId: sid, pin, remember }); } catch (err) { w.textContent = "Can't connect. Try again."; w.hidden = false; return; }
     if (res.ok) { const s = { sid, token: res.token, name: res.name, mustChange: res.mustChange || "" }; Student.set(s, remember); return load(s); }
     w.hidden = false;
-    w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.` : res.error === "wrong-pin" ? `That PIN isn't right. ${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock.` : res.error === "no-pin" ? "You need to choose a PIN first." : "Something went wrong. Try again.";
+    w.textContent = res.error === "archived" ? "Your tutoring with SKP Maths Tuition has finished, so this account is closed. If you need it again, ask your tutor." : res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.` : res.error === "wrong-pin" ? `That PIN isn't right. ${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock.` : res.error === "no-pin" ? "You need to choose a PIN first." : "Something went wrong. Try again.";
     app.querySelector("#p").value = "";
   };
 }
@@ -207,7 +207,7 @@ function signInName(msg) {
     btn.disabled = false;
     if (res.ok) { const s = { sid: res.studentId, token: res.token, name: res.name, mustChange: res.mustChange || "" }; Student.set(s, remember); location.replace(s.mustChange || !next ? Student.pageUrl(s) : next); return; }
     w.hidden = false;
-    w.textContent = res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.`
+    w.textContent = res.error === "archived" ? "Your tutoring with SKP Maths Tuition has finished, so this account is closed. If you need it again, ask your tutor." : res.error === "locked" ? `Too many wrong tries. Please wait ${res.minutes || 15} minutes and try again.`
       : res.error === "offline" ? "Can't connect. Check your internet and try again."
       : res.error === "temp-expired" ? "Your temporary password has run out. Ask your tutor for a new one."
       : `Those details don't match.${res.triesLeft ? ` Check your name, password and PIN (${res.triesLeft} ${res.triesLeft === 1 ? "try" : "tries"} left before a short lock).` : ""}`;

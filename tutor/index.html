@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-7">
-<script src="../shared/theme.js?v=20261216-7"></script>
-<script src="../shared/update.js?v=20261216-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261216-8">
+<script src="../shared/theme.js?v=20261216-8"></script>
+<script src="../shared/update.js?v=20261216-8"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -106,18 +106,18 @@ tr.row-deleting td:last-child { opacity: 1; }
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261216-7"></script>
-<script src="../shared/notes.js?v=20261216-7"></script>
-<script src="../shared/student.js?v=20261216-7"></script>
-<script src="../shared/sets.js?v=20261216-7"></script>
-<script src="../shared/catalogue.js?v=20261216-7"></script>
-<script src="planner.js?v=20261216-7"></script>
-<script src="../shared/messages.js?v=20261216-7"></script>
-<script src="../shared/ks3.js?v=20261216-7"></script>
-<script src="../shared/ks4.js?v=20261216-7"></script>
-<script src="../shared/arith.js?v=20261216-7"></script>
-<script src="../shared/grid.js?v=20261216-7"></script>
-<script src="../shared/programmes.js?v=20261216-7"></script>
+<script src="../shared/config.js?v=20261216-8"></script>
+<script src="../shared/notes.js?v=20261216-8"></script>
+<script src="../shared/student.js?v=20261216-8"></script>
+<script src="../shared/sets.js?v=20261216-8"></script>
+<script src="../shared/catalogue.js?v=20261216-8"></script>
+<script src="planner.js?v=20261216-8"></script>
+<script src="../shared/messages.js?v=20261216-8"></script>
+<script src="../shared/ks3.js?v=20261216-8"></script>
+<script src="../shared/ks4.js?v=20261216-8"></script>
+<script src="../shared/arith.js?v=20261216-8"></script>
+<script src="../shared/grid.js?v=20261216-8"></script>
+<script src="../shared/programmes.js?v=20261216-8"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -132,6 +132,7 @@ const status = (r, t) => (r === t ? "secure" : r === 0 ? "focus" : "practise");
 // Before signing in: just the logo and title (no links to the whiteboard or practice).
 const plainHeader = `<div class="brand-mini"><img src="../shared/logo.png" alt="SKP Maths Tuition" width="110" height="78"></div><h1>Tutor portal</h1>`;
 const header = `<div class="row" style="align-items:center;gap:10px"><a class="home-link" href="../">← All topics</a><a class="btn-wb" href="../whiteboard/">🖊 Whiteboard</a><a class="btn-wb" href="../plan/">📅 Planner</a><a class="btn-wb" href="../whiteboard/?video=pick" title="A whiteboard with a skill's title and two example questions, ready to record an explainer video">🎬 Video board</a></div><h1>Tutor portal</h1>`;
+let archivedPeople = [];
 let results = [], people = [], tasks = [], notes = [], plans = [], parents = [], messages = [], progress = [], asks = [], videos = [];
 const SETS = window.SKP_SETS || [];
 const LENGTH_NAMES = { quick: "Quick check", standard: "Standard", long: "Long", full: "Full practice" };
@@ -152,6 +153,11 @@ async function load(key) {
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
   results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || []; asks = data.asks || []; videos = data.videos || [];
+  // Archived students (tutoring finished) are kept apart: their results, tasks and questions leave the everyday views.
+  archivedPeople = people.filter((p) => p.archived); people = people.filter((p) => !p.archived);
+  const gone = new Set(archivedPeople.map((p) => p.id)), goneNames = new Set(archivedPeople.map((p) => p.name.trim().toLowerCase()));
+  results = results.filter((r) => !gone.has(r.studentId) && !(!r.studentId && goneNames.has(String(r.student).trim().toLowerCase())));
+  tasks = tasks.filter((x) => !gone.has(x.studentId)); progress = progress.filter((x) => !gone.has(x.studentId)); asks = asks.filter((x) => !gone.has(x.studentId));
   return true;
 }
 
@@ -586,9 +592,10 @@ function manageCard() {
     ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>Set up</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
       <td><strong>${esc(p.name)}</strong></td><td>${p.temp ? "🔑 Temporary sign-in given" : p.hasPin ? (p.hasPassword ? "✓ PIN and password" : "✓ PIN <span class=\"muted\">(no password yet)</span>") : `<span class="muted">Not yet</span>`}</td>
       <td><button class="copy-link" data-id="${esc(p.id)}">📋 Copy link</button></td>
-      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="temp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
+      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="temp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="archive" data-id="${esc(p.id)}" data-name="${esc(p.name)}" title="Tutoring finished: hide them from your lists and close their sign-in. Nothing is deleted.">🗄 Archive</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
+    ${archivedSection()}
     <p id="manageMsg" class="note"></p>
   </div></section>
   <section class="panel" data-panel="parents" ${TAB === "parents" ? "" : "hidden"}><div class="card">
@@ -619,6 +626,20 @@ function manageCard() {
     })() : people.length ? `<p class="muted" style="margin-top:14px">No tasks set yet.</p>` : `<p class="muted">Add a student first, then you can set them tasks.</p>`}
   </div></section>`;
 }
+/* ---------- archived students (tutoring finished) ---------- */
+// Your privacy notice says student data is deleted within 2 months of tutoring ending, so each shows a "delete by" date.
+function archivedSection() {
+  if (!archivedPeople.length) return "";
+  const by = (p) => { const d = new Date(p.archived); d.setMonth(d.getMonth() + 2); return d; };
+  return `<details class="archived" style="margin-top:20px" ${archivedPeople.some((p) => by(p) < new Date()) ? "open" : ""}><summary><strong>🗄 Archived students (${archivedPeople.length})</strong></summary>
+    <p class="note">Hidden from your lists, and they can't sign in. Their results are kept until you delete them. Your privacy notice says student data is deleted within 2 months of tutoring ending.</p>
+    <table class="skills"><thead><tr><th>Name</th><th>Archived</th><th>Delete by</th><th></th></tr></thead><tbody>
+    ${archivedPeople.slice().sort((a, b) => new Date(a.archived) - new Date(b.archived)).map((p) => { const d = by(p), late = d < new Date();
+      return `<tr><td><strong>${esc(p.name)}</strong></td><td>${day(p.archived)}</td><td>${late ? `<strong style="color:var(--orange)">⚠️ ${day(d)} (overdue)</strong>` : day(d)}</td>
+        <td class="row"><button class="unarchive" data-id="${esc(p.id)}" data-name="${esc(p.name)}">↩ Restore</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Delete ${esc(p.name)} and all their results</button></td></tr>`; }).join("")}
+    </tbody></table></details>`;
+}
+
 function wireManage() {
   const msg = app.querySelector("#manageMsg"), say = (t) => { if (msg) msg.innerHTML = t; };
   const keepOpen = () => {};      // the tab stays as it was
@@ -690,6 +711,15 @@ function wireManage() {
     await load(getKey()); render(); keepOpen();
     app.querySelector("#manageMsg").innerHTML = res.ok ? `✓ ${esc(b.dataset.name)} has been removed${del ? `, with ${res.removed} result${res.removed === 1 ? "" : "s"} deleted` : ". Their past results are kept"}.` : "Something went wrong.";
   });
+  app.querySelectorAll(".archive, .unarchive").forEach((b) => (b.onclick = async () => {
+    const on = b.classList.contains("archive");
+    if (DEMO) return;
+    if (on && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to archive"; b.classList.add("orange"); return; }
+    const res = await tutorPost("archiveStudent", { studentId: b.dataset.id, archive: on });
+    if (!res.ok) { say(res.error === "wrong-password" || res.error ? "Couldn't do that. If you haven't yet, update the Google script." : "Something went wrong."); return; }
+    await load(getKey()); render(); keepOpen();
+    const m = app.querySelector("#manageMsg"); if (m) m.innerHTML = on ? `✓ ${esc(b.dataset.name)} is archived. They're hidden from your lists and can't sign in; their results are kept under 🗄 Archived students.` : `✓ ${esc(b.dataset.name)} is back with your students.`;
+  }));
   app.querySelectorAll(".rm-keep").forEach((b) => removeWith(b, false));
   app.querySelectorAll(".rm-all").forEach((b) => removeWith(b, true));
   const tSet = app.querySelector("#tSet");

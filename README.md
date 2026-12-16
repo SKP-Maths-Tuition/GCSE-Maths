@@ -562,7 +562,10 @@ On a student's results, tap a section heading (or its ▾) to close or open it; 
 
 In a lesson in SKP Planner, **📊 PowerPoint** downloads a slide deck made from the plan (`plan/deck.js`, using PptxGenJS from `plan/vendor/`, MIT licence): title; "Today we will…" (the skills); Starter (the plan's starter plus 4 recap questions on the student's last lesson's skills); for each skill a worked example (question, then the method) and three "Your turn" questions with diagrams; Activities and Resources (from the plan); exit questions; Homework; and Answers. Speaker notes hold each answer and method. Questions come from the practice site's question makers, so every deck is new. SKP logo and colours, Arial, large text.
 
-## Skills grid and one-skill practice
+## Archiving students
+
+In the portal's Students tab, **🗄 Archive** (tap twice) marks a student as finished (`archiveStudent`; the date goes in the Students sheet's Archived column). They're hidden from the portal's lists (results, tasks, questions, grids, Videos tab, parents' view, planner's student list), their sign-ins stop and they can't sign in ("Your tutoring … has finished"). Nothing is deleted: **🗄 Archived students** lists them with a "delete by" date (2 months after archiving, as the privacy notice says), **↩ Restore**, and **Delete … and all their results**.
+
 
 The student's page has **🟩 My skills grid**: every skill in `shared/catalogue.js` as a row, grades as columns (Foundation 1–5, Higher 3–9 or all; chosen from their programme, then remembered), coloured from the latest score on that skill (green all right, amber half or more, red less than half, grey not tried). Red, amber and grey boxes link to `skills/?s=<topic>:<skill>`, six questions on that one skill (set id `sk-<topic>-<skill>`, report at `skills/report.html`). Filters: just red and amber, or skills tried. The grid code is shared (`shared/grid.js`, `SKPGrid`): the tutor portal shows the same grid on each student's results, where tapping a box sets that skill as a task (set id `sk-…`), and a button sets the lowest-grade red skills (up to 5) as tasks; skills with an open task show 📌 and aren't set twice.
 

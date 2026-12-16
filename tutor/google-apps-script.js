@@ -27,7 +27,7 @@
 const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
-const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Programme"];
+const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Programme", "Archived"];
 const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
 // Parents use the same sign-in columns as students (so the same code signs them in), then the children they can see.
 const PARENT_HEADERS = ["Parent ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Children (student IDs)"];
@@ -91,9 +91,11 @@ function findStudent_(sid) {
   return null;
 }
 function sessions_(st) { try { return JSON.parse(st.r[8] || "[]"); } catch (e) { return []; } }
+// An archived student (tutoring finished) can't sign in, and their sign-ins stop working. Column 13 of Students only.
+const archived_ = (st) => !ACCOUNTS_ && !!(st && st.r[12]);
 function checkToken_(sid, token) {
   if (!sid || !token) return null;
-  const st = findStudent_(sid); if (!st) return null;
+  const st = findStudent_(sid); if (!st || archived_(st)) return null;
   const now = Date.now(), h = hash_(String(token));
   return sessions_(st).some(function (s) { return s.h === h && s.exp > now; }) ? st : null;
 }
@@ -119,7 +121,7 @@ function allTasks_() {
   });
 }
 function allStudents_() {
-  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10], created: r[4], pinSet: r[5], programme: programme_(r) }; });
+  return rows_(students_()).map(function (r) { return { id: clean_(r[0]), name: clean_(r[1]), hasPin: !!r[2], hasPassword: !!r[9], temp: !!r[10], created: r[4], pinSet: r[5], programme: programme_(r), archived: r[12] || "" }; });
 }
 
 /* ---------- web app ---------- */
@@ -171,6 +173,7 @@ function doPost(e) {
     if (a === "addStudent") return json_(addStudent_(d));
     if (a === "resetPin") return json_(resetPin_(d));
     if (a === "removeStudent") return json_(removeStudent_(d));
+    if (a === "archiveStudent") return json_(archiveStudent_(d));
     if (a === "deleteResults") return json_(deleteResults_(d));
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
@@ -288,6 +291,7 @@ function setPin_(d) {
 }
 function login_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  if (archived_(st)) return { ok: false, error: "archived" };
   if (!st.r[2]) return { ok: false, error: "no-pin" };
   const lockedUntil = st.r[7] ? new Date(st.r[7]).getTime() : 0;
   if (lockedUntil > Date.now()) return { ok: false, error: "locked", minutes: Math.ceil((lockedUntil - Date.now()) / 60000) };
@@ -348,6 +352,8 @@ function loginName_(d) {
   const cands = [];
   for (let i = 0; i < rows.length; i++) if (clean_(rows[i][1]).trim().toLowerCase() === name && rows[i][2] && rows[i][9]) cands.push({ sh: sh, row: i + 2, r: rows[i] });
   if (!cands.length) return { ok: false, error: "no-match" };
+  if (cands.every(function (st) { return archived_(st); })) return { ok: false, error: "archived" };
+  for (let i = cands.length - 1; i >= 0; i--) if (archived_(cands[i])) cands.splice(i, 1);
   const open = cands.filter(function (st) { return !(st.r[7] && new Date(st.r[7]).getTime() > now); });
   if (!open.length) { const until = Math.min.apply(null, cands.map(function (st) { return new Date(st.r[7]).getTime(); })); return { ok: false, error: "locked", minutes: Math.ceil((until - now) / 60000) }; }
   for (let i = 0; i < open.length; i++) {
@@ -398,6 +404,14 @@ function addStudent_(d) {
 function resetPin_(d) {
   const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
   st.sh.getRange(st.row, 3, 1, 9).setValues([["", "", st.r[4], "", 0, "", "[]", "", ""]]);
+  return { ok: true };
+}
+// Archive (tutoring finished) or restore a student. Archiving signs them out everywhere; nothing is deleted.
+function archiveStudent_(d) {
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  if (d.archive === false) { st.sh.getRange(st.row, 13).setValue(""); return { ok: true }; }
+  st.sh.getRange(st.row, 13).setValue(new Date());
+  st.sh.getRange(st.row, 9).setValue("[]");
   return { ok: true };
 }
 function removeStudent_(d) {
@@ -676,7 +690,7 @@ function parentMe_(d) {
   const p = asParent_(function () { return checkToken_(d.parentId, d.token); }); if (!p) return { ok: false, error: "signed-out" };
   const kids = children_(p.r), results = allResults_(), tasks = allTasks_(), notes = allNotes_();
   const children = kids.map(function (sid) {
-    const st = findStudent_(sid); if (!st) return null;
+    const st = findStudent_(sid); if (!st || archived_(st)) return null;
     return { id: sid, name: clean_(st.r[1]), programme: programme_(st.r),
       results: results.filter(function (r) { return r.studentId === sid; }).map(function (r) {
         return { topic: r.topic, topicTitle: r.topicTitle, tier: r.tier, right: r.right, total: r.total, skills: r.skills, finished: r.finished, taskId: r.taskId };

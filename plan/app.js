@@ -23,7 +23,7 @@
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   /* ---------- data ---------- */
-  let lessons = [], people = [], results = [];
+  let lessons = [], people = [], everyone = [], results = [];   // people: current students (not archived)
   let view = (() => { try { return localStorage.getItem(VIEW_STORE) || "week"; } catch (e) { return "week"; } })();
   let cursor = today(), flash = "";
 
@@ -43,11 +43,11 @@
     const d = await res.json();
     if (d.error === "wrong-password") return false;
     if (!Array.isArray(d.results)) throw new Error(d.error || "Unexpected reply");
-    lessons = d.plans || []; people = d.students || []; results = d.results || [];
+    lessons = d.plans || []; everyone = d.students || []; people = everyone.filter((x) => !x.archived); results = d.results || [];
     return true;
   }
 
-  const who = (l) => (l.studentId ? (people.find((p) => p.id === l.studentId) || {}).name || "(removed student)" : l.name || "?");
+  const who = (l) => (l.studentId ? (everyone.find((p) => p.id === l.studentId) || {}).name || "(removed student)" : l.name || "?");
   const person = (id) => people.find((p) => p.id === id);
   // A colour for each student, the same every time.
   const COLOURS = ["#1f6fb2", "#ef6014", "#2e8b57", "#8e44ad", "#c0392b", "#16a085", "#d4a017", "#5d6d7e", "#e84393", "#0984e3"];
