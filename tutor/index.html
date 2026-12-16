@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-3">
-<script src="../shared/theme.js?v=20261216-3"></script>
-<script src="../shared/update.js?v=20261216-3"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261216-6">
+<script src="../shared/theme.js?v=20261216-6"></script>
+<script src="../shared/update.js?v=20261216-6"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -99,22 +99,25 @@
 .task-filter button.on { background: var(--blue, #1183c4); color: #fff; }
 .task-filter .n { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: rgba(17,131,196,.15); font-size: .85em; }
 .task-filter button.on .n { background: rgba(255,255,255,.25); }
+.del-task.deleting { background: #ef6014; border-color: #ef6014; color: #fff; cursor: progress; }
+tr.row-deleting td { opacity: .5; transition: opacity .2s; }
+tr.row-deleting td:last-child { opacity: 1; }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261216-3"></script>
-<script src="../shared/notes.js?v=20261216-3"></script>
-<script src="../shared/student.js?v=20261216-3"></script>
-<script src="../shared/sets.js?v=20261216-3"></script>
-<script src="../shared/catalogue.js?v=20261216-3"></script>
-<script src="planner.js?v=20261216-3"></script>
-<script src="../shared/messages.js?v=20261216-3"></script>
-<script src="../shared/ks3.js?v=20261216-3"></script>
-<script src="../shared/ks4.js?v=20261216-3"></script>
-<script src="../shared/arith.js?v=20261216-3"></script>
-<script src="../shared/grid.js?v=20261216-3"></script>
-<script src="../shared/programmes.js?v=20261216-3"></script>
+<script src="../shared/config.js?v=20261216-6"></script>
+<script src="../shared/notes.js?v=20261216-6"></script>
+<script src="../shared/student.js?v=20261216-6"></script>
+<script src="../shared/sets.js?v=20261216-6"></script>
+<script src="../shared/catalogue.js?v=20261216-6"></script>
+<script src="planner.js?v=20261216-6"></script>
+<script src="../shared/messages.js?v=20261216-6"></script>
+<script src="../shared/ks3.js?v=20261216-6"></script>
+<script src="../shared/ks4.js?v=20261216-6"></script>
+<script src="../shared/arith.js?v=20261216-6"></script>
+<script src="../shared/grid.js?v=20261216-6"></script>
+<script src="../shared/programmes.js?v=20261216-6"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -703,13 +706,21 @@ function wireManage() {
     };
   }
   wireTaskDeletes(app.querySelector("#manage"));
+  wireTaskDeletes(app.querySelector('[data-panel="tasks"]'));
 }
 function wireTaskDeletes(root) {
   if (!root) return;
+  if (!root) return;
   root.querySelectorAll(".del-task").forEach((b) => (b.onclick = async () => {
     if (DEMO) return;
+    if (b.dataset.busy) return;
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; b.classList.add("orange"); return; }
-    await tutorPost("deleteTask", { taskId: b.dataset.id }); await load(getKey()); render();
+    // Orange while it's being deleted; the row fades until it goes.
+    b.dataset.busy = "1"; b.classList.add("orange", "deleting"); b.textContent = "Deleting…";
+    const row = b.closest("tr"); if (row) row.classList.add("row-deleting");
+    const res = await tutorPost("deleteTask", { taskId: b.dataset.id }).catch(() => ({}));
+    if (!res || !res.ok) { delete b.dataset.busy; delete b.dataset.sure; b.classList.remove("orange", "deleting"); b.textContent = "Couldn't delete: try again"; if (row) row.classList.remove("row-deleting"); return; }
+    await load(getKey()); render();
   }));
 }
 
