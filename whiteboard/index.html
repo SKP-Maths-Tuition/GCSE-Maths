@@ -142,20 +142,21 @@
   <div id="sendBody"></div>
 </form></div>
 <div id="print"></div>
-<script src="../shared/config.js?v=20261212-13"></script>
-<script src="../shared/update.js?v=20261212-13"></script>
-<script src="../shared/catalogue.js?v=20261212-13"></script>
-<script src="../plan/deck.js?v=20261212-13"></script>
-<script src="shapes.js?v=20261212-13"></script>
-<script src="calculator.js?v=20261212-13"></script>
+<script src="../shared/config.js?v=20261216-2"></script>
+<script src="../shared/update.js?v=20261216-2"></script>
+<script src="../shared/catalogue.js?v=20261216-2"></script>
+<script src="../plan/deck.js?v=20261216-2"></script>
+<script src="shapes.js?v=20261216-2"></script>
+<script src="calculator.js?v=20261216-2"></script>
 
 <script>
 (function () {
   "use strict";
   const LW = 1200;                  // every page is 1200 units wide; height follows the screen shape when the page is made
   // ?video=topic:skill (or ?video=pick): a separate board for recording an explainer video (whiteboard/video.js), so the lesson board is kept.
-  const VIDEO = new URLSearchParams(location.search).get("video");
-  const STORE = VIDEO ? "skp-whiteboard-video" : "skp-whiteboard";
+  // ?lesson=1: a lesson board made from SKP Planner (whiteboard/lesson.js), also kept apart from the everyday board.
+  const VIDEO = new URLSearchParams(location.search).get("video"), LESSON = new URLSearchParams(location.search).get("lesson");
+  const STORE = VIDEO ? "skp-whiteboard-video" : LESSON ? "skp-whiteboard-lesson" : "skp-whiteboard";
   const COLOURS = ["#1d2445", "#014d9d", "#1183c4", "#d62828", "#449731", "#ef6014", "#7b2cbf", "#f3c613"];
   const SIZES = [2, 3.5, 7];
   const $ = (id) => document.getElementById(id);
@@ -725,6 +726,7 @@
     LW, newPage, toast, setPages(ps) { undo.clear(); redo.clear(); sel = null; pages = ps; cur = 0; imgCache.clear(); fit(); ui(); save(); } };
 })();
 </script>
-<script src="video.js?v=20261212-13"></script>
+<script src="video.js?v=20261216-2"></script>
+<script src="lesson.js?v=20261216-2"></script>
 </body>
 </html>

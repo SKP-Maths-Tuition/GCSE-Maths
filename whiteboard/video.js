@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const params = new URLSearchParams(location.search), VIDEO = params.get("video");
-  if (!VIDEO || !window.__wb) return;
+  if ((!VIDEO && !params.get("lesson")) || !window.__wb) return;
   const WB = window.__wb, D = window.LessonDeck;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const CAT = window.SKP_CATALOGUE || [];
@@ -57,42 +57,55 @@
     }
     return out;
   }
-  // One picture for the top of a page: (on page 1) the skill title band, then "Example n" and the question.
-  async function compose(q, n, withTitle) {
+  const pill = (g, x, y, text, colour) => { g.font = "bold 24px Arial"; const w = g.measureText(text).width + 32; g.fillStyle = colour; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, 40, 20) : g.rect(x, y, w, 40); g.fill(); g.fillStyle = "#fff"; g.fillText(text, x + 16, y + 28); };
+  // One picture for a page: an optional title band (o.band = { title, sub }), optional lines of text (o.lines, e.g. "Today we will"),
+  // then an optional labelled question (o.label, e.g. "Example 1") with its diagram.
+  async function compose(q, o = {}) {
     const S = 2, W = WB.LW, pad = 40, cv = document.createElement("canvas"), g = cv.getContext("2d");
-    const pic = await D.picture(q.q), img = pic && (await loadImg(pic.data));
-    const logo = withTitle ? await loadImg("../shared/logo.png") : null;
-    const qText = D.text(q.q) + (q.type === "mc" ? "\n\n" + q.options.map((o, i) => `${"ABCDEF"[i]})  ${D.text(o)}`).join("\n") : "");
-    // Lay out at scale 1 first to find the height.
+    const pic = q ? await D.picture(q.q) : null, img = pic && (await loadImg(pic.data));
+    const logo = o.band ? await loadImg("../shared/logo.png") : null;
+    const qText = q ? D.text(q.q) + (q.type === "mc" ? "\n\n" + q.options.map((op, i) => `${"ABCDEF"[i]})  ${D.text(op)}`).join("\n") : "") : "";
     g.font = "30px Arial";
     const dW = img ? Math.min(460, pic.w * 1.4) : 0, dH = img ? dW * pic.h / pic.w : 0;
-    const textW = W - 2 * pad - (img ? dW + 30 : 0), lines = wrap(g, qText, textW), lh = 42;
-    const titleH = withTitle ? 150 : 0, top = titleH + 24, qTop = top + 56;
-    const H = Math.max(qTop + lines.length * lh, qTop + dH) + 24;
+    const textW = W - 2 * pad - (img ? dW + 30 : 0), lines = q ? wrap(g, qText, textW) : [], lh = 42;
+    const bandH = o.band ? 150 : 0;
+    g.font = "32px Arial"; const items = (o.lines || []).map((l) => wrap(g, l, W - 2 * pad - 40)), extra = items.flat();
+    const extraTop = bandH + 30, extraH = extra.length ? (o.linesTitle ? 56 : 0) + extra.length * 50 + 10 : 0;
+    const top = bandH + extraH + (q ? 24 : 0), qTop = top + (o.label ? 56 : 0);
+    const H = q ? Math.max(qTop + lines.length * lh, qTop + dH) + 24 : bandH + extraH + 40;
     cv.width = W * S; cv.height = H * S; g.scale(S, S);
-    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-    if (withTitle) {
-      g.fillStyle = C.navy; g.fillRect(0, 0, W, titleH);
-      g.fillStyle = C.orange; g.fillRect(0, titleH - 8, W, 8);
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.textBaseline = "alphabetic";
+    if (o.band) {
+      g.fillStyle = C.navy; g.fillRect(0, 0, W, bandH);
+      g.fillStyle = C.orange; g.fillRect(0, bandH - 8, W, 8);
       let x = pad;
       if (logo) { const lh2 = 92, lw = logo.width * lh2 / logo.height; g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(pad - 8, 22, lw + 16, lh2 + 12, 12) : g.rect(pad - 8, 22, lw + 16, lh2 + 12); g.fill(); g.drawImage(logo, pad, 28, lw, lh2); x += lw + 34; }
       // The title shrinks to fit on one line.
-      g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
-      let fs = 44; do { g.font = `bold ${fs}px Arial`; fs -= 2; } while (fs > 24 && g.measureText(skill.name).width > W - x - pad);
-      let name = skill.name; while (g.measureText(name).width > W - x - pad && name.length > 10) name = name.slice(0, -2).trim() + "…";
+      g.fillStyle = "#fff"; const title = String(o.band.title || "");
+      let fs = 44; do { g.font = `bold ${fs}px Arial`; fs -= 2; } while (fs > 24 && g.measureText(title).width > W - x - pad);
+      let name = title; while (g.measureText(name).width > W - x - pad && name.length > 10) name = name.slice(0, -2).trim() + "…";
       g.fillText(name, x, 76);
-      g.font = "24px Arial"; g.fillStyle = "#cfe0f5"; g.fillText(`${skill.topic} · Grade ${skill.grade}`, x, 116);
+      g.font = "24px Arial"; g.fillStyle = "#cfe0f5"; g.fillText(o.band.sub || "", x, 116);
     }
-    // "Example n" pill
-    g.font = "bold 24px Arial"; const lab = `Example ${n}`, lw2 = g.measureText(lab).width + 32;
-    g.fillStyle = C.orange; g.beginPath(); g.roundRect ? g.roundRect(pad, top, lw2, 40, 20) : g.rect(pad, top, lw2, 40); g.fill();
-    g.fillStyle = "#fff"; g.fillText(lab, pad + 16, top + 28);
-    g.fillStyle = C.ink; g.font = "30px Arial";
-    lines.forEach((l, i) => g.fillText(l, pad, qTop + 30 + i * lh));
-    if (img) g.drawImage(img, W - pad - dW, qTop, dW, dH);
+    if (extra.length) {
+      let y = extraTop;
+      if (o.linesTitle) { g.fillStyle = C.navy; g.font = "bold 34px Arial"; g.fillText(o.linesTitle, pad, y + 34); y += 56; }
+      g.font = "32px Arial";
+      items.forEach((ls) => ls.forEach((l, i) => { if (!i) { g.fillStyle = C.orange; g.fillText("•", pad + 4, y + 36); } g.fillStyle = C.ink; g.fillText(l, pad + 40, y + 36); y += 50; }));
+    }
+    if (q) {
+      if (o.label) pill(g, pad, top, o.label, o.labelColour || C.orange);
+      g.fillStyle = C.ink; g.font = "30px Arial";
+      lines.forEach((l, i) => g.fillText(l, pad, qTop + 30 + i * lh));
+      if (img) g.drawImage(img, W - pad - dW, qTop, dW, dH);
+    }
     g.strokeStyle = "#d6dbe6"; g.lineWidth = 2; g.beginPath(); g.moveTo(pad, H - 6); g.lineTo(W - pad, H - 6); g.stroke();
     return { src: cv.toDataURL("image/png"), x: 0, y: 0, w: W, h: Math.round(H) };
   }
+  // Several pictures down one page, with room to work after each.
+  function stack(page, ims, gap) { let y = 0; page.images = ims.map((im) => { const x = { ...im, y }; y += im.h + gap; return x; }); page.h = Math.max(page.h, y + 40); return page; }
+  window.SKPBoard = { compose, stack, open, close, esc, get box() { return box; }, C };
+  if (!VIDEO) return;
 
   /* ---------- the board ---------- */
   async function build(fresh) {
@@ -101,7 +114,7 @@
     if (fresh || qs.length !== 2) { const used = new Set(); qs = [D.question(skill.key, used), D.question(skill.key, used)].filter(Boolean); }
     if (!qs.length) { open(`<h2>🎬 ${esc(skill.name)}</h2><p>No example questions could be made for this skill.</p><div class="dlg-row"><button type="button" class="go" id="vPick">Choose another skill</button></div>`); box.querySelector("#vPick").onclick = picker; return; }
     const pages = [];
-    for (let i = 0; i < qs.length; i++) { const p = WB.newPage("squares"); const im = await compose(qs[i], i + 1, i === 0); p.h = Math.max(p.h, im.h + 420); p.images = [im]; pages.push(p); }
+    for (let i = 0; i < qs.length; i++) { const p = WB.newPage("squares"); const im = await compose(qs[i], { label: `Example ${i + 1}`, band: i === 0 ? { title: skill.name, sub: `${skill.topic} · Grade ${skill.grade}` } : null }); p.h = Math.max(p.h, im.h + 420); p.images = [im]; pages.push(p); }
     WB.setPages(pages);
     try { localStorage.setItem("skp-whiteboard-video-skill", JSON.stringify({ key: skill.key, qs: qs.map((q) => ({ q: q.q, a: D.answer(q), m: D.text(q.method || "") })) })); } catch (e) {}
     tips();

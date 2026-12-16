@@ -215,6 +215,7 @@
           <button type="submit" class="primary" id="save">Save</button>
           <button type="button" id="deck" title="Slides from this plan, with worked examples and questions on each skill">📊 PowerPoint</button>
           <button type="button" id="ws" title="A printable worksheet on this lesson's skills, with an answers page">📝 Worksheet</button>
+          <button type="button" id="wb" title="A whiteboard for this lesson: title, starter, worked examples, your-turn questions and exit questions">🖍 Whiteboard</button>
           ${isNew ? "" : `<button type="button" id="copy" title="A new lesson a week later with the same plan">⧉ Copy to next week</button><button type="button" id="print">🖨 Print</button>`}
           <span class="grow"></span>
           ${isNew ? "" : `<button type="button" class="linkish danger" id="del">Delete</button>`}
@@ -316,6 +317,17 @@
           err.innerHTML = `<span style="color:var(--good)">✓ The worksheet (${r.questions} questions) opened in a new tab. Print it or save it as a PDF from there.</span>`;
         } catch (e) { err.textContent = "Couldn't make the worksheet: " + (e && e.message || e); }
         ws.disabled = false;
+      };
+      const wbBtn = f.querySelector("#wb");
+      wbBtn.onclick = () => {
+        grab();
+        const err = dlg.querySelector("#err");
+        if (!x.skills.length) { err.textContent = "Add some skills first: the board's questions are on them."; return; }
+        const prevL = lessons.filter((o) => o.id !== x.id && (x.studentId ? o.studentId === x.studentId : x.name && o.name === x.name) && o.date < x.date && (o.skills || []).length).sort(byTime).pop();
+        try { localStorage.setItem("skp-whiteboard-lesson-plan", JSON.stringify({ id: `${x.id || "new"}|${x.skills.join(",")}`, who: who(x), date: x.date, time: x.time, focus: x.focus, skills: x.skills, recap: prevL ? prevL.skills : [] })); } catch (e) {}
+        const w = window.open("../whiteboard/?lesson=1", "_blank");
+        if (!w) location.href = "../whiteboard/?lesson=1";
+        err.innerHTML = `<span style="color:var(--good)">✓ The lesson board opened in a new tab.</span>`;
       };
       const pr = f.querySelector("#print");
       if (pr) pr.onclick = () => { grab(); printLesson(x); };
