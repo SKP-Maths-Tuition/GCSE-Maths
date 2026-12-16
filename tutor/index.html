@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-2">
-<script src="../shared/theme.js?v=20261216-2"></script>
-<script src="../shared/update.js?v=20261216-2"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261216-3">
+<script src="../shared/theme.js?v=20261216-3"></script>
+<script src="../shared/update.js?v=20261216-3"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -94,22 +94,27 @@
 #vidPanel .vid-all { margin-top: 14px; }
 #vidPanel tr.vid-made { opacity: .55; }
 @media (max-width: 700px) { #vidPanel .vid-table thead { display: none; } #vidPanel .vid-table td { display: block; border: 0; padding: 2px 0; text-align: left; } #vidPanel .vid-table tr { display: block; border-bottom: 1px solid var(--line, #e4ddcc); padding: 8px 0; } #vidPanel .vid-acts { text-align: left; white-space: normal; } }
+.task-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.task-filter button { font: inherit; font-weight: 700; border: 2px solid var(--blue, #1183c4); background: transparent; color: var(--blue, #1183c4); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.task-filter button.on { background: var(--blue, #1183c4); color: #fff; }
+.task-filter .n { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: rgba(17,131,196,.15); font-size: .85em; }
+.task-filter button.on .n { background: rgba(255,255,255,.25); }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261216-2"></script>
-<script src="../shared/notes.js?v=20261216-2"></script>
-<script src="../shared/student.js?v=20261216-2"></script>
-<script src="../shared/sets.js?v=20261216-2"></script>
-<script src="../shared/catalogue.js?v=20261216-2"></script>
-<script src="planner.js?v=20261216-2"></script>
-<script src="../shared/messages.js?v=20261216-2"></script>
-<script src="../shared/ks3.js?v=20261216-2"></script>
-<script src="../shared/ks4.js?v=20261216-2"></script>
-<script src="../shared/arith.js?v=20261216-2"></script>
-<script src="../shared/grid.js?v=20261216-2"></script>
-<script src="../shared/programmes.js?v=20261216-2"></script>
+<script src="../shared/config.js?v=20261216-3"></script>
+<script src="../shared/notes.js?v=20261216-3"></script>
+<script src="../shared/student.js?v=20261216-3"></script>
+<script src="../shared/sets.js?v=20261216-3"></script>
+<script src="../shared/catalogue.js?v=20261216-3"></script>
+<script src="planner.js?v=20261216-3"></script>
+<script src="../shared/messages.js?v=20261216-3"></script>
+<script src="../shared/ks3.js?v=20261216-3"></script>
+<script src="../shared/ks4.js?v=20261216-3"></script>
+<script src="../shared/arith.js?v=20261216-3"></script>
+<script src="../shared/grid.js?v=20261216-3"></script>
+<script src="../shared/programmes.js?v=20261216-3"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -459,6 +464,11 @@ function render() {
   if (out) out.onclick = () => { setKey(""); signIn(); };
 }
 
+// The result that finished a task: started from the task, or the same practice (another way) after the task was set.
+const taskResult = (t) => results.filter((r) => (r.taskId === t.id || (!r.taskId && r.topic === t.set && (!r.studentId || !t.studentId || r.studentId === t.studentId) && t.created && new Date(r.finished) >= new Date(t.created)))).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
+// For the Tasks filter: "done" (finished), "after" (set from a lesson plan with ✓ Set practice after the lesson, not done yet) or "open".
+const taskKind = (t) => (taskResult(t) ? "done" : /^After our lesson:/.test(t.title || "") ? "after" : "open");
+const TASK_FILTERS = [["all", "All"], ["open", "Open"], ["done", "Completed"], ["after", "After a lesson"]];
 function taskStatus(t) {
   // Done if started from the task, or if they did the same practice (another way) after the task was set.
   const r = results.filter((r) => (r.taskId === t.id || (!r.taskId && r.topic === t.set && (!r.studentId || !t.studentId || r.studentId === t.studentId) && t.created && new Date(r.finished) >= new Date(t.created)))).sort((a, b) => new Date(b.finished) - new Date(a.finished))[0];
@@ -595,13 +605,22 @@ function manageCard() {
       <label class="field">Note for the student (optional) <input type="text" id="tNote" placeholder="e.g. Focus on the exchange rate questions"></label>
       <button class="primary" ${DEMO ? "disabled" : ""}>Set task</button>
     </form>` : ""}
-    ${tasks.length ? `<h3 style="margin-top:20px">Tasks set</h3><table class="skills"><tbody>${tasks.slice().reverse().map((t) => taskLine(t, true)).join("")}</tbody></table>` : people.length ? `<p class="muted" style="margin-top:14px">No tasks set yet.</p>` : `<p class="muted">Add a student first, then you can set them tasks.</p>`}
+    ${tasks.length ? (() => {
+      let f = "all"; try { f = localStorage.getItem("skp-task-filter") || "all"; } catch (e) {}
+      if (!TASK_FILTERS.some(([k]) => k === f)) f = "all";
+      const kinds = new Map(tasks.map((x) => [x.id, taskKind(x)])), count = (k) => (k === "all" ? tasks.length : tasks.filter((x) => kinds.get(x.id) === k).length);
+      const shown = tasks.slice().reverse().filter((x) => f === "all" || kinds.get(x.id) === f);
+      return `<h3 style="margin-top:20px">Tasks set</h3>
+        <div class="task-filter" role="group" aria-label="Show tasks">${TASK_FILTERS.map(([k, label]) => `<button type="button" data-f="${k}" class="${k === f ? "on" : ""}" aria-pressed="${k === f}">${label} <span class="n">${count(k)}</span></button>`).join("")}</div>
+        ${shown.length ? `<table class="skills"><tbody>${shown.map((x) => taskLine(x, true)).join("")}</tbody></table>` : `<p class="muted">No ${f === "done" ? "completed" : f === "after" ? "after-lesson" : "open"} tasks.</p>`}`;
+    })() : people.length ? `<p class="muted" style="margin-top:14px">No tasks set yet.</p>` : `<p class="muted">Add a student first, then you can set them tasks.</p>`}
   </div></section>`;
 }
 function wireManage() {
   const msg = app.querySelector("#manageMsg"), say = (t) => { if (msg) msg.innerHTML = t; };
   const keepOpen = () => {};      // the tab stays as it was
   wireParents(keepOpen);
+  app.querySelectorAll(".task-filter button").forEach((b) => (b.onclick = () => { try { localStorage.setItem("skp-task-filter", b.dataset.f); } catch (e) {} const y = window.scrollY; render(); window.scrollTo(0, y); }));
   const addForm = app.querySelector("#addForm");
   if (addForm) addForm.onsubmit = async (e) => {
     e.preventDefault();
