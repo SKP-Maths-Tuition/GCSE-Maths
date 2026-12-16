@@ -34,19 +34,21 @@
   // A question for a skill that works on a slide (no picture answers or tables), different from ones already used.
   function question(key, used) {
     const sk = skillOf(key); if (!sk) return null;
-    let best = null;
-    for (let i = 0; i < 40; i++) {
+    // Never the same question twice: the whole question (wording, diagram and choices) is compared. If a skill
+    // can't make a new one after 300 tries, it gets one question fewer rather than a repeat.
+    for (let i = 0; i < 300; i++) {
       let q; try { q = sk.gen(mulberry32(Math.floor(rng() * 1e9))); } catch (e) { continue; }
-      if (!q || /<table|<input/i.test(q.q) || (q.options || []).some((o) => /<svg/i.test(o))) continue;
-      const sig = text(q.q).slice(0, 120);
-      if (used.has(sig)) { best = best || q; continue; }
+      if (!q || /<input/i.test(q.q) || (q.options || []).some((o) => /<svg/i.test(o))) continue;
+      const sig = `${key}|${q.q}|${(q.options || []).join("|")}`;
+      if (used.has(sig)) continue;
       used.add(sig); return q;
     }
-    return best;
+    return null;
   }
   const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻", "−": "⁻", n: "ⁿ", x: "ˣ" };
   function text(html) {
-    const noSvg = String(html || "").replace(/<svg[\s\S]*?<\/svg>/gi, "");
+    // Diagrams and tables are drawn as pictures (picture()), so they're left out of the text.
+    const noSvg = String(html || "").replace(/<svg[\s\S]*?<\/svg>/gi, "").replace(/<table[\s\S]*?<\/table>/gi, "\n\n");
     const s = noSvg.replace(/<sup>([^<]*)<\/sup>/gi, (m, t) => [...t].map((c) => SUP[c] || `^${c}`).join(""))
       .replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h\d)>/gi, "\n").replace(/<li[^>]*>/gi, "• ").replace(/<[^>]+>/g, "");
     const d = document.createElement("textarea"); d.innerHTML = s;
@@ -55,8 +57,27 @@
   const answer = (q) => { try { return q.type === "mc" ? `${"ABCDEF"[q.answer]}) ${text(q.options[q.answer])}` : text(window.Practice.answerText(q)); } catch (e) { return ""; } };
   const optionsText = (q) => (q.type === "mc" ? q.options.map((o, i) => `${"ABCDEF"[i]})  ${text(o)}`).join("\n") : "");
   // The diagram in a question, as a PNG for the slide (2× for sharpness).
+  // A table in a question, drawn as a picture: header cells (th) shaded, lines round every cell.
+  function tablePicture(html) {
+    const m = /<table[\s\S]*?<\/table>/i.exec(String(html || "")); if (!m) return null;
+    const doc = new DOMParser().parseFromString(m[0], "text/html");
+    const rows = [...doc.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => ({ t: text(c.innerHTML).replace(/\s+/g, " ").trim(), head: c.tagName === "TH" })));
+    if (!rows.length) return null;
+    const cols = Math.max(...rows.map((r) => r.length)), cv = document.createElement("canvas"), g = cv.getContext("2d"), S = 2, FS = 24, padX = 16, rh = 46;
+    const font = (b) => `${b ? "bold " : ""}${FS}px Arial`;
+    const widths = [...Array(cols)].map((_, i) => Math.max(60, ...rows.map((r) => (r[i] ? (g.font = font(r[i].head), g.measureText(r[i].t).width + 2 * padX) : 0))));
+    const w = Math.ceil(widths.reduce((a, b) => a + b, 0)) + 2, h = rows.length * rh + 2;
+    cv.width = w * S; cv.height = h * S; g.scale(S, S);
+    g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.textBaseline = "middle"; g.lineWidth = 1.5; g.strokeStyle = "#555";
+    rows.forEach((r, j) => { let x = 1; for (let i = 0; i < cols; i++) {
+      const c = r[i] || { t: "", head: false }, y = 1 + j * rh;
+      if (c.head) { g.fillStyle = "#e6eef8"; g.fillRect(x, y, widths[i], rh); }
+      g.strokeRect(x, y, widths[i], rh); g.fillStyle = "#1D2445"; g.font = font(c.head); g.textAlign = "center"; g.fillText(c.t, x + widths[i] / 2, y + rh / 2 + 1);
+      x += widths[i]; } });
+    return { data: cv.toDataURL("image/png"), w, h };
+  }
   async function picture(html) {
-    const m = /<svg[\s\S]*?<\/svg>/i.exec(String(html || "")); if (!m) return null;
+    const m = /<svg[\s\S]*?<\/svg>/i.exec(String(html || "")); if (!m) return tablePicture(html);
     let svg = m[0]; if (!/xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
     let w = Number((/width="([\d.]+)"/.exec(svg) || [])[1]) || 300, h = Number((/height="([\d.]+)"/.exec(svg) || [])[1]) || 200;
     // A little room round the edge, so labels that touch it aren't cut off.

@@ -192,11 +192,32 @@
     {
       id: "rearrange2", name: "Rearranging harder formulae", grade: 5,
       gen(r) {
-        const v = ri(r, 0, 3);
-        if (v === 0) return { q: `Make <strong>r</strong> the subject of <strong>A = πr²</strong>.`, type: "expr", expr: "sqrt(A/p)", show: "r = √(A/π)", placeholder: "r = …", keys: ["√", "(", ")", "/", "π"], method: `Divide by π: r² = A/π. Square root: <strong>r = √(A/π)</strong>.` };
-        if (v === 1) return { q: `Make <strong>x</strong> the subject of <strong>y = (x + 3)/k</strong>.`, type: "expr", expr: "k*y-3", show: "x = ky − 3", placeholder: "x = …", method: `Multiply by k: ky = x + 3. Subtract 3: <strong>x = ky − 3</strong>.` };
-        if (v === 2) return { q: `Make <strong>x</strong> the subject of <strong>ax + b = cx + d</strong>.`, type: "expr", expr: "(d-b)/(a-c)", show: "x = (d − b)/(a − c)", placeholder: "x = …", keys: ["(", ")", "/", "−"], method: `Get the x terms on one side: ax − cx = d − b.<br>Factorise: x(a − c) = d − b.<br>Divide: <strong>x = (d − b)/(a − c)</strong>.` };
-        return { q: `Make <strong>t</strong> the subject of <strong>y = 3(t − w)</strong>.`, type: "expr", expr: "y/3+w", show: "t = y/3 + w", placeholder: "t = …", keys: ["/"], method: `Divide by 3: y/3 = t − w. Add w: <strong>t = y/3 + w</strong>.` };
+        // Seven kinds of formula, with numbers that change, so there are lots of different questions.
+        const v = ri(r, 0, 6), k = ri(r, 2, 9), a = ri(r, 1, 9);
+        if (v === 0) {
+          if (r() < 0.4) return { q: `Make <strong>r</strong> the subject of <strong>A = πr²</strong>.`, type: "expr", expr: "sqrt(A/p)", show: "r = √(A/π)", placeholder: "r = …", keys: ["√", "(", ")", "/", "π"], method: `Divide by π: r² = A/π. Square root: <strong>r = √(A/π)</strong>.` };
+          return { q: `Make <strong>r</strong> the subject of <strong>A = ${k}r²</strong>.`, type: "expr", expr: `sqrt(A/${k})`, show: `r = √(A/${k})`, placeholder: "r = …", keys: ["√", "(", ")", "/"], method: `Divide by ${k}: r² = A/${k}. Square root: <strong>r = √(A/${k})</strong>.` };
+        }
+        if (v === 1) {
+          const plus = r() < 0.5;
+          return { q: `Make <strong>x</strong> the subject of <strong>y = (x ${plus ? "+" : "−"} ${a})/${k}</strong>.`, type: "expr", expr: `${k}*y${plus ? "-" : "+"}${a}`, show: `x = ${k}y ${plus ? "−" : "+"} ${a}`, placeholder: "x = …",
+            method: `Multiply by ${k}: ${k}y = x ${plus ? "+" : "−"} ${a}. ${plus ? "Subtract" : "Add"} ${a}: <strong>x = ${k}y ${plus ? "−" : "+"} ${a}</strong>.` };
+        }
+        if (v === 2) {
+          if (r() < 0.4) return { q: `Make <strong>x</strong> the subject of <strong>ax + b = cx + d</strong>.`, type: "expr", expr: "(d-b)/(a-c)", show: "x = (d − b)/(a − c)", placeholder: "x = …", keys: ["(", ")", "/", "−"], method: `Get the x terms on one side: ax − cx = d − b.<br>Factorise: x(a − c) = d − b.<br>Divide: <strong>x = (d − b)/(a − c)</strong>.` };
+          return { q: `Make <strong>x</strong> the subject of <strong>ax + ${a} = bx + y</strong>.`, type: "expr", expr: `(y-${a})/(a-b)`, show: `x = (y − ${a})/(a − b)`, placeholder: "x = …", keys: ["(", ")", "/", "−"],
+            method: `Get the x terms on one side: ax − bx = y − ${a}.<br>Factorise: x(a − b) = y − ${a}.<br>Divide: <strong>x = (y − ${a})/(a − b)</strong>.` };
+        }
+        if (v === 3) return { q: `Make <strong>t</strong> the subject of <strong>y = ${k}(t − w)</strong>.`, type: "expr", expr: `y/${k}+w`, show: `t = y/${k} + w`, placeholder: "t = …", keys: ["/"],
+          method: `Divide by ${k}: y/${k} = t − w. Add w: <strong>t = y/${k} + w</strong>.` };
+        if (v === 4) return { q: `Make <strong>x</strong> the subject of <strong>y = √(x/${k})</strong>.`, type: "expr", expr: `${k}*y^2`, show: `x = ${k}y²`, placeholder: "x = …", keys: ["²"],
+          method: `Square both sides: y² = x/${k}. Multiply by ${k}: <strong>x = ${k}y²</strong>.` };
+        if (v === 5) return { q: `Make <strong>v</strong> the subject of <strong>E = ½mv²</strong>.`, type: "expr", expr: "sqrt(2*E/m)", show: "v = √(2E/m)", placeholder: "v = …", keys: ["√", "(", ")", "/"],
+          method: `Multiply by 2: 2E = mv². Divide by m: v² = 2E/m. Square root: <strong>v = √(2E/m)</strong>.` };
+        // Only "− a" (so √((y + a)/k) can be checked with any positive y).
+        const plus = false, sg = "−", undo = "+", undoAsc = "+";
+        return { q: `Make <strong>x</strong> the subject of <strong>y = ${k}x² ${sg} ${a}</strong>.`, type: "expr", expr: `sqrt((y${undoAsc}${a})/${k})`, show: `x = √((y ${undo} ${a})/${k})`, placeholder: "x = …", keys: ["√", "(", ")", "/"],
+          method: `${plus ? "Subtract" : "Add"} ${a}: y ${undo} ${a} = ${k}x². Divide by ${k}: x² = (y ${undo} ${a})/${k}. Square root: <strong>x = √((y ${undo} ${a})/${k})</strong>.` };
       },
     },
     {
