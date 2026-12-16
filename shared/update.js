@@ -38,3 +38,40 @@
   setInterval(check, 10 * 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
 })();
+
+/* Pressed buttons go orange, so you can see the press landed. If the press starts saving or loading something
+   (a request to the Google sheet, the questions, …), the button stays orange until that finishes (at most 20 seconds).
+   Left out: the whiteboard's colour swatches, and anything marked data-no-press. */
+(function () {
+  "use strict";
+  const SEL = "button, a.button, .button, input[type=submit], input[type=button], [role=button]";
+  const SKIP = ".sw, [data-no-press], #skp-update *";
+  const st = document.createElement("style");
+  st.textContent = `.skp-press, ${SEL.split(", ").map((s) => `${s}:not(:disabled):not(.sw):not(.linkish):active`).join(", ")} { background: #ef6014 !important; border-color: #ef6014 !important; color: #fff !important; transition: none !important; }
+    .linkish.skp-press, .linkish:active { background: transparent !important; color: #ef6014 !important; }
+    .skp-press .n, .skp-press .dot { background: rgba(255,255,255,.25) !important; color: #fff !important; }`;
+  (document.head || document.documentElement).appendChild(st);
+  let inflight = 0, lastStart = 0;
+  const held = new Set();
+  const release = () => { if (inflight > 0) return; held.forEach((b) => b.classList.remove("skp-press")); held.clear(); };
+  if (window.fetch) {
+    const f = window.fetch.bind(window);
+    window.fetch = function (input) {
+      const url = String((input && input.url) || input || "");
+      if (/version\.json/.test(url)) return f.apply(null, arguments);   // the update check doesn't count
+      inflight++; lastStart = Date.now();
+      return f.apply(null, arguments).finally(() => { inflight = Math.max(0, inflight - 1); setTimeout(release, 50); });
+    };
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(SEL);
+    if (!b || b.matches(SKIP) || b.disabled) return;
+    const t = Date.now();
+    b.classList.add("skp-press");
+    setTimeout(() => {
+      // Something started loading because of this press: keep it orange until everything has finished.
+      if (inflight > 0 && lastStart >= t - 20) { held.add(b); setTimeout(() => { held.delete(b); b.classList.remove("skp-press"); }, 20000); }
+      else b.classList.remove("skp-press");
+    }, 350);
+  }, true);
+})();
