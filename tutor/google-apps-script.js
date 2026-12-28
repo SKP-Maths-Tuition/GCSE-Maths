@@ -174,6 +174,8 @@ function doPost(e) {
     if (a === "resetPin") return json_(resetPin_(d));
     if (a === "removeStudent") return json_(removeStudent_(d));
     if (a === "archiveStudent") return json_(archiveStudent_(d));
+    if (a === "renameStudent") return json_(renameStudent_(d));
+    if (a === "renameParent") return json_(renameParent_(d));
     if (a === "deleteResults") return json_(deleteResults_(d));
     if (a === "setTask") return json_(setTask_(d));
     if (a === "deleteTask") return json_(deleteTask_(d));
@@ -672,6 +674,29 @@ function addParent_(d) {
   const id = "P" + randomId_(11);
   parents_().appendRow([id, safe_(name, 60), "", "", new Date(), "", 0, "", "[]", "", "", JSON.stringify(kids)]);
   return { ok: true, id: id, name: name };
+}
+// Rename a student (fixing a spelling). The new name goes on their past results and questions too, and it's the
+// name they sign in with from now on. Names must stay different, because students and parents sign in with them.
+function renameStudent_(d) {
+  const name = String(d.name || "").trim(); if (!name) return { ok: false, error: "no-name" };
+  const st = findStudent_(d.studentId); if (!st) return { ok: false, error: "no-student" };
+  const sid = String(d.studentId), low = name.toLowerCase();
+  if (rows_(students_()).some(function (r) { return clean_(r[0]) !== sid && clean_(r[1]).trim().toLowerCase() === low; })) return { ok: false, error: "same-name" };
+  return withLock_(function () {
+    st.sh.getRange(st.row, 2).setValue(safe_(name, 40));
+    const rs = results_(), rr = rows_(rs);
+    for (let i = 0; i < rr.length; i++) if (clean_(rr[i][13]) === sid) rs.getRange(i + 2, 2).setValue(safe_(name, 40));
+    const qs = asks_(), qr = rows_(qs);
+    for (let i = 0; i < qr.length; i++) if (clean_(qr[i][1]) === sid) qs.getRange(i + 2, 3).setValue(safe_(name, 40));
+    return { ok: true, name: name };
+  });
+}
+function renameParent_(d) {
+  const name = String(d.name || "").trim(); if (!name) return { ok: false, error: "no-name" };
+  const pa = findParent_(d.parentId); if (!pa) return { ok: false, error: "no-parent" };
+  if (rows_(parents_()).some(function (r) { return clean_(r[0]) !== String(d.parentId) && clean_(r[1]).trim().toLowerCase() === name.toLowerCase(); })) return { ok: false, error: "same-name" };
+  pa.sh.getRange(pa.row, 2).setValue(safe_(name, 60));
+  return { ok: true, name: name };
 }
 function findParent_(id) { return asParent_(function () { return findStudent_(id); }); }
 function setParentChildren_(d) {

@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-11">
-<script src="../shared/theme.js?v=20261216-11"></script>
-<script src="../shared/update.js?v=20261216-11"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261228-1">
+<script src="../shared/theme.js?v=20261228-1"></script>
+<script src="../shared/update.js?v=20261228-1"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -102,22 +102,23 @@
 .del-task.deleting { background: #ef6014; border-color: #ef6014; color: #fff; cursor: progress; }
 tr.row-deleting td { opacity: .5; transition: opacity .2s; }
 tr.row-deleting td:last-child { opacity: 1; }
+.rename-box input { margin: 0; min-width: 160px; }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261216-11"></script>
-<script src="../shared/notes.js?v=20261216-11"></script>
-<script src="../shared/student.js?v=20261216-11"></script>
-<script src="../shared/sets.js?v=20261216-11"></script>
-<script src="../shared/catalogue.js?v=20261216-11"></script>
-<script src="planner.js?v=20261216-11"></script>
-<script src="../shared/messages.js?v=20261216-11"></script>
-<script src="../shared/ks3.js?v=20261216-11"></script>
-<script src="../shared/ks4.js?v=20261216-11"></script>
-<script src="../shared/arith.js?v=20261216-11"></script>
-<script src="../shared/grid.js?v=20261216-11"></script>
-<script src="../shared/programmes.js?v=20261216-11"></script>
+<script src="../shared/config.js?v=20261228-1"></script>
+<script src="../shared/notes.js?v=20261228-1"></script>
+<script src="../shared/student.js?v=20261228-1"></script>
+<script src="../shared/sets.js?v=20261228-1"></script>
+<script src="../shared/catalogue.js?v=20261228-1"></script>
+<script src="planner.js?v=20261228-1"></script>
+<script src="../shared/messages.js?v=20261228-1"></script>
+<script src="../shared/ks3.js?v=20261228-1"></script>
+<script src="../shared/ks4.js?v=20261228-1"></script>
+<script src="../shared/arith.js?v=20261228-1"></script>
+<script src="../shared/grid.js?v=20261228-1"></script>
+<script src="../shared/programmes.js?v=20261228-1"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -521,7 +522,7 @@ function parentsSection() {
     </form>
     ${parents.length ? `<table class="skills"><thead><tr><th>Parent</th><th>Child(ren)</th><th>Set up</th><th></th></tr></thead><tbody>${parents.map((p) => `<tr>
       <td><strong>${esc(p.name)}</strong></td><td>${p.children.map((c) => esc(nameOf(c))).join(", ")}</td><td>${status(p)}</td>
-      <td class="row"><button class="ptemp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="pkids" data-id="${esc(p.id)}">Children…</button><button class="premove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button></td></tr>
+      <td class="row"><button class="rename" data-kind="parent" data-id="${esc(p.id)}" data-name="${esc(p.name)}">✏️ Rename</button><button class="ptemp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="pkids" data-id="${esc(p.id)}">Children…</button><button class="premove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button></td></tr>
       <tr class="pkids-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="row" style="gap:10px;flex-wrap:wrap">${people.map((k) => `<label style="font-weight:400;display:inline-flex;flex-direction:row;gap:6px;align-items:center"><input type="checkbox" value="${esc(k.id)}" ${p.children.includes(k.id) ? "checked" : ""}> ${esc(k.name)}</label>`).join("")}<button class="primary psave" data-id="${esc(p.id)}">Save</button></div></td></tr>`).join("")}</tbody></table>` : ""}
     <div id="parentMsg"></div>`;
 }
@@ -592,7 +593,7 @@ function manageCard() {
     ${people.length ? `<table class="skills"><thead><tr><th>Name</th><th>Set up</th><th>Personal link</th><th></th></tr></thead><tbody>${people.map((p) => `<tr>
       <td><strong>${esc(p.name)}</strong></td><td>${p.temp ? "🔑 Temporary sign-in given" : p.hasPin ? (p.hasPassword ? "✓ PIN and password" : "✓ PIN <span class=\"muted\">(no password yet)</span>") : `<span class="muted">Not yet</span>`}</td>
       <td><button class="copy-link" data-id="${esc(p.id)}">📋 Copy link</button></td>
-      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="temp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="archive" data-id="${esc(p.id)}" data-name="${esc(p.name)}" title="Tutoring finished: hide them from your lists and close their sign-in. Nothing is deleted.">🗄 Archive</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
+      <td class="row"><button class="primary view-student" data-key="id:${esc(p.id)}">📊 View</button><button class="rename" data-kind="student" data-id="${esc(p.id)}" data-name="${esc(p.name)}">✏️ Rename</button><button class="temp" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-haspin="${p.hasPin ? 1 : ""}">🔑 Temporary sign-in</button><button class="reset" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Reset PIN &amp; password</button><button class="archive" data-id="${esc(p.id)}" data-name="${esc(p.name)}" title="Tutoring finished: hide them from your lists and close their sign-in. Nothing is deleted.">🗄 Archive</button><button class="remove" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove…</button></td></tr>
       <tr class="remove-row" data-for="${esc(p.id)}" hidden><td colspan="4"><div class="notice" style="margin:0">Remove <strong>${esc(p.name)}</strong>? Their link will stop working and their tasks will be deleted.
         <div class="row" style="margin-top:8px"><button class="rm-keep" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove, keep results</button><button class="rm-all" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Remove and delete all results</button><button class="rm-cancel" data-id="${esc(p.id)}">Cancel</button></div></div></td></tr>`).join("")}</tbody></table>` : `<p class="muted">No students yet. Add one above, then send them their link.</p>`}
     ${archivedSection()}
@@ -640,10 +641,41 @@ function archivedSection() {
     </tbody></table></details>`;
 }
 
+// ✏️ Rename (students and parents): the name in the row becomes a box to type in.
+function wireRename() {
+  app.querySelectorAll("button.rename").forEach((b) => (b.onclick = () => {
+    const row = b.closest("tr"), cell = row && row.querySelector("td"); if (!cell || cell.querySelector(".rename-box")) return;
+    const student = b.dataset.kind === "student", old = cell.innerHTML;
+    cell.innerHTML = `<div class="rename-box"><input type="text" maxlength="${student ? 40 : 60}" value="${esc(b.dataset.name)}" aria-label="New name">
+      <div class="row" style="gap:6px;margin-top:6px"><button type="button" class="primary rn-save">Save</button><button type="button" class="linkish rn-cancel">Cancel</button></div><p class="note rn-msg"></p></div>`;
+    const input = cell.querySelector("input"), msg = cell.querySelector(".rn-msg"); input.focus(); input.select();
+    const cancel = () => { cell.innerHTML = old; };
+    const save = async () => {
+      const name = input.value.trim();
+      if (!name) { msg.textContent = "Type a name."; return; }
+      if (name === b.dataset.name) return cancel();
+      if (DEMO) { msg.textContent = "Not available with example data."; return; }
+      cell.querySelector(".rn-save").disabled = true;
+      const res = await tutorPost(student ? "renameStudent" : "renameParent", student ? { studentId: b.dataset.id, name } : { parentId: b.dataset.id, name }).catch(() => ({}));
+      if (!res || !res.ok) {
+        cell.querySelector(".rn-save").disabled = false;
+        msg.textContent = res && res.error === "same-name" ? `There's already a ${student ? "student" : "parent"} called ${name}. Names need to be different, because they sign in with them.` : "Couldn't rename. If you haven't yet, update the Google script.";
+        return;
+      }
+      await load(getKey()); render();
+      const m = app.querySelector(student ? "#manageMsg" : "#parentMsg");
+      if (m) m.innerHTML = `✓ Renamed to <strong>${esc(name)}</strong>.${student ? ` If ${esc(name)} signs in with their name, they now type <strong>${esc(name)}</strong>.` : ""}`;
+    };
+    cell.querySelector(".rn-save").onclick = save; cell.querySelector(".rn-cancel").onclick = cancel;
+    input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); save(); } if (e.key === "Escape") cancel(); };
+  }));
+}
+
 function wireManage() {
   const msg = app.querySelector("#manageMsg"), say = (t) => { if (msg) msg.innerHTML = t; };
   const keepOpen = () => {};      // the tab stays as it was
   wireParents(keepOpen);
+  wireRename();
   app.querySelectorAll(".task-filter button").forEach((b) => (b.onclick = () => { try { localStorage.setItem("skp-task-filter", b.dataset.f); } catch (e) {} const y = window.scrollY; render(); window.scrollTo(0, y); }));
   const addForm = app.querySelector("#addForm");
   if (addForm) addForm.onsubmit = async (e) => {

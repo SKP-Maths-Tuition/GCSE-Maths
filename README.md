@@ -562,7 +562,10 @@ On a student's results, tap a section heading (or its ▾) to close or open it; 
 
 In a lesson in SKP Planner, **📊 PowerPoint** downloads a slide deck made from the plan (`plan/deck.js`, using PptxGenJS from `plan/vendor/`, MIT licence): title; "Today we will…" (the skills); Starter (the plan's starter plus 4 recap questions on the student's last lesson's skills); for each skill a worked example (question, then the method) and three "Your turn" questions with diagrams; Activities and Resources (from the plan); exit questions; Homework; and Answers. Speaker notes hold each answer and method. Questions come from the practice site's question makers, so every deck is new. SKP logo and colours, Arial, large text.
 
-## Archiving students
+## Renaming
+
+**✏️ Rename** on a student (Students tab) or parent (Parents tab) fixes a misspelt name (`renameStudent` / `renameParent`). Names must stay different. A student's new name also goes on their past results and questions, and it's the name they sign in with from then on.
+
 
 In the portal's Students tab, **🗄 Archive** (tap twice) marks a student as finished (`archiveStudent`; the date goes in the Students sheet's Archived column). They're hidden from the portal's lists (results, tasks, questions, grids, Videos tab, parents' view, planner's student list), their sign-ins stop and they can't sign in ("Your tutoring … has finished"). Nothing is deleted: **🗄 Archived students** lists them with a "delete by" date (2 months after archiving, as the privacy notice says), **↩ Restore**, and **Delete … and all their results**.
 
