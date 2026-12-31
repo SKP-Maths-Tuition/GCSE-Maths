@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261231-9">
-<script src="../shared/theme.js?v=20261231-9"></script>
-<script src="../shared/update.js?v=20261231-9"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261231-10">
+<script src="../shared/theme.js?v=20261231-10"></script>
+<script src="../shared/update.js?v=20261231-10"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -105,22 +105,24 @@
 tr.row-deleting td { opacity: .5; transition: opacity .2s; }
 tr.row-deleting td:last-child { opacity: 1; }
 .rename-box input { margin: 0; min-width: 160px; }
+.updating { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--card, #fff); color: inherit; border: 2px solid var(--blue, #1183c4); border-radius: 999px; padding: 6px 16px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.updating button { font: inherit; }
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261231-9"></script>
-<script src="../shared/notes.js?v=20261231-9"></script>
-<script src="../shared/student.js?v=20261231-9"></script>
-<script src="../shared/sets.js?v=20261231-9"></script>
-<script src="../shared/catalogue.js?v=20261231-9"></script>
-<script src="planner.js?v=20261231-9"></script>
-<script src="../shared/messages.js?v=20261231-9"></script>
-<script src="../shared/ks3.js?v=20261231-9"></script>
-<script src="../shared/ks4.js?v=20261231-9"></script>
-<script src="../shared/arith.js?v=20261231-9"></script>
-<script src="../shared/grid.js?v=20261231-9"></script>
-<script src="../shared/programmes.js?v=20261231-9"></script>
+<script src="../shared/config.js?v=20261231-10"></script>
+<script src="../shared/notes.js?v=20261231-10"></script>
+<script src="../shared/student.js?v=20261231-10"></script>
+<script src="../shared/sets.js?v=20261231-10"></script>
+<script src="../shared/catalogue.js?v=20261231-10"></script>
+<script src="planner.js?v=20261231-10"></script>
+<script src="../shared/messages.js?v=20261231-10"></script>
+<script src="../shared/ks3.js?v=20261231-10"></script>
+<script src="../shared/ks4.js?v=20261231-10"></script>
+<script src="../shared/arith.js?v=20261231-10"></script>
+<script src="../shared/grid.js?v=20261231-10"></script>
+<script src="../shared/programmes.js?v=20261231-10"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -155,13 +157,21 @@ async function load(key) {
   const data = await res.json();
   if (data.error === "wrong-password") return false;
   if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected reply");
+  const raw = JSON.stringify(data), changed = raw !== lastRaw; lastRaw = raw;
+  // Kept on this device, so next time the portal opens straight away with it (then updates).
+  try { localStorage.setItem(CACHE_KEY, raw); localStorage.setItem(CACHE_KEY + "-at", String(Date.now())); } catch (e) { try { localStorage.removeItem(CACHE_KEY); } catch (x) {} }
+  apply(data);
+  return changed ? "changed" : true;
+}
+const CACHE_KEY = "skp-portal-cache";
+let lastRaw = "";
+function apply(data) {
   results = data.results; people = data.students || []; tasks = data.tasks || []; notes = data.notes || []; plans = data.plans || []; parents = data.parents || []; messages = data.messages || []; progress = data.progress || []; asks = data.asks || []; videos = data.videos || [];
   // Archived students (tutoring finished) are kept apart: their results, tasks and questions leave the everyday views.
   archivedPeople = people.filter((p) => p.archived); people = people.filter((p) => !p.archived);
   const gone = new Set(archivedPeople.map((p) => p.id)), goneNames = new Set(archivedPeople.map((p) => p.name.trim().toLowerCase()));
   results = results.filter((r) => !gone.has(r.studentId) && !(!r.studentId && goneNames.has(String(r.student).trim().toLowerCase())));
   tasks = tasks.filter((x) => !gone.has(x.studentId)); progress = progress.filter((x) => !gone.has(x.studentId)); asks = asks.filter((x) => !gone.has(x.studentId));
-  return true;
 }
 
 function signIn(message) {
@@ -187,6 +197,23 @@ function signIn(message) {
 }
 
 async function start(key) {
+  // Open straight away with what this device had last time (same password), then fetch the latest in the background.
+  let cached = null;
+  if (!DEMO && key && key === getKey()) try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
+  if (cached && Array.isArray(cached.results)) {
+    lastRaw = JSON.stringify(cached); apply(cached); render(); updating(true);
+    try {
+      const ok = await load(key);
+      if (!ok) { setKey(""); try { localStorage.removeItem(CACHE_KEY); } catch (e) {} return signIn("That password didn't work."); }
+      if (ok === "changed") {
+        const a = document.activeElement, typing = a && app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox";
+        if (typing) return updating("ready");
+        const y = window.scrollY; render(); window.scrollTo(0, y);
+      }
+      updating(false);
+    } catch (e) { updating("offline"); }
+    return;
+  }
   app.innerHTML = `${plainHeader}<div class="card"><p>Loading results…</p></div>`;
   try {
     if (!(await load(key))) { setKey(""); return signIn("That password didn't work."); }
@@ -195,6 +222,19 @@ async function start(key) {
   }
   if (!DEMO) setKey(key);
   render();
+}
+
+// A small note at the top while the latest data is being fetched.
+function updating(state) {
+  let el = document.getElementById("updating");
+  if (!state) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "updating"; el.className = "updating no-print"; document.body.appendChild(el); }
+  const at = Number(localStorage.getItem(CACHE_KEY + "-at")) || 0, when = at ? new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+  el.innerHTML = state === "ready" ? `<button type="button" id="updNow">🔄 Newer data ready – update</button>`
+    : state === "offline" ? `⚠️ Couldn't get the latest${when ? ` (showing ${when})` : ""}. <button type="button" class="linkish" id="updNow">Try again</button>`
+    : `↻ Updating…${when ? ` <span class="muted">(showing ${when})</span>` : ""}`;
+  const b = el.querySelector("#updNow");
+  if (b) b.onclick = () => { if (state === "ready") { const y = window.scrollY; render(); window.scrollTo(0, y); updating(false); } else start(getKey()); };
 }
 
 /* ---------- grouping ---------- */
@@ -487,7 +527,7 @@ function render() {
   show();
   app.querySelector("#refresh").onclick = () => start(getKey());
   const out = app.querySelector("#out");
-  if (out) out.onclick = () => { setKey(""); signIn(); };
+  if (out) out.onclick = () => { setKey(""); try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(CACHE_KEY + "-at"); } catch (e) {} signIn(); };
 }
 
 // The result that finished a task: started from the task, or the same practice (another way) after the task was set.
