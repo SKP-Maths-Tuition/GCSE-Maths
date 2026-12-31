@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SKP Tutor">
-<link rel="stylesheet" href="../shared/style.css?v=20261231-7">
-<script src="../shared/theme.js?v=20261231-7"></script>
-<script src="../shared/update.js?v=20261231-7"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261231-8">
+<script src="../shared/theme.js?v=20261231-8"></script>
+<script src="../shared/update.js?v=20261231-8"></script>
 <style>
   main { max-width: 900px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid var(--line); margin: 6px 0 16px; padding-bottom: 8px; }
@@ -109,18 +109,18 @@ tr.row-deleting td:last-child { opacity: 1; }
 </head>
 <body>
 <main id="app"></main>
-<script src="../shared/config.js?v=20261231-7"></script>
-<script src="../shared/notes.js?v=20261231-7"></script>
-<script src="../shared/student.js?v=20261231-7"></script>
-<script src="../shared/sets.js?v=20261231-7"></script>
-<script src="../shared/catalogue.js?v=20261231-7"></script>
-<script src="planner.js?v=20261231-7"></script>
-<script src="../shared/messages.js?v=20261231-7"></script>
-<script src="../shared/ks3.js?v=20261231-7"></script>
-<script src="../shared/ks4.js?v=20261231-7"></script>
-<script src="../shared/arith.js?v=20261231-7"></script>
-<script src="../shared/grid.js?v=20261231-7"></script>
-<script src="../shared/programmes.js?v=20261231-7"></script>
+<script src="../shared/config.js?v=20261231-8"></script>
+<script src="../shared/notes.js?v=20261231-8"></script>
+<script src="../shared/student.js?v=20261231-8"></script>
+<script src="../shared/sets.js?v=20261231-8"></script>
+<script src="../shared/catalogue.js?v=20261231-8"></script>
+<script src="planner.js?v=20261231-8"></script>
+<script src="../shared/messages.js?v=20261231-8"></script>
+<script src="../shared/ks3.js?v=20261231-8"></script>
+<script src="../shared/ks4.js?v=20261231-8"></script>
+<script src="../shared/arith.js?v=20261231-8"></script>
+<script src="../shared/grid.js?v=20261231-8"></script>
+<script src="../shared/programmes.js?v=20261231-8"></script>
 <script>
 "use strict";
 const CONFIG = window.SKP_CONFIG || {};
@@ -367,7 +367,7 @@ function videosPanel() {
   const linkForm = (key, name, url) => `<div class="vid-link" data-key="${esc(key)}" data-name="${esc(name)}" hidden><input type="url" placeholder="Paste the video link (YouTube or Google Drive)" value="${esc(url || "")}">
     <button type="button" class="primary vid-save">Save link</button><span class="note vid-msg"></span></div>`;
   const acts = (x) => { const v = has.get(x.key); return v
-    ? `<span class="vid-done">✓ Video added</span><a class="button" href="../whiteboard/?video=${encodeURIComponent(x.key)}&thumb=1">🖼 Thumbnail</a><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button>${linkForm(x.key, x.name, v.url)}`
+    ? `<span class="vid-done">✓ Video added</span><button type="button" class="vid-copy" data-key="${esc(x.key)}" title="A page with the video and practice questions underneath, to send to a student">📋 Copy student link</button><a class="button" href="../whiteboard/?video=${encodeURIComponent(x.key)}&thumb=1">🖼 Thumbnail</a><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button>${linkForm(x.key, x.name, v.url)}`
     : `<a class="button" href="../whiteboard/?video=${encodeURIComponent(x.key)}">🎬 Video board</a><a class="button" href="../whiteboard/?video=${encodeURIComponent(x.key)}&thumb=1">🖼 Thumbnail</a><button type="button" class="primary vid-edit">🔗 Made it: add the link</button>${linkForm(x.key, x.name, "")}`; };
   const CAT = window.SKP_CATALOGUE || [], nameOf = (key) => { const [a, b] = key.split(":"), T = CAT.find((x) => x.id === a), k = T && T.skills.find((x) => x.id === b); return k ? { name: k.name, topic: T.title, grade: k.grade } : { name: key, topic: "", grade: "" }; };
   return `<h2>🎬 Skills that need a video</h2>
@@ -383,7 +383,7 @@ function videosPanel() {
       : `<p>${who1 && !all.length ? `No red or amber skills for ${esc(who1)} ${lo === hi ? `at grade ${lo}` : "in these grades"}. 🎉` : all.length ? "Every skill here has a video. 🎉" : "No red or amber skills yet. They'll appear here as students practise."}</p>`}
     ${videos.length ? `<details class="vid-all"><summary><strong>All your videos (${videos.length})</strong></summary><div class="vid-list">
       ${videos.slice().sort((a, b) => nameOf(a.key).name.localeCompare(nameOf(b.key).name)).map((v) => { const n = nameOf(v.key); return `<div class="vid-item"><div class="vid-info"><strong>${esc(n.name)}</strong><div class="meta">${esc(n.topic)}${n.grade ? ` · grade ${n.grade}` : ""} · added ${day(v.added)}</div></div>
-        <div class="vid-acts"><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button><button type="button" class="linkish vid-del" data-key="${esc(v.key)}">Remove</button>${linkForm(v.key, n.name, v.url)}</div></div>`; }).join("")}</div></details>` : ""}`;
+        <div class="vid-acts"><button type="button" class="vid-copy" data-key="${esc(v.key)}" title="A page with the video and practice questions underneath, to send to a student">📋 Copy student link</button><button type="button" class="linkish vid-watch" data-url="${esc(v.url)}">▶ Watch</button><button type="button" class="linkish vid-edit">Change link</button><button type="button" class="linkish vid-del" data-key="${esc(v.key)}">Remove</button>${linkForm(v.key, n.name, v.url)}</div></div>`; }).join("")}</div></details>` : ""}`;
 }
 function wireVideos() {
   const box = app.querySelector("#vidPanel"); if (!box) return;
@@ -392,6 +392,11 @@ function wireVideos() {
   const st = box.querySelector("#vidStudent"); if (st) st.onchange = () => { saveVid({ student: st.value }); redraw(); };
   const sm = box.querySelector("#vidShowMade"); if (sm) sm.onchange = () => { saveVid({ showMade: sm.checked }); redraw(); };
   box.querySelectorAll(".vid-edit").forEach((b) => (b.onclick = () => { const f = b.parentElement.querySelector(".vid-link"); f.hidden = !f.hidden; if (!f.hidden) f.querySelector("input").focus(); }));
+  box.querySelectorAll(".vid-copy").forEach((b) => (b.onclick = async () => {
+    const url = new URL(`../skills/?s=${encodeURIComponent(b.dataset.key)}`, location.href).href;
+    try { await navigator.clipboard.writeText(url); b.textContent = "✓ Link copied"; } catch (e) { window.prompt("Copy this link:", url); }
+    setTimeout(() => (b.textContent = "📋 Copy student link"), 2500);
+  }));
   box.querySelectorAll(".vid-watch").forEach((b) => (b.onclick = () => window.open(b.dataset.url, "_blank", "noopener")));
   box.querySelectorAll(".vid-link").forEach((f) => (f.querySelector(".vid-save").onclick = async () => {
     const url = f.querySelector("input").value.trim(), msg = f.querySelector(".vid-msg");

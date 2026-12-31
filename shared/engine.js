@@ -566,6 +566,13 @@
         const box = app.querySelector("#topicVideos"); if (!box) return;
         const vids = topic.skills.map((s) => ({ key: skillKey(s), name: String(s.name).replace(/ \([^)]*\)$/, "") })).filter((x) => m.has(x.key));
         if (!vids.length) return;
+        // One skill (e.g. the skill practice page): the video plays right here, with the practice underneath.
+        const one = topic.skills.length === 1 && vids.length === 1, src = one && SKPVideos.embedUrl(m.get(vids[0].key));
+        if (src) {
+          box.innerHTML = `<h2>🎬 Watch first: ${esc(vids[0].name)}</h2><p class="muted">${TUTOR_NAME[0].toUpperCase() + TUTOR_NAME.slice(1)} talks you through it. Then try the questions below.</p>
+            <div class="skp-video-frame" style="border-radius:12px;overflow:hidden"><iframe src="${esc(src)}" title="Explainer video: ${esc(vids[0].name)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+          box.hidden = false; return;
+        }
         box.innerHTML = `<h2>🎬 Explainer video${vids.length === 1 ? "" : "s"}</h2><p class="muted">Watch ${TUTOR_NAME} talk you through ${vids.length === 1 ? "it" : "these skills"} before you start (or any time during the practice).</p>
           <div class="row" style="gap:8px;flex-wrap:wrap">${vids.map((x) => `<button type="button" class="video-btn" data-key="${esc(x.key)}" data-name="${esc(x.name)}">▶ ${esc(x.name)}</button>`).join("")}</div>`;
         box.hidden = false;

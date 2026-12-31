@@ -51,7 +51,7 @@
         : `<a class="rag ${x.c}" href="${skillUrl(root, x.key)}" title="${tip}. Tap to practise this skill">${x.c === "none" ? "Try" : lab} →</a>`;
     };
     const table = (t) => `<div class="grid-wrap"><table class="grid"><thead><tr><th class="sk">Skill</th>${grades.map((g) => `<th>${g}</th>`).join("")}</tr></thead><tbody>
-      ${t.shown.map((x) => `<tr><td class="sk">${esc(x.s.name)}${o.videos && o.videos.has(x.key) ? ` <button type="button" class="vid-mini" data-key="${esc(x.key)}" data-name="${esc(x.s.name)}" title="Watch the explainer video" aria-label="Watch the explainer video for ${esc(x.s.name)}">🎬</button>` : ""}</td>${grades.map((g) => `<td>${g === x.s.grade ? cell(x) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      ${t.shown.map((x) => `<tr><td class="sk">${esc(x.s.name)}${o.videos && o.videos.has(x.key) ? ` <button type="button" class="vid-mini" data-key="${esc(x.key)}" data-name="${esc(x.s.name)}" title="Watch the video and practise" aria-label="Watch the explainer video for ${esc(x.s.name)} and practise">🎬</button>` : ""}</td>${grades.map((g) => `<td>${g === x.s.grade ? cell(x) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const dots = (rows) => ["red", "amber", "green"].map((c) => [c, rows.filter((x) => x.c === c).length]).map(([c, n]) => (n ? `<span class="dot ${c}">${n}</span>` : "")).join("");
     const tried = counts.red + counts.amber + counts.green, who = tutor ? esc(o.name || "They") : "you";
     const reds = work.filter((x) => x.c === "red" && !(o.pending || []).includes(x.key)).sort((a, b) => a.s.grade - b.s.grade).slice(0, 5);
@@ -79,7 +79,8 @@
     box.querySelector(".grid-show").onchange = (e) => { savePrefs(o.mode, { show: e.target.value }); redraw(); };
     const op = box.querySelector(".grid-open");
     op.onclick = () => { const all = [...box.querySelectorAll("details.grid-topic")], open = !all.every((x) => x.open); all.forEach((x) => (x.open = open)); op.textContent = open ? "Close all" : "Open all"; };
-    box.querySelectorAll(".vid-mini").forEach((b) => (b.onclick = () => window.SKPVideos && SKPVideos.open(b.dataset.key, b.dataset.name)));
+    // 🎬 opens the skill's page: the video, with practice questions underneath.
+    box.querySelectorAll(".vid-mini").forEach((b) => (b.onclick = () => { location.href = skillUrl(o.root || "../", b.dataset.key); }));
     if (o.mode !== "tutor" || !o.onTask) return;
     // Setting tasks: one skill (tap a box), or the lowest-grade red skills.
     const tb = box.querySelector(".grid-task-box");
