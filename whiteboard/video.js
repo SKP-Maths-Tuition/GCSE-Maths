@@ -196,9 +196,28 @@
     let src; try { src = await thumbnail(); } catch (e) { open(`<h2>🖼 YouTube thumbnail</h2><p>Couldn't make the thumbnail. Check your internet connection and try again.</p><div class="dlg-row"><button type="button" id="vBack">Back</button></div>`); box.querySelector("#vBack").onclick = () => (params.get("thumb") ? (location.href = "../tutor/") : tips()); return; }
     const file = `${skill.name.replace(/[^\w ,()-]+/g, "").trim()} thumbnail.png`;
     open(`<h2>🖼 YouTube thumbnail</h2><img src="${src}" alt="Thumbnail for ${esc(skill.name)}" style="width:100%;border-radius:10px;display:block">
-      <div class="vtips"><p><strong>To use it:</strong> download it, or on the iPad press and hold the picture and choose <strong>Save to Photos</strong>. When you upload the video to YouTube, choose <strong>Thumbnail → Upload file</strong> and pick it. (YouTube only allows your own thumbnails once your account is verified with a phone number.)</p></div>
-      <div class="dlg-row"><button type="button" id="vBack">${params.get("thumb") ? "← Back to the portal" : "Back"}</button><button type="button" id="vThumbNew">🔄 Different example</button><a class="go" id="vDl" href="${src}" download="${esc(file)}" style="text-decoration:none;padding:10px 16px;border-radius:12px">⬇️ Download</a></div>`);
+      <div class="vtips"><p><strong>To use it:</strong> press <strong>⬇️ Save the picture</strong> (on the iPad, choose <strong>Save Image</strong> to put it in Photos), or press and hold the picture and choose <strong>Save to Photos</strong>. When you upload the video to YouTube, choose <strong>Thumbnail → Upload file</strong> and pick it. (YouTube only allows your own thumbnails once your account is verified with a phone number.)</p></div>
+      <div class="dlg-row"><button type="button" id="vBack">${params.get("thumb") ? "← Back to the portal" : "Back"}</button><button type="button" id="vThumbNew">🔄 Different example</button><button type="button" class="go" id="vDl">⬇️ Save the picture</button></div><p class="note" id="vDlMsg"></p>`);
     box.querySelector("#vBack").onclick = () => (params.get("thumb") ? (location.href = "../tutor/") : WB.pages().some((p) => p.images.length) ? tips() : build(true));
+    // Saving: on an iPad (and phones) this opens the share sheet (Save Image → Photos, or Save to Files), because
+    // download links often don't work there. Elsewhere it downloads; if neither works, the picture opens in a new tab.
+    box.querySelector("#vDl").onclick = async () => {
+      const msg = box.querySelector("#vDlMsg");
+      try {
+        const blob = await (await fetch(src)).blob(), f = new File([blob], file, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          try { await navigator.share({ files: [f], title: file }); msg.textContent = "Choose Save Image to put it in Photos, or Save to Files."; return; }
+          catch (e) { if (e && e.name === "AbortError") return; }
+        }
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        msg.textContent = "Downloaded. If nothing appeared, press and hold the picture above and choose Save to Photos.";
+      } catch (e) {
+        const w = window.open(); if (w) { w.document.write(`<title>${esc(file)}</title><img src="${src}" style="max-width:100%">`); msg.textContent = "The picture opened in a new tab: press and hold it and choose Save to Photos."; }
+        else msg.textContent = "Press and hold the picture above and choose Save to Photos.";
+      }
+    };
     box.querySelector("#vThumbNew").onclick = async () => { qs = []; const used = new Set(); qs = [D.question(skill.key, used)].filter(Boolean); thumbDialog(); };
   }
 
