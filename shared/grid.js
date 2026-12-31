@@ -64,7 +64,8 @@
         <label>Show <select class="grid-show"><option value="all" ${show === "all" ? "selected" : ""}>All skills</option><option value="work" ${show === "work" ? "selected" : ""}>Just red and amber</option><option value="tried" ${show === "tried" ? "selected" : ""}>Skills ${tutor ? "they've" : "I've"} tried</option></select></label>
         <button type="button" class="grid-open">Open all</button>
         ${tutor && reds.length ? `<button type="button" class="primary grid-reds" data-keys="${esc(reds.map((x) => x.key).join(","))}" data-names="${esc(reds.map((x) => x.s.name).join("|"))}">📌 Set ${reds.length === 1 ? "the red skill" : `the ${reds.length} lowest-grade red skills`} as tasks</button>` : ""}</div>
-      ${tutor ? `<div class="grid-task-box" hidden></div>` : ""}
+      ${!tutor && o.onWorksheet && work.length ? `<p class="no-print"><button type="button" class="grid-ws">📝 Worksheet on my red and amber skills</button> <span class="muted">(up to 4, lowest grades first; answers at the end)</span></p>` : ""}
+    ${tutor ? `<div class="grid-task-box" hidden></div>` : ""}
       ${topics.length ? topics.map((t) => `<details class="grid-topic" ${t.shown.some((x) => x.c === "red" || x.c === "amber") ? "open" : ""}><summary><strong>${esc(t.T.title)}</strong> ${dots(t.rows)}</summary>${table(t)}</details>`).join("")
         : `<p>${show === "work" ? `No red or amber skills${tutor ? "" : " here"}. 🎉` : "Nothing to show yet."}</p>`}
     </div>`;
@@ -81,6 +82,11 @@
     op.onclick = () => { const all = [...box.querySelectorAll("details.grid-topic")], open = !all.every((x) => x.open); all.forEach((x) => (x.open = open)); op.textContent = open ? "Close all" : "Open all"; };
     // 🎬 opens the skill's page: the video, with practice questions underneath.
     box.querySelectorAll(".vid-mini").forEach((b) => (b.onclick = () => { location.href = skillUrl(o.root || "../", b.dataset.key); }));
+    const ws = box.querySelector(".grid-ws");
+    if (ws) ws.onclick = () => { const keys = [...box.querySelectorAll("table.grid a.rag.red, table.grid a.rag.amber")].map((a) => decodeURIComponent((a.href.split("s=")[1] || ""))).filter(Boolean);
+      const grade = (k) => { const [t, s] = k.split(":"), T = (window.SKP_CATALOGUE || []).find((x) => x.id === t), sk = T && T.skills.find((x) => x.id === s); return sk ? sk.grade : 9; };
+      const pick = [...new Set(keys)].sort((a, b) => grade(a) - grade(b)).slice(0, 4);
+      if (pick.length) o.onWorksheet(pick).catch((e) => alert(e.message || e)); };
     if (o.mode !== "tutor" || !o.onTask) return;
     // Setting tasks: one skill (tap a box), or the lowest-grade red skills.
     const tb = box.querySelector(".grid-task-box");
@@ -88,13 +94,14 @@
       tb.hidden = false;
       tb.innerHTML = `<p><strong>Set as ${items.length === 1 ? "a task" : `${items.length} tasks`}:</strong> ${items.map((x) => esc(x.name)).join(", ")} <span class="muted">(6 questions each)</span></p>
         <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>Due <input type="date" class="gt-due" style="width:auto;margin:0 0 0 4px"></label>
+        <select class="gt-fb" style="width:auto;margin:0" aria-label="Feedback"><option value="each">Feedback after each question</option><option value="end">Feedback at the end only</option></select>
         <input class="gt-note" maxlength="300" placeholder="Note for the student (optional)" style="flex:1;min-width:180px;margin:0">
         <button type="button" class="primary gt-go">📌 Set ${items.length === 1 ? "task" : "tasks"}</button>${items.length === 1 ? `<a class="button" href="${o.root || "../"}whiteboard/?video=${encodeURIComponent(items[0].key)}">🎬 Make a video board</a>` : ""}<button type="button" class="linkish gt-cancel">Cancel</button></div><p class="note gt-msg"></p>`;
       if (anchor && tb.scrollIntoView) tb.scrollIntoView({ block: "nearest", behavior: "smooth" });
       tb.querySelector(".gt-cancel").onclick = () => { tb.hidden = true; };
       tb.querySelector(".gt-go").onclick = async (e) => {
         e.target.disabled = true; tb.querySelector(".gt-msg").textContent = "Setting…";
-        try { await o.onTask(items.map((x) => ({ set: setId(x.key), key: x.key, name: x.name })), { due: tb.querySelector(".gt-due").value, note: tb.querySelector(".gt-note").value.trim() }); }
+        try { await o.onTask(items.map((x) => ({ set: setId(x.key), key: x.key, name: x.name })), { due: tb.querySelector(".gt-due").value, note: tb.querySelector(".gt-note").value.trim(), feedback: tb.querySelector(".gt-fb").value }); }
         catch (err) { e.target.disabled = false; tb.querySelector(".gt-msg").textContent = "Couldn't set the task. Check your connection and try again."; }
       };
     };

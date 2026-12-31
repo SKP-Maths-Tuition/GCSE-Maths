@@ -29,7 +29,9 @@
 
   /* ---------- questions ---------- */
   function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const rng = mulberry32((Date.now() ^ 0x5eed) >>> 0);
+  let rng = mulberry32((Date.now() ^ 0x5eed) >>> 0);
+  // seeded("lesson id"): the same questions every time for that seed (crib sheets); seeded(null): back to new ones.
+  const seeded = (seed) => { let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); rng = mulberry32(seed == null ? (Date.now() ^ 0x5eed) >>> 0 : h >>> 0); };
   function skillOf(key) { const [t, s] = String(key).split(":"); const T = TOPICS.find((x) => x.id === t); return T ? T.skills.find((k) => k.id === s) : null; }
   // A question for a skill that works on a slide (no picture answers or tables), different from ones already used.
   function question(key, used) {
@@ -204,5 +206,5 @@
     return { fileName, slides: pptx.slides ? pptx.slides.length : undefined };
   }
 
-  window.LessonDeck = { make, load, question, answer, text, skillOf, picture, ROOT };
+  window.LessonDeck = { make, load, question, answer, text, skillOf, picture, seeded, ROOT };
 })();

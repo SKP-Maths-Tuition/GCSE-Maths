@@ -621,6 +621,8 @@
           p: Number(app.querySelector("input[name=per]:checked").value),
           s: Math.floor(Math.random() * 2 ** 31),
           a: [], k: "", st: Date.now(), task: params.get("task") || "",
+          // Feedback at the end only (a task set that way, e.g. a diagnostic check): no right/wrong until the results.
+          fb: params.get("feedback") === "end" ? "end" : "",
         };
         quiz = buildQuiz(topic, state.tr, state.p, state.s);
         save();
@@ -730,6 +732,14 @@
         app.querySelectorAll(".mc button").forEach((b) => (b.disabled = true));
         const last = state.a.length >= quiz.length;
         app.querySelector(".check-row").remove();
+        if (state.fb === "end") {
+          app.querySelector("#fb").innerHTML = `<div class="feedback saved"><strong class="verdict">${res.skipped ? "⏭ Skipped" : "✓ Answer saved"}</strong>
+            <p class="muted" style="margin:4px 0 0">You'll see how you did, with the methods, at the end.</p></div>
+            <button class="primary" id="nextBtn">${last ? "See my results" : "Next question →"}</button>`;
+          const nb = app.querySelector("#nextBtn"); nb.focus();
+          nb.onclick = () => { window.scrollTo(0, 0); questionScreen(); };
+          return;
+        }
         app.querySelector("#fb").innerHTML = `
           <div class="feedback ${res.ok ? "good" : "bad"}">
             <strong class="verdict">${res.ok ? "✓ Correct, well done!" : res.skipped ? "⏭ Skipped" : "✗ Not quite."}</strong>
@@ -796,6 +806,11 @@
           <p class="muted">Time taken: ${minutes(state.et - state.st)}</p>
         </div>
         ${autoSend ? `<div class="card"><p id="sendMsg" class="note">Sending your results to ${TUTOR_NAME}…</p></div>` : ""}
+        ${state.fb === "end" ? `<div class="card review"><h2>Your answers</h2><p class="muted">Here's how you did on each question. Open “How to work it out” on any you'd like to go over.</p>
+          ${quiz.map((q, n) => { const ok = state.k[n] === "1", raw = state.a[n]; return `<div class="rv ${ok ? "good" : "bad"}"><div class="rv-head"><strong>${ok ? "✓" : raw === "" ? "⏭" : "✗"} Question ${n + 1}</strong> <span class="chip">${esc(q.skill.name)}</span></div>
+            <div class="rv-q">${q.q}</div>
+            <p>Your answer: <strong>${esc(studentText(q, raw))}</strong>${ok ? "" : ` · Correct answer: <strong>${esc(answerText(q))}</strong>`}</p>
+            <details class="method" ${ok ? "" : ""}><summary>How to work it out</summary><div>${q.method}</div></details></div>`; }).join("")}</div>` : ""}
         <div class="card" id="manualSend" ${autoSend ? "hidden" : ""}>
           <h2>Send your results to ${TUTOR_NAME}</h2>
           <p>This lets your tutor plan your next lessons around what you need.</p>

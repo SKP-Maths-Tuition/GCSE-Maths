@@ -18,6 +18,7 @@
 //   Messages – messages between you and parents (you get an email when a parent writes)
 //   Student questions – questions students ask you from a practice question (🙋 Ask my tutor)
 //   Videos – your explainer video links, one per skill (🎬 Videos tab in the portal)
+//   Key points – your key points for a skill, written in SKP Planner; they go on students' crib sheets
 //   Progress – practice a signed-in student has started but not finished, so they can
 //              carry on from another device (the saved work is a file in the same folder)
 //
@@ -28,7 +29,7 @@ const TUTOR_PASSWORD = "CHANGE-THIS-PASSWORD";
 
 const RESULT_HEADERS = ["Received", "Student", "Topic", "Topic id", "Tier", "Length", "Score", "Out of", "Percent", "Skills (data)", "Full report", "Started", "Finished", "Student ID", "Task ID", "Working out (Drive IDs)", "Result ID"];
 const STUDENT_HEADERS = ["Student ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Programme", "Archived"];
-const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created"];
+const TASK_HEADERS = ["Task ID", "Student ID", "Title", "Set", "Set title", "Tier", "Length", "Due", "Note", "Created", "Feedback"];
 // Parents use the same sign-in columns as students (so the same code signs them in), then the children they can see.
 const PARENT_HEADERS = ["Parent ID", "Name", "PIN (scrambled)", "Salt", "Created", "PIN set", "Failed tries", "Locked until", "Sessions (scrambled)", "Password (scrambled)", "Temporary sign-in", "Children (student IDs)"];
 const PROGRESS_HEADERS = ["Student ID", "Practice", "Title", "Answered", "Out of", "Updated", "File ID", "Right so far", "Task ID", "Answers so far (link)"];
@@ -117,7 +118,7 @@ function allResults_() {
 }
 function allTasks_() {
   return rows_(tasks_()).map(function (r) {
-    return { id: clean_(r[0]), studentId: clean_(r[1]), title: clean_(r[2]), set: clean_(r[3]), setTitle: clean_(r[4]), tier: clean_(r[5]), length: clean_(r[6]), due: r[7] ? String(r[7]) : "", note: clean_(r[8]), created: r[9] };
+    return { id: clean_(r[0]), studentId: clean_(r[1]), title: clean_(r[2]), set: clean_(r[3]), setTitle: clean_(r[4]), tier: clean_(r[5]), length: clean_(r[6]), due: r[7] ? String(r[7]) : "", note: clean_(r[8]), created: r[9], feedback: clean_(r[10]) === "end" ? "end" : "each" };
   });
 }
 function allStudents_() {
@@ -131,7 +132,7 @@ function doGet(e) {
   if (e.parameter && e.parameter.videos) return json_({ videos: allVideos_().map(function (v) { return { key: v.key, url: v.url }; }) });
   if (!e.parameter || e.parameter.key !== TUTOR_PASSWORD) return json_({ error: "wrong-password" });
   try { cleanFinishedProgress_(); } catch (err) {}
-  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_(), videos: allVideos_() });
+  return json_({ results: allResults_(), students: allStudents_(), tasks: allTasks_(), notes: allNotes_(), plans: allPlans_(), parents: allParents_(), messages: allMessages_(), progress: allProgress_(), asks: allAsks_(), videos: allVideos_(), skillNotes: allSkillNotes_() });
 }
 
 function doPost(e) {
@@ -191,6 +192,7 @@ function doPost(e) {
     if (a === "readMessages") return json_(tutorRead_(d));
     if (a === "replyAsk") return json_(replyAsk_(d));
     if (a === "saveVideo") return json_(saveVideo_(d));
+    if (a === "saveSkillNote") return json_(saveSkillNote_(d));
     if (a === "deleteVideo") return json_(deleteVideo_(d));
     if (a === "deleteAsk") return json_(deleteAsk_(d));
     if (a === "deletePlan") return json_(deletePlan_(d));
@@ -391,6 +393,7 @@ function me_(d) {
     tasks: allTasks_().filter(function (t) { return t.studentId === sid; }),
     notes: allNotes_().filter(function (n) { return n.studentId === sid; }),
     questions: studentAsks_(sid),
+    lessons: studentLessons_(sid),
     progress: allProgress_().filter(function (x) { return x.studentId === sid; }) };
 }
 
@@ -449,7 +452,7 @@ function deleteResults_(d) {
 function setTask_(d) {
   if (!findStudent_(d.studentId)) return { ok: false, error: "no-student" };
   const id = randomId_(10);
-  tasks_().appendRow([id, String(d.studentId), safe_(d.title, 120), safe_(d.set, 60), safe_(d.setTitle, 80), safe_(d.tier, 20), safe_(d.length, 20), d.due ? "'" + String(d.due).slice(0, 10) : "", safe_(d.note, 300), new Date()]);
+  tasks_().appendRow([id, String(d.studentId), safe_(d.title, 120), safe_(d.set, 60), safe_(d.setTitle, 80), safe_(d.tier, 20), safe_(d.length, 20), d.due ? "'" + String(d.due).slice(0, 10) : "", safe_(d.note, 300), new Date(), d.feedback === "end" ? "end" : ""]);
   return { ok: true, id: id };
 }
 function deleteTask_(d) {
@@ -592,6 +595,38 @@ function clearProgress_(d) {
   if (!checkToken_(d.studentId, d.token)) return { ok: false, error: "signed-out" };
   clearProgressRow_(String(d.studentId), String(d.key || ""));
   return { ok: true };
+}
+
+/* ---------- lessons on the student's page: from 24 hours before, plus the last 60 days (for revision) ---------- */
+// Only what's for the student: date, time, focus, skills, homework, and your key points for those skills. Never your notes or "how it went".
+function studentLessons_(sid) {
+  const now = new Date(), notes = {};
+  allSkillNotes_().forEach(function (n) { notes[n.key] = n.text; });
+  return allPlans_().filter(function (p) {
+    if (p.studentId !== sid || !p.date || !(p.skills || []).length) return false;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.date), t = /^(\d{1,2}):(\d{2})/.exec(p.time || "") || [0, 0, 0];
+    if (!m) return false;
+    const start = new Date(+m[1], +m[2] - 1, +m[3], +t[1], +t[2]), ms = start.getTime() - now.getTime();
+    return ms <= 24 * 3600000 && ms >= -60 * 24 * 3600000;
+  }).map(function (p) {
+    const key = {}; p.skills.forEach(function (k) { if (notes[k]) key[k] = notes[k]; });
+    return { id: p.id, date: p.date, time: p.time, length: p.length, focus: p.focus, skills: p.skills, homework: (p.plan && p.plan.homework) || "", keyPoints: key };
+  }).sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); }).slice(0, 20);
+}
+
+/* ---------- key points for a skill (yours, written in the planner; they go on every crib sheet for that skill) ---------- */
+const SKILLNOTE_HEADERS = ["Skill", "Key points", "Updated"];
+const skillNotes_ = () => sheet_("Key points", SKILLNOTE_HEADERS);
+function allSkillNotes_() { return rows_(skillNotes_()).map(function (r) { return { key: clean_(r[0]), text: clean_(r[1]), updated: r[2] }; }).filter(function (n) { return n.key && n.text; }); }
+function saveSkillNote_(d) {
+  const key = String(d.skill || ""), text = cleanText_(d.text).slice(0, 1500);
+  if (!/^[a-z0-9-]+:[a-z0-9]+$/.test(key)) return { ok: false, error: "bad-skill" };
+  return withLock_(function () {
+    const sh = skillNotes_(), rows = rows_(sh);
+    for (let i = 0; i < rows.length; i++) if (clean_(rows[i][0]) === key) { if (text) sh.getRange(i + 2, 2, 1, 2).setValues([[safe_(text, 1500), new Date()]]); else sh.deleteRow(i + 2); return { ok: true }; }
+    if (text) sh.appendRow([key, safe_(text, 1500), new Date()]);
+    return { ok: true };
+  });
 }
 
 /* ---------- lesson planner ---------- */

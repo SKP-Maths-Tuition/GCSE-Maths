@@ -23,7 +23,7 @@
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   /* ---------- data ---------- */
-  let lessons = [], people = [], everyone = [], results = [];   // people: current students (not archived)
+  let lessons = [], people = [], everyone = [], results = [], skillNotes = new Map();   // skillNotes: your ⭐ key points per skill (on crib sheets)   // people: current students (not archived)
   let view = (() => { try { return localStorage.getItem(VIEW_STORE) || "week"; } catch (e) { return "week"; } })();
   let cursor = today(), flash = "";
 
@@ -43,7 +43,7 @@
     const d = await res.json();
     if (d.error === "wrong-password") return false;
     if (!Array.isArray(d.results)) throw new Error(d.error || "Unexpected reply");
-    lessons = d.plans || []; everyone = d.students || []; people = everyone.filter((x) => !x.archived); results = d.results || [];
+    lessons = d.plans || []; skillNotes = new Map((d.skillNotes || []).map((n) => [n.key, n.text])); everyone = d.students || []; people = everyone.filter((x) => !x.archived); results = d.results || [];
     return true;
   }
 
@@ -189,7 +189,10 @@
           <fieldset class="sec"><legend>Planning</legend>
             <label class="full">Lesson focus <input id="fc" value="${esc(x.focus)}" maxlength="200" placeholder="e.g. Sharing in a ratio"></label>
             <div class="full"><span>Skills to teach</span>
-              ${x.skills.length ? `<ul class="chips">${x.skills.map((k) => { const s = skillInfo(k), r = pic.get(k); return `<li><span><strong>${esc(s.name)}</strong> <span class="meta">· ${esc(s.topicTitle)}${s.grade ? ` · grade ${s.grade}` : ""}</span>${r ? ` <span class="badge ${r.status}">${STATUS[r.status]} ${r.right}/${r.total}</span>` : ""}</span><button type="button" data-rm="${esc(k)}" aria-label="Remove ${esc(s.name)}">✕</button></li>`; }).join("")}</ul>` : `<p class="meta" style="margin:4px 0">None yet.</p>`}
+              ${x.skills.length ? `<ul class="chips">${x.skills.map((k) => { const s = skillInfo(k), r = pic.get(k); return `<li><span><strong>${esc(s.name)}</strong> <span class="meta">· ${esc(s.topicTitle)}${s.grade ? ` · grade ${s.grade}` : ""}</span>${r ? ` <span class="badge ${r.status}">${STATUS[r.status]} ${r.right}/${r.total}</span>` : ""}</span><button type="button" class="kp-btn" data-kp="${esc(k)}" title="Key points for this skill: they go on every crib sheet for it">⭐${skillNotes.get(k) ? " ✓" : ""}</button><button type="button" data-rm="${esc(k)}" aria-label="Remove ${esc(s.name)}">✕</button>
+                <div class="kp-box" data-for="${esc(k)}" hidden><label class="full">⭐ Key points for <strong>${esc(s.name)}</strong> <span class="meta">(on every crib sheet for this skill, for all students)</span>
+                  <textarea rows="3" maxlength="1500" placeholder="e.g. Line up the decimal points first. Check your answer with an estimate.">${esc(skillNotes.get(k) || "")}</textarea></label>
+                  <div class="row"><button type="button" class="primary kp-save" data-kp="${esc(k)}">Save key points</button><span class="meta kp-msg"></span></div></div></li>`; }).join("")}</ul>` : `<p class="meta" style="margin:4px 0">None yet.</p>`}
               <div class="row" style="gap:8px;flex-wrap:wrap">
                 <input id="sq" value="${esc(skillQuery)}" placeholder="Search skills, e.g. ratio, bearings, nth term" style="flex:1;min-width:220px;margin:0" autocomplete="off">
                 ${p && pic.size ? `<button type="button" id="sugg">✨ Suggest from results</button>` : ""}
@@ -215,6 +218,7 @@
           <button type="submit" class="primary" id="save">Save</button>
           <button type="button" id="deck" title="Slides from this plan, with worked examples and questions on each skill">📊 PowerPoint</button>
           <button type="button" id="ws" title="A printable worksheet on this lesson's skills, with an answers page">📝 Worksheet</button>
+          <button type="button" id="crib" title="The revision crib sheet students get for this lesson: key points, a worked example and two to try, for each skill">📄 Crib sheet</button>
           <button type="button" id="wb" title="A whiteboard for this lesson: title, starter, worked examples, your-turn questions and exit questions">🖍 Whiteboard</button>
           ${isNew ? "" : `<button type="button" id="copy" title="A new lesson a week later with the same plan">⧉ Copy to next week</button><button type="button" id="print">🖨 Print</button>`}
           <span class="grow"></span>
@@ -242,6 +246,14 @@
       sq.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { grab(); const pos = sq.selectionStart; draw(); const n = dlg.querySelector("#sq"); n.focus(); n.setSelectionRange(pos, pos); }, 250); };
       sq.onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };
       dlg.querySelectorAll("[data-addskill]").forEach((b) => (b.onclick = () => { grab(); if (x.skills.length < 20) x.skills.push(b.dataset.addskill); skillQuery = ""; draw(); }));
+      dlg.querySelectorAll(".kp-btn").forEach((b) => (b.onclick = () => { const box = dlg.querySelector(`.kp-box[data-for="${CSS.escape(b.dataset.kp)}"]`); box.hidden = !box.hidden; if (!box.hidden) box.querySelector("textarea").focus(); }));
+      dlg.querySelectorAll(".kp-save").forEach((b) => (b.onclick = async () => {
+        const box = b.closest(".kp-box"), text = box.querySelector("textarea").value.trim(), msg = box.querySelector(".kp-msg");
+        b.disabled = true; msg.textContent = "Saving…";
+        try { const r = await post("saveSkillNote", { skill: b.dataset.kp, text }); if (!r.ok) throw 0; text ? skillNotes.set(b.dataset.kp, text) : skillNotes.delete(b.dataset.kp); msg.textContent = "✓ Saved"; }
+        catch (e) { msg.textContent = "Couldn't save. If you haven't yet, update the Google script."; }
+        b.disabled = false;
+      }));
       dlg.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { grab(); x.skills = x.skills.filter((k) => k !== b.dataset.rm); draw(); }));
       const sugg = f.querySelector("#sugg");
       if (sugg) sugg.onclick = () => {
@@ -304,6 +316,15 @@
           dk.textContent = "✓ Downloaded"; setTimeout(() => { dk.disabled = false; dk.textContent = "📊 PowerPoint"; }, 2500);
           err.innerHTML = `<span style="color:var(--good)">✓ ${esc(r.fileName)} is in your downloads. Each time you press PowerPoint you get new questions.</span>`;
         } catch (e) { dk.disabled = false; dk.textContent = "📊 PowerPoint"; err.textContent = "Couldn't make the slides: " + (e && e.message || e); }
+      };
+      const cr = f.querySelector("#crib");
+      cr.onclick = async () => {
+        grab();
+        const err = dlg.querySelector("#err");
+        if (!x.skills.length) { err.textContent = "Add some skills first: the crib sheet is on them."; return; }
+        try { await window.LessonCrib.make({ id: x.id || "new", who: who(x), date: x.date, focus: x.focus, skills: x.skills, homework: (x.plan || {}).homework || "" }, { keyPoints: Object.fromEntries(skillNotes) });
+          err.innerHTML = `<span style="color:var(--good)">✓ The crib sheet opened in a new tab. Once the lesson is saved, the student gets the same one on their page from 24 hours before.</span>`; }
+        catch (e) { err.textContent = "Couldn't make the crib sheet: " + (e && e.message || e); }
       };
       const ws = f.querySelector("#ws");
       ws.onclick = async () => {

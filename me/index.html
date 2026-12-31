@@ -8,9 +8,9 @@
 <link rel="icon" href="../shared/logo.png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My Maths">
-<link rel="stylesheet" href="../shared/style.css?v=20261231-10">
-<script src="../shared/theme.js?v=20261231-10"></script>
-<script src="../shared/update.js?v=20261231-10"></script>
+<link rel="stylesheet" href="../shared/style.css?v=20261231-12">
+<script src="../shared/theme.js?v=20261231-12"></script>
+<script src="../shared/update.js?v=20261231-12"></script>
 <style>
   .pin { font-size: 1.6rem !important; letter-spacing: .5em; text-align: center; max-width: 220px; }
   .tick { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -53,22 +53,29 @@
 .ask-q { margin: 4px 0; }
 .ask-reply { background: var(--good-bg, #e8f5e3); border-left: 5px solid var(--good, #449731); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
 .new-badge { display: inline-block; background: #ef6014; color: #fff; border-radius: 999px; padding: 1px 9px; font-size: .8rem; font-weight: 700; vertical-align: middle; }
+.lesson-now { border: 2px solid var(--orange, #ef6014); border-radius: 14px; padding: 12px 16px; margin: 8px 0; }
+.l-skills { margin: 6px 0; padding-left: 20px; } .l-skills li { margin: 4px 0; }
+.l-home { background: var(--good-bg, #e8f5e3); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+.lesson-past { border-top: 1px solid var(--line, #e4ddcc); padding: 10px 0; }
 </style>
 </head>
 <body data-page="me">
 <main id="app"></main>
 <p class="note no-print" style="text-align:center;margin:0 0 30px"><a href="../privacy/#students">How I look after your information</a></p>
-<script src="../shared/config.js?v=20261231-10"></script>
-<script src="../shared/student.js?v=20261231-10"></script>
-<script src="../shared/catalogue.js?v=20261231-10"></script>
-<script src="../shared/sets.js?v=20261231-10"></script>
-<script src="../shared/notes.js?v=20261231-10"></script>
-<script src="../shared/ks3.js?v=20261231-10"></script>
-<script src="../shared/ks4.js?v=20261231-10"></script>
-<script src="../shared/arith.js?v=20261231-10"></script>
-<script src="../shared/games.js?v=20261231-10"></script>
-<script src="../shared/grid.js?v=20261231-10"></script>
-<script src="../shared/programmes.js?v=20261231-10"></script>
+<script src="../shared/config.js?v=20261231-12"></script>
+<script src="../shared/student.js?v=20261231-12"></script>
+<script src="../shared/catalogue.js?v=20261231-12"></script>
+<script src="../shared/sets.js?v=20261231-12"></script>
+<script src="../shared/notes.js?v=20261231-12"></script>
+<script src="../shared/ks3.js?v=20261231-12"></script>
+<script src="../shared/ks4.js?v=20261231-12"></script>
+<script src="../shared/arith.js?v=20261231-12"></script>
+<script src="../shared/games.js?v=20261231-12"></script>
+<script src="../plan/deck.js?v=20261231-12"></script>
+<script src="../plan/worksheet.js?v=20261231-12"></script>
+<script src="../plan/crib.js?v=20261231-12"></script>
+<script src="../shared/grid.js?v=20261231-12"></script>
+<script src="../shared/programmes.js?v=20261231-12"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -264,8 +271,41 @@ function progCard(d, f) {
 
 /* ---------- skills grid (shared/grid.js): tap a red, amber or grey box to practise that skill ---------- */
 let gridData = null, gridVideos = null;
-const gridOpts = (d) => ({ id: "gridCard", mode: "student", programme: d.programme, root: "../", videos: gridVideos });
+const gridOpts = (d) => ({ id: "gridCard", mode: "student", programme: d.programme, root: "../", videos: gridVideos,
+  onWorksheet: (keys) => LessonWorksheet.make({ who: d.name, date: new Date().toISOString().slice(0, 10), focus: "My red and amber skills", skills: keys }) });
 function gridCard(d) { gridData = d; return window.SKPGrid ? SKPGrid.html(d.results || [], gridOpts(d)) : ""; }
+/* ---------- 📅 lessons: from 24 hours before, with a crib sheet, a worksheet, practice on each skill and the homework ---------- */
+let lessonData = null;
+const lessonStart = (l) => new Date(`${l.date}T${(l.time || "00:00").slice(0, 5)}`);
+function lessonCard(d) {
+  lessonData = d;
+  const ls = (d.lessons || []).filter((l) => (l.skills || []).length);
+  if (!ls.length) return "";
+  const now = Date.now(), soon = ls.filter((l) => lessonStart(l).getTime() + ((l.length || 60) + 180) * 60000 >= now), past = ls.filter((l) => !soon.includes(l));
+  const when = (l) => { const s = lessonStart(l), today = new Date().toDateString() === s.toDateString(), tmw = new Date(now + 864e5).toDateString() === s.toDateString();
+    return `${today ? "Today" : tmw ? "Tomorrow" : day(s)}${l.time ? ` at ${l.time.slice(0, 5)}` : ""}`; };
+  const name = (k) => { const T = (window.SKP_CATALOGUE || []).find((t) => t.id === k.split(":")[0]), s = T && T.skills.find((x) => x.id === k.split(":")[1]); return s ? s.name : k; };
+  const btns = (l) => `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="primary l-crib" data-id="${esc(l.id)}">📄 Crib sheet</button><button type="button" class="l-ws" data-id="${esc(l.id)}">📝 Worksheet</button></div>`;
+  const big = (l) => `<div class="lesson-now">
+      <div class="meta">${when(l)}</div><h3 style="margin:2px 0 6px">${esc(l.focus || "Your maths lesson")}</h3>
+      <ul class="l-skills">${l.skills.map((k) => `<li>${esc(name(k))} <a href="../skills/?s=${encodeURIComponent(k)}">Practise →</a></li>`).join("")}</ul>
+      ${btns(l)}
+      ${l.homework ? `<div class="l-home"><strong>Homework:</strong> ${esc(l.homework).replace(/\n/g, "<br>")}</div>` : ""}</div>`;
+  return `<div class="card no-print" id="lessonCard"><h2>📅 ${soon.length ? "Your lesson" : "Your lessons"}</h2>
+    ${soon.length ? soon.slice().reverse().map(big).join("") : ""}
+    <p class="muted" style="margin-top:8px">The <strong>crib sheet</strong> has the key points, a worked example and two to try for each skill: print it for revision. The <strong>worksheet</strong> has fresh questions each time, with the answers at the end.</p>
+    ${past.length ? `<details><summary><strong>📚 Past lessons (${past.length})</strong></summary>${past.map((l) => `<div class="lesson-past"><strong>${esc(l.focus || "Lesson")}</strong> <span class="meta">· ${day(lessonStart(l))}</span>${btns(l)}</div>`).join("")}</details>` : ""}
+  </div>`;
+}
+function wireLessons() {
+  const box = document.getElementById("lessonCard"); if (!box || !lessonData) return;
+  const find = (id) => (lessonData.lessons || []).find((l) => l.id === id);
+  box.querySelectorAll(".l-crib").forEach((b) => (b.onclick = async () => { const l = find(b.dataset.id);
+    try { await LessonCrib.make({ id: l.id, who: lessonData.name, date: l.date, focus: l.focus, skills: l.skills, homework: l.homework }, { keyPoints: l.keyPoints || {} }); } catch (e) { alert(e.message || e); } }));
+  box.querySelectorAll(".l-ws").forEach((b) => (b.onclick = async () => { const l = find(b.dataset.id);
+    try { await LessonWorksheet.make({ who: lessonData.name, date: l.date, focus: l.focus, skills: l.skills }); } catch (e) { alert(e.message || e); } }));
+}
+
 function wireGrid() {
   if (!window.SKPGrid || !gridData) return;
   SKPGrid.wire(document, gridData.results || [], gridOpts(gridData));
@@ -299,11 +339,12 @@ async function load(s) {
   render(s, d);
 }
 
-function practiceLink(setId, tier, length, taskId) {
+function practiceLink(setId, tier, length, taskId, feedback) {
   const set = setById(setId), u = new URL(/^sk-/.test(setId) ? setUrl(setId) : `../${setId}/`, location.href);
   if (set && set.kind === "topic" && tier) u.searchParams.set("tier", tier);
   if (length) u.searchParams.set("length", length);
   if (taskId) u.searchParams.set("task", taskId);
+  if (feedback === "end") u.searchParams.set("feedback", "end");
   return u.href;
 }
 // Where a practice set lives: topic and tier/grade sets have their own folder; KS3 and GCSE programme sets run from ks3/ or ks4/.
@@ -368,7 +409,7 @@ function render(s, d) {
       <div class="meta">${esc(set ? set.title : t.setTitle || "")}${t.tier && set && set.kind === "topic" ? ` · ${t.tier === "higher" ? "Higher" : "Foundation"}` : ""}${t.length ? ` · ${LENGTH_NAMES[t.length] || t.length}` : ""}${dueTxt ? ` · <span class="${soon ? "due-soon" : ""}">${dueTxt}</span>` : ""}</div>
       ${t.note ? `<div class="meta note">“${esc(t.note)}”</div>` : ""}
       ${ip ? `<div class="meta">⏳ Started: ${ip.answered} of ${ip.total} answered</div>` : ""}</div>
-      ${r ? `<span class="done-badge">✓ Done: ${r.right}/${r.total}</span>` : `<a class="button primary" href="${practiceLink(t.set, t.tier, t.length, t.id)}">${ip ? "Carry on" : "Start"} →</a>`}</div>`;
+      ${r ? `<span class="done-badge">✓ Done: ${r.right}/${r.total}</span>` : `<a class="button primary" href="${practiceLink(t.set, t.tier, t.length, t.id, t.feedback)}">${ip ? "Carry on" : "Start"} →</a>`}${t.feedback === "end" ? `<div class="meta">📋 Answers and marks are shown at the end.</div>` : ""}</div>`;
   };
 
   const total = results.length, best = results.reduce((m, r) => Math.max(m, r.total ? r.right / r.total : 0), 0);
@@ -388,6 +429,8 @@ function render(s, d) {
       ${open.length ? open.map(taskRow).join("") : `<p class="muted"><span class="no-print">No tasks right now. Choose your own practice below!</span><span class="print-only">No open tasks.</span></p>`}
       ${done.length ? `<details style="margin-top:10px"><summary class="muted">Finished tasks (${done.length})</summary>${done.map(taskRow).join("")}</details>` : ""}
     </div>
+
+    ${lessonCard(d)}
 
     ${askCard(d)}
 
@@ -431,7 +474,7 @@ function render(s, d) {
     </div>`;
   app.querySelector("#out").onclick = async () => { await Student.signOut(); start(); };
   app.querySelector("#refresh").onclick = () => load(s);
-  wireGrid();
+  wireGrid(); wireLessons();
   const sn = app.querySelector("#sendNow");
   if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = "Sending…"; const n = await Student.flush(); if (n) load(s); else { sn.disabled = false; sn.textContent = "Try again"; } };
   const pf = app.querySelector("#pwForm");
