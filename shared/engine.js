@@ -10,6 +10,8 @@
   const CONFIG = window.SKP_CONFIG || {};
   const TUTOR_EMAIL = CONFIG.TUTOR_EMAIL || "simon@skpmaths.com";
   const RESULTS_URL = CONFIG.RESULTS_URL || "";
+  // ?preview (from the tutor portal's 👁 Preview): the page as students see it, but nothing is saved or sent.
+  const PREVIEW = new URLSearchParams(location.search).has("preview");
   const TUTOR_NAME = "your tutor";
 
   const TIERS = {
@@ -488,7 +490,7 @@
     // Signed-in students: unfinished practice is also kept online, so they can carry on from another device.
     let syncTimer = null;
     const syncNow = () => {
-      const me = me$(); if (!me || !state || state.sent || state.et) return; // finished: the results replace it
+      const me = me$(); if (PREVIEW || !me || !state || state.sent || state.et) return; // finished: the results replace it
       let working = null; try { working = localStorage.getItem(WKEY); } catch (e) {}
       // A report link for the answers so far, so the tutor can see the work before it's finished.
       let report = "";
@@ -525,6 +527,7 @@
         <h1>${esc(topic.title)}</h1>
         <p class="lead">${topic.intro}</p>
         ${topic.notice ? `<div class="notice">${topic.notice}</div>` : ""}
+        ${PREVIEW ? `<div class="notice no-print">👁 <strong>Tutor preview.</strong> This is what students see. Anything you answer here isn't saved or sent.</div>` : ""}
         <div id="topicVideos" class="card no-print" hidden></div>
         ${!topic.band && window.SKPGames && SKPGames.forTopic(topic.id).length ? `<details class="card no-print"><summary><strong>🎮 Games on this topic</strong></summary>${SKPGames.strip(SKPGames.forTopic(topic.id), { about: true })}</details>` : ""}
         ${saved && saved.a && saved.a.length && !saved.et ? `
@@ -535,7 +538,7 @@
           </div>` : ""}
         <form class="card" id="startForm">
           <label class="field">Your name
-            <input type="text" id="name" autocomplete="given-name" required value="${esc(name)}" placeholder="First name" ${me ? "readonly" : ""}>
+            <input type="text" id="name" autocomplete="given-name" required value="${esc(name || (PREVIEW ? "Tutor preview" : ""))}" placeholder="First name" ${me ? "readonly" : ""}>
             ${me ? `<small class="muted" style="font-weight:400">Signed in – this practice will be saved to your page.</small>` : ""}
           </label>
           <fieldset ${topic.band ? "hidden" : ""}>
@@ -827,7 +830,8 @@
           msg.innerHTML = `<span class="warn">Your results couldn't be sent automatically. Please use the email button below.</span>`;
           app.querySelector("#manualSend").hidden = false;
         };
-        if (state.sent) sent();
+        if (PREVIEW) msg.innerHTML = `<span class="copied">👁 Preview: these results aren't saved or sent.</span>`;
+        else if (state.sent) sent();
         else {
           const payload = {
             student: state.n, topic: topic.id, topicTitle: topic.title, tier: TIERS[state.tr].name,
