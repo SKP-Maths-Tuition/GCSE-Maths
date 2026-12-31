@@ -132,10 +132,74 @@
         <li>Talk through the examples, writing on the board.</li>
         <li>To stop, tap the red recording symbol at the top of the screen. The video goes into Photos.</li></ol>
         <p class="muted">This window opens again from 💾 Save → 🎬 Video: answers and recording tips. Your lesson board is kept separately.</p></div>
-      <div class="dlg-row"><button type="button" id="vOther">Another skill</button><button type="button" id="vNew">🔄 New example questions</button><button type="button" class="go" id="vGo">Ready to record ▶</button></div>`);
+      <div class="dlg-row"><button type="button" id="vOther">Another skill</button><button type="button" id="vNew">🔄 New example questions</button><button type="button" id="vThumb">🖼 YouTube thumbnail</button><button type="button" class="go" id="vGo">Ready to record ▶</button></div>`);
     box.querySelector("#vGo").onclick = close;
     box.querySelector("#vNew").onclick = () => build(true);
     box.querySelector("#vOther").onclick = picker;
+    box.querySelector("#vThumb").onclick = thumbDialog;
+  }
+
+  /* ---------- YouTube thumbnail: 1280 × 720 (YouTube's size), SKP colours, the skill name and an example ---------- */
+  async function thumbnail(ex) {
+    await D.load();
+    const q = ex || qs[0] || D.question(skill.key, new Set());
+    const W = 1280, H = 720, cv = document.createElement("canvas"), g = cv.getContext("2d");
+    cv.width = W; cv.height = H;
+    const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, C.navy); grad.addColorStop(1, "#0a2a5c");
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    // faint squared paper
+    g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1; for (let x = 0; x < W; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
+    // logo
+    const logo = await loadImg("../shared/logo.png");
+    if (logo) { const lh = 110, lw = logo.width * lh / logo.height; g.fillStyle = "#fff"; rr(48, 40, lw + 28, lh + 20, 18); g.fill(); g.drawImage(logo, 62, 50, lw, lh); }
+    // the example on a white card (right)
+    const cardX = 760, cardY = 150, cardW = 470, cardH = 430;
+    g.save(); g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = "#fff"; rr(cardX, cardY, cardW, cardH, 24); g.fill(); g.restore();
+    g.fillStyle = C.orange; rr(cardX + 24, cardY + 22, 150, 44, 22); g.fill();
+    g.fillStyle = "#fff"; g.font = "bold 24px Arial"; g.textBaseline = "middle"; g.fillText("Example", cardX + 50, cardY + 45);
+    const pic = q ? await D.picture(q.q) : null, img = pic && (await loadImg(pic.data));
+    g.textBaseline = "alphabetic";
+    if (img) {
+      const s2 = Math.min((cardW - 60) / pic.w, (cardH - 110) / pic.h), dw = pic.w * s2, dh = pic.h * s2;
+      g.drawImage(img, cardX + (cardW - dw) / 2, cardY + 84 + (cardH - 110 - dh) / 2, dw, dh);
+    } else if (q) {
+      g.fillStyle = C.ink; let fs = 40, lines;
+      const txt = D.text(q.q).replace(/\s+/g, " ").trim();
+      do { g.font = `${fs}px Arial`; lines = wrap(g, txt, cardW - 60); fs -= 2; } while (fs > 22 && lines.length * fs * 1.3 > cardH - 120);
+      lines = lines.slice(0, 8); const lh2 = (fs + 2) * 1.3, y0 = cardY + 84 + Math.max(0, (cardH - 110 - lines.length * lh2) / 2) + fs;
+      lines.forEach((l, i) => g.fillText(l, cardX + 30, y0 + i * lh2));
+    }
+    // skill name (left), as big as fits in 3 lines, with the grade and topic under it; all between the logo and the band
+    let fs = 92, lines;
+    do { g.font = `bold ${fs}px Arial`; lines = wrap(g, skill.name, 650); fs -= 4; } while (fs > 44 && (lines.length > 3 || lines.length * fs * 1.12 > 300));
+    fs += 4; g.font = `bold ${fs}px Arial`; lines = lines.slice(0, 3);
+    const lh = fs * 1.12, blockH = lines.length * lh + 42 + 54, areaTop = 190, areaBot = H - 76 - 30;
+    const top = areaTop + Math.max(0, (areaBot - areaTop - blockH) / 2) + fs * 0.85;
+    g.fillStyle = "#fff"; lines.forEach((l, i) => g.fillText(l, 56, top + i * lh));
+    const after = top + (lines.length - 1) * lh + 48;
+    g.font = "bold 30px Arial"; const gl = `GRADE ${skill.grade}`, gw = g.measureText(gl).width + 44;
+    g.fillStyle = C.orange; rr(56, after, gw, 54, 27); g.fill(); g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(gl, 78, after + 28);
+    // the topic shrinks (or is shortened) to stay left of the example card
+    const room = cardX - 40 - (56 + gw + 22); let tf = 30, topic = skill.topic;
+    do { g.font = `${tf}px Arial`; tf -= 2; } while (tf > 20 && g.measureText(topic).width > room);
+    while (g.measureText(topic).width > room && topic.length > 6) topic = topic.slice(0, -2).trim() + "…";
+    g.fillStyle = "#cfe0f5"; g.fillText(topic, 56 + gw + 22, after + 28); g.textBaseline = "alphabetic";
+    // bottom band
+    g.fillStyle = C.orange; g.fillRect(0, H - 76, W, 76);
+    g.fillStyle = "#fff"; g.font = "bold 32px Arial"; g.textBaseline = "middle"; g.fillText("SKP Maths Tuition", 56, H - 38);
+    g.font = "28px Arial"; const tag = "Step-by-step explainer ▶"; g.fillText(tag, W - 56 - g.measureText(tag).width, H - 38);
+    return cv.toDataURL("image/png");
+  }
+  async function thumbDialog() {
+    open(`<h2>🖼 YouTube thumbnail</h2><p>Making the thumbnail…</p>`);
+    let src; try { src = await thumbnail(); } catch (e) { open(`<h2>🖼 YouTube thumbnail</h2><p>Couldn't make the thumbnail. Check your internet connection and try again.</p><div class="dlg-row"><button type="button" id="vBack">Back</button></div>`); box.querySelector("#vBack").onclick = () => (params.get("thumb") ? (location.href = "../tutor/") : tips()); return; }
+    const file = `${skill.name.replace(/[^\w ,()-]+/g, "").trim()} thumbnail.png`;
+    open(`<h2>🖼 YouTube thumbnail</h2><img src="${src}" alt="Thumbnail for ${esc(skill.name)}" style="width:100%;border-radius:10px;display:block">
+      <div class="vtips"><p><strong>To use it:</strong> download it, or on the iPad press and hold the picture and choose <strong>Save to Photos</strong>. When you upload the video to YouTube, choose <strong>Thumbnail → Upload file</strong> and pick it. (YouTube only allows your own thumbnails once your account is verified with a phone number.)</p></div>
+      <div class="dlg-row"><button type="button" id="vBack">${params.get("thumb") ? "← Back to the portal" : "Back"}</button><button type="button" id="vThumbNew">🔄 Different example</button><a class="go" id="vDl" href="${src}" download="${esc(file)}" style="text-decoration:none;padding:10px 16px;border-radius:12px">⬇️ Download</a></div>`);
+    box.querySelector("#vBack").onclick = () => (params.get("thumb") ? (location.href = "../tutor/") : WB.pages().some((p) => p.images.length) ? tips() : build(true));
+    box.querySelector("#vThumbNew").onclick = async () => { qs = []; const used = new Set(); qs = [D.question(skill.key, used)].filter(Boolean); thumbDialog(); };
   }
 
   const t = document.getElementById("videoTips"), n = document.getElementById("videoNew");
@@ -146,6 +210,7 @@
   // Coming back to a video board that's already made (e.g. after a reload) keeps it; otherwise make it.
   let saved = null; try { saved = JSON.parse(localStorage.getItem("skp-whiteboard-video-skill") || "null"); } catch (e) {}
   if (!skill) picker();
+  else if (params.get("thumb")) thumbDialog();   // from the portal's Videos tab: just the thumbnail, the board is left as it is
   else if (saved && saved.key === skill.key && WB.pages().some((p) => p.images.length)) tips();
   else build(true);
 })();
